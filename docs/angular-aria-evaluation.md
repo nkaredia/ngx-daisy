@@ -4,6 +4,8 @@ Evaluated on November 1, 2026 against the installed Angular, CDK and Aria **22.2
 
 ## Implementation follow-up
 
+The [remaining web catalog evaluation](angular-aria-catalog-evaluation.md) compares Calendar and Grid, Join and Toolbar, and the Speed Dial compatibility boundary.
+
 The [Accordion/Collapse pilot](aria-accordion-validation/README.md) adopted Aria for enabled built-in triggers and panel relationships and uses CDK expansion coordination for compatibility with custom templates. [DsyTabs](../projects/ngx-daisy/tabs/README.md) incorporates named selection alongside numeric indices and uses CDK for both paths. The former [explicit-list pilot](aria-tabs-validation/README.md) is historical. [Web Dropdown](#dropdown-connected-overlay-integration) uses an Aria menu panel inside the existing CDK portal. The observations below cover the original isolated probes.
 
 ## Decision
