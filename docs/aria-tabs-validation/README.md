@@ -1,6 +1,6 @@
-# Angular Aria Tabs validation
+# Angular Aria Tabs pilot validation
 
-`@ngx-daisy/cdk/tabs` exports an opt-in composition for tabs identified by string values. The caller supplies the tab list so Angular Aria can resolve its context through the template's injector. Angular's compiler requires the underlying tab's `value` input to be exposed. The existing `DsyTabs` API continues to support projected tabs, numeric selection and label typeahead. See the [Tabs API and example](../../projects/ngx-daisy/tabs/README.md).
+This record describes the retired opt-in prototype. The current [Tabs API](../../projects/ngx-daisy/tabs/README.md) supports values and numeric indices through `DsyTabs`. The prototype used a caller-supplied list so Angular Aria could resolve its context through the template's injector. Angular's compiler required the underlying tab's `value` input to be exposed.
 
 ## Verification
 

@@ -10,6 +10,7 @@ import { DsyTabs, DsyTab, DsyTabPanel } from '@ngx-daisy/cdk/tabs';
 
 interface TabsValues {
   readonly selectedIndex?: ReturnType<DsyTabs['selectedIndex']>;
+  readonly selectedValue?: ReturnType<DsyTabs['selectedValue']>;
   readonly label?: ReturnType<DsyTabs['label']>;
   readonly listClass?: ReturnType<DsyTabs['listClass']>;
   readonly variant?: ReturnType<DsyTabs['variant']>;
@@ -22,10 +23,12 @@ interface TabsValues {
 interface TabValues {
   readonly disabled?: ReturnType<DsyTab['disabled']>;
   readonly label?: ReturnType<DsyTab['label']>;
+  readonly value?: ReturnType<DsyTab['value']>;
 }
 
 interface TabPanelValues {
   readonly index?: ReturnType<DsyTabPanel['index']>;
+  readonly value?: ReturnType<DsyTabPanel['value']>;
 }
 
 @Component({
@@ -44,4 +47,6 @@ export class TabsExample {
   readonly panel = computed<TabPanelValues>(() => this.values()[2] ?? {});
   readonly configuredSelectedIndex = computed(() => this.props().selectedIndex ?? 0);
   readonly selectedIndex = linkedSignal(() => this.configuredSelectedIndex());
+  readonly configuredSelectedValue = computed(() => this.props().selectedValue);
+  readonly selectedValue = linkedSignal(() => this.configuredSelectedValue());
 }

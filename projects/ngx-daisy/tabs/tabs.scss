@@ -1,26 +1,26 @@
 @layer utilities {
   @layer ngx-daisy-catalog {
-    :where(:is(dsy-tabs, dsy-aria-tabs)) {
+    :where(dsy-tabs) {
       display: flex;
       flex-direction: column;
       min-width: 0;
       max-width: 100%;
     }
-    :where(:is(dsy-tabs, dsy-aria-tabs) > .dsy-tab-list) {
+    :where(dsy-tabs > .dsy-tab-list) {
       flex: none;
     }
-    :where(:is(dsy-tabs, dsy-aria-tabs) > .dsy-tab-panel) {
+    :where(dsy-tabs > .dsy-tab-panel) {
       display: block;
       height: auto;
       order: 1;
     }
-    :where(:is(dsy-tabs, dsy-aria-tabs)[data-placement='bottom'] > .dsy-tab-list) {
+    :where(dsy-tabs[data-placement='bottom'] > .dsy-tab-list) {
       order: 2;
     }
-    :where(:is(dsy-tabs, dsy-aria-tabs)[data-orientation='vertical'] > .dsy-tab-list) {
+    :where(dsy-tabs[data-orientation='vertical'] > .dsy-tab-list) {
       flex-direction: column;
     }
-    :is(dsy-tabs, dsy-aria-tabs) > .dsy-tab-panel[hidden] {
+    dsy-tabs > .dsy-tab-panel[hidden] {
       display: none !important;
     }
   }
@@ -28,39 +28,34 @@
 
 @layer utilities {
   @layer ngx-daisy-catalog {
-    :where(:is(dsy-tabs, dsy-aria-tabs)[data-variant='lift'] > .dsy-tab-list) {
+    :where(dsy-tabs[data-variant='lift'] > .dsy-tab-list) {
       z-index: 1;
     }
     // daisyUI's first-inactive-tab exception expects headings and content as siblings.
     // Mirror it across our separate tablist so the seam cannot protrude past a rounded panel.
     :where(
-      :is(dsy-tabs, dsy-aria-tabs)[data-variant='lift'][data-placement='top']
+      dsy-tabs[data-variant='lift'][data-placement='top']
         > .dsy-tab-list
         > [role='tab']:first-child[aria-selected='false']
     ) {
       border-block-end-color: transparent;
     }
     :where(
-      :is(dsy-tabs, dsy-aria-tabs)[data-variant='lift'][data-placement='bottom']
+      dsy-tabs[data-variant='lift'][data-placement='bottom']
         > .dsy-tab-list
         > [role='tab']:first-child[aria-selected='false']
     ) {
       border-block-start-color: transparent;
     }
-    :where(:is(dsy-tabs, dsy-aria-tabs)[data-variant='lift'] > .dsy-tab-panel) {
+    :where(dsy-tabs[data-variant='lift'] > .dsy-tab-panel) {
       border-color: var(--tab-border-color, var(--color-base-300));
       background: var(--tab-bg, var(--color-base-100));
     }
-    :where(
-      :is(dsy-tabs, dsy-aria-tabs)[data-variant='lift'][data-first-active='false'] > .dsy-tab-panel
-    ) {
+    :where(dsy-tabs[data-variant='lift'][data-first-active='false'] > .dsy-tab-panel) {
       --tabcontent-radius-ss: var(--radius-box);
     }
     :where(
-      :is(
-          dsy-tabs,
-          dsy-aria-tabs
-        )[data-variant='lift'][data-placement='bottom'][data-first-active='false']
+      dsy-tabs[data-variant='lift'][data-placement='bottom'][data-first-active='false']
         > .dsy-tab-panel
     ) {
       --tabcontent-radius-es: var(--radius-box);
@@ -70,10 +65,10 @@
 
 @layer utilities {
   @layer ngx-daisy-catalog {
-    :where(:is(dsy-tabs, dsy-aria-tabs)[data-orientation='vertical']) {
+    :where(dsy-tabs[data-orientation='vertical']) {
       flex-direction: row;
     }
-    :where(:is(dsy-tabs, dsy-aria-tabs)[data-orientation='vertical'] > .dsy-tab-panel) {
+    :where(dsy-tabs[data-orientation='vertical'] > .dsy-tab-panel) {
       flex: 1;
       min-width: 0;
     }

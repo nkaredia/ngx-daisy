@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   ViewEncapsulation,
   input,
+  linkedSignal,
   model,
   computed,
   inject,
@@ -27,6 +28,7 @@ import { DsyIdGenerator } from '@ngx-daisy/cdk/overlay';
     role: 'tab',
     type: 'button',
     '[id]': 'id',
+    '[attr.value]': 'value()',
     '[attr.aria-controls]': 'panelId()',
     '[attr.aria-selected]': 'selected()',
     '[attr.tabindex]': 'tabIndex()',
@@ -40,6 +42,7 @@ export class DsyTab {
   readonly id = inject(DsyIdGenerator).next('dsy-tab');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly label = input('');
+  readonly value = input<string>();
   readonly selected = signal(false);
   readonly tabIndex = signal(-1);
   readonly panelId = signal<string | null>(null);
@@ -76,6 +79,7 @@ export class DsyTabPanel {
   readonly daisy = injectDaisyUIClasses();
   readonly id = inject(DsyIdGenerator).next('dsy-tab-panel');
   readonly index = input(0, { alias: 'dsyTabPanel', transform: numberAttribute });
+  readonly value = input<string>();
   readonly active = signal(false);
   readonly labelledBy = signal<string | null>(null);
   readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -106,6 +110,7 @@ export class DsyTabPanel {
 })
 export class DsyTabs {
   readonly selectedIndex = model(0);
+  readonly selectedValue = model<string | undefined>(undefined);
   readonly label = input('Tabs');
   readonly listClass = input('');
   readonly variant = input<'default' | 'border' | 'box' | 'lift'>('default');
@@ -113,7 +118,7 @@ export class DsyTabs {
   readonly placement = input<'top' | 'bottom'>('top');
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
   readonly activation = input<'automatic' | 'manual'>('automatic');
-  readonly focused = signal(0);
+  readonly focused = signal(-1);
   readonly items = contentChildren(DsyTab);
   readonly panels = contentChildren(DsyTabPanel);
   readonly daisy = injectDaisyUIClasses();
@@ -126,11 +131,23 @@ export class DsyTabs {
     getLabel: () => string;
     disabled: boolean;
   }>;
+  private readonly selectionBy = linkedSignal({
+    source: () => ({ index: this.selectedIndex(), value: this.selectedValue() }),
+    computation: (selection, previous): 'index' | 'value' => {
+      if (!previous || selection.value !== previous.source.value) {
+        return selection.value === undefined ? 'index' : 'value';
+      }
+      return selection.index === previous.source.index ? previous.value : 'index';
+    },
+  });
   readonly index = computed(() => {
     const items = this.items();
-    const clamped = Math.max(0, Math.min(items.length - 1, Math.floor(this.selectedIndex()) || 0));
-    return items[clamped] && !items[clamped].disabled()
-      ? clamped
+    const requested =
+      this.selectionBy() === 'value'
+        ? items.findIndex((item) => item.value() === this.selectedValue())
+        : Math.max(0, Math.min(items.length - 1, Math.floor(this.selectedIndex()) || 0));
+    return items[requested] && !items[requested].disabled()
+      ? requested
       : items.findIndex((item) => !item.disabled());
   });
   readonly hostClasses = computed(() =>
@@ -175,8 +192,15 @@ export class DsyTabs {
         items = this.items(),
         panels = this.panels(),
         focused = this.focused();
-      for (const panel of panels) {
-        const active = panel.index() === index;
+      const panelIndices = panels.map((panel) => {
+        const value = panel.value();
+        return value === undefined
+          ? panel.index()
+          : items.findIndex((item) => item.value() === value);
+      });
+      panels.forEach((panel, i) => {
+        const tabIndex = panelIndices[i];
+        const active = index >= 0 && tabIndex === index;
         if (
           !active &&
           panel.active() &&
@@ -184,8 +208,8 @@ export class DsyTabs {
         )
           items[index]?.focus();
         panel.active.set(active);
-        panel.labelledBy.set(items[panel.index()]?.id ?? null);
-      }
+        panel.labelledBy.set(items[tabIndex]?.id ?? null);
+      });
       items.forEach((item, i) => {
         item.selected.set(i === index);
         item.tabIndex.set(
@@ -197,21 +221,33 @@ export class DsyTabs {
             ? 0
             : -1,
         );
-        item.panelId.set(panels.find((p) => p.index() === i)?.id ?? null);
+        item.panelId.set(panels[panelIndices.indexOf(i)]?.id ?? null);
       });
     });
     inject(DestroyRef).onDestroy(() => this.manager?.destroy());
   }
   focusTab(item: DsyTab) {
-    this.focused.set(this.items().indexOf(item));
-    if (this.activation() === 'automatic' && !item.disabled())
-      this.selectedIndex.set(this.items().indexOf(item));
+    const index = this.items().indexOf(item);
+    this.focused.set(index);
+    if (this.activation() === 'automatic' && !item.disabled() && index !== this.index()) {
+      this.activate(index, item.value());
+    }
   }
   select(item: DsyTab) {
     if (item.disabled()) return;
     const index = this.items().indexOf(item);
     this.focused.set(index);
+    this.activate(index, item.value());
+  }
+  private activate(index: number, value: string | undefined): void {
+    const hasNamedPanel =
+      value !== undefined && this.panels().some((panel) => panel.value() === value);
+    const selectionBy =
+      value !== undefined && (hasNamedPanel || this.selectionBy() === 'value') ? 'value' : 'index';
     this.selectedIndex.set(index);
+    this.selectedValue.set(value);
+    // Keep an activated named tab attached to its panel across reordering.
+    this.selectionBy.set(selectionBy);
   }
   keydown(event: KeyboardEvent) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -228,7 +264,9 @@ export class DsyTabs {
     const next = this.manager?.activeItemIndex;
     if (next != null && next !== current) {
       this.focused.set(next);
-      if (this.activation() === 'automatic') this.selectedIndex.set(next);
+      if (this.activation() === 'automatic' && next !== this.index()) {
+        this.activate(next, this.items()[next]?.value());
+      }
     }
   }
 }

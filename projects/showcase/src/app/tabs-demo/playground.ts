@@ -1,4 +1,4 @@
-import { AriaTabsExample } from './example/aria-tabs-example';
+import { NamedTabsExample } from './example/named-tabs-example';
 import { DsyTabs, DsyTab, DsyTabPanel } from '@ngx-daisy/cdk/tabs';
 import type { Playground } from '../playground/playground.types';
 import { TabsExample } from './example/tabs-example';
@@ -11,6 +11,6 @@ export const playground: Playground = {
   ],
   previews: [TabsExample],
   inlinePreviews: [
-    { title: 'Angular Aria composition', component: AriaTabsExample, showTypescript: true },
+    { title: 'Selection by value', component: NamedTabsExample, showTypescript: true },
   ],
 };
