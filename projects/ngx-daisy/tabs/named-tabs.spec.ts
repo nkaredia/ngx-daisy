@@ -143,10 +143,15 @@ describe('DsyTabs named values', () => {
     const { buttons, fixture, state } = await create();
     const [profile, , billing] = buttons();
     profile.focus();
+    await fixture.whenStable();
+    expect(profile.getAttribute('aria-selected')).toBe('true');
+
     key(profile, 'i', 73);
     await vi.waitFor(() => expect(document.activeElement).toBe(billing));
+    await fixture.whenStable();
     expect(state.selectedValue()).toBe('billing');
     expect(state.selectedIndex()).toBe(2);
+    expect(billing.getAttribute('aria-selected')).toBe('true');
 
     state.activation.set('manual');
     state.selectedValue.set('profile');
@@ -154,10 +159,16 @@ describe('DsyTabs named values', () => {
     profile.focus();
     key(profile, 'i', 73);
     await vi.waitFor(() => expect(document.activeElement).toBe(billing));
+    await fixture.whenStable();
     expect(state.selectedValue()).toBe('profile');
+    expect(profile.getAttribute('aria-selected')).toBe('true');
+    expect(billing.getAttribute('aria-selected')).toBe('false');
+
     key(billing, 'Enter', 13);
     await fixture.whenStable();
     expect(state.selectedValue()).toBe('billing');
+    expect(state.selectedIndex()).toBe(2);
+    expect(billing.getAttribute('aria-selected')).toBe('true');
   });
 
   it('supports vertical and RTL navigation with named tabs', async () => {
