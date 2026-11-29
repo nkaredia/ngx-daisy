@@ -5,11 +5,10 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/tabs',
   summary: 'Switch between related panels while retaining each panel’s Angular state.',
   usage: [
-    'Use short tab labels for closely related content. Match each panel index to its direct projected tab button and avoid using tabs for unrelated route navigation.',
+    'Use short tab labels for closely related content. Match each panel to a projected tab by its position or a unique value.',
   ],
   angular: [
-    'For an opt-in Angular Aria composition, use the named-value example above. Import DsyAriaTabs, DsyAriaTabList, DsyAriaTab, DsyAriaTabPanel and DsyAriaTabContent from this entry point. Initialize a selectedTab string model and give every tab and panel a matching unique value. Existing DsyTabs markup remains unchanged.',
-    'Bind selectedIndex for app-owned selection. Automatic activation selects on focus; manual activation waits for Enter/Space. Inactive panels remain instantiated but are hidden and inert.',
+    'Use DsyTabs, DsyTab and DsyTabPanel for both selection styles. Bind selectedIndex for positional selection, or use selectedValue and give the tab and panel matching unique values. Automatic activation selects on focus. Manual activation waits for Enter or Space. Inactive panels remain instantiated, hidden and inert.',
   ],
   styling: [
     'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
@@ -20,19 +19,14 @@ export const documentation = {
   ],
   apiNotes: [
     {
-      name: 'DsyAriaTabs',
+      name: 'DsyTabs selection',
       description:
-        'Opt-in root with variant, size and placement. Its explicit list and panel surfaces remain direct children.',
+        'Bind selectedIndex for positional selection or selectedValue for named selection. An unavailable value displays the first enabled tab. User activation updates both models.',
     },
     {
-      name: 'DsyAriaTabList',
+      name: 'DsyTab / DsyTabPanel value',
       description:
-        'selectedTab/selectedTabChange uses named values. selectionMode is follow or explicit; orientation, wrap, softDisabled, focusMode and disabled forward Angular Aria options. aria-label names the list.',
-    },
-    {
-      name: 'DsyAriaTab / DsyAriaTabPanel / DsyAriaTabContent',
-      description:
-        'Each tab and panel requires a matching value. The content template is retained after first attachment by default; preserveContent=false destroys it when hidden. Angular Aria navigation does not include the legacy API’s typeahead.',
+        'Each named panel matches the tab with the same value, including when tabs or panels are reordered. A panel without a value uses its numeric dsyTabPanel index.',
     },
   ],
   files: [

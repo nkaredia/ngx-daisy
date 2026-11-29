@@ -801,12 +801,12 @@ for (const config of cases) {
       assert.ok(rulesContaining(ast, selector(daisy(name))).length, `${config.name}: ${name}`);
   }
 
-  for (const root of ['dsy-tabs', 'dsy-aria-tabs']) {
-    assert.ok(
-      rulesContaining(libraryStyles, '.dsy-tab-panel').some((rule) => rule.selector.includes(root)),
-      `${config.name}: ${root} panel layout uses its stable host class`,
-    );
-  }
+  assert.ok(
+    rulesContaining(libraryStyles, '.dsy-tab-panel').some((rule) =>
+      rule.selector.includes('dsy-tabs'),
+    ),
+    `${config.name}: tabs panel layout uses its stable host class`,
+  );
   assert.ok(
     styles.includes('min-inline-size: 44px') &&
       styles.includes('min-block-size: 44px') &&
@@ -820,7 +820,7 @@ for (const config of cases) {
     assert.ok(
       rulesContaining(libraryStyles, '[role=tab]:first-child[aria-selected=false]').some(
         (rule) =>
-          rule.selector.includes('dsy-aria-tabs') &&
+          rule.selector.includes('dsy-tabs') &&
           (placement === 'bottom'
             ? rule.selector.includes('bottom')
             : !rule.selector.includes('bottom')) &&
