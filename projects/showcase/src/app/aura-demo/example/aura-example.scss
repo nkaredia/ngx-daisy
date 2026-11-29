@@ -20,9 +20,6 @@ demo-aura-example dsy-aura {
   grid-template-columns: 10rem minmax(0, 1fr);
   width: 100%;
   overflow: hidden;
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
-  color: var(--color-base-content);
   box-shadow: 0 1rem 2.5rem color-mix(in oklch, var(--color-base-content) 12%, transparent);
 }
 .aura-product-art {

@@ -9,7 +9,6 @@ demo-list-example {
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
   border-radius: var(--radius-box, 1rem);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 .list-example-activity header {
@@ -33,7 +32,6 @@ demo-list-example {
 .list-example-activity header > span {
   border-radius: 999px;
   padding: 0.3rem 0.65rem;
-  background: var(--color-base-200);
   font-size: 0.75rem;
 }
 .list-example-number {
@@ -42,12 +40,10 @@ demo-list-example {
   height: 2.25rem;
   place-items: center;
   border-radius: 0.65rem;
-  background: var(--color-base-100);
   color: var(--dsy-color-primary-text, var(--color-primary));
   font-size: 0.75rem;
   font-weight: 750;
 }
 .list-example-activity time {
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
   font-size: 0.72rem;
 }

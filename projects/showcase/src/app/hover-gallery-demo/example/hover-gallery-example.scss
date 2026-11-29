@@ -9,7 +9,6 @@ demo-hover-gallery-example {
   overflow: hidden;
   border: 1px solid var(--color-base-300);
   border-radius: var(--radius-box, 1rem);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 .hover-gallery-example-frame figcaption {
@@ -34,7 +33,6 @@ demo-hover-gallery-example {
 }
 .hover-gallery-example-frame figcaption p {
   max-width: 16rem;
-  color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
   font-size: 0.75rem;
   text-align: end;
 }

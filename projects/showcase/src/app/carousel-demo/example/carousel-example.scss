@@ -11,7 +11,6 @@ demo-carousel-example dsy-carousel .dsy-carousel-viewport {
   overflow: hidden;
   border: 1px solid var(--color-base-300);
   border-radius: var(--radius-box, 1rem);
-  background: var(--color-base-100);
 }
 .carousel-example-card img {
   display: block;
@@ -35,6 +34,5 @@ demo-carousel-example dsy-carousel .dsy-carousel-viewport {
 }
 .carousel-example-card span {
   margin-top: 0.2rem;
-  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
   font-size: 0.75rem;
 }
