@@ -1,9 +1,12 @@
-<section class="form-field-example-card" aria-labelledby="form-field-example-title">
+<section
+  class="form-field-example-card bg-base-100 rounded-box"
+  aria-labelledby="form-field-example-title"
+>
   <header>
-    <span aria-hidden="true">01</span>
+    <span class="bg-primary text-primary-content" aria-hidden="true">01</span>
     <div>
       <h3 id="form-field-example-title">Start a project</h3>
-      <p>Create a shared space for your team.</p>
+      <p class="text-base-content/60">Create a shared space for your team.</p>
     </div>
   </header>
   <dsy-form-field
@@ -23,7 +26,7 @@
     />
     <dsy-hint>A short, descriptive name for your team.</dsy-hint>
   </dsy-form-field>
-  <div class="form-field-example-preview">
+  <div class="form-field-example-preview bg-base-200 rounded-field">
     <span>Project URL</span><strong>studio.example/{{ value() || 'project-name' }}</strong>
   </div>
 </section>

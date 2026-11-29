@@ -65,3 +65,11 @@ Join, Breadcrumbs, Textarea, Status, Indicator and Toast now apply semantic colo
 The browser comparison used the production builds before and after the change. It selected each of the showcase's 35 presets through the theme controls and measured all six routes at 1280px and 375px. All 420 route, theme and viewport comparisons matched after transitions and animations settled. The 3,920 paired elements included the changed markup, the version badge and nearby controls. Checks covered computed foregrounds, backgrounds, borders, corner radii, shadows, dimensions, padding and typography. The comparison also checked document width, visibility and selected accessibility attributes.
 
 Live checks exercised Join selection, Textarea's character count, Indicator's inbox action and Toast creation and dismissal. The production build, Prettier and full test suite passed, including the 14 daisyUI configurations.
+
+## Second web showcase pass
+
+Text Input, Select, Filter, Label, Fieldset and Form Field now use daisyUI color and radius utilities for their example surfaces, avatars and supporting text. This pass moved 49 SCSS declarations to the templates.
+
+The production builds before and after this pass matched across all 420 browser comparisons covering six routes, all 35 presets and viewport widths of 1280px and 375px. Checks covered 8,050 paired elements within the examples, including computed colors, backgrounds, borders, corner radii, shadows, dimensions and typography. The comparison also checked document width, visibility and control attributes.
+
+Both builds produced the same results when editing the invite, display name and project name fields, changing the destination workspace, and selecting and clearing a team filter. The disabled filter option stayed disabled, and the required Form Field input kept its associated hint.

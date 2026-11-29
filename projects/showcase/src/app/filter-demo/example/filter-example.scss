@@ -9,8 +9,6 @@ demo-filter-example .filter-example-board {
   inline-size: min(100%, 34rem);
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 
@@ -34,7 +32,6 @@ demo-filter-example header p,
 demo-filter-example header > span,
 demo-filter-example small,
 demo-filter-example .filter-example-status {
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
   font-size: 0.72rem;
 }
 
@@ -46,7 +43,6 @@ demo-filter-example h3 {
 demo-filter-example header > span {
   padding: 0.35rem 0.6rem;
   border-radius: 999px;
-  background: var(--color-base-200);
 }
 
 demo-filter-example .filter-example-results {
@@ -59,7 +55,6 @@ demo-filter-example article {
   min-inline-size: 0;
   padding: 0.75rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-field);
 }
 
 demo-filter-example article > span {
@@ -69,8 +64,6 @@ demo-filter-example article > span {
   inline-size: 2rem;
   block-size: 2rem;
   border-radius: 0.6rem;
-  color: var(--color-primary-content);
-  background: var(--color-primary);
   font-size: 0.65rem;
   font-weight: 750;
 }

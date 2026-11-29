@@ -1,10 +1,13 @@
-<section class="filter-example-board" aria-labelledby="filter-example-title">
+<section
+  class="filter-example-board bg-base-100 rounded-box"
+  aria-labelledby="filter-example-title"
+>
   <header>
     <div>
-      <p>Team workspace</p>
+      <p class="text-base-content/60">Team workspace</p>
       <h3 id="filter-example-title">Open projects</h3>
     </div>
-    <span>12 active</span>
+    <span class="bg-base-200 text-base-content/60">12 active</span>
   </header>
   <dsy-filter
     [hidden]="props().hidden ?? false"
@@ -28,14 +31,21 @@
     [options]="options"
   ></dsy-filter>
   <div class="filter-example-results">
-    <article>
-      <span>DS</span>
-      <div><strong>Design system</strong><small>Updated 12 min ago</small></div>
+    <article class="rounded-field">
+      <span class="bg-primary text-primary-content">DS</span>
+      <div>
+        <strong>Design system</strong><small class="text-base-content/60">Updated 12 min ago</small>
+      </div>
     </article>
-    <article>
-      <span>AP</span>
-      <div><strong>Analytics portal</strong><small>Updated yesterday</small></div>
+    <article class="rounded-field">
+      <span class="bg-primary text-primary-content">AP</span>
+      <div>
+        <strong>Analytics portal</strong
+        ><small class="text-base-content/60">Updated yesterday</small>
+      </div>
     </article>
   </div>
-  <p class="filter-example-status" aria-live="polite">Showing {{ selected() ?? 'all teams' }}</p>
+  <p class="filter-example-status text-base-content/60" aria-live="polite">
+    Showing {{ selected() ?? 'all teams' }}
+  </p>
 </section>
