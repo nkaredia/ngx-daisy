@@ -4,7 +4,7 @@ Evaluated on November 1, 2026 against the installed Angular, CDK and Aria **22.2
 
 ## Implementation follow-up
 
-The [Accordion/Collapse pilot](aria-accordion-validation/README.md) adopted Aria for enabled built-in triggers and panel relationships and uses CDK expansion coordination for compatibility with custom templates. The library also offers an [opt-in Aria Tabs composition](aria-tabs-validation/README.md) with an explicit tab list and named values. The numeric-index tabs continue to support existing projected markup and typeahead. The Dropdown pilot now exercises the [existing CDK portal](#dropdown-connected-overlay-pilot). The earlier observations describe the original isolated probes.
+The [Accordion/Collapse pilot](aria-accordion-validation/README.md) adopted Aria for enabled built-in triggers and panel relationships and uses CDK expansion coordination for compatibility with custom templates. The library also offers an [opt-in Aria Tabs composition](aria-tabs-validation/README.md) with an explicit tab list and named values. The numeric-index tabs continue to support existing projected markup and typeahead. [Web Dropdown](#dropdown-connected-overlay-integration) uses an Aria menu panel inside the existing CDK portal. The earlier observations describe the original isolated probes.
 
 ## Decision
 
@@ -49,13 +49,13 @@ Our menu items are declared inside an application template and instantiated insi
 
 Use `softDisabled=false` to preserve our skipped-disabled-item behavior; the inspected Aria menu/tab-list/group defaults are soft-disabled. Keep hover timing, outside pointer/focus dismissal, Escape/Tab handling, `open(false|'first'|'last')`, trigger focus restoration, inherited theme variables, viewport fallbacks, `panelClass`, `opened` ownership and teardown. Validate selection emits exactly once with native buttons/anchors before replacing our `triggered` facade.
 
-#### Dropdown connected-overlay pilot
+#### Dropdown connected-overlay integration
 
-The integration tests mount a caller-declared Angular Aria menu in the production Dropdown content-mode overlay. `ngTemplateOutletInjector="outlet"` supplies the rendered menu context to `ngMenuItem` through Angular's template outlet. Closing and reopening destroys the previous view and registers items with the new menu. External `opened` updates and outside-focus dismissal work through the existing Dropdown lifecycle.
+The default menu panel now composes Angular Aria `Menu` on the existing CDK overlay element. A template injector supplies the public `MENU_COMPONENT` token to items declared by the caller. Other dependencies still resolve in their declaration context. Closing and reopening recreates the menu and its projected content. The content-mode panel keeps its nonmodal dialog semantics and honors Escape prevention by child controls.
 
-Once a menu item is focused, Aria skips disabled items and emits one selection on Enter. That selection does not dispatch the native button's click, so a production adapter must preserve native activation and emit `triggered` exactly once. Aria also consumes Escape inside the menu before Dropdown's generic content panel can dismiss it. A dedicated menu adapter must coordinate Escape with the overlay and restore focus to the trigger. The public Dropdown menu and content modes retain their existing implementations during this pilot.
+Existing `dsyDropdownItem` directives retain CDK focus navigation, including first/last focus, custom typeahead labels and skipping disabled or loading `dsyButton` items. This preserves the combined disabled state that Angular Aria's item input cannot derive from a composed button. Enter runs through the native click path before Aria can submit a value. Escape closes the overlay and restores focus to the original trigger. The same panel element keeps the native daisyUI classes, ID, label and `panelClass`.
 
-Before enabling a runtime adapter, verify first- and last-item focus, anchor activation, dynamic disabled and loading state, typeahead, and hover and outside-pointer dismissal. Validate nested menus and RTL in the actual overlay if the adapter exposes those behaviors.
+The production overlay tests cover menu registration after reopening, one native click and one `triggered` emission for a button and an anchor, repeated Enter on a menu item, navigation past disabled and loading items, custom typeahead labels, Escape focus restoration and outside-focus dismissal. In the showcase browser, Arrow Down focused **Edit document**, Enter ran the edit and restored focus, Arrow Up focused **Duplicate**, and Escape closed the panel and restored focus. Manual screen-reader verification remains deferred.
 
 ## Versioning, styling and scope
 

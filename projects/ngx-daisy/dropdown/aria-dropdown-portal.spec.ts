@@ -1,60 +1,106 @@
 import { Menu, MenuItem } from '@angular/aria/menu';
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   getDebugNode,
   signal,
   ViewEncapsulation,
+  viewChild,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { DsyDropdown, DsyDropdownContent, DsyDropdownTrigger } from '@ngx-daisy/cdk/dropdown';
+import { DsyButton } from '@ngx-daisy/cdk/button';
+import {
+  DsyDropdown,
+  DsyDropdownContent,
+  DsyDropdownItem,
+  DsyDropdownTrigger,
+} from '@ngx-daisy/cdk/dropdown';
 
-// Exercise the existing CDK portal and overlay lifecycle with a caller-declared menu template.
 @Component({
-  imports: [DsyDropdown, DsyDropdownContent, DsyDropdownTrigger, Menu, MenuItem, NgTemplateOutlet],
+  imports: [
+    DsyButton,
+    DsyDropdown,
+    DsyDropdownContent,
+    DsyDropdownItem,
+    DsyDropdownTrigger,
+    MenuItem,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   template: `
     <button type="button" id="outside">Outside</button>
-    <ng-template #commands>
-      <button ngMenuItem type="button" value="edit" searchTerm="Edit">Edit</button>
-      <button ngMenuItem type="button" value="archive" [disabled]="true" [attr.disabled]="''">
-        Archive
-      </button>
-      <button
-        ngMenuItem
-        type="button"
-        value="export"
-        searchTerm="Export"
-        (click)="nativeClicks = nativeClicks + 1"
-      >
-        Export
-      </button>
-    </ng-template>
-    <dsy-dropdown kind="content" [(opened)]="opened" aria-label="Record options">
+    <dsy-dropdown
+      id="record-menu"
+      [kind]="kind()"
+      [(opened)]="opened"
+      aria-label="Record options"
+      panelClass="record-menu"
+    >
       <button dsyDropdownTrigger type="button">Actions</button>
       <ng-template dsyDropdownContent>
-        <div ngMenu [softDisabled]="false" aria-label="Commands" (itemSelected)="select($event)">
-          <ng-container [ngTemplateOutlet]="commands" ngTemplateOutletInjector="outlet" />
-        </div>
+        @if (kind() === 'content') {
+          <input aria-label="Name" (keydown.escape)="$event.preventDefault()" />
+        } @else if (ariaItems()) {
+          <button ngMenuItem type="button" value="edit" searchTerm="Edit" (click)="click('aria')">
+            Edit
+          </button>
+        } @else {
+          <button
+            dsyDropdownItem
+            type="button"
+            (click)="click('button')"
+            (triggered)="select('button')"
+          >
+            Edit
+          </button>
+          <button dsyDropdownItem type="button" disabled (click)="click('disabled')">
+            Archive
+          </button>
+          <button
+            dsyButton
+            dsyDropdownItem
+            type="button"
+            [loading]="loading()"
+            (click)="click('loading')"
+          >
+            Copy
+          </button>
+          <a
+            dsyDropdownItem
+            href="#record"
+            label="Export"
+            (click)="click('link', $event)"
+            (triggered)="select('link')"
+          >
+            <span>Download</span>
+          </a>
+        }
       </ng-template>
     </dsy-dropdown>
   `,
 })
-class DropdownPortalProbe {
+class DropdownHost {
+  readonly dropdown = viewChild.required(DsyDropdown);
   readonly opened = signal(false);
+  readonly loading = signal(true);
+  readonly ariaItems = signal(false);
+  readonly kind = signal<'menu' | 'content'>('menu');
+  readonly clicks: string[] = [];
   readonly selections: string[] = [];
-  nativeClicks = 0;
 
-  select(command: string | undefined): void {
-    if (command !== undefined) this.selections.push(command);
+  click(item: string, event?: Event): void {
+    this.clicks.push(item);
+    event?.preventDefault();
+  }
+
+  select(item: string): void {
+    this.selections.push(item);
   }
 }
 
 async function create() {
-  const fixture = TestBed.createComponent(DropdownPortalProbe);
+  const fixture = TestBed.createComponent(DropdownHost);
   await fixture.whenStable();
   const root = fixture.nativeElement as HTMLElement;
   return {
@@ -66,86 +112,136 @@ async function create() {
   };
 }
 
-function key(target: Element, key: string): KeyboardEvent {
-  const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+function key(target: Element, key: string, options?: KeyboardEventInit): KeyboardEvent {
+  const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...options });
   target.dispatchEvent(event);
   return event;
 }
 
 describe('Angular Aria Dropdown portal integration', () => {
-  it('inherits the rendered menu injector across repeated portal attachments', async () => {
-    const { fixture, trigger, overlay } = await create();
-
+  it('uses the Aria menu context in each overlay without changing panel classes or ARIA links', async () => {
+    const { fixture, state, trigger, overlay } = await create();
+    state.ariaItems.set(true);
     trigger.click();
     await fixture.whenStable();
-    const firstMenu = overlay.querySelector('[role=menu]')!;
-    const menu = getDebugNode(firstMenu)!.injector.get(Menu);
-    const item = firstMenu.querySelector('[role=menuitem]')!;
+    const firstPanel = overlay.querySelector('[role=menu]')!;
+    const item = firstPanel.querySelector<HTMLElement>('[role=menuitem]')!;
+    const menu = getDebugNode(firstPanel)!.injector.get(Menu);
     expect(getDebugNode(item)!.injector.get(MenuItem).parent).toBe(menu);
-    expect(trigger.getAttribute('aria-controls')).toBe(overlay.querySelector('[role=dialog]')!.id);
+    expect(trigger.getAttribute('aria-controls')).toBe(firstPanel.id);
+    expect(firstPanel.id).toBe('record-menu');
+    expect(firstPanel.getAttribute('aria-label')).toBe('Record options');
+    expect(firstPanel.classList).toContain('dropdown-content');
+    expect(firstPanel.classList).toContain('menu');
+    expect(firstPanel.classList).toContain('record-menu');
 
-    key(trigger, 'Escape');
+    item.focus();
+    expect(key(item, 'Escape').defaultPrevented).toBe(true);
     await fixture.whenStable();
-    expect(firstMenu.isConnected).toBe(false);
+    expect(firstPanel.isConnected).toBe(false);
     expect(document.activeElement).toBe(trigger);
 
     trigger.click();
     await fixture.whenStable();
-    const nextMenu = overlay.querySelector('[role=menu]')!;
-    const nextItem = nextMenu.querySelector('[role=menuitem]')!;
-    expect(nextMenu).not.toBe(firstMenu);
-    expect(getDebugNode(nextItem)!.injector.get(MenuItem).parent).toBe(
-      getDebugNode(nextMenu)!.injector.get(Menu),
+    const secondPanel = overlay.querySelector('[role=menu]')!;
+    const secondItem = secondPanel.querySelector('[role=menuitem]')!;
+    expect(secondPanel).not.toBe(firstPanel);
+    expect(getDebugNode(secondItem)!.injector.get(MenuItem).parent).toBe(
+      getDebugNode(secondPanel)!.injector.get(Menu),
     );
+    expect(key(secondItem, 'Enter').defaultPrevented).toBe(true);
+    await fixture.whenStable();
+    expect(state.clicks).toEqual(['aria']);
+    expect(state.opened()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
   });
 
-  it('navigates mounted items and emits one selection for keyboard activation', async () => {
+  it('clicks a native button and anchor once each and emits one triggered output per Enter', async () => {
     const { fixture, state, trigger, overlay } = await create();
     trigger.click();
     await fixture.whenStable();
-    const [edit, archive, exportItem] =
-      overlay.querySelectorAll<HTMLButtonElement>('[role=menuitem]');
-    edit.focus();
-    expect(archive.getAttribute('aria-disabled')).toBe('true');
-    archive.click();
-    expect(state.selections).toEqual([]);
-
-    key(edit, 'ArrowDown');
+    let items = overlay.querySelectorAll('[role=menuitem]');
+    expect(document.activeElement).toBe(items[0]);
+    expect(key(items[0], 'Enter', { repeat: true }).defaultPrevented).toBe(true);
+    expect(state.clicks).toEqual([]);
+    expect(key(items[0], 'Enter').defaultPrevented).toBe(true);
     await fixture.whenStable();
-    expect(document.activeElement).toBe(exportItem);
+    expect(state.clicks).toEqual(['button']);
+    expect(state.selections).toEqual(['button']);
+    expect(state.opened()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
 
-    expect(key(exportItem, 'Enter').defaultPrevented).toBe(true);
-    expect(state.selections).toEqual(['export']);
-    // A native action or link needs an explicit activation bridge for Aria's keyboard selection.
-    expect(state.nativeClicks).toBe(0);
-    exportItem.click();
-    expect(state.selections).toEqual(['export', 'export']);
-    expect(state.nativeClicks).toBe(1);
+    key(trigger, 'ArrowUp');
+    await fixture.whenStable();
+    items = overlay.querySelectorAll('[role=menuitem]');
+    expect(document.activeElement).toBe(items[3]);
+    expect(key(items[3].querySelector('span')!, 'Enter').defaultPrevented).toBe(true);
+    await fixture.whenStable();
+    expect(state.clicks).toEqual(['button', 'link']);
+    expect(state.selections).toEqual(['button', 'link']);
+    expect(state.opened()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
   });
 
-  it('consumes Escape inside the Aria menu before the generic content panel can close', async () => {
+  it('keeps disabled and loading items out of navigation and preserves typeahead based on label', async () => {
     const { fixture, state, trigger, overlay } = await create();
     trigger.click();
     await fixture.whenStable();
-    const item = overlay.querySelector<HTMLElement>('[role=menuitem]')!;
-    item.focus();
-
-    expect(key(item, 'Escape').defaultPrevented).toBe(true);
+    const [edit, disabled, loading, link] = overlay.querySelectorAll('[role=menuitem]');
+    key(edit, 'ArrowDown', { keyCode: 40 });
     await fixture.whenStable();
-    expect(state.opened()).toBe(true);
+    expect(document.activeElement).toBe(link);
+    key(disabled, 'Enter');
+    key(loading, 'Enter');
+    expect(state.clicks).toEqual([]);
+
+    key(link, 'Home', { keyCode: 36 });
+    expect(document.activeElement).toBe(edit);
+    key(edit, 'e', { keyCode: 69 });
+    key(edit, 'x', { keyCode: 88 });
+    await vi.waitFor(() => expect(document.activeElement).toBe(link));
+
+    state.loading.set(false);
+    await fixture.whenStable();
+    key(link, 'ArrowUp', { keyCode: 38 });
+    expect(document.activeElement).toBe(loading);
   });
 
-  it('synchronizes external open state and dismisses on outside focus', async () => {
+  it('restores the opener on Escape and leaves focus outside on outside dismissal', async () => {
     const { fixture, state, trigger, outside, overlay } = await create();
     state.opened.set(true);
     await fixture.whenStable();
-    expect(trigger.getAttribute('aria-expanded')).toBe('true');
-    expect(overlay.querySelector('[role=menu]')).not.toBeNull();
-
-    outside.focus();
+    const item = overlay.querySelector('[role=menuitem]')!;
+    expect(key(item, 'Escape').defaultPrevented).toBe(true);
     await fixture.whenStable();
     expect(state.opened()).toBe(false);
     expect(overlay.querySelector('[role=menu]')).toBeNull();
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(trigger);
+
+    state.dropdown().open(false);
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(trigger);
+    outside.focus();
+    await fixture.whenStable();
+    expect(state.opened()).toBe(false);
     expect(document.activeElement).toBe(outside);
+  });
+
+  it('keeps custom content in a nonmodal dialog and respects prevented Escape', async () => {
+    const { fixture, state, trigger, overlay } = await create();
+    state.kind.set('content');
+    trigger.click();
+    await fixture.whenStable();
+    const panel = overlay.querySelector('[role=dialog]')!;
+    expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(overlay.querySelector('[role=menu]')).toBeNull();
+    key(panel.querySelector('input')!, 'Escape');
+    await fixture.whenStable();
+    expect(state.opened()).toBe(true);
+    key(panel, 'Escape');
+    await fixture.whenStable();
+    expect(state.opened()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
   });
 });
