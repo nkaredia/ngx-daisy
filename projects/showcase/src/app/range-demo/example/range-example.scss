@@ -10,8 +10,6 @@ demo-range-example .range-example-player {
   inline-size: min(100%, 34rem);
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 
@@ -21,7 +19,6 @@ demo-range-example .range-example-cover {
   inline-size: 4.25rem;
   block-size: 4.25rem;
   border-radius: 1rem;
-  color: var(--color-primary-content);
   background:
     linear-gradient(
       145deg,
@@ -46,7 +43,6 @@ demo-range-example h3 {
 
 demo-range-example .range-example-details p,
 demo-range-example .range-example-details > span {
-  color: color-mix(in oklab, var(--color-base-content) 58%, transparent);
   font-size: 0.7rem;
 }
 

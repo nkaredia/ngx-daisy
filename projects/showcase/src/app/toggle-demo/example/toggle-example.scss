@@ -9,8 +9,6 @@ demo-toggle-example .toggle-example-card {
   inline-size: min(100%, 30rem);
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 
@@ -32,8 +30,6 @@ demo-toggle-example .toggle-example-icon {
   inline-size: 2.5rem;
   block-size: 2.5rem;
   border-radius: 0.75rem;
-  color: var(--color-primary-content);
-  background: var(--color-primary);
   font-size: 1.2rem;
 }
 
@@ -49,17 +45,10 @@ demo-toggle-example h3 {
 
 demo-toggle-example p,
 demo-toggle-example .toggle-example-schedule {
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
   font-size: 0.72rem;
 }
 
 demo-toggle-example .toggle-example-schedule {
   justify-content: space-between;
   padding: 0.75rem;
-  border-radius: var(--radius-field);
-  background: var(--color-base-200);
-}
-
-demo-toggle-example .toggle-example-schedule strong {
-  color: var(--color-base-content);
 }
