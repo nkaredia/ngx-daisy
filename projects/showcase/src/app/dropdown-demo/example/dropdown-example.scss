@@ -13,7 +13,6 @@ demo-dropdown-example {
   padding: 1rem;
   border: 1px solid var(--color-base-300);
   border-radius: var(--radius-box, 1rem);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 .dropdown-example-mark {
@@ -22,8 +21,6 @@ demo-dropdown-example {
   height: 3rem;
   place-items: center;
   border-radius: 0.8rem;
-  background: var(--color-primary);
-  color: var(--color-primary-content);
   font-weight: 750;
 }
 .dropdown-example-copy {
@@ -34,7 +31,6 @@ demo-dropdown-example {
 }
 .dropdown-example-copy p,
 .dropdown-example-status {
-  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
   font-size: 0.8rem;
 }
 .dropdown-example-copy p {

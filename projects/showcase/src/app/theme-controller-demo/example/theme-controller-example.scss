@@ -9,7 +9,6 @@ demo-theme-controller-example {
   overflow: hidden;
   border: 1px solid var(--color-base-300);
   border-radius: var(--radius-box, 1rem);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 .theme-example-toolbar,
@@ -39,8 +38,6 @@ demo-theme-controller-example {
 }
 .theme-example-preview {
   padding: 1.5rem;
-  background: var(--color-base-100);
-  color: var(--color-base-content);
 }
 .theme-example-heading {
   justify-content: space-between;
@@ -52,7 +49,6 @@ demo-theme-controller-example {
   border-radius: 999px;
   padding: 0.25rem 0.55rem;
   background: color-mix(in oklab, var(--color-success) 15%, var(--color-base-100));
-  color: var(--color-success);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -69,7 +65,6 @@ demo-theme-controller-example {
   flex: 1;
   min-height: 0.5rem;
   border-radius: 0.35rem 0.35rem 0 0;
-  background: var(--color-primary);
 }
 .theme-example-actions {
   flex-wrap: wrap;

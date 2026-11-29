@@ -1,9 +1,11 @@
-<article class="modal-example-project">
+<article class="modal-example-project bg-base-100">
   <div class="modal-example-icon" aria-hidden="true">P</div>
   <div>
     <p class="modal-example-eyebrow">Create your next space</p>
     <h3>Start a new project</h3>
-    <p>Choose a name now. You can invite teammates and add details later.</p>
+    <p class="text-base-content/65">
+      Choose a name now. You can invite teammates and add details later.
+    </p>
   </div>
   <button dsyButton color="primary" (click)="opened.set(true)">Create project</button>
 </article>
@@ -30,4 +32,4 @@
     <button dsyButton color="primary" dsyModalClose="created">Create</button>
   </div>
 </dsy-modal>
-<p class="modal-example-status" role="status">{{ result() }}</p>
+<p class="modal-example-status text-base-content/65" role="status">{{ result() }}</p>

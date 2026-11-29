@@ -1,12 +1,15 @@
-<section class="calendar-example-card" aria-labelledby="calendar-example-title">
+<section
+  class="calendar-example-card rounded-box bg-base-100"
+  aria-labelledby="calendar-example-title"
+>
   <header>
     <div>
       <p class="calendar-example-eyebrow">Schedule a call</p>
       <h3 id="calendar-example-title">Choose a date</h3>
     </div>
-    <span class="calendar-example-duration">30 min</span>
+    <span class="calendar-example-duration rounded-field bg-base-200">30 min</span>
   </header>
-  <p class="calendar-example-intro">Pick a day that works for your team.</p>
+  <p class="calendar-example-intro text-base-content/65">Pick a day that works for your team.</p>
   <dsy-calendar
     [hidden]="props().hidden ?? false"
     [disabled]="props().disabled ?? false"
@@ -30,7 +33,7 @@
     [value]="selected()"
     (valueChange)="selected.set($event)"
   ></dsy-calendar>
-  <p class="calendar-example-selection" aria-live="polite">
+  <p class="calendar-example-selection rounded-field bg-base-200" aria-live="polite">
     <span>Selected date</span><strong>{{ selected() ?? 'Choose a day' }}</strong>
   </p>
 </section>

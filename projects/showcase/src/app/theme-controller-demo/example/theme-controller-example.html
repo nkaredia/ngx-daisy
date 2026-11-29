@@ -1,4 +1,4 @@
-<section class="theme-example-shell">
+<section class="theme-example-shell bg-base-100">
   <div class="theme-example-toolbar">
     <div>
       <p>Theme preview</p>
@@ -16,7 +16,7 @@
     </label>
   </div>
   <div
-    class="theme-example-preview"
+    class="theme-example-preview bg-base-100 text-base-content"
     [attr.data-theme]="enabled() ? props().theme?.trim() || 'dark' : 'light'"
   >
     <div class="theme-example-heading">
@@ -24,11 +24,13 @@
         <p>Workspace activity</p>
         <strong>1,248</strong>
       </div>
-      <span>+18%</span>
+      <span class="text-success">+18%</span>
     </div>
     <div class="theme-example-chart" role="img" aria-label="Activity increased over four weeks">
-      <span style="height: 38%"></span><span style="height: 55%"></span
-      ><span style="height: 48%"></span><span style="height: 82%"></span>
+      <span class="bg-primary" style="height: 38%"></span
+      ><span class="bg-primary" style="height: 55%"></span
+      ><span class="bg-primary" style="height: 48%"></span
+      ><span class="bg-primary" style="height: 82%"></span>
     </div>
     <div class="theme-example-actions">
       <button dsyButton color="primary">View report</button>

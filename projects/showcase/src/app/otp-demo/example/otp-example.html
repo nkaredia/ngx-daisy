@@ -1,10 +1,10 @@
-<section class="otp-example-card" aria-labelledby="otp-example-title">
-  <div class="otp-example-lock" aria-hidden="true">
+<section class="otp-example-card rounded-box bg-base-100" aria-labelledby="otp-example-title">
+  <div class="otp-example-lock text-success-content bg-success" aria-hidden="true">
     <svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg>
   </div>
   <p>Secure verification</p>
   <h3 id="otp-example-title">Check your inbox</h3>
-  <span>We sent a one-time code to n•••&#64;example.com</span>
+  <span class="text-base-content/62">We sent a one-time code to n•••&#64;example.com</span>
   <dsy-otp
     [hidden]="props().hidden ?? false"
     [disabled]="props().disabled ?? false"
@@ -30,10 +30,13 @@
     [value]="selected()"
     (valueChange)="selected.set($event)"
   ></dsy-otp>
-  <div class="otp-example-progress" aria-hidden="true">
-    <span [style.width.%]="((selected()?.length ?? 0) / (props().length ?? 6)) * 100"></span>
+  <div class="otp-example-progress bg-base-300" aria-hidden="true">
+    <span
+      class="bg-primary"
+      [style.width.%]="((selected()?.length ?? 0) / (props().length ?? 6)) * 100"
+    ></span>
   </div>
-  <strong aria-live="polite">
+  <strong class="text-base-content/62" aria-live="polite">
     {{ selected()?.length ?? 0 }} of {{ props().length ?? 6 }} characters entered
   </strong>
 </section>
