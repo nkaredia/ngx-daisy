@@ -20,7 +20,6 @@ demo-mockup-window-example aside {
   align-content: start;
   gap: 0.35rem;
   padding: 1.25rem 0.85rem;
-  background: var(--color-base-200);
   font-size: 0.68rem;
 }
 
@@ -63,7 +62,6 @@ demo-mockup-window-example p {
 
 demo-mockup-window-example header p,
 demo-mockup-window-example small {
-  color: color-mix(in oklab, var(--color-base-content) 58%, transparent);
   font-size: 0.65rem;
 }
 
@@ -75,8 +73,6 @@ demo-mockup-window-example h3 {
 demo-mockup-window-example header > span {
   padding: 0.3rem 0.5rem;
   border-radius: 999px;
-  color: var(--color-success-content);
-  background: var(--color-success);
   font-size: 0.62rem;
   font-weight: 700;
 }
@@ -85,7 +81,6 @@ demo-mockup-window-example .mockup-window-example-profile {
   justify-content: start;
   padding: 0.85rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-field);
 }
 
 demo-mockup-window-example .mockup-window-example-profile > span {
@@ -95,8 +90,6 @@ demo-mockup-window-example .mockup-window-example-profile > span {
   inline-size: 2.5rem;
   block-size: 2.5rem;
   border-radius: 0.75rem;
-  color: var(--color-primary-content);
-  background: var(--color-primary);
   font-size: 0.65rem;
   font-weight: 800;
 }

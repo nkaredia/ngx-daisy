@@ -1,30 +1,34 @@
-<section class="toast-example-app">
+<section class="toast-example-app rounded-box bg-base-100">
   <header>
     <div><span>Release workspace</span><strong>Homepage refresh</strong></div>
-    <span class="toast-example-avatar" aria-label="Signed in as Taylor">TS</span>
+    <span
+      class="toast-example-avatar bg-primary text-primary-content"
+      aria-label="Signed in as Taylor"
+      >TS</span
+    >
   </header>
   <div class="toast-example-content">
     <div class="toast-example-copy">
-      <span>Ready to publish</span>
+      <span class="text-success">Ready to publish</span>
       <h3>Your changes passed every check</h3>
       <p>Notify the team when the latest homepage is ready for review.</p>
       <button dsyButton (click)="show()">Publish and notify</button>
     </div>
     <div class="toast-example-checks" aria-label="Publishing checks">
-      <div>
-        <span aria-hidden="true"
+      <div class="rounded-field bg-base-200">
+        <span class="bg-success text-success-content" aria-hidden="true"
           ><svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg
         ></span>
         <p><strong>Content review</strong><small>Complete</small></p>
       </div>
-      <div>
-        <span aria-hidden="true"
+      <div class="rounded-field bg-base-200">
+        <span class="bg-success text-success-content" aria-hidden="true"
           ><svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg
         ></span>
         <p><strong>Accessibility</strong><small>Complete</small></p>
       </div>
-      <div>
-        <span aria-hidden="true"
+      <div class="rounded-field bg-base-200">
+        <span class="bg-success text-success-content" aria-hidden="true"
           ><svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg
         ></span>
         <p><strong>Responsive preview</strong><small>Complete</small></p>

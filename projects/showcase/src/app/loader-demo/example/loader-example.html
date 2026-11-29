@@ -7,14 +7,19 @@
     <button dsyButton variant="ghost" (click)="launched.set(false)">Stop</button>
   </div>
 </div>
-<div class="loader-example-stage" [attr.aria-busy]="isActive()">
+<div class="loader-example-stage rounded-box bg-base-100" [attr.aria-busy]="isActive()">
   <div class="loader-example-document" aria-hidden="true">
     <header>
       <span></span>
       <div><strong>Revenue overview</strong><small>Updated just now</small></div>
     </header>
-    <div class="loader-example-metrics"><span></span><span></span><span></span></div>
-    <div class="loader-example-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loader-example-metrics">
+      <span class="rounded-field bg-base-200"></span><span class="rounded-field bg-base-200"></span
+      ><span class="rounded-field bg-base-200"></span>
+    </div>
+    <div class="loader-example-chart rounded-field bg-base-200">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
   </div>
   <dsy-loader
     [variant]="props().variant ?? 'spinner'"
