@@ -1,11 +1,11 @@
-<section class="select-example-card" aria-labelledby="select-example-title">
+<section class="select-example-card bg-base-100 rounded-box" aria-labelledby="select-example-title">
   <div class="select-example-heading">
-    <span aria-hidden="true"
+    <span class="bg-primary text-primary-content" aria-hidden="true"
       ><svg lucideArrowUpRight size="1em" class="inline-block" aria-hidden="true"></svg
     ></span>
     <div>
       <h3 id="select-example-title">Move this project</h3>
-      <p>Choose its new team workspace.</p>
+      <p class="text-base-content/60">Choose its new team workspace.</p>
     </div>
   </div>
   <label>
@@ -24,10 +24,13 @@
       <option value="research">Research lab</option>
     </select>
   </label>
-  <div class="select-example-route" aria-live="polite">
+  <div
+    class="select-example-route bg-base-200 rounded-field text-base-content/60"
+    aria-live="polite"
+  >
     <span>Product workspace</span
     ><span aria-hidden="true"
       ><svg lucideArrowRight size="1em" class="inline-block" aria-hidden="true"></svg></span
-    ><strong>{{ value() }}</strong>
+    ><strong class="text-base-content">{{ value() }}</strong>
   </div>
 </section>

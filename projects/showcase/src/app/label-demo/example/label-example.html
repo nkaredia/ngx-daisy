@@ -1,7 +1,7 @@
-<section class="label-example-card" aria-labelledby="label-example-title">
-  <span class="label-example-step">1 of 3</span>
+<section class="label-example-card bg-base-100 rounded-box" aria-labelledby="label-example-title">
+  <span class="label-example-step text-base-content/55">1 of 3</span>
   <h3 id="label-example-title">Create your profile</h3>
-  <p>Tell teammates what to call you. You can change this later.</p>
+  <p class="text-base-content/62">Tell teammates what to call you. You can change this later.</p>
   <label dsyFloatingLabel>
     <span>Display name</span>
     <input
@@ -16,8 +16,10 @@
       (input)="value.set(control.value)"
     />
   </label>
-  <div class="label-example-preview">
-    <span aria-hidden="true">{{ value().slice(0, 1).toUpperCase() || '?' }}</span>
+  <div class="label-example-preview bg-base-200 rounded-field">
+    <span class="bg-primary text-primary-content" aria-hidden="true">{{
+      value().slice(0, 1).toUpperCase() || '?'
+    }}</span>
     <div>
       <small>Profile preview</small><strong>{{ value() || 'Your name' }}</strong>
     </div>

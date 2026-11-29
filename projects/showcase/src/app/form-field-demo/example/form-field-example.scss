@@ -9,8 +9,6 @@ demo-form-field-example .form-field-example-card {
   inline-size: min(100%, 30rem);
   padding: 1.5rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 
@@ -27,8 +25,6 @@ demo-form-field-example header > span {
   inline-size: 2.5rem;
   block-size: 2.5rem;
   border-radius: 0.75rem;
-  color: var(--color-primary-content);
-  background: var(--color-primary);
   font-size: 0.72rem;
   font-weight: 800;
 }
@@ -44,7 +40,6 @@ demo-form-field-example h3 {
 }
 
 demo-form-field-example p {
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
   font-size: 0.72rem;
 }
 
@@ -58,8 +53,6 @@ demo-form-field-example .form-field-example-preview {
   gap: 0.2rem;
   min-inline-size: 0;
   padding: 0.75rem;
-  border-radius: var(--radius-field);
-  background: var(--color-base-200);
   font-size: 0.7rem;
 }
 

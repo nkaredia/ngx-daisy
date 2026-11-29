@@ -1,10 +1,13 @@
-<section class="input-example-card" aria-labelledby="input-example-title">
+<section class="input-example-card bg-base-100 rounded-box" aria-labelledby="input-example-title">
   <div class="input-example-people" aria-hidden="true">
-    <span>AJ</span><span>MK</span
-    ><span><svg lucidePlus size="1em" class="inline-block" aria-hidden="true"></svg></span>
+    <span class="bg-primary text-primary-content">AJ</span
+    ><span class="bg-secondary text-secondary-content">MK</span
+    ><span class="bg-base-200 text-base-content"
+      ><svg lucidePlus size="1em" class="inline-block" aria-hidden="true"></svg
+    ></span>
   </div>
   <h3 id="input-example-title">Invite a teammate</h3>
-  <p>Collaborate on components, reviews and release notes.</p>
+  <p class="text-base-content/62">Collaborate on components, reviews and release notes.</p>
   <label>
     <span>Email or name</span>
     <input
@@ -20,8 +23,10 @@
       (input)="value.set(control.value)"
     />
   </label>
-  <div class="input-example-permission"><span>Permission</span><strong>Can edit</strong></div>
-  <p class="input-example-status" aria-live="polite">
+  <div class="input-example-permission bg-base-200 rounded-field">
+    <span>Permission</span><strong>Can edit</strong>
+  </div>
+  <p class="input-example-status text-base-content/58" aria-live="polite">
     {{ value() ? 'Ready to invite ' + value() : 'Enter a person to continue' }}
   </p>
 </section>

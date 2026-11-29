@@ -1,6 +1,8 @@
-<fieldset dsyFieldset class="fieldset-example-card">
+<fieldset dsyFieldset class="fieldset-example-card bg-base-100 rounded-box">
   <legend dsyLegend>Workspace details</legend>
-  <p class="fieldset-example-intro">Give your team a clear, recognizable home.</p>
+  <p class="fieldset-example-intro text-base-content/65">
+    Give your team a clear, recognizable home.
+  </p>
   <label class="fieldset-example-field">
     <span>Project name</span>
     <input
@@ -15,8 +17,10 @@
     />
   </label>
   <p dsyFieldsetLabel>Visible to everyone you invite to this workspace.</p>
-  <div class="fieldset-example-summary">
-    <span class="fieldset-example-avatar" aria-hidden="true">A</span>
+  <div class="fieldset-example-summary bg-base-200 rounded-field">
+    <span class="fieldset-example-avatar bg-primary text-primary-content" aria-hidden="true"
+      >A</span
+    >
     <span
       ><strong>{{ value() || 'Untitled workspace' }}</strong
       ><small>Free plan · 3 members</small></span
