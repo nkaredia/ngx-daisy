@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -20,6 +21,7 @@ import { DsyTabs, DsyTab, DsyTabPanel } from '@ngx-daisy/cdk/tabs';
   selector: 'demo-tabs-demo',
   providers: providePlayground(playground),
   imports: [
+    InlinePreviewShell,
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,

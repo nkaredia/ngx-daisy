@@ -1,0 +1,20 @@
+[
+  {
+    "joiningEdge": "rgba(0, 0, 0, 0)",
+    "overflow": false,
+    "planVisible": true,
+    "selected": ["false", "true"],
+    "visiblePanels": 1,
+    "width": 1440,
+    "draft": "Jordan Taylor"
+  },
+  {
+    "joiningEdge": "rgba(0, 0, 0, 0)",
+    "overflow": false,
+    "planVisible": true,
+    "selected": ["false", "true"],
+    "visiblePanels": 1,
+    "width": 375,
+    "draft": "Jordan Taylor"
+  }
+]
