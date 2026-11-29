@@ -1,7 +1,7 @@
-<section class="radio-example-card" aria-labelledby="radio-example-title">
+<section class="radio-example-card bg-base-100 rounded-box" aria-labelledby="radio-example-title">
   <span class="radio-example-step">Team setup</span>
   <h3 id="radio-example-title">What will you work on?</h3>
-  <p>We’ll tailor starter templates to your focus.</p>
+  <p class="text-base-content/60">We’ll tailor starter templates to your focus.</p>
   <dsy-radio-group
     [hidden]="props().hidden ?? false"
     [disabled]="props().disabled ?? false"
@@ -22,11 +22,11 @@
     [value]="selected()"
     (valueChange)="selected.set($event)"
   >
-    <dsy-radio-button value="design">Design and research</dsy-radio-button>
-    <dsy-radio-button value="engineering">Engineering</dsy-radio-button>
-    <dsy-radio-button value="research">Product strategy</dsy-radio-button>
+    <dsy-radio-button class="rounded-field" value="design">Design and research</dsy-radio-button>
+    <dsy-radio-button class="rounded-field" value="engineering">Engineering</dsy-radio-button>
+    <dsy-radio-button class="rounded-field" value="research">Product strategy</dsy-radio-button>
   </dsy-radio-group>
-  <strong class="radio-example-status" aria-live="polite">
+  <strong class="radio-example-status text-base-content/60" aria-live="polite">
     Selected: {{ selected() ?? 'none' }}
   </strong>
 </section>

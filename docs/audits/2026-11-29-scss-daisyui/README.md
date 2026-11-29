@@ -73,3 +73,11 @@ Text Input, Select, Filter, Label, Fieldset and Form Field now use daisyUI color
 The production builds before and after this pass matched across all 420 browser comparisons covering six routes, all 35 presets and viewport widths of 1280px and 375px. Checks covered 8,050 paired elements within the examples, including computed colors, backgrounds, borders, corner radii, shadows, dimensions and typography. The comparison also checked document width, visibility and control attributes.
 
 Both builds produced the same results when editing the invite, display name and project name fields, changing the destination workspace, and selecting and clearing a team filter. The disabled filter option stayed disabled, and the required Form Field input kept its associated hint.
+
+## Third web showcase pass
+
+Checkbox, Radio Group, Range Slider, Toggle, Rating and Validator now use daisyUI color and radius utilities where they match the example's existing styles. This pass moved 29 SCSS declarations to the templates. State-dependent styling, contrast tokens and the Range Slider example's cover gradient remain in SCSS.
+
+The production builds before and after this pass matched across all 420 browser comparisons covering six routes, all 35 theme presets and viewport widths of 1280px and 375px. Checks covered 6,790 paired elements within the examples, including computed colors, backgrounds, borders, radii, shadows, dimensions, typography, visibility and control attributes. The comparison also checked document width. Toggle colors matched once their 300 ms theme transition settled.
+
+Both builds produced the same results when subscribing to the digest, selecting a radio option, adjusting slider volume, toggling focus mode, choosing a rating, and entering valid and invalid email addresses.

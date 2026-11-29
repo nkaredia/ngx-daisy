@@ -9,8 +9,6 @@ demo-radio-example .radio-example-card {
   inline-size: min(100%, 30rem);
   padding: 1.5rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 
@@ -34,7 +32,6 @@ demo-radio-example h3 {
 
 demo-radio-example p,
 demo-radio-example .radio-example-status {
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
   font-size: 0.75rem;
 }
 
@@ -47,7 +44,6 @@ demo-radio-example dsy-radio-group {
 demo-radio-example dsy-radio-button {
   padding: 0.7rem 0.75rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-field);
 }
 
 demo-radio-example dsy-radio-button:has(input:checked) {
