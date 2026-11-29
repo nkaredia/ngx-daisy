@@ -1,19 +1,19 @@
-<section class="join-example-card" aria-labelledby="join-example-title">
+<section class="join-example-card bg-base-100 rounded-box" aria-labelledby="join-example-title">
   <header>
     <div>
-      <p>Engagement</p>
+      <p class="text-base-content/60">Engagement</p>
       <h3 id="join-example-title">1,284 active users</h3>
     </div>
-    <span>+12.4%</span>
+    <span class="bg-success text-success-content">+12.4%</span>
   </header>
-  <div class="join-example-chart" aria-hidden="true">
+  <div class="join-example-chart bg-base-200 rounded-field" aria-hidden="true">
     <span style="--value: 42%"></span><span style="--value: 68%"></span
     ><span style="--value: 54%"></span><span style="--value: 82%"></span
     ><span style="--value: 64%"></span><span style="--value: 92%"></span
     ><span style="--value: 75%"></span>
   </div>
   <footer>
-    <p aria-live="polite">Showing: {{ selected() }}</p>
+    <p class="text-base-content/60" aria-live="polite">Showing: {{ selected() }}</p>
     <dsy-join [orientation]="props().orientation ?? 'horizontal'">
       <button
         dsyButton
