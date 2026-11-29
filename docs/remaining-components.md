@@ -180,6 +180,8 @@ Join and Indicator use attribute directives for their item slots, so they compos
 </dsy-indicator>
 ```
 
+For grouped commands, opt into Angular Aria `ngToolbar` on the Join host and `ngToolbarWidget` on each native button. The [Join toolbar example](../projects/ngx-daisy/join/README.md#opt-in-command-toolbar) covers keyboard navigation and loading state.
+
 ## Mockup APIs
 
 | Entry point                     | Declarations                                                                        | Showcase           |

@@ -29,6 +29,10 @@ Any adapter must retain the existing calendar inputs and DayPicker markup and us
 
 ### Join and Speed Dial
 
+The [Join guide](../projects/ngx-daisy/join/README.md#opt-in-command-toolbar) and `/joins` showcase demonstrate the app-authored toolbar composition.
+
+In the live showcase, Arrow Right skipped the disabled Link command, Home returned focus to Bold, and Enter and Space toggled formatting through native button clicks. Across all 35 current presets, the toolbar and plain Join example had matching computed button colors, borders, corner radii, shadows, height and padding at both ends of the group.
+
 Adding public Toolbar and ToolbarWidget directives to the existing Join elements kept their combined-prefix Join, Join Item and Button classes. The test confirms one active Tab stop, Arrow Right and Home navigation, and native disabled-item skipping. This supports a documented composition with the existing Join API for command groups. Join also handles forms and arbitrary content, so toolbar semantics belong only where the app opts in.
 
 The projection probe reproduces the Speed Dial structure. Projected widgets cannot inject a Toolbar from the component's internal action wrapper. In a separate vertical toolbar probe, Arrow Right and label typeahead do not move focus. The Toolbar widget also treats a loading `dsyButton` as available until the same disabled state is supplied to both directives. The probe verifies that the explicit binding restores disabled-item skipping. Speed Dial already supports both arrow axes and derives disabled state from the button. A further adapter would need to preserve ordinary action and link activation, replacement actions, Escape, outside dismissal, focus restoration, inertness and daisyUI class placement.
