@@ -28,6 +28,15 @@
         <h2>Explore variations</h2>
         <p>Compare the patterns below and choose the composition that fits your interface.</p>
       </div>
+      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+        <demo-inline-preview-shell
+          [component]="preview.component"
+          [title]="preview.title"
+          [showTypescript]="true"
+          presentation="split"
+          description="Opt in to explicit tab values and Angular Aria interaction. The existing numeric-index Tabs API remains available unchanged."
+        />
+      }
 
       <section class="demo-card">
         <h3>Project details</h3>

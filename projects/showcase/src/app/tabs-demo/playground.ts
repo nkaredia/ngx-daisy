@@ -1,3 +1,4 @@
+import { AriaTabsExample } from './example/aria-tabs-example';
 import { DsyTabs, DsyTab, DsyTabPanel } from '@ngx-daisy/cdk/tabs';
 import type { Playground } from '../playground/playground.types';
 import { TabsExample } from './example/tabs-example';
@@ -9,4 +10,7 @@ export const playground: Playground = {
     { class: DsyTabPanel /** Generate props during build */ },
   ],
   previews: [TabsExample],
+  inlinePreviews: [
+    { title: 'Angular Aria composition', component: AriaTabsExample, showTypescript: true },
+  ],
 };

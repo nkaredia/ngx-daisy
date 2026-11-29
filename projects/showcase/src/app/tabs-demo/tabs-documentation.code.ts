@@ -8,6 +8,7 @@ export const documentation = {
     'Use short tab labels for closely related content. Match each panel index to its direct projected tab button and avoid using tabs for unrelated route navigation.',
   ],
   angular: [
+    'For an opt-in Angular Aria composition, use the named-value example above. Import DsyAriaTabs, DsyAriaTabList, DsyAriaTab, DsyAriaTabPanel and DsyAriaTabContent from this entry point. Initialize a selectedTab string model and give every tab and panel a matching unique value. Existing DsyTabs markup remains unchanged.',
     'Bind selectedIndex for app-owned selection. Automatic activation selects on focus; manual activation waits for Enter/Space. Inactive panels remain instantiated but are hidden and inert.',
   ],
   styling: [
@@ -17,7 +18,23 @@ export const documentation = {
   accessibility: [
     'CDK manages arrows, Home/End, typeahead and RTL navigation. Tabs and panels have linked IDs and selected state; moving selection away from focused panel content returns focus to the new tab.',
   ],
-  apiNotes: [],
+  apiNotes: [
+    {
+      name: 'DsyAriaTabs',
+      description:
+        'Opt-in root with variant, size and placement. Its explicit list and panel surfaces remain direct children.',
+    },
+    {
+      name: 'DsyAriaTabList',
+      description:
+        'selectedTab/selectedTabChange uses named values. selectionMode is follow or explicit; orientation, wrap, softDisabled, focusMode and disabled forward Angular Aria options. aria-label names the list.',
+    },
+    {
+      name: 'DsyAriaTab / DsyAriaTabPanel / DsyAriaTabContent',
+      description:
+        'Each tab and panel requires a matching value. The content template is retained after first attachment by default; preserveContent=false destroys it when hidden. Angular Aria navigation does not include the legacy API’s typeahead.',
+    },
+  ],
   files: [
     {
       path: 'tabs-example.ts',

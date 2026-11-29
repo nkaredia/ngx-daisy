@@ -4,7 +4,7 @@ Evaluated on November 1, 2026 against the installed Angular, CDK and Aria **22.2
 
 ## Implementation follow-up
 
-The Accordion/Collapse pilot has now adopted Aria for enabled built-in triggers and panel relationships while retaining CDK expansion coordination for compatibility with legacy custom templates. Native-disabled triggers remain native-only and are omitted from the enabled-trigger navigation list. This deliberately keeps one existing expansion coordinator for both kinds of trigger; it is not a wholesale replacement of CDK. Tabs and Dropdown remain unchanged. See the component READMEs for the shipped contract. The evaluation observations below describe the original isolated probes, before this implementation.
+The [Accordion/Collapse pilot](aria-accordion-validation/README.md) adopted Aria for enabled built-in triggers and panel relationships and uses CDK expansion coordination for compatibility with custom templates. The library also offers an [opt-in Aria Tabs composition](aria-tabs-validation/README.md) with an explicit tab list and named values. The numeric-index tabs continue to support existing projected markup and typeahead. Dropdown menu integration is the next stage. The evaluation observations below describe the original isolated probes.
 
 ## Decision
 
