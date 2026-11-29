@@ -48,7 +48,7 @@ Import `DsyDropdown`, `DsyDropdownTrigger`, `DsyDropdownContent`, `DsyDropdownIt
 </dsy-dropdown>
 ```
 
-Use exactly one native button trigger and one content template. The default `kind="menu"` supplies menu/menuitem semantics, CDK focus navigation (Up/Down, Home/End, typeahead), disabled-item skipping and Enter/Space activation. Escape, Tab, selection, outside pointer or outside focus close it; Escape/selection restore trigger focus. Use `triggered` for item actions. Content is created on open and destroyed on close; keep persistent state in the app. Nested submenu composition is not exposed by this family.
+Use exactly one native button trigger and one content template. The default `kind="menu"` uses an Angular Aria menu panel and CDK focus navigation for `dsyDropdownItem` (Up/Down, Home/End and typeahead). Navigation skips disabled and loading items. Enter and Space deliver one native click and emit `triggered` once for an enabled item. Escape, Tab, selection, outside pointer or outside focus close the panel. Escape and selection restore trigger focus. Content is created on open and destroyed on close. Keep persistent state in the app. Nested submenu composition is not exposed by this family.
 
 Use `kind="content"` for cards, forms and arbitrary projected content. It uses nonmodal dialog semantics and native Tab order; do not apply `dsyDropdownItem` in content mode. Escape closes it, while prevented Escape events from child widgets are respected. Set an appropriate `aria-label`.
 

@@ -26,6 +26,7 @@ import { FocusKeyManager, InteractivityChecker } from '@angular/cdk/a11y';
 import { injectDaisyUIClasses } from '@ngx-daisy/cdk/config';
 import { DsyIdGenerator, DsyOverlayTheme } from '@ngx-daisy/cdk/overlay';
 import { DSY_DROPDOWN } from './dropdown-context';
+import { DsyDropdownMenu } from './dropdown-menu';
 import { DsyDropdownContent, DsyDropdownTrigger, DsyDropdownItem } from './dropdown-parts';
 export type DsyDropdownPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type DsyDropdownAlign = 'start' | 'center' | 'end';
@@ -40,7 +41,7 @@ const alignments = { start: 'dropdown-start', center: 'dropdown-center', end: 'd
 @Component({
   selector: 'dsy-dropdown',
   standalone: true,
-  imports: [NgTemplateOutlet, CdkConnectedOverlay, Dir, DsyOverlayTheme],
+  imports: [NgTemplateOutlet, CdkConnectedOverlay, Dir, DsyOverlayTheme, DsyDropdownMenu],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

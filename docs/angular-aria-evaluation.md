@@ -4,7 +4,7 @@ Evaluated on November 1, 2026 against the installed Angular, CDK and Aria **22.2
 
 ## Implementation follow-up
 
-The [Accordion/Collapse pilot](aria-accordion-validation/README.md) adopted Aria for enabled built-in triggers and panel relationships and uses CDK expansion coordination for compatibility with custom templates. The library also offers an [opt-in Aria Tabs composition](aria-tabs-validation/README.md) with an explicit tab list and named values. The numeric-index tabs continue to support existing projected markup and typeahead. Dropdown menu integration is the next stage. The evaluation observations below describe the original isolated probes.
+The [Accordion/Collapse pilot](aria-accordion-validation/README.md) adopted Aria for enabled built-in triggers and panel relationships and uses CDK expansion coordination for compatibility with custom templates. The library also offers an [opt-in Aria Tabs composition](aria-tabs-validation/README.md) with an explicit tab list and named values. The numeric-index tabs continue to support existing projected markup and typeahead. [Web Dropdown](#dropdown-connected-overlay-integration) uses an Aria menu panel inside the existing CDK portal. The earlier observations describe the original isolated probes.
 
 ## Decision
 
@@ -48,6 +48,14 @@ Aria's own [Menu guide](https://angular.dev/guide/aria/menu) composes its direct
 Our menu items are declared inside an application template and instantiated inside the overlay. A menu directive on the resulting DOM parent does not automatically become their injection parent. The negative probe gets a null item parent; supplying a child injector with the public `MENU_COMPONENT` token fixes registration in the isolated outlet prototype. This proves a supported mechanism, not a completed production overlay adapter.
 
 Use `softDisabled=false` to preserve our skipped-disabled-item behavior; the inspected Aria menu/tab-list/group defaults are soft-disabled. Keep hover timing, outside pointer/focus dismissal, Escape/Tab handling, `open(false|'first'|'last')`, trigger focus restoration, inherited theme variables, viewport fallbacks, `panelClass`, `opened` ownership and teardown. Validate selection emits exactly once with native buttons/anchors before replacing our `triggered` facade.
+
+#### Dropdown connected-overlay integration
+
+The default menu panel now composes Angular Aria `Menu` on the existing CDK overlay element. A template injector supplies the public `MENU_COMPONENT` token to items declared by the caller. Other dependencies still resolve in their declaration context. Closing and reopening recreates the menu and its projected content. The content-mode panel keeps its nonmodal dialog semantics and honors Escape prevention by child controls.
+
+Existing `dsyDropdownItem` directives retain CDK focus navigation, including first/last focus, custom typeahead labels and skipping disabled or loading `dsyButton` items. This preserves the combined disabled state that Angular Aria's item input cannot derive from a composed button. Enter runs through the native click path before Aria can submit a value. Escape closes the overlay and restores focus to the original trigger. The same panel element keeps the native daisyUI classes, ID, label and `panelClass`.
+
+The production overlay tests cover menu registration after reopening, one native click and one `triggered` emission for a button and an anchor, repeated Enter on a menu item, navigation past disabled and loading items, custom typeahead labels, Escape focus restoration and outside-focus dismissal. In the showcase browser, Arrow Down focused **Edit document**, Enter ran the edit and restored focus, Arrow Up focused **Duplicate**, and Escape closed the panel and restored focus. Manual screen-reader verification remains deferred.
 
 ## Versioning, styling and scope
 

@@ -115,8 +115,11 @@ export class DsyDropdownItem {
       !event.ctrlKey &&
       !event.metaKey
     ) {
+      const activate = !event.defaultPrevented && !event.repeat;
       event.preventDefault();
-      if (!this.disabled) this.element.click();
+      // Keep the native action as the sole activation path before the event reaches Aria's menu.
+      if (this.dropdown.kind() === 'menu') event.stopPropagation();
+      if (activate && !this.disabled) this.element.click();
     }
   }
 }

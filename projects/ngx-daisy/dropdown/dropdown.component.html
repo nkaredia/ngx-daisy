@@ -16,17 +16,22 @@
       @if (kind() === 'menu') {
         <div
           #panel
-          role="menu"
-          tabindex="-1"
+          dsyDropdownMenu
+          #menu="dsyDropdownMenu"
           [id]="id()"
+          [softDisabled]="false"
           class="dsy-dropdown-panel"
           [class]="daisyClasses('dropdown-content', 'menu') + ' ' + panelClass()"
           [attr.aria-label]="label()"
           (keydown)="panelKeydown($event)"
+          (itemSelected)="close()"
           (mouseenter)="hoverEnter()"
           (mouseleave)="hoverLeave()"
         >
-          <ng-container [ngTemplateOutlet]="content()!.template" />
+          <ng-container
+            [ngTemplateOutlet]="content()!.template"
+            [ngTemplateOutletInjector]="menu.injector"
+          />
         </div>
       } @else {
         <div
