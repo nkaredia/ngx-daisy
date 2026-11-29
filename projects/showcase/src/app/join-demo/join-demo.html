@@ -28,6 +28,16 @@
         <p>Compare the patterns below and choose the composition that fits your interface.</p>
       </div>
 
+      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+        <demo-inline-preview-shell
+          [component]="preview.component"
+          [title]="preview.title"
+          [showTypescript]="preview.showTypescript ?? false"
+          presentation="split"
+          description="Use arrow keys to move between formatting actions. The unavailable Link command is skipped."
+        />
+      }
+
       <section class="demo-card">
         <h3>Grouped buttons</h3>
         <dsy-join

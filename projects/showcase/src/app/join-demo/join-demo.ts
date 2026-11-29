@@ -1,4 +1,5 @@
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
@@ -24,6 +25,7 @@ import { DsyJoin, DsyJoinItem } from '@ngx-daisy/cdk/join';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyJoin,
     DsyJoinItem,

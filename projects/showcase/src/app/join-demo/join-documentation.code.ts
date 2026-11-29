@@ -8,14 +8,15 @@ export const documentation = {
     'Use for tightly related actions such as time-scale choices or a search input and submit button. Apply the item directive to every joined surface.',
   ],
   angular: [
-    'Join controls layout and shared edges; selection, form submission and keyboard behavior remain with the projected controls. Use orientation for vertical groups.',
+    'Join controls layout and shared edges. Use orientation for vertical groups.',
+    'For a command toolbar, import Toolbar and ToolbarWidget from @angular/aria/toolbar. Add ngToolbar to the Join host and ngToolbarWidget to each native button. Include loading in the disabled binding so the toolbar skips the action while it is loading.',
   ],
   styling: [
     'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
     'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
   ],
   accessibility: [
-    'Give each action a name and a visible focus indicator. Joining buttons does not create tab, radio-group or toolbar keyboard semantics automatically.',
+    'Name the toolbar and each action. In a command toolbar, Tab enters the group and arrow keys move between its buttons. Use aria-pressed for toggle commands and set softDisabled to false to skip disabled commands. Joined fields use their ordinary form navigation.',
   ],
   apiNotes: [],
   files: [
