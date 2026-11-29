@@ -9,8 +9,6 @@ demo-join-example .join-example-card {
   inline-size: min(100%, 34rem);
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 
@@ -30,7 +28,6 @@ demo-join-example p {
 
 demo-join-example header p,
 demo-join-example footer p {
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
   font-size: 0.7rem;
 }
 
@@ -42,8 +39,6 @@ demo-join-example h3 {
 demo-join-example header > span {
   padding: 0.35rem 0.55rem;
   border-radius: 999px;
-  color: var(--color-success-content);
-  background: var(--color-success);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -54,8 +49,6 @@ demo-join-example .join-example-chart {
   gap: 0.5rem;
   block-size: 8rem;
   padding: 0.75rem;
-  border-radius: var(--radius-field);
-  background: var(--color-base-200);
 }
 
 demo-join-example .join-example-chart span {

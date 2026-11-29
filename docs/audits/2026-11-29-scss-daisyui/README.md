@@ -57,3 +57,11 @@ Treat these as conditional candidates. Current colors and sizes are part of the 
 The installed daisyUI 5.7.50 and Tailwind build emitted all 37 distinct showcase semantic utility spellings identified by the scan and all 19 reference component and part selectors used to evaluate the candidates. The probe emitted all 35 built-in theme selectors. That verifies class availability. Proposed substitutions still need browser comparison across the actual showcase themes before they land. For library changes, use the existing 14-configuration matrix and compare computed styles, responsive behavior and app overrides as appropriate.
 
 References [daisyUI theme utilities](https://daisyui.com/docs/utilities/), [Card](https://daisyui.com/components/card/), [List](https://daisyui.com/components/list/), [project customization](../../daisyui-customization.md), and [native styling](../../native.md#styling-reuse).
+
+## First web showcase pass
+
+Join, Breadcrumbs, Textarea, Status, Indicator and Toast now apply semantic color and radius utilities where their SCSS used the same tokens. The desktop sidebar and mobile titlebar version badge use the same background and foreground utilities. This pass moved 34 declarations to the templates.
+
+The browser comparison used the production builds before and after the change. It selected each of the showcase's 35 presets through the theme controls and measured all six routes at 1280px and 375px. All 420 route, theme and viewport comparisons matched after transitions and animations settled. The 3,920 paired elements included the changed markup, the version badge and nearby controls. Checks covered computed foregrounds, backgrounds, borders, corner radii, shadows, dimensions, padding and typography. The comparison also checked document width, visibility and selected accessibility attributes.
+
+Live checks exercised Join selection, Textarea's character count, Indicator's inbox action and Toast creation and dismissal. The production build, Prettier and full test suite passed, including the 14 daisyUI configurations.

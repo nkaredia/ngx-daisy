@@ -9,8 +9,6 @@ demo-breadcrumbs-example {
   max-width: 44rem;
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 7%, transparent);
 }
 
@@ -28,7 +26,6 @@ demo-breadcrumbs-example {
 
   p {
     max-width: 35rem;
-    color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
   }
 }
 
@@ -43,9 +40,6 @@ demo-breadcrumbs-example {
 .breadcrumbs-example-status {
   flex: none;
   padding: 0.35rem 0.65rem;
-  border-radius: var(--radius-selector);
-  background: var(--color-warning);
-  color: var(--color-warning-content);
   font-size: 0.75rem;
   font-weight: 650;
 }

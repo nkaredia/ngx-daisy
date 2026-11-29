@@ -1,12 +1,15 @@
-<section class="indicator-example-card" aria-labelledby="indicator-example-title">
+<section
+  class="indicator-example-card bg-base-100 rounded-box"
+  aria-labelledby="indicator-example-title"
+>
   <header>
     <div>
-      <p>Workspace</p>
+      <p class="text-base-content/60">Workspace</p>
       <h3 id="indicator-example-title">Good morning, Noor</h3>
     </div>
-    <span>9:41</span>
+    <span class="text-base-content/60">9:41</span>
   </header>
-  <div class="indicator-example-summary">
+  <div class="indicator-example-summary bg-base-200 rounded-field">
     <div><strong>8</strong><span>Unread updates</span></div>
     <dsy-indicator>
       <span
@@ -21,7 +24,7 @@
       </button>
     </dsy-indicator>
   </div>
-  <p class="indicator-example-status" aria-live="polite">
+  <p class="indicator-example-status text-base-content/60" aria-live="polite">
     {{ opened() ? 'Inbox opened · eight updates are waiting.' : 'Your team was active overnight.' }}
   </p>
 </section>

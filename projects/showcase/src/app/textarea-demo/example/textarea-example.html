@@ -1,9 +1,12 @@
-<section class="textarea-example-card" aria-labelledby="textarea-example-title">
+<section
+  class="textarea-example-card bg-base-100 rounded-box"
+  aria-labelledby="textarea-example-title"
+>
   <header>
-    <span aria-hidden="true">NS</span>
+    <span class="bg-primary text-primary-content" aria-hidden="true">NS</span>
     <div>
       <h3 id="textarea-example-title">Share an update</h3>
-      <p>Post to Design systems</p>
+      <p class="text-base-content/60">Post to Design systems</p>
     </div>
   </header>
   <label>
@@ -21,8 +24,10 @@
       (input)="onInput($event)"
     ></textarea>
   </label>
-  <footer>
-    <div class="textarea-example-tags"><span>#release</span><span>#angular</span></div>
+  <footer class="text-base-content/60">
+    <div class="textarea-example-tags">
+      <span class="bg-base-200">#release</span><span class="bg-base-200">#angular</span>
+    </div>
     <strong>{{ value().length }}/280</strong>
   </footer>
 </section>

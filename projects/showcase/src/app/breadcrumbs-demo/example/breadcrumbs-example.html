@@ -1,4 +1,4 @@
-<article class="breadcrumbs-example-card">
+<article class="breadcrumbs-example-card bg-base-100 rounded-box">
   <dsy-breadcrumbs [label]="props().label ?? 'Breadcrumb'">
     <li><a href="/buttons">Acme Studio</a></li>
     <li><a href="/cards">Projects</a></li>
@@ -8,8 +8,12 @@
     <div>
       <span class="breadcrumbs-example-eyebrow">Design project</span>
       <h3>Mobile refresh</h3>
-      <p>Keep the current location clear as people move deeper into your workspace.</p>
+      <p class="text-base-content/68">
+        Keep the current location clear as people move deeper into your workspace.
+      </p>
     </div>
-    <span class="breadcrumbs-example-status">In review</span>
+    <span class="breadcrumbs-example-status bg-warning text-warning-content rounded-selector"
+      >In review</span
+    >
   </div>
 </article>
