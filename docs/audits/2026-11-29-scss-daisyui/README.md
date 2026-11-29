@@ -81,3 +81,11 @@ Checkbox, Radio Group, Range Slider, Toggle, Rating and Validator now use daisyU
 The production builds before and after this pass matched across all 420 browser comparisons covering six routes, all 35 theme presets and viewport widths of 1280px and 375px. Checks covered 6,790 paired elements within the examples, including computed colors, backgrounds, borders, radii, shadows, dimensions, typography, visibility and control attributes. The comparison also checked document width. Toggle colors matched once their 300 ms theme transition settled.
 
 Both builds produced the same results when subscribing to the digest, selecting a radio option, adjusting slider volume, toggling focus mode, choosing a rating, and entering valid and invalid email addresses.
+
+## Combined web showcase passes
+
+Five focused changes moved 235 declarations from 56 showcase stylesheets to daisyUI utilities. They cover 48 component pages, the Theme Builder, and shared showcase markup for the titlebar, skip link, inline previews and documentation. The templates keep the existing layout classes. Selector-dependent states, theme fallbacks, contrast overrides, gradients and motion stay in SCSS.
+
+After the passes were combined, the before-and-after production builds matched in all 3,430 browser comparisons across 49 routes, all 35 presets and widths of 1280px and 375px. The comparisons covered 140,840 element pairs and checked computed colors, backgrounds, borders, radii, typography, dimensions, visibility, control attributes and document width. The Aura gradient comparison uses its palette independently of the current rotation angle. One Forest render of the Aura page timed out on the first pass and matched on rerun.
+
+Both production builds produced the same results when changing the Button shape, selecting a Dropdown item, creating a FAB note, confirming a Modal, changing a Swap state, applying the Theme Controller, editing a Tabs panel, dismissing a Drawer and selecting a Calendar date. The Theme Builder also matched when each of its 35 presets was selected in the preview.
