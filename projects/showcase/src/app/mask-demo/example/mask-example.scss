@@ -13,8 +13,6 @@ demo-mask-example .mask-example-card {
   padding: 1.5rem;
   overflow: hidden;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 
@@ -62,7 +60,6 @@ demo-mask-example h3 {
 
 demo-mask-example p,
 demo-mask-example .mask-example-copy div {
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
   font-size: 0.72rem;
 }
 
@@ -79,7 +76,6 @@ demo-mask-example .mask-example-copy div {
 }
 
 demo-mask-example .mask-example-copy strong {
-  color: var(--color-base-content);
   font-size: 1rem;
 }
 

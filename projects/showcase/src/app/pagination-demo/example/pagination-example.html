@@ -1,28 +1,28 @@
-<section class="pagination-example-browser">
+<section class="pagination-example-browser rounded-box bg-base-100">
   <header>
     <div>
       <span>Project files</span><strong>{{ props().length ?? 0 }} results</strong>
     </div>
-    <span class="pagination-example-filter">Updated recently</span>
+    <span class="pagination-example-filter rounded-selector bg-base-200">Updated recently</span>
   </header>
   @if ((props().length ?? 0) > 0) {
     <div class="pagination-example-results">
-      <article>
+      <article class="rounded-field">
         <span>DS</span>
         <div><strong>Design system</strong><small>Updated 12 min ago</small></div>
       </article>
-      <article>
+      <article class="rounded-field">
         <span>MR</span>
         <div><strong>Mobile refresh</strong><small>Updated yesterday</small></div>
       </article>
-      <article>
+      <article class="rounded-field">
         <span>WR</span>
         <div><strong>Weekly report</strong><small>Updated 3 days ago</small></div>
       </article>
     </div>
   } @else {
     <div class="pagination-example-empty">
-      <span aria-hidden="true"
+      <span class="bg-base-200" aria-hidden="true"
         ><svg lucideSearch size="1em" class="inline-block" aria-hidden="true"></svg></span
       ><strong>No results yet</strong>
       <p>Increase <code>length</code> in Properties to preview page navigation.</p>

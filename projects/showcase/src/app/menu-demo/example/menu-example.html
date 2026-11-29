@@ -1,11 +1,11 @@
-<section class="menu-example-shell">
+<section class="menu-example-shell rounded-box bg-base-100">
   <div class="menu-example-brand">
-    <span aria-hidden="true">N</span>
+    <span class="bg-primary text-primary-content" aria-hidden="true">N</span>
     <div><strong>Northstar</strong><small>Product workspace</small></div>
   </div>
   <ul
     dsyMenu
-    class="menu-example-navigation"
+    class="menu-example-navigation rounded-box bg-base-200"
     [size]="props().size ?? 'md'"
     [orientation]="props().orientation ?? 'vertical'"
     [paged]="props().paged ?? false"
@@ -19,7 +19,7 @@
         [active]="item().active ?? false"
         [focused]="item().focused ?? false"
         ><svg lucideHouse size="1em" aria-hidden="true"></svg>Overview
-        <span class="menu-example-count">4</span></a
+        <span class="menu-example-count bg-base-300">4</span></a
       >
     </li>
     <li>
@@ -47,18 +47,19 @@
       </ul>
     </li>
   </ul>
-  <article class="menu-example-overview" id="menu-example-overview">
+  <article class="menu-example-overview rounded-box" id="menu-example-overview">
     <span>This week</span>
     <strong>4 milestones are on track</strong>
     <p>Use the menu to move between your workspace and nested project destinations.</p>
     <div
+      class="bg-base-300"
       role="progressbar"
       aria-label="Project completion"
       aria-valuemin="0"
       aria-valuemax="100"
       aria-valuenow="72"
     >
-      <span style="width: 72%"></span>
+      <span class="bg-primary" style="width: 72%"></span>
     </div>
   </article>
 </section>

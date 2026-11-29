@@ -1,13 +1,16 @@
-<section class="navbar-example-app">
+<section class="navbar-example-app rounded-box">
   <dsy-navbar class="navbar-example-navigation" [label]="props().label ?? 'Primary'">
     <dsy-navbar-start>
       <a class="navbar-example-brand" href="/buttons" aria-label="Northstar home">
-        <span aria-hidden="true">N</span><strong>Northstar</strong>
+        <span class="bg-primary text-primary-content" aria-hidden="true">N</span
+        ><strong>Northstar</strong>
       </a>
     </dsy-navbar-start>
     <dsy-navbar-center>
       <nav class="navbar-example-links" aria-label="Workspace">
-        <a href="/cards">Projects</a><a href="/stats">Reports</a><a href="/menus">Team</a>
+        <a class="rounded-field" href="/cards">Projects</a
+        ><a class="rounded-field" href="/stats">Reports</a
+        ><a class="rounded-field" href="/menus">Team</a>
       </nav>
     </dsy-navbar-center>
     <dsy-navbar-end>
@@ -19,11 +22,11 @@
   <div class="navbar-example-hero">
     <span>Workspace overview</span>
     <h3>{{ signedIn() ? 'Welcome back, Taylor' : 'Plan the week with your team' }}</h3>
-    <p>Track priorities, reviews, and delivery dates in one place.</p>
+    <p class="text-base-content/68">Track priorities, reviews, and delivery dates in one place.</p>
     <div class="navbar-example-metrics">
-      <div><strong>8</strong><span>Active projects</span></div>
-      <div><strong>94%</strong><span>On track</span></div>
-      <div><strong>3</strong><span>Reviews due</span></div>
+      <div class="rounded-box"><strong>8</strong><span>Active projects</span></div>
+      <div class="rounded-box"><strong>94%</strong><span>On track</span></div>
+      <div class="rounded-box"><strong>3</strong><span>Reviews due</span></div>
     </div>
   </div>
   <p class="navbar-example-status" aria-live="polite">

@@ -51,8 +51,6 @@ demo-dock-example {
   flex: none;
   place-items: center;
   border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-primary-content);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -67,7 +65,6 @@ demo-dock-example {
 
   p {
     max-width: 24rem;
-    color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
   }
 }
 

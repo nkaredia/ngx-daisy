@@ -1,10 +1,10 @@
-<section class="steps-example-card">
+<section class="steps-example-card rounded-box bg-base-100">
   <header>
     <div>
       <span>Workspace setup</span>
       <h3>You’re almost ready to invite your team</h3>
     </div>
-    <strong>2 of 3</strong>
+    <strong class="rounded-selector bg-base-200">2 of 3</strong>
   </header>
   <ol dsySteps [orientation]="props().orientation ?? 'horizontal'">
     <li dsyStep [color]="step().color ?? 'inherit'" [current]="step().current ?? false">
@@ -15,8 +15,8 @@
     <li dsyStep color="primary" current><span dsyStepIcon aria-hidden="true">2</span>Workspace</li>
     <li dsyStep><span dsyStepIcon aria-hidden="true">3</span>Invite team</li>
   </ol>
-  <div class="steps-example-callout">
-    <span aria-hidden="true"
+  <div class="steps-example-callout rounded-box">
+    <span class="bg-primary text-primary-content" aria-hidden="true"
       ><svg lucideSparkles size="1em" class="inline-block" aria-hidden="true"></svg
     ></span>
     <div>
