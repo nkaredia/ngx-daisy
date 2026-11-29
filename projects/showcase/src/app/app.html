@@ -6,14 +6,14 @@
   <dsy-drawer-container class="showcase-drawer-container">
     <dsy-drawer-content>
       <a
-        class="showcase-skip-link"
+        class="showcase-skip-link bg-primary text-primary-content"
         [routerLink]="[]"
         fragment="showcase-content"
         queryParamsHandling="preserve"
         >Skip to examples</a
       >
       @if (!desktop() && !themeBuilderPage()) {
-        <header class="showcase-mobile-titlebar">
+        <header class="showcase-mobile-titlebar bg-base-100">
           <button
             dsyButton
             variant="ghost"

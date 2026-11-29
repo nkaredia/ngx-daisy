@@ -56,25 +56,12 @@ demo-theme-builder {
   gap: 2px;
   padding: 4px;
   flex: none;
-  background: var(--color-base-100);
   border-radius: 5px;
   box-shadow: 0 1px 3px #0002;
   i {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    &:nth-child(1) {
-      background: var(--color-base-content);
-    }
-    &:nth-child(2) {
-      background: var(--color-primary);
-    }
-    &:nth-child(3) {
-      background: var(--color-secondary);
-    }
-    &:nth-child(4) {
-      background: var(--color-accent);
-    }
   }
 }
 .theme-generator-editor {
@@ -234,7 +221,6 @@ demo-theme-builder {
       border-radius: inherit;
       width: 0.875rem;
       height: 0.875rem;
-      background: var(--color-base-content);
       opacity: 0.3;
     }
   }
@@ -260,7 +246,6 @@ demo-theme-builder {
 .theme-generator-size-scale {
   display: flex;
   justify-content: space-between;
-  background: var(--color-base-200);
   border-radius: 0.5rem;
   padding: 0.5rem;
   font-size: 0.75rem;
@@ -301,8 +286,6 @@ demo-theme-builder {
 }
 .theme-generator-view-buttons {
   display: flex;
-  background: var(--color-base-300);
-  border-radius: var(--radius-field);
   padding: 0.125rem;
   svg {
     width: 1rem;

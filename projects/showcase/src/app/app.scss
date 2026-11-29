@@ -34,7 +34,6 @@ demo-root {
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 1rem;
-    background: var(--color-base-100);
     border-block-end: 1px solid var(--color-base-300);
   }
   a:focus-visible {
@@ -49,8 +48,6 @@ demo-root {
     z-index: 2000;
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
-    background: var(--color-primary);
-    color: var(--color-primary-content);
     transform: translateY(-200%);
     &:focus {
       transform: none;

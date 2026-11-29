@@ -1,12 +1,12 @@
 <section class="component-documentation-section" [id]="content().id + '-angular'">
   <h2>Usage and integration</h2>
-  <p>{{ content().summary }}</p>
-  <p>
+  <p class="text-base-content/78">{{ content().summary }}</p>
+  <p class="text-base-content/78">
     Import the standalone declarations from <code>{{ content().entryPoint }}</code> and include them
     in your component’s imports. Your app supplies the Tailwind and daisyUI stylesheet.
   </p>
   @for (paragraph of content().angular; track $index) {
-    <p>{{ paragraph }}</p>
+    <p class="text-base-content/78">{{ paragraph }}</p>
   }
   <demo-example-code
     [files]="content().files"
@@ -17,18 +17,18 @@
   />
   <h3>Choosing and composing the UI</h3>
   @for (paragraph of content().usage; track $index) {
-    <p>{{ paragraph }}</p>
+    <p class="text-base-content/78">{{ paragraph }}</p>
   }
 </section>
 <section class="component-documentation-section" [id]="content().id + '-styling'">
   <h2>Styling and customization</h2>
   @for (paragraph of content().styling; track $index) {
-    <p>{{ paragraph }}</p>
+    <p class="text-base-content/78">{{ paragraph }}</p>
   }
 </section>
 <section class="component-documentation-section" [id]="content().id + '-api'">
   <h2>API reference</h2>
-  <p>
+  <p class="text-base-content/78">
     Inputs, two-way models and defaults for the declarations used by this component. Native HTML
     attributes and Angular forms bindings remain available where the control supports them.
   </p>
@@ -36,13 +36,13 @@
     <h3>{{ component.name ?? component.class.name }}</h3>
     @if (component.props?.length) {
       <div
-        class="component-documentation-table"
+        class="component-documentation-table rounded-box"
         tabindex="0"
         role="region"
         [attr.aria-label]="(component.name ?? component.class.name) + ' inputs'"
       >
         <table class="table">
-          <thead>
+          <thead class="bg-base-200">
             <tr>
               <th scope="col">Input / model</th>
               <th scope="col">Type</th>
@@ -79,7 +79,7 @@
         </table>
       </div>
     } @else {
-      <p>
+      <p class="text-base-content/78">
         {{
           component.props
             ? 'This declaration has no configurable inputs. Compose its projected content with native markup and application classes.'
@@ -106,7 +106,7 @@
   <h2>Interaction and accessible content</h2>
   <ul>
     @for (item of content().accessibility; track $index) {
-      <li>{{ item }}</li>
+      <li class="text-base-content/78">{{ item }}</li>
     }
   </ul>
 </section>
