@@ -7,8 +7,6 @@ demo-divider-example .divider-example-content {
   min-block-size: 8rem;
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 demo-divider-example article {
@@ -24,8 +22,6 @@ demo-divider-example article > span {
   inline-size: 2.25rem;
   block-size: 2.25rem;
   border-radius: 0.7rem;
-  color: var(--color-primary-content);
-  background: var(--color-primary);
   font-size: 0.68rem;
   font-weight: 800;
 }
@@ -39,7 +35,6 @@ demo-divider-example h3 {
 }
 demo-divider-example p {
   margin-top: 0.2rem;
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
   font-size: 0.72rem;
 }
 demo-divider-example .divider-example-content-vertical {

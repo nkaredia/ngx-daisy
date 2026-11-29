@@ -20,7 +20,6 @@ demo-mockup-browser-example aside {
   align-content: start;
   gap: 0.35rem;
   padding: 1rem 0.75rem;
-  background: var(--color-base-200);
   font-size: 0.68rem;
 }
 
@@ -31,8 +30,6 @@ demo-mockup-browser-example aside strong {
   block-size: 2rem;
   margin-bottom: 0.75rem;
   border-radius: 0.6rem;
-  color: var(--color-primary-content);
-  background: var(--color-primary);
   font-size: 0.58rem;
 }
 
@@ -72,7 +69,6 @@ demo-mockup-browser-example header p,
 demo-mockup-browser-example section p,
 demo-mockup-browser-example small,
 demo-mockup-browser-example .mockup-browser-example-status {
-  color: color-mix(in oklab, var(--color-base-content) 58%, transparent);
   font-size: 0.62rem;
 }
 
@@ -87,8 +83,6 @@ demo-mockup-browser-example header > span {
   inline-size: 2rem;
   block-size: 2rem;
   border-radius: 50%;
-  color: var(--color-primary-content);
-  background: var(--color-primary);
   font-size: 0.6rem;
   font-weight: 750;
 }
@@ -103,7 +97,6 @@ demo-mockup-browser-example article,
 demo-mockup-browser-example section {
   padding: 0.75rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-field);
 }
 
 demo-mockup-browser-example article span,
@@ -143,7 +136,6 @@ demo-mockup-browser-example .mockup-browser-example-chart i {
   flex: 1;
   block-size: 45%;
   border-radius: 0.2rem 0.2rem 0 0;
-  background: var(--color-primary);
 }
 
 demo-mockup-browser-example .mockup-browser-example-chart i:nth-child(2n) {

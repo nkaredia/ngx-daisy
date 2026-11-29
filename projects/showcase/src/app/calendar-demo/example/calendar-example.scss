@@ -8,8 +8,6 @@ demo-calendar-example .calendar-example-card {
   padding: 1.25rem;
   overflow: auto;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 9%, transparent);
 }
 
@@ -41,8 +39,6 @@ demo-calendar-example .calendar-example-eyebrow {
 
 demo-calendar-example .calendar-example-duration,
 demo-calendar-example .calendar-example-selection {
-  border-radius: var(--radius-field);
-  background: var(--color-base-200);
   font-size: 0.75rem;
 }
 
@@ -53,7 +49,6 @@ demo-calendar-example .calendar-example-duration {
 
 demo-calendar-example .calendar-example-intro {
   margin-block: 0.45rem 1rem;
-  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
   font-size: 0.875rem;
 }
 

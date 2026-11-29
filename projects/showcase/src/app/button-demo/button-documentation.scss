@@ -24,7 +24,6 @@ demo-button-documentation {
   li {
     font-size: 0.875rem;
     line-height: 1.8;
-    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
   }
   code {
     font-size: 0.8125rem;
@@ -60,8 +59,6 @@ demo-button-documentation {
   gap: 1rem;
   article {
     padding: 1.25rem;
-    background: var(--color-base-200);
-    border-radius: var(--radius-box);
     h3 {
       margin: 0 0 0.5rem;
       font-size: 0.875rem;
@@ -92,12 +89,8 @@ demo-button-documentation {
   max-inline-size: 100%;
   overflow-x: auto;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
   table {
     min-inline-size: 38rem;
-  }
-  thead {
-    background: var(--color-base-200);
   }
   th,
   td {
@@ -125,7 +118,4 @@ demo-button-documentation {
   gap: 1rem;
   padding-inline-start: 1.25rem;
   list-style: disc;
-  strong {
-    color: var(--color-base-content);
-  }
 }

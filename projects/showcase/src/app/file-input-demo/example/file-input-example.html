@@ -1,11 +1,14 @@
-<section class="file-input-example-card" aria-labelledby="file-input-example-title">
+<section
+  class="file-input-example-card rounded-box bg-base-100"
+  aria-labelledby="file-input-example-title"
+>
   <div class="file-input-example-heading">
-    <span class="file-input-example-icon" aria-hidden="true"
+    <span class="file-input-example-icon text-primary-content bg-primary" aria-hidden="true"
       ><svg lucideUpload size="1em" class="inline-block" aria-hidden="true"></svg
     ></span>
     <div>
       <h3 id="file-input-example-title">Add project files</h3>
-      <p>Share briefs, research or reference images with your team.</p>
+      <p class="text-base-content/65">Share briefs, research or reference images with your team.</p>
     </div>
   </div>
   <dsy-file-input
@@ -32,8 +35,10 @@
     [value]="selected()"
     (valueChange)="selected.set($event)"
   ></dsy-file-input>
-  <div class="file-input-example-meta">
+  <div class="file-input-example-meta text-base-content/65">
     <span>PDF, PNG or JPG</span>
-    <strong aria-live="polite">{{ selected()?.length ?? 0 }} selected</strong>
+    <strong class="text-base-content" aria-live="polite"
+      >{{ selected()?.length ?? 0 }} selected</strong
+    >
   </div>
 </section>

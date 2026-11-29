@@ -24,7 +24,6 @@ demo-component-documentation {
   li {
     font-size: 0.875rem;
     line-height: 1.8;
-    color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
   }
   code {
     font-size: 0.8125rem;
@@ -46,7 +45,6 @@ demo-component-documentation {
   max-inline-size: 100%;
   overflow-x: auto;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
   table {
     min-inline-size: 36rem;
   }
@@ -54,9 +52,6 @@ demo-component-documentation {
   td {
     vertical-align: top;
     padding: 1rem;
-  }
-  thead {
-    background: var(--color-base-200);
   }
   tbody th {
     font-weight: 400;

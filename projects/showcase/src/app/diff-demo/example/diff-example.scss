@@ -15,17 +15,6 @@ demo-diff-example {
   padding: 1.25rem;
   border-radius: var(--radius-box, 1rem);
 }
-.diff-example-before {
-  background: var(--color-base-300);
-  color: var(--color-base-content);
-}
-.diff-example-before article {
-  background: var(--color-base-100);
-}
-.diff-example-after {
-  background: var(--color-neutral);
-  color: var(--color-neutral-content);
-}
 .diff-example-after article {
   background: color-mix(in oklab, var(--color-neutral-content) 10%, var(--color-neutral));
   border: 1px solid color-mix(in oklab, var(--color-neutral-content) 18%, transparent);

@@ -3,41 +3,47 @@
     ><div class="input">https://studio.example/dashboard</div></dsy-browser-toolbar
   >
   <div class="mockup-browser-example-content bg-base-100">
-    <aside aria-hidden="true">
-      <strong>ND</strong><span>Overview</span><span>Projects</span><span>Team</span
-      ><span>Settings</span>
+    <aside class="bg-base-200" aria-hidden="true">
+      <strong class="text-primary-content bg-primary">ND</strong><span>Overview</span
+      ><span>Projects</span><span>Team</span><span>Settings</span>
     </aside>
     <div class="mockup-browser-example-main">
       <header>
         <div>
-          <p>Monday, October 25</p>
+          <p class="text-base-content/58">Monday, October 25</p>
           <h3>Good morning, Noor</h3>
         </div>
-        <span>NS</span>
+        <span class="text-primary-content bg-primary">NS</span>
       </header>
       <div class="mockup-browser-example-stats">
-        <article>
-          <span>Active projects</span><strong>24</strong><small>+8% this month</small>
+        <article class="rounded-field">
+          <span>Active projects</span><strong>24</strong
+          ><small class="text-base-content/58">+8% this month</small>
         </article>
-        <article><span>Team velocity</span><strong>86%</strong><small>On track</small></article>
-        <article>
+        <article class="rounded-field">
+          <span>Team velocity</span><strong>86%</strong
+          ><small class="text-base-content/58">On track</small>
+        </article>
+        <article class="rounded-field">
           <span>Open reviews</span><strong>{{ 6 + clicks() }}</strong
-          ><small>Needs attention</small>
+          ><small class="text-base-content/58">Needs attention</small>
         </article>
       </div>
-      <section>
+      <section class="rounded-field">
         <div>
           <h4>Weekly activity</h4>
-          <p>Reviews completed across your team.</p>
+          <p class="text-base-content/58">Reviews completed across your team.</p>
         </div>
         <button dsyButton size="sm" type="button" (click)="clicks.update(increment)">
           Add review
         </button>
         <div class="mockup-browser-example-chart" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i class="bg-primary"></i><i class="bg-primary"></i><i class="bg-primary"></i
+          ><i class="bg-primary"></i><i class="bg-primary"></i><i class="bg-primary"></i
+          ><i class="bg-primary"></i>
         </div>
       </section>
-      <p class="mockup-browser-example-status" aria-live="polite">
+      <p class="mockup-browser-example-status text-base-content/58" aria-live="polite">
         {{ clicks() }} sample reviews added
       </p>
     </div>

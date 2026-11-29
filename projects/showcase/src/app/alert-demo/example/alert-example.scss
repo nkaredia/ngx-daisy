@@ -9,8 +9,6 @@ demo-alert-example {
   max-width: 48rem;
   padding: 1rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
 
   > p {
     padding-inline: 0.25rem;
@@ -54,7 +52,6 @@ demo-alert-example dsy-alert > a {
   justify-self: end;
   padding: 0.45rem 0.7rem;
   border: 1px solid currentColor;
-  border-radius: var(--radius-field);
   color: inherit;
   font-size: 0.78rem;
   font-weight: 650;

@@ -4,14 +4,18 @@
       <span class="dock-example-eyebrow">Project space</span>
       <h3>{{ firstActive() ? 'Good morning, Taylor' : selected() || 'Your workspace' }}</h3>
     </div>
-    <span class="dock-example-avatar" aria-label="Signed in as Taylor">TS</span>
+    <span
+      class="dock-example-avatar bg-primary text-primary-content"
+      aria-label="Signed in as Taylor"
+      >TS</span
+    >
   </header>
   <div class="dock-example-content">
     <span class="dock-example-content-icon" aria-hidden="true"
       ><svg lucideSparkles size="1em" class="inline-block" aria-hidden="true"></svg
     ></span>
     <strong>{{ firstActive() ? 'Today at a glance' : (selected() || 'Home') + ' view' }}</strong>
-    <p>
+    <p class="text-base-content/65">
       {{
         selected() === 'Projects'
           ? 'Three active projects are moving forward.'

@@ -13,7 +13,6 @@ demo-avatar-example {
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
   border-radius: var(--radius-box, 1rem);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 .avatar-example-image {
@@ -35,14 +34,12 @@ demo-avatar-example {
   font-weight: 750;
 }
 .avatar-example-copy > span {
-  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
   font-size: 0.8rem;
 }
 .avatar-example-chip {
   border-radius: 999px;
   padding: 0.3rem 0.65rem;
   background: color-mix(in oklab, var(--color-success) 15%, var(--color-base-100));
-  color: var(--color-success);
   font-size: 0.75rem;
   font-weight: 700;
 }

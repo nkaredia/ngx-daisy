@@ -9,8 +9,6 @@ demo-skeleton-example {
   max-width: 36rem;
   padding: 1.25rem;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 7%, transparent);
 
   header {
@@ -41,7 +39,6 @@ demo-skeleton-example .skeleton-example-avatar {
 demo-skeleton-example .skeleton-example-cover {
   width: 100%;
   min-height: 8rem;
-  border-radius: var(--radius-box);
 }
 
 .skeleton-example-lines {

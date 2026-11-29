@@ -1,9 +1,9 @@
-<dsy-drawer-container class="drawer-example-container">
+<dsy-drawer-container class="drawer-example-container rounded-box bg-base-100">
   <dsy-drawer-content
     ><div class="drawer-example-content">
       <header>
         <div>
-          <span>Workspace</span>
+          <span class="text-base-content/60">Workspace</span>
           <h3>Product overview</h3>
         </div>
         <button
@@ -18,16 +18,21 @@
         </button>
       </header>
       <div class="drawer-example-metrics">
-        <article>
-          <span>Active projects</span><strong>12</strong><small>+2 this month</small>
+        <article class="rounded-field bg-base-200">
+          <span>Active projects</span><strong>12</strong
+          ><small class="text-base-content/60">+2 this month</small>
         </article>
-        <article><span>Team members</span><strong>28</strong><small>4 online now</small></article>
+        <article class="rounded-field bg-base-200">
+          <span>Team members</span><strong>28</strong
+          ><small class="text-base-content/60">4 online now</small>
+        </article>
       </div>
       <div class="drawer-example-activity">
         <h4>Recent activity</h4>
-        <p>
-          <span aria-hidden="true">AJ</span><strong>Alex updated Buttons</strong
-          ><small>12 min ago</small>
+        <p class="rounded-field">
+          <span class="text-primary-content bg-primary" aria-hidden="true">AJ</span
+          ><strong>Alex updated Buttons</strong
+          ><small class="text-base-content/60">12 min ago</small>
         </p>
       </div>
     </div></dsy-drawer-content
@@ -43,12 +48,15 @@
     [aria-label]="props().label ?? 'Navigation'"
     [panelClass]="props().panelClass ?? ''"
     [backdropClass]="props().backdropClass ?? ''"
-    ><nav class="drawer-example-navigation" aria-label="Workspace sections">
+    ><nav class="drawer-example-navigation bg-base-200" aria-label="Workspace sections">
       <div class="drawer-example-brand">
-        <span aria-hidden="true">ND</span><strong>Studio</strong>
+        <span class="text-primary-content bg-primary" aria-hidden="true">ND</span
+        ><strong>Studio</strong>
       </div>
       <h3>Workspace</h3>
-      <a href="/buttons">Overview</a><a href="/cards">Projects</a><a href="/tables">Reports</a
+      <a class="rounded-field" href="/buttons">Overview</a
+      ><a class="rounded-field" href="/cards">Projects</a
+      ><a class="rounded-field" href="/tables">Reports</a
       ><button dsyButton type="button" variant="outline" (click)="drawer.close()">
         Close menu
       </button>

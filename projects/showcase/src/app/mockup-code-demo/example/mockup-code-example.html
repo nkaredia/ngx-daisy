@@ -1,16 +1,18 @@
-<section class="mockup-code-example-card">
+<section class="mockup-code-example-card rounded-box bg-base-100">
   <header>
     <div>
       <span class="mockup-code-example-eyebrow">Release pipeline</span>
       <h3>Ship version 0.0.1</h3>
     </div>
-    <span class="mockup-code-example-environment">
-      <i aria-hidden="true"></i>
+    <span class="mockup-code-example-environment bg-base-200">
+      <i class="bg-success" aria-hidden="true"></i>
       Production
     </span>
   </header>
 
-  <p>Install, verify, and publish the design system from one repeatable workflow.</p>
+  <p class="text-base-content/62">
+    Install, verify, and publish the design system from one repeatable workflow.
+  </p>
 
   <dsy-mockup-code>
     <pre [dsyCodeLine]="line().prefix ?? '>'"><code>yarn install</code></pre>
@@ -19,8 +21,8 @@
     <pre dsyCodeLine="✓" class="text-success"><code>Ready to publish.</code></pre>
   </dsy-mockup-code>
 
-  <footer>
+  <footer class="text-base-content/62">
     <span>Last run 2 minutes ago</span>
-    <strong>Finished in 12.4s</strong>
+    <strong class="text-success">Finished in 12.4s</strong>
   </footer>
 </section>

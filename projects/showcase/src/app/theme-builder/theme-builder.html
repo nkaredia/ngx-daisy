@@ -12,8 +12,12 @@
             [class.menu-active]="selectedTheme() === 'custom:' + theme.name"
             (click)="load(theme)"
           >
-            <span class="theme-generator-mini" [ngStyle]="theme.tokens" aria-hidden="true"
-              ><i></i><i></i><i></i><i></i></span
+            <span
+              class="theme-generator-mini bg-base-100"
+              [ngStyle]="theme.tokens"
+              aria-hidden="true"
+              ><i class="bg-base-content"></i><i class="bg-primary"></i><i class="bg-secondary"></i
+              ><i class="bg-accent"></i></span
             ><span class="truncate">{{ theme.name }}</span>
           </button>
         </li>
@@ -27,8 +31,12 @@
             [class.menu-active]="selectedTheme() === 'daisy:' + name"
             (click)="startFrom(name)"
           >
-            <span class="theme-generator-mini" [attr.data-theme]="name" aria-hidden="true"
-              ><i></i><i></i><i></i><i></i></span
+            <span
+              class="theme-generator-mini bg-base-100"
+              [attr.data-theme]="name"
+              aria-hidden="true"
+              ><i class="bg-base-content"></i><i class="bg-primary"></i><i class="bg-secondary"></i
+              ><i class="bg-accent"></i></span
             >{{ name }}
           </button>
         </li>
@@ -124,7 +132,7 @@
                 [name]="radius.key"
                 [attr.aria-label]="radius.title + ' radius ' + value"
                 [checked]="draft().tokens[radius.key] === value"
-                (change)="token(radius.key, value)" /><span></span
+                (change)="token(radius.key, value)" /><span class="bg-base-content"></span
             ></label>
           }
         </div>
@@ -162,7 +170,7 @@
         ><span
           >{{ size.title }}<small>{{ size.description }}</small></span
         >
-        <div class="theme-generator-size-scale">
+        <div class="theme-generator-size-scale bg-base-200">
           @for (factor of size.factors; track factor; let i = $index) {
             <span
               ><small>{{ ['xs', 'sm', 'md', 'lg', 'xl'][i] }}</small
@@ -266,7 +274,11 @@
   >
     <header>
       <h2>{{ views[view() === 'demo' ? 0 : view() === 'variants' ? 1 : 2].label }}</h2>
-      <div class="theme-generator-view-buttons" role="group" aria-label="Preview mode">
+      <div
+        class="theme-generator-view-buttons bg-base-300 rounded-field"
+        role="group"
+        aria-label="Preview mode"
+      >
         @for (option of views; track option.id) {
           <button
             dsyButton

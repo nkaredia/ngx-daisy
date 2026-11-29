@@ -13,7 +13,6 @@ demo-swap-example {
   padding: 1rem;
   border: 1px solid var(--color-base-300);
   border-radius: var(--radius-box, 1rem);
-  background: var(--color-base-100);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 8%, transparent);
 }
 .swap-example-icon {
@@ -33,7 +32,6 @@ demo-swap-example {
 }
 .swap-example-copy p,
 .swap-example-status {
-  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
   font-size: 0.8rem;
 }
 .swap-example-status {

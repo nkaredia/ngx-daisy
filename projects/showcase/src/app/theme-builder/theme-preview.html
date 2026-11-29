@@ -1,6 +1,6 @@
 @if (view() === 'demo') {
   <div class="theme-preview-masonry">
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <header>
         <h3><svg lucideChartPie aria-hidden="true"></svg>Preview</h3>
         <a
@@ -31,7 +31,7 @@
         }
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <div class="theme-preview-week">
         @for (date of [12, 13, 14, 15, 16, 17, 18]; track date; let i = $index) {
           <button
@@ -59,7 +59,7 @@
         <span dsyBadge size="xs" color="neutral">1h</span>
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <dsy-tabs variant="lift" size="sm" [selectedIndex]="1"
         ><button dsyTab>Tab 1</button><button dsyTab>Tab 2</button><button dsyTab>Tab 3</button>
         <div [dsyTabPanel]="0" class="p-4 bg-base-100 border-base-300">Tab content 1</div>
@@ -80,7 +80,7 @@
         (input)="price.set(+$any($event.target).value)"
       />
     </article>
-    <article class="theme-preview-card theme-preview-product">
+    <article class="theme-preview-card theme-preview-product bg-base-100 rounded-box">
       <img
         src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
         alt="Nike shoes"
@@ -103,7 +103,7 @@
       </div>
       <p><strong>$120</strong> <s class="opacity-40 text-sm">$150</s></p>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <div class="join w-full">
         <input
           dsyInput
@@ -121,7 +121,7 @@
         </button>
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <h3>Create new account</h3>
       <p class="opacity-60 text-xs">Registration is free and only takes a minute</p>
       <label class="text-xs"
@@ -150,10 +150,10 @@
         Or login
       </button>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <div class="theme-preview-chart" role="img" aria-label="Sales increased throughout the week">
         @for (height of barHeights; track $index) {
-          <i [style.height.%]="height"></i>
+          <i class="bg-base-content" [style.height.%]="height"></i>
         }
       </div>
       <p class="text-xs">
@@ -172,7 +172,7 @@
         </button>
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <p class="opacity-60 text-xs">Page Score</p>
       <div class="flex items-center justify-between">
         <strong class="text-4xl">91<small class="text-sm">/100</small></strong
@@ -184,7 +184,7 @@
         <svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg> All good
       </p>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <h3><svg lucideArrowUpRight aria-hidden="true"></svg>Recent orders</h3>
       <table class="table table-xs">
         <tbody>
@@ -199,7 +199,7 @@
         </tbody>
       </table>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <p class="opacity-60 text-xs">October Revenue</p>
       <strong class="text-3xl">$32,400</strong>
       <p class="text-xs text-success">
@@ -207,7 +207,7 @@
         than last month
       </p>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <h3><svg lucideMessageSquare aria-hidden="true"></svg>Write a new post</h3>
       <div class="flex gap-1">
         @for (format of ['B', 'I', 'U']; track format) {
@@ -256,7 +256,7 @@
         </button>
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <div class="chat chat-start">
         <div class="chat-header text-xs">Obi-Wan Kenobi <time class="opacity-50">12:45</time></div>
         <div class="chat-bubble">It's over Anakin</div>
@@ -270,7 +270,7 @@
         <div class="chat-footer opacity-50 text-xs">Seen at 12:46</div>
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <div class="flex justify-between gap-2">
         <button
           dsyButton
@@ -325,7 +325,7 @@
         }
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <ul class="menu p-0 w-full">
         <li class="menu-title">Admin panel</li>
         @for (
@@ -367,18 +367,18 @@
         </button></dsy-alert
       >
     </div>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <ul class="theme-preview-books">
         @for (book of books; track book) {
           <li>
-            <span class="theme-preview-book" aria-hidden="true"
+            <span class="theme-preview-book bg-neutral text-neutral-content" aria-hidden="true"
               ><svg lucideSparkles size="1em" class="inline-block" aria-hidden="true"></svg></span
             >{{ book }}<span class="opacity-40 ml-auto">⋮</span>
           </li>
         }
       </ul>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <div class="join justify-center">
         <button
           dsyButton
@@ -433,7 +433,7 @@
 } @else if (view() === 'variants') {
   <div class="theme-preview-variants">
     @for (variant of variants; track variant) {
-      <article class="theme-preview-card">
+      <article class="theme-preview-card bg-base-100 rounded-box">
         <h3>{{ variant }} buttons</h3>
         <div class="flex flex-wrap gap-2">
           @for (color of semantics; track color) {
@@ -442,7 +442,7 @@
         </div>
       </article>
     }
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <h3>Sizes</h3>
       <div class="flex flex-wrap items-center gap-2">
         @for (size of sizes; track size) {
@@ -450,7 +450,7 @@
         }
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <h3>Badges</h3>
       <div class="flex flex-wrap gap-2">
         @for (color of semantics; track color) {
@@ -458,7 +458,7 @@
         }
       </div>
     </article>
-    <article class="theme-preview-card">
+    <article class="theme-preview-card bg-base-100 rounded-box">
       <h3>Form controls</h3>
       @for (color of semantics; track color) {
         <div class="flex items-center gap-3">

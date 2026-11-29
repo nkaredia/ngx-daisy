@@ -8,7 +8,6 @@ demo-navbar-example {
   min-height: 22rem;
   overflow: hidden;
   border: 1px solid var(--color-base-300);
-  border-radius: var(--radius-box);
   background:
     radial-gradient(
       circle at 80% 30%,
@@ -35,8 +34,6 @@ demo-navbar-example .navbar-example-navigation {
     aspect-ratio: 1;
     place-items: center;
     border-radius: 0.65rem;
-    background: var(--color-primary);
-    color: var(--color-primary-content);
     font-weight: 800;
   }
 }
@@ -47,7 +44,6 @@ demo-navbar-example .navbar-example-navigation {
   gap: 0.25rem;
 
   a {
-    border-radius: var(--radius-field);
     text-decoration: none;
 
     &:hover {
@@ -76,10 +72,6 @@ demo-navbar-example .navbar-example-navigation {
     font-weight: 750;
     line-height: 1.1;
   }
-
-  > p {
-    color: color-mix(in oklab, var(--color-base-content) 68%, transparent);
-  }
 }
 
 .navbar-example-metrics {
@@ -93,7 +85,6 @@ demo-navbar-example .navbar-example-navigation {
     min-width: 7.5rem;
     padding: 0.75rem 1rem;
     border: 1px solid var(--color-base-300);
-    border-radius: var(--radius-box);
     background: color-mix(in oklab, var(--color-base-100) 90%, transparent);
   }
 

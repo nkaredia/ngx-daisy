@@ -1,13 +1,15 @@
 <div class="fab-example-stage">
   <div class="fab-example-heading">
     <div>
-      <p>Ideas board</p>
+      <p class="text-base-content/65">Ideas board</p>
       <strong>Q4 campaign</strong>
     </div>
-    <span>6 items</span>
+    <span class="text-base-content/65 bg-base-200">6 items</span>
   </div>
   <div class="fab-example-notes" aria-hidden="true">
-    <span>Research</span><span>Concept</span><span>Launch plan</span>
+    <span class="bg-base-200 text-base-content/70">Research</span
+    ><span class="bg-base-200 text-base-content/70">Concept</span
+    ><span class="bg-base-200 text-base-content/70">Launch plan</span>
   </div>
   <dsy-fab
     [opened]="opened()"
@@ -29,5 +31,5 @@
     <button dsyButton dsyFabAction (triggered)="action.set('Note created')">New note</button>
     <button dsyButton dsyFabAction (triggered)="action.set('Task created')">New task</button>
   </dsy-fab>
-  <p class="fab-example-status" role="status">{{ action() }}</p>
+  <p class="fab-example-status text-base-content/65" role="status">{{ action() }}</p>
 </div>

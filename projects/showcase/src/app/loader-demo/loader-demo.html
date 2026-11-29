@@ -88,7 +88,7 @@
             </select>
           </label>
         </div>
-        <div class="loader-demo-preview">
+        <div class="loader-demo-preview bg-base-200">
           <span class="loader-demo-eyebrow">Live preview</span>
           <div class="loader-demo-preview-stage">
             <dsy-loader
@@ -109,7 +109,7 @@
 
       <div class="loader-demo-gallery" aria-label="Loader styles">
         @for (style of compactVariants; track style) {
-          <div class="loader-demo-style">
+          <div class="loader-demo-style bg-base-200 text-base-content/70">
             <div class="loader-demo-style-visual" aria-hidden="true">
               <dsy-loader [variant]="style" size="lg" [color]="color()" [speed]="speed()" />
             </div>

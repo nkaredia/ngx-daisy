@@ -1,10 +1,10 @@
-<section class="tabs-example-workspace">
+<section class="tabs-example-workspace rounded-box bg-base-100">
   <header>
     <div>
       <span>Project</span>
       <h3>Mobile refresh</h3>
     </div>
-    <span class="tabs-example-status">On track</span>
+    <span class="tabs-example-status rounded-selector">On track</span>
   </header>
   <dsy-tabs
     #tabs
@@ -30,19 +30,25 @@
     ><button dsyTab value="settings">Settings</button>
     <section [dsyTabPanel]="panel().index ?? 0" [value]="panel().value" class="tabs-example-panel">
       <div class="tabs-example-summary">
-        <div><span>Completion</span><strong>72%</strong><small>8 tasks remaining</small></div>
-        <div><span>Next milestone</span><strong>Oct 30</strong><small>Prototype review</small></div>
-        <div><span>Contributors</span><strong>6</strong><small>Across 3 teams</small></div>
+        <div class="rounded-box bg-base-200">
+          <span>Completion</span><strong>72%</strong><small>8 tasks remaining</small>
+        </div>
+        <div class="rounded-box bg-base-200">
+          <span>Next milestone</span><strong>Oct 30</strong><small>Prototype review</small>
+        </div>
+        <div class="rounded-box bg-base-200">
+          <span>Contributors</span><strong>6</strong><small>Across 3 teams</small>
+        </div>
       </div>
       <div
-        class="tabs-example-progress"
+        class="tabs-example-progress bg-base-200"
         role="progressbar"
         aria-label="Project completion"
         aria-valuemin="0"
         aria-valuemax="100"
         aria-valuenow="72"
       >
-        <span></span>
+        <span class="bg-primary"></span>
       </div>
     </section>
     <section dsyTabPanel value="activity" class="tabs-example-panel">
@@ -63,8 +69,20 @@
     </section>
     <section dsyTabPanel value="settings" class="tabs-example-panel">
       <div class="tabs-example-form">
-        <label>Project name <input aria-label="Project name" value="Mobile refresh" /></label>
-        <label>Owner <input aria-label="Project owner" value="Taylor Smith" /></label>
+        <label
+          >Project name
+          <input
+            class="rounded-field bg-base-100 text-base-content"
+            aria-label="Project name"
+            value="Mobile refresh"
+        /></label>
+        <label
+          >Owner
+          <input
+            class="rounded-field bg-base-100 text-base-content"
+            aria-label="Project owner"
+            value="Taylor Smith"
+        /></label>
       </div>
     </section>
   </dsy-tabs>

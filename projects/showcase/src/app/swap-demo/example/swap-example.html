@@ -1,10 +1,10 @@
-<article class="swap-example-setting">
+<article class="swap-example-setting bg-base-100">
   <div class="swap-example-icon" aria-hidden="true">
     <svg lucideSparkles size="1em" class="inline-block" aria-hidden="true"></svg>
   </div>
   <div class="swap-example-copy">
     <h3>Weekly highlights</h3>
-    <p>Receive one concise summary every Friday.</p>
+    <p class="text-base-content/65">Receive one concise summary every Friday.</p>
   </div>
   <dsy-swap
     [checked]="checked()"
@@ -28,6 +28,6 @@
     ></span>
   </dsy-swap>
 </article>
-<p class="swap-example-status" role="status">
+<p class="swap-example-status text-base-content/65" role="status">
   Weekly highlights {{ checked() ? 'enabled' : 'disabled' }}
 </p>
