@@ -1,4 +1,5 @@
 import { Component, signal, viewChild, type Type } from '@angular/core';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { DsyAccordion } from '@ngx-daisy/cdk/accordion';
@@ -8,7 +9,12 @@ import { DsyDiff } from '@ngx-daisy/cdk/diff';
 import { DsyHoverGallery } from '@ngx-daisy/cdk/hover-gallery';
 import { DsyCountdown } from '@ngx-daisy/cdk/countdown';
 import { DsyTextRotate } from '@ngx-daisy/cdk/text-rotate';
-import { DsyTableDataSource, DsySort, DsySortHeader } from '@ngx-daisy/cdk/table';
+import {
+  DsyTableDataSource,
+  DsySort,
+  DsySortHeader,
+  type DsyTableSort,
+} from '@ngx-daisy/cdk/table';
 import { DsyChatBubble } from '@ngx-daisy/cdk/chat';
 import { DsyStatus } from '@ngx-daisy/cdk/status';
 import { DsyBadge } from '@ngx-daisy/cdk/badge';
@@ -73,7 +79,7 @@ class DisplayHost {
 }
 @Component({
   imports: [DsySort, DsySortHeader],
-  template: `<table dsySort #sort="dsySort">
+  template: `<table dsySort [disabled]="disabled()">
     <thead>
       <tr>
         <th dsySortHeader="name">Name</th>
@@ -84,6 +90,25 @@ class DisplayHost {
 })
 class SortHost {
   readonly sort = viewChild.required(DsySort);
+  readonly disabled = signal(false);
+}
+@Component({
+  imports: [DsySort, DsySortHeader],
+  template: `<table dsySort [sortAnnouncement]="formatAnnouncement()">
+    <thead>
+      <tr>
+        <th dsySortHeader="project" sortLabel="Projet" [sortActionDescription]="description()">
+          Projet
+        </th>
+      </tr>
+    </thead>
+  </table>`,
+})
+class LocalizedSortHost {
+  readonly description = signal('Trier par projet');
+  readonly formatAnnouncement = signal<((sort: DsyTableSort, label: string) => string) | null>(
+    ({ direction }, label) => `${label} ${direction === 'asc' ? 'croissant' : 'décroissant'}`,
+  );
 }
 @Component({
   imports: [DsyBadge, DsyCard, DsyCardTitle, DsyTimeline, DsyTimelineEnd, DsyTimelineBox],
@@ -284,20 +309,104 @@ describe('CDK table integration', () => {
     expect(received.length).toBeGreaterThan(0);
     second.unsubscribe();
   });
-  it('cycles native sortable heading buttons and exposes aria-sort', async () => {
+  it('orders mixed numbers, numeric strings, and text consistently and keeps missing values last', () => {
+    TestBed.runInInjectionContext(() => {
+      const values = [2, '11', 10, 'Zulu', '3', -1.5, 'Alpha'];
+      const missing = [null, undefined, NaN];
+      const ascending = [-1.5, 2, '3', 10, '11', 'Alpha', 'Zulu'];
+      const source = new DsyTableDataSource<{ value: string | number | null | undefined }>();
+
+      for (const input of [values, [...values].reverse()]) {
+        source.data.set([...input, ...missing].map((value) => ({ value })));
+        source.sort.set({ active: 'value', direction: 'asc' });
+        expect(source.rows().map((row) => row.value)).toEqual([...ascending, ...missing]);
+        source.sort.set({ active: 'value', direction: 'desc' });
+        expect(source.rows().map((row) => row.value)).toEqual([
+          ...[...ascending].reverse(),
+          ...missing,
+        ]);
+      }
+
+      source.data.set(['2.0', 2, '02'].map((value) => ({ value })));
+      expect(source.rows().map((row) => row.value)).toEqual(['2.0', 2, '02']);
+    });
+  });
+  it('emits one complete sort change and announces each enabled header action', async () => {
+    const announce = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [{ provide: LiveAnnouncer, useValue: { announce } }],
+    });
     const { fixture, host, root } = await render(SortHost);
-    const headers = root.querySelectorAll('th'),
-      button = headers[0].querySelector('button')!;
-    button.click();
+    const sort = host.sort();
+    const changed = vi.fn((event: DsyTableSort) => {
+      expect(sort.active()).toBe(event.active);
+      expect(sort.direction()).toBe(event.direction);
+    });
+    const activeChange = vi.fn();
+    sort.sortChange.subscribe(changed);
+    sort.active.subscribe(activeChange);
+    const buttons = root.querySelectorAll<HTMLButtonElement>('th button');
+    const ariaSorts = () => Array.from(root.querySelectorAll('th[aria-sort]'));
+    const actions = [
+      [0, 'name', 'asc', 'ascending', 'Name sorted ascending.'],
+      [0, 'name', 'desc', 'descending', 'Name sorted descending.'],
+      [1, 'tasks', 'asc', 'ascending', 'Tasks sorted ascending.'],
+      [1, 'tasks', 'desc', 'descending', 'Tasks sorted descending.'],
+      [1, 'tasks', '', null, 'Sorting cleared.'],
+    ] as const;
+
+    expect(ariaSorts()).toEqual([]);
+    for (const [index, [button, active, direction, ariaSort, message]] of actions.entries()) {
+      buttons[button].click();
+      await fixture.whenStable();
+      expect(changed).toHaveBeenCalledTimes(index + 1);
+      expect(changed).toHaveBeenLastCalledWith({ active, direction });
+      expect(announce).toHaveBeenCalledTimes(index + 1);
+      expect(announce).toHaveBeenLastCalledWith(message, 'polite');
+      expect(ariaSorts()).toEqual(ariaSort ? [buttons[button].closest('th')] : []);
+      expect(buttons[button].closest('th')?.getAttribute('aria-sort')).toBe(ariaSort);
+    }
+    expect(activeChange.mock.calls).toEqual([['name'], ['tasks']]);
+
+    host.disabled.set(true);
     await fixture.whenStable();
-    expect(host.sort().active()).toBe('name');
-    expect(headers[0].getAttribute('aria-sort')).toBe('ascending');
-    button.click();
+    expect(buttons[0].disabled).toBe(true);
+    buttons[0].click();
+    sort.toggle('name');
+    sort.active.set('name');
+    sort.direction.set('asc');
     await fixture.whenStable();
-    expect(headers[0].getAttribute('aria-sort')).toBe('descending');
+    expect(changed).toHaveBeenCalledTimes(actions.length);
+    expect(announce).toHaveBeenCalledTimes(actions.length);
+    expect(ariaSorts()).toEqual([buttons[0].closest('th')]);
+  });
+  it('describes the header button and supports localized or application-owned announcements', async () => {
+    const announce = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [{ provide: LiveAnnouncer, useValue: { announce } }],
+    });
+    const { fixture, host, root } = await render(LocalizedSortHost);
+    const button = root.querySelector('button')!;
+    const description = () =>
+      root.ownerDocument.getElementById(button.getAttribute('aria-describedby') ?? '');
+
+    expect(button.getAttribute('aria-label')).toBe('Projet');
+    expect(description()?.textContent).toBe('Trier par projet');
     button.click();
+    expect(announce).toHaveBeenCalledWith('Projet croissant', 'polite');
+
+    host.formatAnnouncement.set(null);
+    host.description.set('Modifier le tri');
+    const previousDescription = description()!;
     await fixture.whenStable();
-    expect(headers[0].getAttribute('aria-sort')).toBe('none');
+    expect(previousDescription.isConnected).toBe(false);
+    expect(description()?.textContent).toBe('Modifier le tri');
+    button.click();
+    expect(announce).toHaveBeenCalledTimes(1);
+
+    const currentDescription = description()!;
+    fixture.destroy();
+    expect(currentDescription.isConnected).toBe(false);
   });
 });
 describe('Data Display customization', () => {
