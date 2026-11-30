@@ -6,7 +6,5 @@ import { InputMaskExample } from './example/input-mask-example';
 export const playground: Playground = {
   components: [{ class: DsyInput /** Generate props during build */ }],
   previews: [InputExample],
-  inlinePreviews: [
-    { title: 'Masked checkout fields', component: InputMaskExample, showTypescript: true },
-  ],
+  inlinePreviews: [{ title: 'Input masks', component: InputMaskExample, showTypescript: true }],
 };
