@@ -31,7 +31,7 @@ Import the renderer `Playground` from `playground.component`, the registration f
 
 Each instance renders exactly one preview and owns its values, reset behavior and `propsPosition` model. Two instances can use the same metadata without sharing mutable state. The preview class's `values` input receives that instance's complete readonly array in `config.components` order. A single compound example can therefore still consume several library component classes. Preview indices do not map to component indices.
 
-Each values entry is keyed by TypeScript property name (`tabIndex`); controls display public aliases (`tabindex`). The button example reads the first array entry using its own input-value interface. Examples own their normal Angular bindings. `valuesChange` emits the complete array after edits or Reset. The selected preview is created by `NgComponentOutlet` and stays mounted while values and panel placement change. Reset recreates that preview so local form edits and model state return to their authored defaults alongside generated property values. Changing the preview class resets that instance's values.
+Each values entry is keyed by TypeScript property name (`tabIndex`); controls display public aliases (`tabindex`). The button example reads the first array entry using its own input-value interface. Examples own their normal Angular bindings. `valuesChange` emits the complete array after edits or Reset. A full preview stays mounted in its iframe while values and panel placement change. Reset reloads that preview so local form edits and model state return to their authored defaults alongside generated property values. Changing the preview class resets that instance's values.
 
 ## Inline previews
 
@@ -52,8 +52,6 @@ The button showcase uses a responsive compact grid for Basics, Colors, Sizes, Va
 The action-component registry maps generated metadata to select, toggle, text, number or unsupported controls. Select indices retain original literal types. Optional and nullable inputs have explicit Unset/Null actions. Reset restores recognized literal defaults; initializer expressions are never evaluated. Required inputs without a default need a selection. Unsupported types are explained rather than coerced to text.
 
 Each referenced component has its own property group and state. Generated source class names keep group labels stable under bundling. Props are read from in-memory loader metadata; the authored `playground.ts` contains only its class references, type annotation and placeholders. Missing metadata is represented by an empty property group in contexts that do not run the loader.
-
-Preview content is rendered within the page, not sandboxed. Preset catalogs, shareable URLs and isolated overlay/viewport previews remain future work.
 
 Every catalog page now registers its own playground configuration and full preview examples under its demo’s `example` folder. Buttons retains its compact inline variations as well. Existing curated examples remain below each playground. Layout uses scoped SCSS and theme tokens; controls use ngx-daisy components. Showcase tests cover editing, layout placement, reset, compound component state, aliases, null/unset values and unsupported types. Builder tests cover source extraction and the metadata contract.
 
@@ -76,3 +74,11 @@ Inline preview shells always display HTML source without a collapse toggle. For 
 All 70 catalog routes use the shared renderer. The property groups refer to library classes, so the build loader supplies controls from current inputs rather than handwritten control definitions. Compound examples bind groups in their configuration order (for example Accordion with Collapse, or a Table with its Row directive). Classes with no declared signal inputs show the renderer’s empty-group message; complex inputs keep realistic authored fixtures and the existing unsupported-type explanation.
 
 Preview examples define their own input-value types and default fallbacks, and use local signal state for native editing and toggles. Dialogs and drawers have explicit open/close actions. Floating and page-positioned visuals are contained inside their samples where possible. Code tabs display the authored example files, including those bindings; they do not rewrite the source to match control edits.
+
+## Preview applications
+
+The web builder gives each full preview a stable application key and exposes a lazy import of its authored example. The iframe starts a separate Angular application with its own document and injector. The showcase keeps the controls and the authored code viewer, sends values and theme changes to the active frame, and replaces the frame on Reset. Ordinary property edits leave example state in place. Compact inline previews keep their existing rendering.
+
+Open **Show code** to see the example's direct package imports alongside its authored files. The host app still supplies Angular bootstrap, Tailwind, daisyUI, and the library's declared peers. The iframe uses the same deployed showcase assets and service-worker cache.
+
+Run `yarn build` and `yarn test:consumer` to verify the playground and documentation examples, including Signal Forms, in a temporary Angular app outside the workspace. This checks strict Angular templates with the built package exports and validates the browser import graph and package dependency declarations.
