@@ -31,7 +31,7 @@ The current consumer installs Material and CDK at `22.2.0`. `@ngx-daisy/cdk` req
 | `card`               | Use `DsyCard`, `DsyCardBody`, `DsyCardTitle`, `DsyCardActions`, and projected media.                                                           |
 | `checkbox`           | `DsyCheckbox` on a native input with Angular form binding.                                                                                     |
 | `chips`              | Group `DsyBadge` for status display. Editable tokens and chip selection are separate interactions to evaluate when needed.                     |
-| `datepicker`         | Add a single-date popup that reuses `DsyCalendar` and the date adapter. Range selection and month/year views are future extensions.            |
+| `datepicker`         | `DsyDatepicker` reuses `DsyCalendar` for one date. Range selection and month/year views are future extensions.                                 |
 | `dialog`             | `DsyModal` covers the declarative case. Add an on-demand component API using the same modal lifecycle.                                         |
 | `divider`            | `DsyDivider` covers horizontal and vertical separators.                                                                                        |
 | `expansion`          | `DsyAccordion` coordinates multiple panels. `DsyCollapse` covers a single disclosure.                                                          |

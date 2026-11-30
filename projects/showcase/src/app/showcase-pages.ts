@@ -333,6 +333,14 @@ export const showcasePages = [
     loadComponent: () => import('./calendar-demo/calendar-demo').then((page) => page.CalendarDemo),
   },
   {
+    path: 'datepickers',
+    category: 'data-input',
+    label: 'Datepickers',
+    title: 'Datepickers | ngx-daisy',
+    loadComponent: () =>
+      import('./datepicker-demo/datepicker-demo').then((page) => page.DatepickerDemo),
+  },
+  {
     path: 'checkboxes',
     category: 'data-input',
     label: 'Checkboxes',

@@ -1,0 +1,50 @@
+<demo-documentation-page
+  [sections]="documentationSections"
+  navigationLabel="Datepickers documentation sections"
+>
+  <div id="datepicker-overview" class="component-documentation-demo">
+    <section class="action-demo input-demo component-page" aria-labelledby="datepicker-title">
+      <demo-documentation-header
+        title="Datepickers"
+        headingId="datepicker-title"
+        category="Data Input"
+        [entryPoint]="documentation.entryPoint"
+        reference="https://daisyui.com/components/calendar/"
+      >
+        Enter an exact date or choose a day from the popup calendar. Both paths update the same
+        date-only value.
+      </demo-documentation-header>
+      <div id="datepicker-playground" class="component-page-section-heading">
+        <h2>Try it in context</h2>
+        <p>Type a delivery date or pick an available weekday from the calendar.</p>
+      </div>
+      @for (preview of playground.previews; track preview) {
+        <demo-playground [component]="preview" />
+      }
+
+      <div id="datepicker-examples" class="component-page-section-heading">
+        <h2>Explore variations</h2>
+        <p>Bind the datepicker to a form field and validate a required date before saving.</p>
+      </div>
+      <section class="demo-card max-w-md" aria-labelledby="datepicker-form-title">
+        <h3 id="datepicker-form-title">Book an appointment</h3>
+        <form class="mt-4 grid gap-4" [formRoot]="fields">
+          <dsy-form-field label="Appointment date">
+            <dsy-datepicker [formField]="fields.appointment" [minDate]="today" />
+            <dsy-hint>Choose today or a future date.</dsy-hint>
+            @if (fields.appointment().getError('required')?.message; as message) {
+              <dsy-error>{{ message }}</dsy-error>
+            }
+          </dsy-form-field>
+          <button dsyButton color="primary" type="submit" class="justify-self-start">
+            Save appointment
+          </button>
+          @if (savedDate(); as date) {
+            <p class="demo-status" role="status">Appointment saved for {{ date }}.</p>
+          }
+        </form>
+      </section>
+    </section>
+  </div>
+  <demo-component-documentation [content]="documentation" [playground]="playground" />
+</demo-documentation-page>

@@ -18,7 +18,7 @@ Pages own their section metadata, content, examples and component-specific style
 
 ## Component-specific content and API references
 
-All 70 component routes use the shared layout. Button keeps its detailed authored article; the other 69 pages use `ComponentDocumentation`, passing their typed `ComponentDocumentationContent` and existing `Playground` configuration. `componentDocumentationSections(id)` supplies matching Overview, UI examples, Angular usage, Styling, API and Accessibility links.
+All component routes use the shared layout. Button keeps its detailed authored article. The other pages use `ComponentDocumentation`, passing their typed `ComponentDocumentationContent` and existing `Playground` configuration. `componentDocumentationSections(id)` supplies matching Overview, UI examples, Angular usage, Styling, API and Accessibility links.
 
 Each page owns a `*-documentation.code.ts` module with its usage guidance, Angular integration notes, styling guidance, accessibility notes, event/method descriptions and standalone example. The `.code.ts` loader adds light/dark highlighting in builder memory. Keep these modules plain configuration, not Angular-decorated classes. The existing playground examples and controls remain in the projected page content.
 

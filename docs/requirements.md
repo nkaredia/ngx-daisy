@@ -57,7 +57,7 @@ The workspace includes all six daisyUI Actions families: Button (including links
 
 All 15 current daisyUI Data Input families are implemented with their own entry points and showcase routes: Calendar, Checkbox, Fieldset, File Input, Filter, Label, Radio, Range, Rating, Select, Text Input, Textarea, Toggle, Validator and OTP. A shared Form Field entry point provides labels, hints, errors, adornments and an error-state policy. Functional behavior follows Angular CDK/Material conventions; daisyUI provides appearance.
 
-Use stable Angular 22 Signal Forms contracts for composed controls, retaining typed Reactive Forms and ngModel support through Angular's integration. Native control directives preserve built-in Angular bindings and accessors. Validation and availability belong to the form schema/validators. See [Data Inputs](data-inputs.md) for the implemented contracts, routes and explicit scope (native select, inline single-date calendar).
+Use stable Angular 22 Signal Forms contracts for composed controls, retaining typed Reactive Forms and ngModel support through Angular's integration. Native control directives preserve built-in Angular bindings and accessors. Validation and availability belong to the form schema/validators. See [Data Inputs](data-inputs.md) for the implemented contracts, routes and scope, including the inline Calendar and single-date popup Datepicker.
 
 ## Data Display implementation
 

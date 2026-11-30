@@ -1,6 +1,6 @@
 # Data Inputs and Angular forms
 
-All 15 families in the [daisyUI Data Input catalog](https://daisyui.com/components/input/) have dedicated secondary entry points and lazy showcase pages. `@ngx-daisy/cdk/form-field` supplies the shared field composition.
+All 15 families in the [daisyUI Data Input catalog](https://daisyui.com/components/input/) have dedicated secondary entry points and lazy showcase pages. The catalog also includes the popup Datepicker and shared Form Field composition.
 
 The functional approach follows Angular Material's [native input](https://raw.githubusercontent.com/angular/components/main/src/material/input/input.md), [native select](https://raw.githubusercontent.com/angular/components/main/src/material/select/select.md), [radio group](https://raw.githubusercontent.com/angular/components/main/src/material/radio/radio.md) and [form-field](https://raw.githubusercontent.com/angular/components/main/src/material/form-field/form-field.md) patterns. CDK provides focus monitoring, radio navigation and textarea autosizing. There is no Angular Material dependency or Material visual theme.
 
@@ -9,6 +9,7 @@ The functional approach follows Angular Material's [native input](https://raw.gi
 | Family            | Import                      | Public control                                                  | Showcase       |
 | ----------------- | --------------------------- | --------------------------------------------------------------- | -------------- |
 | Calendar          | `@ngx-daisy/cdk/calendar`   | `DsyCalendar`, `DsyDateAdapter`                                 | `/calendars`   |
+| Datepicker        | `@ngx-daisy/cdk/datepicker` | `DsyDatepicker`                                                 | `/datepickers` |
 | Checkbox          | `@ngx-daisy/cdk/checkbox`   | `DsyCheckbox`                                                   | `/checkboxes`  |
 | Fieldset          | `@ngx-daisy/cdk/fieldset`   | `DsyFieldset`, `DsyLegend`                                      | `/fieldsets`   |
 | File Input        | `@ngx-daisy/cdk/file-input` | `DsyFileInput`                                                  | `/file-inputs` |
@@ -171,7 +172,11 @@ One native input supports paste, selection, keyboard editing and one-time-code a
 
 Navigation uses arrows (day/week), Home/End (week bounds), PageUp/PageDown (month), Alt+PageUp/PageDown (year), and native Space/Enter selection. Unavailable dates are disabled and skipped. View bounds and filters restrict user selection; schema/business validators handle model validity, including values supplied programmatically. Changing the model updates the displayed month. `panelClass` and `dateClass(date)` customize the panel and date buttons.
 
-DaisyUI's Calendar page supplies vendor-specific styles for Cally, React DayPicker and Vanilla Calendar Pro. This library implements an Angular calendar using shared daisyUI theme tokens rather than installing those vendor engines. It is an inline single-date calendar. Native `input type="date" dsyInput` is also supported. Date ranges, a popup datepicker, month/year selection views, other calendar systems and third-party calendar adapters are separate future components, not part of this inline control.
+DaisyUI supplies calendar styles for Cally, React DayPicker, and Vanilla Calendar Pro. `DsyCalendar` uses the DayPicker styles with its Angular implementation. Users can also enter a date with native `input type="date" dsyInput` or use the Datepicker below.
+
+### Datepicker
+
+`<dsy-datepicker>` connects a text field to an anchored `DsyCalendar` popup. Type `YYYY-MM-DD` or pick a day. Both paths write the same date-only model, and an empty field writes `null`. Angular Forms tracks invalid drafts as parse errors. See [Datepicker usage](../projects/ngx-daisy/datepicker/README.md) for date limits, focus behavior, and styling hooks.
 
 ## Styling and verification
 
