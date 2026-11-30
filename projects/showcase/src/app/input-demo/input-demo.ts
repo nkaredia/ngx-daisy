@@ -41,6 +41,12 @@ export class InputDemo {
   readonly playground = playground;
   readonly documentation = documentation;
   readonly documentationSections = componentDocumentationSections(documentation.id);
+  protected readonly maskDescriptions: Readonly<Record<string, string>> = {
+    'Input masks':
+      'Try all 15 presets and a custom pattern. Type or paste a sample to see the value stored by the form.',
+    'Locale-aware number masks':
+      'Try Indian digit grouping, German currency formatting, and US percentage formatting. Each formatter has its own import.',
+  };
   readonly model = signal({ value: '' });
   readonly fields = form(this.model);
   readonly reactive = new FormControl('', { nonNullable: true });
