@@ -6,4 +6,7 @@
 - [x] Verify the production PWA can reload a deep route offline, open another component route, and pick up a new deployment. See [Production PWA](browser-smoke-tests.md#production-pwa).
 - [x] Review the showcase's initial bundle headroom. See [Production bundle budget](browser-smoke-tests.md#production-bundle-budget).
 - [ ] Resume the parked screen-reader and full keyboard passes when requested. Include zoom, text spacing, and reduced motion. Keep the existing color, sizing, and syntax-highlighting audit decisions. See the [accessibility follow-ups](web-accessibility.md#current-follow-up-scope).
-- [ ] Review the [broader Angular Material catalog goal](requirements.md#purpose-and-scope) against hexaVU's needs before expanding the component catalog.
+- [x] Review the broader Angular Material catalog goal against hexaVU's needs. See the [catalog review](angular-material-catalog-review.md).
+- [ ] Add a single-date popup datepicker using the existing Calendar and date adapter.
+- [ ] Extend Modal with on-demand component creation, input data, and typed close results.
+- [ ] Pilot ngx-daisy in hexaVU's browser and Electron frontend. See the [delivery order](angular-material-catalog-review.md#delivery-order).

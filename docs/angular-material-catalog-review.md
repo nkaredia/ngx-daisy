@@ -1,0 +1,68 @@
+# Angular Material catalog review
+
+The first two ngx-daisy additions for hexaVU are a **single-date popup datepicker** and a **component dialog opened from code**. The datepicker has a focused first use in the transaction filter. A dialog service can then cover several screens that open a component with input data and receive its result.
+
+Reviewed November 29, 2026. The comparison covers the 35 component entry points exported by the Angular Material 22.2.0 package installed in hexaVU. Consumer needs come from the Angular browser and Electron frontend's imports, templates, and event handlers. The ngx-daisy side was checked against public exports, implementations, and showcase documentation. [Angular Material component source](https://github.com/angular/components/tree/main/src/material)
+
+## First consumer
+
+hexaVU imports 16 Material component families and its native date adapter. Most of those usages already have an ngx-daisy equivalent or a composition. The remaining work centers on the behaviors below.
+
+| Consumer use                                                        | Current ngx-daisy fit                                                                                                                                                               | Migration check                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Typed date input with a calendar popup in the transaction filters   | `DsyInput` and inline `DsyCalendar` cover the pieces. The popup, trigger, and shared input state are missing.                                                                       | Keep one date-only value for text entry and popup selection. Preserve clearing, invalid-date feedback, filter refresh on a committed date, and the same calendar day across time zones. Convert the current `Date` representation at the application boundary. |
+| Dialogs opened with data and observed for a close result            | `DsyModal` already supports projected content, programmatic opening of an existing instance, and a close result.                                                                    | Add a way to create a dialog component on demand with data, a typed result, and cleanup. Exercise stacked dialogs, theme inheritance, focus restoration, and configurable panel width against the same modal lifecycle.                                        |
+| Status chip sets                                                    | `DsyBadge` and ordinary list or grouping markup cover the display.                                                                                                                  | Preserve status text, group labels, and wrapping. The current chips are display labels.                                                                                                                                                                        |
+| Single-choice dropdowns in forms and filters                        | Native `DsySelect` supports Angular Forms, native options, and disabled states.                                                                                                     | Exercise template-driven and reactive forms alongside value/change bindings. A searchable listbox can be evaluated if an option list outgrows the native select.                                                                                               |
+| Filter tabs controlling a shared results region                     | Named `DsyTabs` can own the active filter. The app still owns its data and request lifecycle.                                                                                       | Compare named tabs with `DsyFilter` buttons in a single results region. Verify focus, active state, and one refresh per selection.                                                                                                                             |
+| App shell, forms, cards, checkboxes, disclosure, loading, and icons | `DsyDrawer`, `DsyNavbar` or a header, `DsyMenu`, `DsyFormField`, `DsyInput`, `DsyButton`, `DsyCard`, `DsyCheckbox`, `DsyAccordion`, `DsyProgress`, and `DsyIcon` cover these roles. | Start with a small read-only screen and one form. Verify the Angular server build and Electron renderer, then migrate the shared shell with its responsive navigation.                                                                                         |
+
+The current consumer installs Material and CDK at `22.2.0`. `@ngx-daisy/cdk` requires CDK `^22.2.3` and Angular Aria `^22.2.3`. For a mixed-library pilot, use matching Material and CDK versions that satisfy both packages, then compile against local packages while they are private. [ngx-daisy peer dependencies](../projects/ngx-daisy/package.json)
+
+## Catalog map
+
+| Material entry point | ngx-daisy fit and remaining work                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `autocomplete`       | New control when a consumer needs suggestions for text entry. Evaluate Angular Aria Combobox and Listbox with CDK Overlay.                     |
+| `badge`              | Compose `DsyIndicator` and `DsyBadge` for attached status text or counts.                                                                      |
+| `bottom-sheet`       | Start with `DsyModal` at `placement="bottom"`. A dedicated sheet API has no current consumer use.                                              |
+| `button`             | `DsyButton` covers native buttons and links.                                                                                                   |
+| `button-toggle`      | Use `DsyButton` with `aria-pressed` for independent toggles, `DsyRadioButton` for exclusive form choices, and `DsyJoin` for shared edges.      |
+| `card`               | Use `DsyCard`, `DsyCardBody`, `DsyCardTitle`, `DsyCardActions`, and projected media.                                                           |
+| `checkbox`           | `DsyCheckbox` on a native input with Angular form binding.                                                                                     |
+| `chips`              | Group `DsyBadge` for status display. Editable tokens and chip selection are separate interactions to evaluate when needed.                     |
+| `datepicker`         | Add a single-date popup that reuses `DsyCalendar` and the date adapter. Range selection and month/year views are future extensions.            |
+| `dialog`             | `DsyModal` covers the declarative case. Add an on-demand component API using the same modal lifecycle.                                         |
+| `divider`            | `DsyDivider` covers horizontal and vertical separators.                                                                                        |
+| `expansion`          | `DsyAccordion` coordinates multiple panels. `DsyCollapse` covers a single disclosure.                                                          |
+| `form-field`         | `DsyFormField` connects native and composed controls to labels, hints, and errors.                                                             |
+| `grid-list`          | Use CSS Grid or Tailwind grid utilities for fixed or responsive tile layouts.                                                                  |
+| `icon`               | `DsyIcon` wraps projected icons supplied by the consumer.                                                                                      |
+| `input`              | `DsyInput` and `DsyTextarea` preserve native bindings.                                                                                         |
+| `list`               | `DsyList` covers semantic display lists. Use `DsyMenu` with links for navigation. Review selection-list behavior alongside a future listbox.   |
+| `menu`               | `DsyDropdown` handles floating action menus. `DsyMenu` covers site navigation. Cascading action submenus need a dedicated interaction example. |
+| `paginator`          | `DsyPagination` supplies page navigation and change events. Compose a page-size selector and range summary where needed.                       |
+| `progress-bar`       | `DsyProgress` supplies determinate and indeterminate native progress.                                                                          |
+| `progress-spinner`   | `DsyLoader` provides indeterminate rings. `DsyRadialProgress` displays determinate progress.                                                   |
+| `radio`              | `DsyRadioButton` styles native radio options. `DsyRadioGroup` supplies grouping and shared form validation.                                    |
+| `select`             | `DsySelect` covers native single and multiple selection. A custom or searchable popup belongs with future combobox work.                       |
+| `sidenav`            | `DsyDrawer` covers persistent side navigation and modal over mode.                                                                             |
+| `slide-toggle`       | `DsyToggle` covers the native switch presentation on a checkbox.                                                                               |
+| `slider`             | `DsyRange` covers single-value sliders. A dual-thumb interval control is a separate forms interaction.                                         |
+| `snack-bar`          | `DsyToastService` handles text announcements and dismissal. Use `DsyToast` projection for an app-owned action.                                 |
+| `sort`               | `DsySort` and `DsySortHeader` cover sortable table columns.                                                                                    |
+| `stepper`            | `DsySteps` displays progress. Evaluate CDK Stepper for interactive, form-gated workflows.                                                      |
+| `table`              | `DsyTable` composes with CDK Table, `DsyTableDataSource`, and application data sources.                                                        |
+| `tabs`               | `DsyTabs` covers positional and named panels. Use native router links for navigation between separate pages.                                   |
+| `timepicker`         | Native `type="time"` or `type="datetime-local"` with `DsyInput` covers simple entry. A locale-aware time popup is a future control.            |
+| `toolbar`            | Compose `DsyNavbar` or a semantic header for layout. Use `DsyJoin` with opt-in Angular Aria Toolbar for grouped commands.                      |
+| `tooltip`            | `DsyTooltip` supplies a themed CDK overlay and description.                                                                                    |
+| `tree`               | Evaluate Angular Aria Tree if a consumer needs keyboard navigation and selection in hierarchical data.                                         |
+
+## Delivery order
+
+1. Build the **single-date popup** around `DsyCalendar`. Cover typed input, clear, min/max and filtered dates, locale, disabled/read-only state, Angular Forms integration, and focus on open and close. Verify that popup selection and typed entry commit consistently and preserve the date across time zones. [Material datepicker behavior](https://github.com/angular/components/blob/main/src/material/datepicker/datepicker.md) · [WAI datepicker interaction example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)
+2. Add **on-demand component dialogs** to the Modal entry point. Verify typed data and results, result delivery on explicit close and dismissal, theme inheritance, focus restoration, nested drawer and dialog behavior, and disposal on destruction. Reuse the shared overlay lifecycle. [Material dialog behavior](https://github.com/angular/components/blob/main/src/material/dialog/dialog.md) · [ngx-daisy Modal](actions.md#modal)
+3. Run the **hexaVU integration pilot** with the existing equivalents and the two new capabilities. Use local packages, test both renderer targets, and migrate one form and one programmatically opened dialog before working through the remaining screens.
+
+Revisit autocomplete and searchable selection, editable chips, interactive steppers, and trees as consumer workflows call for them. [Angular Aria Combobox](https://angular.dev/guide/aria/combobox) · [ngx-daisy catalog](catalog.md)
