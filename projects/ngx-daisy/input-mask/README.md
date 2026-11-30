@@ -26,3 +26,23 @@ For currency, pass the currency code. Set `currencyDisplay` to `symbol`, `narrow
 Use the selected locale's decimal separator while typing or pasting. Forms receive the displayed string, including separators, symbols, and intermediate text such as a trailing decimal separator. Keep numeric range, completeness, and domain rules in the form. Use `formatDsyInputMask(value, formatter)` from this entry point when setting or resetting a formatted string programmatically.
 
 The directive and each formatter have separate package entry points. The consumer build checks which mask modules contribute bytes when an app imports one formatter and the `DsyInput` styling directive. To use both string presets and formatter objects in one component, import the [compatibility directive](../input/README.md#input-masking) from `@ngx-daisy/cdk/input-mask/presets` or `@ngx-daisy/cdk/input`.
+
+## Hexadecimal masks and custom patterns
+
+| Factory                    | Import                                  | Example                                    |
+| -------------------------- | --------------------------------------- | ------------------------------------------ |
+| `uuidMask()`               | `@ngx-daisy/cdk/input-mask/uuid`        | `550e8400-e29b-41d4-a716-446655440000`     |
+| `macAddressMask(options?)` | `@ngx-daisy/cdk/input-mask/mac-address` | `00:00:5e:00:53:01`                        |
+| `hexColorMask()`           | `@ngx-daisy/cdk/input-mask/hex-color`   | `#369`, `#369f`, `#336699`, or `#336699ff` |
+
+UUID uses the 8-4-4-4-12 layout. The 48-bit MAC formatter supports colon, hyphen, and dotted layouts through `separator`. The hex color formatter inserts `#` and accepts partial drafts up to eight digits. Validate completed CSS color lengths of 3, 4, 6, or 8 digits in the form. [UUID format](https://www.rfc-editor.org/rfc/rfc9562.html#section-4) · [48-bit MAC identifiers](https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1) · [CSS hex colors](https://www.w3.org/TR/css-color-4/#hex-notation)
+
+Import `patternMask` from `@ngx-daisy/cdk/input-mask/pattern` to define additional formats. Built-in tokens `#`, `A`, and `*` accept an ASCII digit, letter, or either. Define a custom token with a single character and a regular expression that matches one input character. Brackets mark an optional group, which can contain nested groups. Escape a token or bracket with a backslash to use it literally.
+
+```ts
+import { patternMask } from '@ngx-daisy/cdk/input-mask/pattern';
+
+const assetTag = patternMask({ pattern: 'HH[-####]', tokens: { H: /[0-9a-f]/i } });
+```
+
+Bind `[dsyInputMask]="assetTag"` to format `3f` or `3f1275` as `3f` or `3f-1275`. The form receives the displayed value and can validate completeness while the user edits.

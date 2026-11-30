@@ -134,7 +134,7 @@ Each supports optional `color` (neutral, primary, secondary, accent, info, succe
 
 Add `DsyInputMask` to a native text input to format typing and paste while retaining its normal Angular Forms binding. The model receives the formatted string. Built-in masks cover phone numbers, dates, times, postal codes, identifiers, and payment cards. Applications own validation and can supply a custom pattern. See [Input masking](../projects/ngx-daisy/input/README.md#input-masking).
 
-Locale-aware numbers, currencies, and percentages use separate opt-in formatter entry points with the shared `DsyInputMask` directive from `@ngx-daisy/cdk/input-mask`. See [Opt-in input masks](../projects/ngx-daisy/input-mask/README.md) for usage and locale behavior.
+Locale-aware numbers, currencies, percentages, UUIDs, MAC addresses, and hex colors use separate opt-in formatter entry points with the shared `DsyInputMask` directive from `@ngx-daisy/cdk/input-mask`. The opt-in pattern builder supports custom tokens and optional groups. See [Opt-in input masks](../projects/ngx-daisy/input-mask/README.md) for usage and format behavior.
 
 Select intentionally follows Material's **native select** approach. Reactive/Template Forms support `[ngValue]`, `compareWith`, object values and multiple selections through Angular's standard accessors. Signal Forms native selects use their native value bindings. There is no custom listbox overlay, HTML option rendering, search or arbitrary projected interactive option content in this family. Use native option text, disabled attributes and optgroups.
 
