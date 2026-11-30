@@ -157,13 +157,25 @@ try {
     },
   });
 
-  const maskFamilies = [
+  const maskFormatters = [
     { name: 'number', factory: 'numberMask', options: { locale: 'en-IN' } },
     { name: 'currency', factory: 'currencyMask', options: { locale: 'de-DE', currency: 'EUR' } },
     { name: 'percentage', factory: 'percentageMask', options: { locale: 'fr-FR' } },
+    { name: 'uuid', factory: 'uuidMask' },
+    { name: 'mac-address', factory: 'macAddressMask' },
+    { name: 'hex-color', factory: 'hexColorMask' },
   ];
   const cdk = JSON.parse(await readFile(join(modules, '@ngx-daisy/cdk/package.json'), 'utf8'));
-  for (const { name, factory, options } of maskFamilies) {
+  const maskConsumers = [
+    ...maskFormatters,
+    { name: 'pattern', factory: 'patternMask', options: { pattern: 'AA-##[-##]' } },
+  ];
+  const maskEngines = [
+    { name: 'numeric', usedBy: ['number', 'currency', 'percentage'] },
+    { name: 'pattern', usedBy: ['uuid', 'mac-address', 'hex-color', 'pattern'] },
+    { name: 'presets', usedBy: [] },
+  ];
+  for (const { name, factory, options } of maskConsumers) {
     const result = await build({
       absWorkingDir: workspace,
       bundle: true,
@@ -180,21 +192,32 @@ try {
           import { DsyInputMask } from '@ngx-daisy/cdk/input-mask';
           import { ${factory} } from '@ngx-daisy/cdk/input-mask/${name}';
           export const directives = [DsyInput, DsyInputMask];
-          export const mask = ${factory}(${JSON.stringify(options)});`,
+          export const mask = ${factory}(${options ? JSON.stringify(options) : ''});`,
         resolveDir: workspace,
       },
     });
     const contributed = Object.values(result.metafile.outputs).flatMap((output) =>
       Object.entries(output.inputs).filter(([, input]) => input.bytesInOutput > 0),
     );
-    for (const family of maskFamilies) {
-      const entry = cdk.exports[`./input-mask/${family.name}`].default.slice(1);
+    for (const formatter of maskFormatters) {
+      const entry = cdk.exports[`./input-mask/${formatter.name}`].default.slice(1);
       const included = contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${entry}`));
-      assert.equal(included, name === family.name, `${name} consumer includes ${family.name}`);
+      assert.equal(
+        included,
+        name === formatter.name,
+        `${name} consumer includes ${formatter.name}`,
+      );
     }
-    const presets = cdk.exports['./input-mask/presets'].default.slice(1);
-    assert.ok(!contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${presets}`)));
-    process.stdout.write(`Optimized ${name} consumer includes only its selected mask family.\n`);
+    for (const engine of maskEngines) {
+      const entry = cdk.exports[`./input-mask/${engine.name}`].default.slice(1);
+      const included = contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${entry}`));
+      assert.equal(
+        included,
+        engine.usedBy.includes(name),
+        `${name} consumer includes ${engine.name}`,
+      );
+    }
+    process.stdout.write(`Optimized ${name} consumer excludes unrelated mask formatters.\n`);
   }
   process.stdout.write(
     `Verified ${examples.length} playground examples and ${snippets.length} documentation examples in an independent Angular consumer.\n`,

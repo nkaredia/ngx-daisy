@@ -44,6 +44,11 @@ export const documentation = {
       description:
         'Import DsyInputMask from @ngx-daisy/cdk/input-mask and bind a formatter to [dsyInputMask]. Import numberMask, currencyMask, or percentageMask from the matching number, currency, or percentage entry point. The form stores the formatted string. Enter 12.5 to get 12.5% with a US locale.',
     },
+    {
+      name: 'Pattern formatters',
+      description:
+        'Import uuidMask, macAddressMask, or hexColorMask from the matching uuid, mac-address, or hex-color entry point. To build your own formatter, import patternMask from @ngx-daisy/cdk/input-mask/pattern. Define a token with a regular expression and wrap an optional group in brackets, as in HH[-####].',
+    },
   ],
   files: [
     {
