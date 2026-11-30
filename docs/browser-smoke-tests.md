@@ -1,6 +1,6 @@
 # Browser smoke tests
 
-Run `yarn build` and serve `dist/showcase/browser` with SPA fallback. Start at `/buttons?ngsw-bypass=1` on a local origin to load the production build for this check. Run each case against the full interactive playground.
+Run `yarn build` and serve `dist/showcase/browser` with SPA fallback. For the Safari and Firefox compatibility checks, start at `/buttons?ngsw-bypass=1` on a local origin. Run each case against the full interactive playground.
 
 ## macOS Safari
 
@@ -26,4 +26,20 @@ First pass on November 29, 2026 against `7cd6022`. Firefox 161.0 on macOS 26.5.1
 - Dark mode persisted across catalog navigation and a reload. Both the showcase and the Modal preview displayed the dark palette.
 - At 375 × 812 CSS pixels in Firefox Responsive Design Mode, the navigation drawer closed after choosing **Modals**. The dialog opened inside the preview. Scrolling the dialog revealed its action buttons, and **Cancel** dismissed it.
 
-These are representative compatibility checks. See [Web follow-ups](web-todo.md) for the remaining coverage.
+## Production PWA
+
+First pass on November 29, 2026 against `b7aa829`. Chrome 158.0.8127.88 on macOS 26.5.1. The test server used `Cache-Control: no-store` and a fresh local origin.
+
+1. Opened `/buttons` with no query parameters and waited for `/ngsw/state` to report `NORMAL`. The installed manifest listed 263 prefetched files.
+2. Opened **Form Fields**, stopped the server, and confirmed the origin refused HTTP connections. Reloading `/form-fields` restored the API reference and the iframe. Entering `offline-check` updated the preview address to `studio.example/offline-check`.
+3. Opened **Modals** for the first time while offline. The documentation and iframe loaded, and the dialog reported “Project created.”
+4. Built a second release with `yarn build:showcase --output-path <temporary-directory> --subresource-integrity`. This added an integrity attribute to the generated entry script while keeping the application chunks identical. Restarted the server at the same origin with the second build. The first reload used the cached release and triggered an update check. Once `/ngsw/state` reported the new manifest, a second reload showed the new integrity attribute in both the showcase and the iframe. [Angular service worker update behavior](https://angular.dev/ecosystem/service-workers/getting-started)
+5. Stopped the server again and reloaded `/modals`. Both documents still used the second release, and the iframe dialog opened and dismissed successfully.
+
+## Production bundle budget
+
+The November 29 production build reported **597.19 kB** of initial files and **99.09 kB** estimated transfer size. That leaves 2.81 kB before the 600 kB warning threshold and 602.81 kB before the 1.2 MB error threshold. The PWA's offline installation prefetches 6.19 MB of local files before HTTP compression, including lazy routes and playgrounds.
+
+The build also reported existing component stylesheet warnings for the documentation page (4.46 kB) and Theme Builder (6.70 kB) against the 4 kB stylesheet warning threshold.
+
+See [Web follow-ups](web-todo.md) for the remaining coverage.
