@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -155,6 +156,46 @@ try {
       resolveDir: workspace,
     },
   });
+
+  const maskFamilies = [
+    { name: 'number', factory: 'numberMask', options: { locale: 'en-IN' } },
+    { name: 'currency', factory: 'currencyMask', options: { locale: 'de-DE', currency: 'EUR' } },
+    { name: 'percentage', factory: 'percentageMask', options: { locale: 'fr-FR' } },
+  ];
+  const cdk = JSON.parse(await readFile(join(modules, '@ngx-daisy/cdk/package.json'), 'utf8'));
+  for (const { name, factory, options } of maskFamilies) {
+    const result = await build({
+      absWorkingDir: workspace,
+      bundle: true,
+      write: false,
+      platform: 'browser',
+      format: 'esm',
+      target: 'es2022',
+      preserveSymlinks: true,
+      minify: true,
+      treeShaking: true,
+      metafile: true,
+      stdin: {
+        contents: `import { DsyInput } from '@ngx-daisy/cdk/input';
+          import { DsyInputMask } from '@ngx-daisy/cdk/input-mask';
+          import { ${factory} } from '@ngx-daisy/cdk/input-mask/${name}';
+          export const directives = [DsyInput, DsyInputMask];
+          export const mask = ${factory}(${JSON.stringify(options)});`,
+        resolveDir: workspace,
+      },
+    });
+    const contributed = Object.values(result.metafile.outputs).flatMap((output) =>
+      Object.entries(output.inputs).filter(([, input]) => input.bytesInOutput > 0),
+    );
+    for (const family of maskFamilies) {
+      const entry = cdk.exports[`./input-mask/${family.name}`].default.slice(1);
+      const included = contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${entry}`));
+      assert.equal(included, name === family.name, `${name} consumer includes ${family.name}`);
+    }
+    const presets = cdk.exports['./input-mask/presets'].default.slice(1);
+    assert.ok(!contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${presets}`)));
+    process.stdout.write(`Optimized ${name} consumer includes only its selected mask family.\n`);
+  }
   process.stdout.write(
     `Verified ${examples.length} playground examples and ${snippets.length} documentation examples in an independent Angular consumer.\n`,
   );

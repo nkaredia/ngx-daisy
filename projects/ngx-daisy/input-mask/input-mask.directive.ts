@@ -10,13 +10,14 @@ import {
 } from '@angular/core';
 import { COMPOSITION_BUFFER_MODE, NgControl } from '@angular/forms';
 import { FormField } from '@angular/forms/signals';
-import { applyInputMask, type DsyInputMaskConfig } from './input-mask';
+import type { DsyInputMaskFormatter, DsyInputMaskResult } from './formatter';
 
 const editableTypes = new Set(['text', 'search', 'tel', 'url', 'password']);
 
-@Directive({ selector: 'input[dsyInputMask]' })
-export class DsyInputMask {
-  readonly mask = input<DsyInputMaskConfig | null>(null, { alias: 'dsyInputMask' });
+@Directive()
+export abstract class DsyInputMaskBase<Config> {
+  readonly mask = input<Config | null>(null, { alias: 'dsyInputMask' });
+  protected abstract format(value: string, mask: Config): DsyInputMaskResult;
   private readonly element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
   private compositionStart?: string;
   private compositionInput?: ReturnType<typeof setTimeout>;
@@ -63,7 +64,7 @@ export class DsyInputMask {
     });
   }
 
-  private activeMask(): DsyInputMaskConfig | null {
+  private activeMask(): Config | null {
     const element = this.element;
     return !element.matches(':disabled') && !element.readOnly && editableTypes.has(element.type)
       ? this.mask()
@@ -113,37 +114,49 @@ export class DsyInputMask {
     if (selectionStart === null || selectionStart !== selectionEnd) return;
     const adjacent = selectionStart - (backward ? 1 : 0);
     if (adjacent < 0 || adjacent >= value.length) return;
-    const { text, positions } = applyInputMask(value, mask);
+    const { text, positions } = this.format(value, mask);
     if (value !== text) return;
-    const following = positions.findIndex((position) => position.display >= adjacent);
-    if (positions[following]?.display === adjacent) return;
+    const editable = [...positions].sort((a, b) => a.display - b.display);
+    const following = editable.findIndex(
+      (position) => position.display + (position.displayLength ?? 1) > adjacent,
+    );
+    if (following >= 0 && editable[following].display <= adjacent) return;
 
-    const index = following < 0 ? positions.length : following;
-    const target = positions[backward ? index - 1 : index];
+    const index = following < 0 ? editable.length : following;
+    const target = editable[backward ? index - 1 : index];
     if (!target) return;
     event.preventDefault();
     // Delete the data character next to the literal. The formatter rebuilds the pattern.
-    this.element.setRangeText('', target.display, target.display + 1, 'end');
+    this.element.setRangeText(
+      '',
+      target.display,
+      target.display + (target.displayLength ?? 1),
+      'end',
+    );
     this.emitInput(event.inputType);
   }
 
-  private normalize(mask: DsyInputMaskConfig): void {
+  private normalize(mask: Config): void {
     const element = this.element;
     const { value, selectionStart, selectionEnd, selectionDirection } = element;
-    const { text, positions } = applyInputMask(value, mask);
+    const { text, positions, caretEnd = text.length } = this.format(value, mask);
     if (text === value) return;
     element.value = text;
     if (selectionStart === null || selectionEnd === null) return;
 
+    const editable = [...positions].sort((a, b) => a.source - b.source);
     const toDisplay = (offset: number) => {
-      if (offset >= value.length) return text.length;
-      const following = positions.findIndex((position) => position.source >= offset);
-      const index = following < 0 ? positions.length : following;
-      const previous = positions[index - 1];
-      const next = positions[index];
-      const previousEnd = previous ? previous.display + 1 : 0;
-      const previousSourceEnd = previous ? previous.source + 1 : 0;
-      return Math.min(previousEnd + offset - previousSourceEnd, next?.display ?? text.length);
+      if (offset >= value.length) return caretEnd;
+      const following = editable.findIndex((position) => position.source >= offset);
+      const index = following < 0 ? editable.length : following;
+      const previous = editable[index - 1];
+      const next = editable[index];
+      const previousEnd = previous ? previous.display + (previous.displayLength ?? 1) : 0;
+      const previousSourceEnd = previous ? previous.source + (previous.sourceLength ?? 1) : 0;
+      return Math.min(
+        previousEnd + Math.max(0, offset - previousSourceEnd),
+        next?.display ?? caretEnd,
+      );
     };
     element.setSelectionRange(
       toDisplay(selectionStart),
@@ -156,5 +169,12 @@ export class DsyInputMask {
     this.element.dispatchEvent(
       new InputEvent('input', { bubbles: true, composed: true, inputType }),
     );
+  }
+}
+
+@Directive({ selector: 'input[dsyInputMask]' })
+export class DsyInputMask extends DsyInputMaskBase<DsyInputMaskFormatter> {
+  protected override format(value: string, mask: DsyInputMaskFormatter): DsyInputMaskResult {
+    return mask.format(value);
   }
 }

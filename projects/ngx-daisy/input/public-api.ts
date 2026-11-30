@@ -1,4 +1,3 @@
 export { DsyInput, DsyInputWrapper } from './input.directive';
-export { DsyInputMask } from './input-mask.directive';
-export { formatDsyInputMask } from './input-mask';
-export type { DsyInputMaskConfig, DsyInputMaskPreset } from './input-mask';
+export { DsyInputMask, formatDsyInputMask } from '@ngx-daisy/cdk/input-mask/presets';
+export type { DsyInputMaskConfig, DsyInputMaskPreset } from '@ngx-daisy/cdk/input-mask/presets';

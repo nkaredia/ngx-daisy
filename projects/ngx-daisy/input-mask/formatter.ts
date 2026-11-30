@@ -1,0 +1,24 @@
+export interface DsyInputMaskPosition {
+  /** UTF-16 offset in the value before formatting. */
+  readonly source: number;
+  /** UTF-16 offset in the formatted text. */
+  readonly display: number;
+  readonly sourceLength?: number;
+  readonly displayLength?: number;
+}
+
+export interface DsyInputMaskResult {
+  readonly text: string;
+  readonly positions: readonly DsyInputMaskPosition[];
+  /** Editable end of the value, before any fixed suffix. */
+  readonly caretEnd?: number;
+}
+
+export interface DsyInputMaskFormatter {
+  format(value: string): DsyInputMaskResult;
+}
+
+/** Format a value before setting it programmatically on the input or its form model. */
+export function formatDsyInputMask(value: string, mask: DsyInputMaskFormatter): string {
+  return mask.format(value).text;
+}
