@@ -7,6 +7,8 @@
 - [x] Review the showcase's initial bundle headroom. See [Production bundle budget](browser-smoke-tests.md#production-bundle-budget).
 - [ ] Resume the parked screen-reader and full keyboard passes when requested. Include zoom, text spacing, and reduced motion. Keep the existing color, sizing, and syntax-highlighting audit decisions. See the [accessibility follow-ups](web-accessibility.md#current-follow-up-scope).
 - [x] Review the broader Angular Material catalog goal against hexaVU's needs. See the [catalog review](angular-material-catalog-review.md).
+- [x] Verify the native and CDK table paths and compare sorting and paging with Angular Material. See the [Table implementation review](angular-material-catalog-review.md#table-implementation).
 - [ ] Add a single-date popup datepicker using the existing Calendar and date adapter.
 - [ ] Extend Modal with on-demand component creation, input data, and typed close results.
+- [ ] Improve Table sorting with a combined change event, consistent mixed-value ordering, and clearer sort descriptions and announcements.
 - [ ] Pilot ngx-daisy in hexaVU's browser and Electron frontend. See the [delivery order](angular-material-catalog-review.md#delivery-order).

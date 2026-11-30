@@ -52,12 +52,24 @@ The current consumer installs Material and CDK at `22.2.0`. `@ngx-daisy/cdk` req
 | `snack-bar`          | `DsyToastService` handles text announcements and dismissal. Use `DsyToast` projection for an app-owned action.                                 |
 | `sort`               | `DsySort` and `DsySortHeader` cover sortable table columns.                                                                                    |
 | `stepper`            | `DsySteps` displays progress. Evaluate CDK Stepper for interactive, form-gated workflows.                                                      |
-| `table`              | `DsyTable` composes with CDK Table, `DsyTableDataSource`, and application data sources.                                                        |
+| `table`              | `DsyTable` composes with CDK Table for local and remote data. See the [implementation review](#table-implementation).                          |
 | `tabs`               | `DsyTabs` covers positional and named panels. Use native router links for navigation between separate pages.                                   |
 | `timepicker`         | Native `type="time"` or `type="datetime-local"` with `DsyInput` covers simple entry. A locale-aware time popup is a future control.            |
 | `toolbar`            | Compose `DsyNavbar` or a semantic header for layout. Use `DsyJoin` with opt-in Angular Aria Toolbar for grouped commands.                      |
 | `tooltip`            | `DsyTooltip` supplies a themed CDK overlay and description.                                                                                    |
 | `tree`               | Evaluate Angular Aria Tree if a consumer needs keyboard navigation and selection in hierarchical data.                                         |
+
+## Table implementation
+
+`DsyTable` adds daisyUI styling to a native table. `CdkTable` supplies dynamic rows, columns, and empty states. `DsyTableDataSource` filters, sorts, and paginates a local array. `DsyPagination` is available for applications to bind to either local paging state or a server result total. For individually pinned columns, use CDK column definitions with `sticky` or `stickyEnd`. The simpler `pinRows` and `pinCols` inputs apply daisyUI's header/footer and header-cell rules. [CDK Table](https://github.com/angular/components/blob/main/src/cdk/table/table.md) · [Material Table](https://github.com/angular/components/blob/main/src/material/table/table.md#sticky-rows-and-columns) · [daisyUI Table](https://daisyui.com/components/table/)
+
+The November 29, 2026 production check in Chrome confirmed numeric sorting in both directions, return to source order, case-insensitive filtering, an empty result, and second-page rendering. In the iframe, pinning changed the header and footer groups and the body row header to `position: sticky`. All three existing CDK table integration tests passed. Separate checks against the built library and rendered markup found these gaps.
+
+- **Column and direction can be observed separately within one action.** With Name descending, choosing Role emitted `(name, asc)` before `(role, asc)` through the two model outputs. Keep both model bindings and add one combined output for remote queries and announcements. [Material Sort](https://github.com/angular/components/blob/main/src/material/sort/sort.md#adding-sort-to-table-headers)
+- **Mixed numbers and strings can have an inconsistent order.** Sorting the same values `[2, 10, '11']` in two input orders returned two different ascending orders. Define a consistent default comparison and cover mixed values with a regression test. Consumers can normalize a mixed column through `sortingDataAccessor` today. [Table data source implementation](../projects/ngx-daisy/table/table.ts)
+- **Sort controls need clearer feedback.** Header buttons expose column names. The sortable table pattern applies `aria-sort` to the sorted column, while the current implementation also emits `none` on each inactive header. Provide a localized sort description and a way for apps to announce user-initiated sort changes. [WAI sortable table example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) · [Material Sort accessibility](https://github.com/angular/components/blob/main/src/material/sort/sort.md#accessibility)
+
+hexaVU currently displays server-paged transaction cards. `DsyPagination` can use the API total and current page index in that layout. If hexaVU adds a table view, pass the returned rows directly to `CdkTable` and keep filtering, paging, and request cancellation in the application. The local data source is for a complete in-memory collection.
 
 ## Delivery order
 
