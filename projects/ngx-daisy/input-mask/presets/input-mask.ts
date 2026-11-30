@@ -1,3 +1,9 @@
+import type {
+  DsyInputMaskFormatter,
+  DsyInputMaskPosition,
+  DsyInputMaskResult,
+} from '@ngx-daisy/cdk/input-mask';
+
 type Slot = '#' | 'A' | '*';
 
 const slotClasses: Record<Slot, RegExp> = { '#': /[0-9]/, A: /[A-Za-z]/, '*': /[A-Za-z0-9]/ };
@@ -39,15 +45,11 @@ export type DsyInputMaskPreset = keyof typeof presets;
 
 export type DsyInputMaskConfig = DsyInputMaskPreset | { readonly pattern: string };
 
-interface MaskPosition {
-  readonly source: number;
-  readonly display: number;
-}
-
 export function applyInputMask(
   value: string,
-  mask: DsyInputMaskConfig,
-): { text: string; positions: readonly MaskPosition[] } {
+  mask: DsyInputMaskConfig | DsyInputMaskFormatter,
+): DsyInputMaskResult {
+  if (typeof mask === 'object' && 'format' in mask) return mask.format(value);
   const definition: MaskDefinition | undefined =
     typeof mask === 'string' && Object.hasOwn(presets, mask)
       ? presets[mask]
@@ -80,7 +82,7 @@ export function applyInputMask(
     };
   }
 
-  const positions: MaskPosition[] = [];
+  const positions: DsyInputMaskPosition[] = [];
   let text = '';
   // National phone fields often receive an autofilled or pasted number with a country code.
   let source =
@@ -100,6 +102,9 @@ export function applyInputMask(
 }
 
 /** Format a value for use with dsyInputMask before writing it to a form model. */
-export function formatDsyInputMask(value: string, mask: DsyInputMaskConfig): string {
+export function formatDsyInputMask(
+  value: string,
+  mask: DsyInputMaskConfig | DsyInputMaskFormatter,
+): string {
   return applyInputMask(value, mask).text;
 }

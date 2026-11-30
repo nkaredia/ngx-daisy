@@ -36,6 +36,8 @@ Masks shape the value while leaving completeness, calendar validity, country rul
 
 Browser undo may skip edits that inserted or removed mask separators.
 
+The directive also accepts [opt-in locale-aware number formatters](../input-mask/README.md). Use the `@ngx-daisy/cdk/input-mask` directive when a component only uses formatter objects and needs the smallest mask bundle.
+
 ## daisyUI alignment
 
 `DsyInputWrapper` is exported for native input compositions: `<label dsyInputWrapper color="primary"><span>Search</span><input dsyInput [formControl]="search" /><kbd>⌘ K</kbd></label>`. The wrapper owns size/color/ghost/error appearance; nested DsyInput keeps native Angular value/disabled/ARIA behavior and does not add a second input surface. Wrapper colors/sizes/variant use the same API as DsyInput.

@@ -39,6 +39,11 @@ export const documentation = {
       description:
         'Pass a configuration such as { pattern: "AA-####" }. Use # for an ASCII digit, A for an ASCII letter, and * for either. A backslash treats the next character as a literal.',
     },
+    {
+      name: 'Locale-aware formatters',
+      description:
+        'Import DsyInputMask from @ngx-daisy/cdk/input-mask and bind a formatter to [dsyInputMask]. Import numberMask, currencyMask, or percentageMask from the matching number, currency, or percentage entry point. The form stores the formatted string. Enter 12.5 to get 12.5% with a US locale.',
+    },
   ],
   files: [
     {
@@ -71,6 +76,32 @@ export class MaskedPhoneExample {
   readonly fields = form(this.model, (path) => {
     pattern(path.phone, /^\\([0-9]{3}\\) [0-9]{3}-[0-9]{4}$/);
   });
+}
+`,
+    },
+    {
+      path: 'masked-currency-example.ts',
+      language: 'typescript',
+      content: `import { Component, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
+import { DsyInput } from '@ngx-daisy/cdk/input';
+import { DsyInputMask } from '@ngx-daisy/cdk/input-mask';
+import { currencyMask } from '@ngx-daisy/cdk/input-mask/currency';
+
+@Component({
+  selector: 'app-masked-currency-example',
+  imports: [DsyInput, DsyInputMask, FormField],
+  template: \`
+    <label>
+      Amount in euros
+      <input dsyInput type="text" inputmode="decimal" lang="de-DE" [dsyInputMask]="euro" [formField]="fields.amount" />
+    </label>
+  \`,
+})
+export class MaskedCurrencyExample {
+  readonly euro = currencyMask({ locale: 'de-DE', currency: 'EUR' });
+  readonly model = signal({ amount: '' });
+  readonly fields = form(this.model);
 }
 `,
     },
