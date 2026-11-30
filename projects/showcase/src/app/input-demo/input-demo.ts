@@ -46,6 +46,8 @@ export class InputDemo {
       'Try all 15 presets and a custom pattern. Type or paste a sample to see the value stored by the form.',
     'Locale-aware number masks':
       'Try Indian digit grouping, German currency formatting, and US percentage formatting. Each formatter has its own import.',
+    'Hexadecimal masks':
+      'Try raw or formatted values. The asset tag shows a custom hexadecimal token and an optional suffix.',
   };
   readonly model = signal({ value: '' });
   readonly fields = form(this.model);
