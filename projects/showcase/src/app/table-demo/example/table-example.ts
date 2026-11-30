@@ -5,7 +5,24 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import { DsyTable, DsyTableRow } from '@ngx-daisy/cdk/table';
+import {
+  DsyCell,
+  DsyCellDef,
+  DsyColumnDef,
+  DsyDataTable,
+  DsyFooterCell,
+  DsyFooterCellDef,
+  DsyFooterRow,
+  DsyFooterRowDef,
+  DsyHeaderCell,
+  DsyHeaderCellDef,
+  DsyHeaderRow,
+  DsyHeaderRowDef,
+  DsyRow,
+  DsyRowDef,
+  type DsyTable,
+  type DsyTableRow,
+} from '@ngx-daisy/cdk/table';
 export interface TableExampleValues {
   readonly size?: ReturnType<DsyTable['size']>;
   readonly zebra?: ReturnType<DsyTable['zebra']>;
@@ -18,7 +35,22 @@ export interface TableRowExampleValues {
 @Component({
   selector: 'demo-table-example',
   standalone: true,
-  imports: [DsyTable, DsyTableRow],
+  imports: [
+    DsyDataTable,
+    DsyColumnDef,
+    DsyHeaderCellDef,
+    DsyCellDef,
+    DsyFooterCellDef,
+    DsyHeaderCell,
+    DsyCell,
+    DsyFooterCell,
+    DsyHeaderRowDef,
+    DsyRowDef,
+    DsyFooterRowDef,
+    DsyHeaderRow,
+    DsyRow,
+    DsyFooterRow,
+  ],
   templateUrl: './table-example.html',
   styleUrl: './table-example.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,6 +60,8 @@ export class TableExample {
   readonly values = input<readonly [TableExampleValues?, TableRowExampleValues?]>([]);
   readonly props = computed<TableExampleValues>(() => this.values()[0] ?? {});
   readonly row = computed<TableRowExampleValues>(() => this.values()[1] ?? {});
+  readonly columns = ['name', 'role', 'tasks'];
+  readonly footerColumns = ['name', 'tasks'];
   readonly people = [
     { name: 'Alex Morgan', role: 'Designer', tasks: 12 },
     { name: 'Taylor Kim', role: 'Engineer', tasks: 18 },

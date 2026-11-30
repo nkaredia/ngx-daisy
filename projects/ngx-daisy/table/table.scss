@@ -1,5 +1,8 @@
 @layer utilities {
   @layer ngx-daisy-display {
+    :where(table[dsy-table].cdk-table-fixed-layout) {
+      table-layout: fixed;
+    }
     :where(th[dsySortHeader] button) {
       font: inherit;
       color: inherit;

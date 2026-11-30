@@ -5,7 +5,8 @@
   tabindex="0"
 >
   <table
-    dsyTable
+    dsy-table
+    [dataSource]="people"
     class="min-w-[32rem]"
     [size]="props().size ?? 'md'"
     [zebra]="props().zebra ?? false"
@@ -15,27 +16,22 @@
     <caption>
       Project contributors
     </caption>
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Role</th>
-        <th scope="col">Tasks</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (person of people; track person.name) {
-        <tr dsyTableRow [hover]="row().hover ?? false">
-          <th scope="row">{{ person.name }}</th>
-          <td>{{ person.role }}</td>
-          <td>{{ person.tasks }}</td>
-        </tr>
-      }
-    </tbody>
-    <tfoot>
-      <tr>
-        <td colspan="2">Total tasks</td>
-        <td>{{ taskTotal }}</td>
-      </tr>
-    </tfoot>
+    <ng-container dsyColumnDef="name">
+      <th dsy-header-cell *dsyHeaderCellDef scope="col">Name</th>
+      <th *dsyCellDef="let person" scope="row">{{ person.name }}</th>
+      <td dsy-footer-cell *dsyFooterCellDef colspan="2">Total tasks</td>
+    </ng-container>
+    <ng-container dsyColumnDef="role">
+      <th dsy-header-cell *dsyHeaderCellDef scope="col">Role</th>
+      <td dsy-cell *dsyCellDef="let person">{{ person.role }}</td>
+    </ng-container>
+    <ng-container dsyColumnDef="tasks">
+      <th dsy-header-cell *dsyHeaderCellDef scope="col">Tasks</th>
+      <td dsy-cell *dsyCellDef="let person">{{ person.tasks }}</td>
+      <td dsy-footer-cell *dsyFooterCellDef>{{ taskTotal }}</td>
+    </ng-container>
+    <tr dsy-header-row *dsyHeaderRowDef="columns"></tr>
+    <tr dsy-row *dsyRowDef="let person; columns: columns" [hover]="row().hover ?? false"></tr>
+    <tr dsy-footer-row *dsyFooterRowDef="footerColumns"></tr>
   </table>
 </div>

@@ -42,8 +42,7 @@
           tabindex="0"
         >
           <table
-            dsyTable
-            cdk-table
+            dsy-table
             dsySort
             #sort="dsySort"
             [dataSource]="source"
@@ -54,19 +53,21 @@
             <caption>
               Project contributors
             </caption>
-            <ng-container cdkColumnDef="name"
-              ><th cdk-header-cell *cdkHeaderCellDef dsySortHeader="name">Name</th>
-              <td cdk-cell *cdkCellDef="let row">{{ row.name }}</td></ng-container
-            ><ng-container cdkColumnDef="role"
-              ><th cdk-header-cell *cdkHeaderCellDef dsySortHeader="role">Role</th>
-              <td cdk-cell *cdkCellDef="let row">{{ row.role }}</td></ng-container
-            ><ng-container cdkColumnDef="tasks"
-              ><th cdk-header-cell *cdkHeaderCellDef dsySortHeader="tasks">Tasks</th>
-              <td cdk-cell *cdkCellDef="let row">{{ row.tasks }}</td></ng-container
-            >
-            <tr cdk-header-row *cdkHeaderRowDef="columns"></tr>
-            <tr dsyTableRow hover cdk-row *cdkRowDef="let row; columns: columns"></tr>
-            <tr *cdkNoDataRow>
+            <ng-container dsyColumnDef="name">
+              <th dsy-header-cell *dsyHeaderCellDef dsySortHeader="name">Name</th>
+              <td dsy-cell *dsyCellDef="let row">{{ row.name }}</td>
+            </ng-container>
+            <ng-container dsyColumnDef="role">
+              <th dsy-header-cell *dsyHeaderCellDef dsySortHeader="role">Role</th>
+              <td dsy-cell *dsyCellDef="let row">{{ row.role }}</td>
+            </ng-container>
+            <ng-container dsyColumnDef="tasks">
+              <th dsy-header-cell *dsyHeaderCellDef dsySortHeader="tasks">Tasks</th>
+              <td dsy-cell *dsyCellDef="let row">{{ row.tasks }}</td>
+            </ng-container>
+            <tr dsy-header-row *dsyHeaderRowDef="columns"></tr>
+            <tr dsy-row hover *dsyRowDef="let row; columns: columns"></tr>
+            <tr *dsyNoDataRow>
               <td colspan="3">No team members match your search.</td>
             </tr>
           </table>
