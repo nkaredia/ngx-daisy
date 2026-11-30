@@ -1,7 +1,7 @@
 <div
   class="showcase-shell"
-  [attr.data-theme]="customThemes.active()?.name ?? theme()"
-  [ngStyle]="customThemes.styles()"
+  [attr.data-theme]="previewTheme().name"
+  [ngStyle]="previewTheme().styles"
 >
   <dsy-drawer-container class="showcase-drawer-container">
     <dsy-drawer-content>

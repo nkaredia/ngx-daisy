@@ -1,5 +1,11 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { previewParameter } from './app/playground/preview-protocol';
 
-bootstrapApplication(App, appConfig).catch((err) => console.error(err));
+const query = new URLSearchParams(location.search);
+const start = query.has(previewParameter)
+  ? import('./app/playground/preview-app').then(({ startPreviewApp }) => startPreviewApp(query))
+  : Promise.all([import('./app/app'), import('./app/app.config')]).then(
+      ([{ App }, { appConfig }]) => bootstrapApplication(App, appConfig),
+    );
+
+start.catch((error) => console.error(error));

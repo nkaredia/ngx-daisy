@@ -23,7 +23,7 @@ function createPlaygroundPlugin(logger, tsConfig) {
         snippetFiles.clear();
       });
       build.onResolve(
-        { filter: /(?:^|[/\\])(?:playground|[^/\\]+\.code)(?:\.ts)?$/ },
+        { filter: /(?:^|[/\\])(?:playground|preview-apps|[^/\\]+\.code)(?:\.ts)?$/ },
         async (args) => {
           if (args.pluginData?.[resolving]) return;
           const result = await build.resolve(args.path, {
@@ -34,7 +34,11 @@ function createPlaygroundPlugin(logger, tsConfig) {
             pluginData: { [resolving]: true },
           });
           if (result.errors.length) return { errors: result.errors, warnings: result.warnings };
-          if (result.external || !/(?:[/\\]playground|\.code)\.ts$/.test(result.path)) return;
+          if (
+            result.external ||
+            !/(?:[/\\](?:playground|preview-apps)|\.code)\.ts$/.test(result.path)
+          )
+            return;
           // The virtual path deliberately has no .ts suffix: Angular's compiler onLoad filter
           // must not consume this request before our loader can supply the generated module.
           return {
@@ -66,8 +70,20 @@ function createPlaygroundPlugin(logger, tsConfig) {
             watchFiles: [sourcePath],
           };
         }
-        extraction ??= extractPlaygrounds(tsConfig, root, logger);
-        const { modules, watchFiles } = await extraction;
+        extraction ??= extractPlaygrounds(tsConfig, root, logger, { isolatedPreviews: true });
+        const { modules, previewApps, watchFiles } = await extraction;
+        if (sourcePath.endsWith('preview-apps.ts')) {
+          const entries = [...previewApps].map(
+            ([id, { path, name }]) =>
+              `${JSON.stringify(id)}: () => import(${JSON.stringify(`./${path}`)}).then(module => module[${JSON.stringify(name)}])`,
+          );
+          return {
+            contents: `export const previewApps = { ${entries.join(',')} };`,
+            loader: 'js',
+            resolveDir: root,
+            watchFiles,
+          };
+        }
         const canonical = realpathSync(sourcePath);
         const key = [...modules.keys()].find((path) => realpathSync(path) === canonical);
         const contents = modules.get(key ?? resolve(sourcePath));

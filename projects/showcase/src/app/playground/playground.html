@@ -42,6 +42,14 @@
       </button>
     </div>
     @if (codeCollapse.contentVisible() && sourceFiles().length) {
+      @if (previewApp(); as app) {
+        <p class="mb-3 flex flex-wrap items-baseline gap-2 text-sm">
+          <span class="font-semibold">Example packages</span>
+          @for (name of app.packages; track name) {
+            <code>{{ name }}</code>
+          }
+        </p>
+      }
       <demo-example-code [files]="sourceFiles()" [showToggle]="false" [expanded]="true" />
     }
   </dsy-collapse>
@@ -49,7 +57,15 @@
     <section class="playground-preview" aria-label="Component preview">
       <div class="playground-example">
         @for (generation of previewGenerations(); track generation) {
-          <ng-container *ngComponentOutlet="component(); inputs: { values: values() }" />
+          @if (previewApp(); as app) {
+            <demo-preview-frame
+              [appId]="app.id"
+              [channel]="id + '-' + generation"
+              [values]="values()"
+            />
+          } @else {
+            <ng-container *ngComponentOutlet="component(); inputs: { values: values() }" />
+          }
         }
       </div>
     </section>

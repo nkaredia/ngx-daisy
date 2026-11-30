@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { mkdtemp, readFile, writeFile, rm } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
-const { dirname, join, resolve } = require('node:path');
+const { dirname, join, relative, resolve, sep } = require('node:path');
 const ts = require('typescript');
 const { extractPlaygrounds } = require('./playground-extractor.cjs');
 const { createPlaygroundPlugin } = require('./playground-plugin.cjs');
@@ -73,10 +73,15 @@ test('extracts exact authored TS, HTML and SCSS, keeps inline examples single-fi
       'playground.ts': playground,
     }))
       await writeFile(join(directory, name), content);
-    const result = await extractPlaygrounds(configPath, root, logger);
+    const result = await extractPlaygrounds(configPath, root, logger, { isolatedPreviews: true });
     const sources = exampleSources(result.modules.get(join(directory, 'playground.ts')));
     assert.equal(sources.length, 2);
     assert.equal(sources[0].component, 'Full');
+    const path = relative(root, join(directory, 'external.ts')).split(sep).join('/');
+    const id = `${path}#ExternalExample`;
+    assert.deepEqual(sources[0].app, { id, packages: ['@angular/core'] });
+    assert.equal(sources[1].app, undefined);
+    assert.deepEqual([...result.previewApps], [[id, { path, name: 'ExternalExample' }]]);
     assert.deepEqual(
       sources[0].files.map(({ tokens, ...file }) => file),
       [
