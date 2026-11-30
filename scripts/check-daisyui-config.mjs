@@ -63,6 +63,7 @@ const styles = [
   'form-field/form-field.component.scss',
   'textarea/textarea.scss',
   'calendar/calendar.component.scss',
+  'datepicker/datepicker.component.scss',
   'file-input/file-input.component.scss',
   'filter/filter.component.scss',
   'otp/otp.component.scss',
@@ -788,6 +789,15 @@ for (const config of cases) {
         return false;
       }),
       `${config.name}: Lucide calendar chevrons stay unfilled above daisyUI's icon fill layer`,
+    );
+    assert.ok(
+      rulesContaining(libraryStyles, '.dsy-datepicker-panel').some(
+        (rule) =>
+          hasDeclaration(rule, 'background', 'var(--color-base-100)') &&
+          hasDeclaration(rule, 'color', 'var(--color-base-content)') &&
+          hasDeclaration(rule, 'overflow', 'auto'),
+      ),
+      `${config.name}: datepicker popup uses the inherited theme and bounds scrolling`,
     );
   }
 

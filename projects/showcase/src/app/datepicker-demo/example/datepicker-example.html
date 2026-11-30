@@ -1,0 +1,44 @@
+<section
+  class="datepicker-example-card grid gap-4 rounded-box border border-base-300 bg-base-100 p-4 sm:p-5"
+  aria-labelledby="datepicker-example-title"
+>
+  <header>
+    <h3 id="datepicker-example-title" class="text-lg font-semibold">Schedule a delivery</h3>
+  </header>
+  <dsy-form-field label="Delivery date">
+    <dsy-datepicker
+      [value]="selectedDate()"
+      (valueChange)="selectedDate.set($event)"
+      [hidden]="props().hidden ?? false"
+      [disabled]="props().disabled ?? false"
+      [readonly]="props().readonly ?? false"
+      [required]="props().required ?? false"
+      [invalid]="props().invalid ?? false"
+      [touched]="props().touched ?? false"
+      [dirty]="props().dirty ?? false"
+      [pending]="props().pending ?? false"
+      [name]="props().name ?? 'deliveryDate'"
+      [id]="props().id ?? 'playground-delivery-date'"
+      [aria-label]="props().ariaLabel"
+      [aria-labelledby]="props().ariaLabelledBy"
+      [aria-describedby]="props().ariaDescribedBy ?? ''"
+      [minDate]="props().minDate"
+      [maxDate]="props().maxDate"
+      [startAt]="props().startAt ?? '2026-11-01'"
+      [locale]="locale()"
+      [firstDayOfWeek]="props().firstDayOfWeek ?? 0"
+      [dateFilter]="isDeliveryDay"
+      [inputClass]="props().inputClass ?? ''"
+      [triggerClass]="props().triggerClass ?? ''"
+      [panelClass]="props().panelClass ?? ''"
+    />
+    <dsy-hint>Deliveries are available Monday through Friday.</dsy-hint>
+  </dsy-form-field>
+  <p
+    class="flex flex-wrap items-baseline justify-between gap-2 rounded-field bg-base-200 p-3 text-sm"
+    role="status"
+  >
+    <span>Selected date</span>
+    <strong>{{ selectedDate() ?? 'Choose a date' }}</strong>
+  </p>
+</section>

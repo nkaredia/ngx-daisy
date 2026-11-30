@@ -59,7 +59,7 @@ describe('Showcase routes', () => {
     ]);
     const paths = showcaseGroups.flatMap((group) => group.pages.map((page) => page.path));
     expect(new Set(paths).size).toBe(showcasePages.length);
-    expect(paths).toHaveLength(70);
+    expect(paths).toHaveLength(71);
     expect(root.querySelector('.showcase-brand-name')?.textContent).toBe('ngx-daisy');
     expect(root.querySelector('.showcase-version')?.textContent).toMatch(/^v\d+\.\d+\.\d+/);
     expect(root.querySelectorAll('.showcase-navigation-group')).toHaveLength(7);
@@ -183,6 +183,7 @@ describe('Showcase routes', () => {
       ['/file-inputs', 'File Inputs', 'demo-file-input-demo'],
       ['/otp', 'OTP', 'demo-otp-demo'],
       ['/calendars', 'Calendars', 'demo-calendar-demo'],
+      ['/datepickers', 'Datepickers', 'demo-datepicker-demo'],
       ['/fieldsets', 'Fieldsets', 'demo-fieldset-demo'],
       ['/labels', 'Labels', 'demo-label-demo'],
       ['/validators', 'Validators', 'demo-validator-demo'],
@@ -270,7 +271,7 @@ describe('Showcase routes', () => {
       ).toBeGreaterThan(0);
       expect(
         main?.querySelectorAll(
-          'demo-button-demo, demo-icon-demo, demo-drawer-demo, demo-loader-demo, demo-dropdown-demo, demo-fab-demo, demo-modal-demo, demo-swap-demo, demo-theme-controller-demo, demo-input-demo, demo-textarea-demo, demo-select-demo, demo-checkbox-demo, demo-toggle-demo, demo-range-demo, demo-radio-demo, demo-filter-demo, demo-rating-demo, demo-file-input-demo, demo-otp-demo, demo-calendar-demo, demo-fieldset-demo, demo-label-demo, demo-validator-demo, demo-form-field-demo, demo-badge-demo, demo-avatar-demo, demo-aura-demo, demo-card-demo, demo-chat-demo, demo-kbd-demo, demo-list-demo, demo-stat-demo, demo-status-demo, demo-timeline-demo, demo-collapse-demo, demo-accordion-demo, demo-countdown-demo, demo-carousel-demo, demo-diff-demo, demo-hover-3d-demo, demo-hover-gallery-demo, demo-text-rotate-demo, demo-table-demo, demo-breadcrumbs-demo, demo-dock-demo, demo-link-demo, demo-menu-demo, demo-navbar-demo, demo-pagination-demo, demo-steps-demo, demo-tabs-demo, demo-megamenu-demo, demo-alert-demo, demo-progress-demo, demo-radial-progress-demo, demo-skeleton-demo, demo-toast-demo, demo-tooltip-demo, demo-divider-demo, demo-footer-demo, demo-hero-demo, demo-indicator-demo, demo-join-demo, demo-mask-demo, demo-stack-demo, demo-mockup-browser-demo, demo-mockup-code-demo, demo-mockup-phone-demo, demo-mockup-window-demo',
+          'demo-button-demo, demo-icon-demo, demo-drawer-demo, demo-loader-demo, demo-dropdown-demo, demo-fab-demo, demo-modal-demo, demo-swap-demo, demo-theme-controller-demo, demo-input-demo, demo-textarea-demo, demo-select-demo, demo-checkbox-demo, demo-toggle-demo, demo-range-demo, demo-radio-demo, demo-filter-demo, demo-rating-demo, demo-file-input-demo, demo-otp-demo, demo-calendar-demo, demo-datepicker-demo, demo-fieldset-demo, demo-label-demo, demo-validator-demo, demo-form-field-demo, demo-badge-demo, demo-avatar-demo, demo-aura-demo, demo-card-demo, demo-chat-demo, demo-kbd-demo, demo-list-demo, demo-stat-demo, demo-status-demo, demo-timeline-demo, demo-collapse-demo, demo-accordion-demo, demo-countdown-demo, demo-carousel-demo, demo-diff-demo, demo-hover-3d-demo, demo-hover-gallery-demo, demo-text-rotate-demo, demo-table-demo, demo-breadcrumbs-demo, demo-dock-demo, demo-link-demo, demo-menu-demo, demo-navbar-demo, demo-pagination-demo, demo-steps-demo, demo-tabs-demo, demo-megamenu-demo, demo-alert-demo, demo-progress-demo, demo-radial-progress-demo, demo-skeleton-demo, demo-toast-demo, demo-tooltip-demo, demo-divider-demo, demo-footer-demo, demo-hero-demo, demo-indicator-demo, demo-join-demo, demo-mask-demo, demo-stack-demo, demo-mockup-browser-demo, demo-mockup-code-demo, demo-mockup-phone-demo, demo-mockup-window-demo',
         ),
       ).toHaveLength(1);
       expect(activeLink?.getAttribute('href')).toBe(path);

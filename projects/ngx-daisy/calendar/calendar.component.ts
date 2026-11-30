@@ -9,6 +9,7 @@ import {
   Injector,
   input,
   numberAttribute,
+  output,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
@@ -53,6 +54,7 @@ export class DsyCalendar
   readonly startAt = input<string>();
   readonly locale = input(inject(DsyDateAdapter).locale);
   readonly firstDayOfWeek = input(0, { transform: numberAttribute });
+  readonly dateSelected = output<string>();
   protected readonly adapter = inject(DsyDateAdapter);
   private readonly injector = inject(Injector);
   protected readonly activeDate = signal(this.adapter.today());
@@ -71,12 +73,23 @@ export class DsyCalendar
     }),
   );
   protected readonly weeks = computed(() => {
-    const first = this.adapter.parse(this.month())!;
+    const month = this.month();
+    const first = this.adapter.parse(month)!;
     const offset = (first.getUTCDay() - this.weekStart() + 7) % 7;
-    const start = this.adapter.addDays(this.month(), -offset);
     return Array.from({ length: 6 }, (_, week) =>
-      Array.from({ length: 7 }, (_, day) => this.adapter.addDays(start, week * 7 + day)),
+      Array.from({ length: 7 }, (_, day) => {
+        const date = this.adapter.addDays(month, week * 7 + day - offset);
+        return this.adapter.parse(date) ? date : null;
+      }),
     );
+  });
+  private readonly tabStop = computed(() => {
+    const active = this.activeDate();
+    return this.enabled(active)
+      ? active
+      : this.weeks()
+          .flat()
+          .find((day) => day !== null && !this.outsideMonth(day) && this.enabled(day));
   });
   protected readonly today = this.adapter.today();
   constructor() {
@@ -116,23 +129,21 @@ export class DsyCalendar
     return Number(date.slice(-2));
   }
   protected tabIndex(date: string): number {
-    if (!this.enabled(date)) return -1;
-    const active = this.enabled(this.activeDate())
-      ? this.activeDate()
-      : this.weeks()
-          .flat()
-          .find((day) => this.enabled(day));
-    return date === active ? 0 : -1;
+    return date === this.tabStop() ? 0 : -1;
   }
   protected choose(date: string): void {
-    if (!this.enabled(date) || this.readonly()) return;
+    if (!this.enabled(date) || this.readonly() || this.hidden()) return;
     this.activeDate.set(date);
     this.commit(date);
+    this.dateSelected.emit(date);
   }
   protected canNavigate(months: number): boolean {
     if (this.isDisabled()) return false;
     const target = this.adapter.addMonths(this.month(), months);
-    const end = this.adapter.addDays(this.adapter.addMonths(target, 1), -1);
+    const last = this.adapter.parse(target);
+    if (!last) return false;
+    last.setUTCMonth(last.getUTCMonth() + 1, 0);
+    const end = this.adapter.iso(last);
     return (
       (!this.adapter.parse(this.min()) || end >= this.min()!) &&
       (!this.adapter.parse(this.max()) || target <= this.max()!)
@@ -200,6 +211,7 @@ export class DsyCalendar
     event.preventDefault();
     for (let i = 0; target && i < 366; i++, target = this.adapter.addDays(target, direction)) {
       if (
+        !this.adapter.parse(target) ||
         (this.adapter.parse(this.min()) && target < this.min()!) ||
         (this.adapter.parse(this.max()) && target > this.max()!)
       )

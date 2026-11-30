@@ -1,0 +1,87 @@
+<div #origin class="dsy-datepicker-field" [class]="inputClasses()" [dir]="direction()">
+  <input
+    #textInput
+    class="dsy-datepicker-text"
+    [class]="inputClass()"
+    type="text"
+    spellcheck="false"
+    [id]="id()"
+    [attr.name]="name() || null"
+    [placeholder]="dateFormat"
+    [value]="draft()"
+    [disabled]="isDisabled()"
+    [readOnly]="readonly()"
+    [attr.aria-label]="ariaLabel() || (labelledBy() ? null : 'Date')"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-describedby]="inputDescription()"
+    [attr.aria-invalid]="errorState() || null"
+    [attr.aria-required]="isRequired() || null"
+    (input)="update($event)"
+    (compositionstart)="setComposing(true)"
+    (compositionend)="finishComposition($event)"
+    (keydown)="inputKeydown($event)"
+  />
+  <button
+    #trigger
+    dsyButton
+    class="dsy-datepicker-trigger"
+    [class]="triggerClass()"
+    variant="ghost"
+    size="sm"
+    shape="square"
+    [disabled]="unavailable()"
+    [attr.aria-label]="triggerLabel()"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="visible()"
+    [attr.aria-controls]="visible() ? panelId() : null"
+    (click)="open()"
+  >
+    <svg lucideCalendarDays size="1em" aria-hidden="true"></svg>
+  </button>
+  <ng-template
+    cdkConnectedOverlay
+    cdkConnectedOverlayUsePopover="global"
+    cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+    cdkConnectedOverlayPanelClass="dsy-datepicker-pane"
+    [cdkConnectedOverlayOrigin]="origin"
+    [cdkConnectedOverlayOpen]="visible()"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayHasBackdrop]="true"
+    [cdkConnectedOverlayDisableClose]="true"
+    [cdkConnectedOverlayPush]="true"
+    [cdkConnectedOverlayViewportMargin]="8"
+    (attach)="attached()"
+    (detach)="close()"
+    (backdropClick)="close()"
+    (overlayKeydown)="overlayKeydown($event)"
+  >
+    <div #themeScope [dsyOverlayTheme]="host">
+      <div
+        #panel
+        class="dsy-datepicker-panel"
+        [class]="panelClass()"
+        [id]="panelId()"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Choose a date"
+        tabindex="-1"
+      >
+        <dsy-calendar
+          [value]="selected()"
+          [startAt]="calendarStart()"
+          [min]="minDate()"
+          [max]="maxDate()"
+          [dateFilter]="dateFilter()"
+          [locale]="locale()"
+          [firstDayOfWeek]="firstDayOfWeek()"
+          (dateSelected)="select($event)"
+        />
+        <button dsyButton variant="ghost" size="sm" (click)="close()">Close calendar</button>
+      </div>
+    </div>
+  </ng-template>
+</div>
+<span [id]="formatId()" hidden>Enter a date in {{ dateFormat }} format.</span>
+@if (parseMessage(); as message) {
+  <p class="dsy-datepicker-error" [id]="errorId()" aria-live="polite">{{ message }}</p>
+}

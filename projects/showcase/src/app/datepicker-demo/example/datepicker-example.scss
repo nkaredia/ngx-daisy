@@ -1,0 +1,13 @@
+demo-datepicker-example {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-inline-size: 0;
+  // Reserve room below the field for the calendar in an auto-sized preview iframe.
+  min-block-size: 30rem;
+}
+
+demo-datepicker-example .datepicker-example-card {
+  inline-size: min(100%, 27rem);
+  min-inline-size: 0;
+}

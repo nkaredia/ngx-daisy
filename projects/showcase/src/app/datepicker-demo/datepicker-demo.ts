@@ -1,0 +1,61 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import { DsyButton } from '@ngx-daisy/cdk/button';
+import { DsyDateAdapter } from '@ngx-daisy/cdk/calendar';
+import { DsyDatepicker } from '@ngx-daisy/cdk/datepicker';
+import { DsyError, DsyFormField, DsyHint } from '@ngx-daisy/cdk/form-field';
+import { ComponentDocumentation } from '../documentation/component-documentation';
+import { componentDocumentationSections } from '../documentation/component-documentation.types';
+import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
+import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
+import { Playground } from '../playground/playground.component';
+import { providePlayground } from '../playground/provide-playground';
+import { documentation } from './datepicker-documentation.code';
+import { playground } from './playground';
+
+@Component({
+  selector: 'demo-datepicker-demo',
+  standalone: true,
+  providers: providePlayground(playground),
+  imports: [
+    ComponentDocumentation,
+    DocumentationHeader,
+    DocumentationPage,
+    Playground,
+    FormField,
+    FormRoot,
+    DsyButton,
+    DsyDatepicker,
+    DsyError,
+    DsyFormField,
+    DsyHint,
+  ],
+  styleUrl: './datepicker-demo.scss',
+  templateUrl: './datepicker-demo.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+export class DatepickerDemo {
+  protected readonly playground = playground;
+  protected readonly documentation = documentation;
+  protected readonly documentationSections = componentDocumentationSections(documentation.id);
+  protected readonly today = inject(DsyDateAdapter).today();
+  protected readonly model = signal<{ appointment: string | null }>({ appointment: null });
+  protected readonly savedDate = signal<string | null>(null);
+
+  protected readonly fields = form(
+    this.model,
+    (path) => required(path.appointment, { message: 'Choose an appointment date.' }),
+    {
+      submission: {
+        action: async () => this.savedDate.set(this.model().appointment),
+      },
+    },
+  );
+}

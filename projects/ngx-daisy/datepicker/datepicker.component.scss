@@ -1,0 +1,48 @@
+.cdk-overlay-container:has(.dsy-datepicker-pane) {
+  z-index: calc(var(--dsy-modal-z-index, 1000) + 10);
+}
+
+@layer components {
+  :where(.dsy-datepicker) {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  :where(.dsy-datepicker-field) {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+  }
+
+  :where(.dsy-datepicker-text) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  :where(.dsy-datepicker-trigger) {
+    flex: none;
+  }
+
+  :where(.dsy-datepicker-panel) {
+    display: grid;
+    justify-items: stretch;
+    max-inline-size: calc(100vw - 1rem);
+    max-block-size: calc(100dvh - 1rem);
+    overflow: auto;
+    padding: 0.5rem;
+    border-radius: var(--radius-box);
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    box-shadow: 0 10px 30px color-mix(in oklab, var(--color-base-content) 20%, transparent);
+  }
+
+  :where(.dsy-datepicker-panel > button) {
+    justify-self: end;
+  }
+
+  :where(.dsy-datepicker-error) {
+    margin-block-start: 0.25rem;
+    font-size: 0.875em;
+    color: var(--dsy-color-error-text, var(--color-error));
+  }
+}

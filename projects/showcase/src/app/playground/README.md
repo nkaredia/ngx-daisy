@@ -71,7 +71,7 @@ Inline preview shells always display HTML source without a collapse toggle. For 
 
 ## Catalog examples
 
-All 70 catalog routes use the shared renderer. The property groups refer to library classes, so the build loader supplies controls from current inputs rather than handwritten control definitions. Compound examples bind groups in their configuration order (for example Accordion with Collapse, or a Table with its Row directive). Classes with no declared signal inputs show the renderer’s empty-group message; complex inputs keep realistic authored fixtures and the existing unsupported-type explanation.
+All catalog routes use the shared renderer. The property groups refer to library classes, so the build loader supplies controls from current inputs rather than handwritten control definitions. Compound examples bind groups in their configuration order (for example Accordion with Collapse, or a Table with its Row directive). Classes with no declared signal inputs show the renderer’s empty-group message; complex inputs keep realistic authored fixtures and the existing unsupported-type explanation.
 
 Preview examples define their own input-value types and default fallbacks, and use local signal state for native editing and toggles. Dialogs and drawers have explicit open/close actions. Floating and page-positioned visuals are contained inside their samples where possible. Code tabs display the authored example files, including those bindings; they do not rewrite the source to match control edits.
 

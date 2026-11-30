@@ -4,7 +4,15 @@ import { Platform } from '@angular/cdk/platform';
 import { DsyModalLayer } from './modal-layer';
 
 export interface DsyModalFocus {
-  activate(panel: HTMLElement): void;
+  activate(
+    panel: HTMLElement,
+    options?: {
+      scope?: HTMLElement;
+      backdrop?: HTMLElement | null;
+      initialFocus?: () => void;
+      restoreFocusTo?: HTMLElement;
+    },
+  ): void;
   deactivate(restoreFocus?: boolean): void;
   isTop(): boolean;
   level(): number;
@@ -20,20 +28,26 @@ export function injectDsyModalFocus(): DsyModalFocus {
   let trap: ConfigurableFocusTrap | undefined;
   let panel: HTMLElement | undefined;
   let previousFocus: HTMLElement | null = null;
+  let scope = host;
   const activeElement = () => {
     let active = document.activeElement;
     while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
     return active;
   };
   return {
-    activate(element) {
+    activate(element, options) {
       if (!platform.isBrowser || trap) return;
       const active = activeElement();
-      previousFocus = active instanceof HTMLElement ? active : null;
+      previousFocus = options?.restoreFocusTo ?? (active instanceof HTMLElement ? active : null);
       panel = element;
-      layers.acquire(host);
+      scope = options?.scope ?? host;
+      layers.acquire(scope, options?.backdrop);
       trap = factory.create(element);
-      if (!trap.focusInitialElement({ preventScroll: true }))
+      options?.initialFocus?.();
+      if (
+        (!options?.initialFocus || !element.contains(activeElement())) &&
+        !trap.focusInitialElement({ preventScroll: true })
+      )
         element.focus({ preventScroll: true });
     },
     deactivate(restoreFocus = true) {
@@ -43,7 +57,8 @@ export function injectDsyModalFocus(): DsyModalFocus {
       trap.destroy();
       trap = undefined;
       panel = undefined;
-      layers.release(host);
+      layers.release(scope);
+      scope = host;
       if (
         restoreFocus &&
         focusWasInside &&
@@ -54,8 +69,8 @@ export function injectDsyModalFocus(): DsyModalFocus {
       }
       previousFocus = null;
     },
-    isTop: () => layers.isTop(host),
-    level: () => layers.level(host),
+    isTop: () => layers.isTop(scope),
+    level: () => layers.level(scope),
     consumeEscape(event) {
       if (
         event.key !== 'Escape' ||
@@ -65,7 +80,7 @@ export function injectDsyModalFocus(): DsyModalFocus {
         event.ctrlKey ||
         event.metaKey ||
         event.shiftKey ||
-        !layers.isTop(host)
+        !layers.isTop(scope)
       )
         return false;
       event.preventDefault();

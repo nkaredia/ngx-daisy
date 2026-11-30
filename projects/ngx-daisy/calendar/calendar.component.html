@@ -51,40 +51,44 @@
           </tr>
         </thead>
         <tbody [class]="parts('rdp-weeks')">
-          @for (week of weeks(); track week[0]) {
+          @for (week of weeks(); track week[0] ?? $index) {
             <tr [class]="parts('rdp-week')">
-              @for (day of week; track day) {
-                <td
-                  [class]="
-                    parts(
-                      'rdp-day',
-                      selected(day) ? 'rdp-selected' : '',
-                      outsideMonth(day) ? 'rdp-outside' : '',
-                      day === today ? 'rdp-today' : '',
-                      !enabled(day) ? 'rdp-disabled' : ''
-                    )
-                  "
-                  role="gridcell"
-                  [attr.aria-disabled]="!enabled(day)"
-                  [attr.aria-selected]="selected(day)"
-                >
-                  <button
-                    type="button"
-                    [attr.data-date]="day"
-                    [class]="parts('rdp-day_button') + ' ' + dateClass()(day)"
-                    [attr.data-outside]="outsideMonth(day)"
-                    [attr.aria-label]="label(day)"
-                    [attr.aria-current]="day === today ? 'date' : null"
-                    [attr.data-selected]="selected(day)"
-                    [tabIndex]="tabIndex(day)"
-                    [disabled]="!enabled(day)"
-                    (focus)="activeDate.set(day)"
-                    (keydown)="keydown($event, day)"
-                    (click)="choose(day)"
+              @for (day of week; track day ?? $index) {
+                @if (day) {
+                  <td
+                    [class]="
+                      parts(
+                        'rdp-day',
+                        selected(day) ? 'rdp-selected' : '',
+                        outsideMonth(day) ? 'rdp-outside' : '',
+                        day === today ? 'rdp-today' : '',
+                        !enabled(day) ? 'rdp-disabled' : ''
+                      )
+                    "
+                    role="gridcell"
+                    [attr.aria-disabled]="!enabled(day)"
+                    [attr.aria-selected]="selected(day)"
                   >
-                    {{ number(day) }}
-                  </button>
-                </td>
+                    <button
+                      type="button"
+                      [attr.data-date]="day"
+                      [class]="parts('rdp-day_button') + ' ' + dateClass()(day)"
+                      [attr.data-outside]="outsideMonth(day)"
+                      [attr.aria-label]="label(day)"
+                      [attr.aria-current]="day === today ? 'date' : null"
+                      [attr.data-selected]="selected(day)"
+                      [tabIndex]="tabIndex(day)"
+                      [disabled]="!enabled(day)"
+                      (focus)="activeDate.set(day)"
+                      (keydown)="keydown($event, day)"
+                      (click)="choose(day)"
+                    >
+                      {{ number(day) }}
+                    </button>
+                  </td>
+                } @else {
+                  <td role="gridcell" aria-disabled="true"></td>
+                }
               }
             </tr>
           }
