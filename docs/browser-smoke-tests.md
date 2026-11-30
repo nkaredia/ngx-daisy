@@ -16,4 +16,14 @@ First pass on November 29, 2026 against `e493903`. Safari 26.5 (`21624.2.5.11.4`
 | Sidebar and reload | Switch to dark mode on Buttons, follow links through the catalog, then reload Selects. | The selected theme carried across routes and reload. The showcase and the preview both displayed the dark palette.                                       |
 | Narrow layout      | At 375 × 812, open navigation, follow **Modals**, and create a project.                | The drawer closed on navigation. The modal opened and confirmed inside the narrow preview.                                                               |
 
-These are representative compatibility checks. Firefox, iOS Safari, offline behavior and the parked accessibility verification remain separate follow-ups. See [Web follow-ups](web-todo.md).
+## macOS Firefox
+
+First pass on November 29, 2026 against `7cd6022`. Firefox 161.0 on macOS 26.5.1. The desktop pass repeated the Safari cases above, using `firefox-smoke` in the form field.
+
+- Button properties updated the iframe, the code panel showed packages and source, and Reset restored the enabled button in a fresh frame.
+- The Dropdown menu opened inside the iframe, showed a disabled item, and closed after the selected action displayed its confirmation. The Modal preview reported both cancel and create outcomes.
+- Form Field retained its hint and updated the project address. The native Select committed **Research lab** and updated the preview summary.
+- Dark mode persisted across catalog navigation and a reload. Both the showcase and the Modal preview displayed the dark palette.
+- At 375 × 812 CSS pixels in Firefox Responsive Design Mode, the navigation drawer closed after choosing **Modals**. The dialog opened inside the preview. Scrolling the dialog revealed its action buttons, and **Cancel** dismissed it.
+
+These are representative compatibility checks. See [Web follow-ups](web-todo.md) for the remaining coverage.
