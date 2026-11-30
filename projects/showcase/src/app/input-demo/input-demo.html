@@ -29,6 +29,16 @@
         <p>Compare the patterns below and choose the composition that fits your interface.</p>
       </div>
 
+      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+        <demo-inline-preview-shell
+          [component]="preview.component"
+          [title]="preview.title"
+          [showTypescript]="preview.showTypescript ?? false"
+          description="Type or paste a phone number, postal code, or pickup reference. The form stores the formatted values."
+          presentation="split"
+        />
+      }
+
       <div class="demo-grid">
         <div class="demo-card">
           <h3>Signal Forms</h3>

@@ -1,8 +1,12 @@
 import { DsyInput } from '@ngx-daisy/cdk/input';
 import type { Playground } from '../playground/playground.types';
 import { InputExample } from './example/input-example';
+import { InputMaskExample } from './example/input-mask-example';
 
 export const playground: Playground = {
   components: [{ class: DsyInput /** Generate props during build */ }],
   previews: [InputExample],
+  inlinePreviews: [
+    { title: 'Masked checkout fields', component: InputMaskExample, showTypescript: true },
+  ],
 };

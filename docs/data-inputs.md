@@ -132,6 +132,8 @@ Fieldsets use `<fieldset dsyFieldset>` and `<legend dsyLegend>`. Their native gr
 
 Each supports optional `color` (neutral, primary, secondary, accent, info, success, warning, error), optional `size` (xs, sm, md, lg, xl), `errorStateMatcher`, and `focus(options?)`. Omitting size preserves native daisyUI default/responsive utility sizing. Input, Textarea and Select support `variant="bordered"` (default) or `ghost`. Apply utility classes directly to the native element. Autosized textareas use the content-box measurement CDK expects, with padding-aware width constraints; manual textarea mode keeps vertical resizing. Project native labels rather than hiding names in placeholders.
 
+Add `DsyInputMask` to a native text input to format typing and paste while retaining its normal Angular Forms binding. The model receives the formatted string. Built-in masks cover phone numbers, dates, times, postal codes, identifiers, and payment cards. Applications own validation and can supply a custom pattern. See [Input masking](../projects/ngx-daisy/input/README.md#input-masking).
+
 Select intentionally follows Material's **native select** approach. Reactive/Template Forms support `[ngValue]`, `compareWith`, object values and multiple selections through Angular's standard accessors. Signal Forms native selects use their native value bindings. There is no custom listbox overlay, HTML option rendering, search or arbitrary projected interactive option content in this family. Use native option text, disabled attributes and optgroups.
 
 ## Composed input APIs
