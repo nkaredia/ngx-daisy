@@ -22,6 +22,9 @@ export type DsyModalPlacement = 'top' | 'middle' | 'bottom' | 'start' | 'end';
 export interface DsyModalCloseOptions {
   restoreFocus?: boolean;
 }
+export interface DsyModalOpenOptions {
+  restoreFocusTo?: HTMLElement;
+}
 const placements = {
   top: 'modal-top',
   middle: 'modal-middle',
@@ -69,32 +72,43 @@ export class DsyModal {
   );
   private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
   private restore = true;
+  private opener?: HTMLElement;
   private wasOpen = false;
+  private closing = false;
   private result: unknown;
   constructor() {
     afterRenderEffect(() => {
       const opened = this.opened();
       untracked(() => {
         if (opened) {
-          this.focus.activate(this.panel().nativeElement);
+          this.focus.activate(this.panel().nativeElement, { restoreFocusTo: this.opener });
           this.restore = true;
+          this.closing = false;
+          this.wasOpen = true;
         } else {
+          const shouldEmit = this.wasOpen || this.closing;
+          const result = this.result;
           this.focus.deactivate(this.restore);
-          if (this.wasOpen) this.closed.emit(this.result);
+          this.closing = false;
+          this.wasOpen = false;
+          this.opener = undefined;
           this.result = undefined;
           this.restore = true;
+          if (shouldEmit) this.closed.emit(result);
         }
-        this.wasOpen = opened;
       });
     });
     inject(DestroyRef).onDestroy(() => this.focus.deactivate(this.restore));
   }
-  open(): void {
+  open(options: DsyModalOpenOptions = {}): void {
+    if (this.opened()) return;
+    this.opener = options.restoreFocusTo;
     this.restore = true;
     this.opened.set(true);
   }
   close(result?: unknown, options: DsyModalCloseOptions = {}): void {
     if (!this.opened()) return;
+    this.closing = true;
     this.result = result;
     this.restore = options.restoreFocus !== false;
     this.opened.set(false);

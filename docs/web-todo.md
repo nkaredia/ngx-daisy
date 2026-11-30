@@ -9,6 +9,6 @@
 - [x] Review the broader Angular Material catalog goal against hexaVU's needs. See the [catalog review](angular-material-catalog-review.md).
 - [x] Verify the native and CDK table paths and compare sorting and paging with Angular Material. See the [Table implementation review](angular-material-catalog-review.md#table-implementation).
 - [x] Add a single-date popup datepicker using the existing Calendar and date adapter. See [Datepicker](../projects/ngx-daisy/datepicker/README.md).
-- [ ] Extend Modal with on-demand component creation, input data, and typed close results.
+- [x] Extend Modal with on-demand component creation, input data, and typed close results. See [Component dialogs](../projects/ngx-daisy/modal/README.md#open-a-component-from-code).
 - [x] Improve Table sorting with a combined change event, consistent mixed-value ordering, and clearer sort descriptions and announcements. See [Table sorting](../projects/ngx-daisy/table/README.md#sorting).
 - [ ] Pilot ngx-daisy in hexaVU's browser and Electron frontend. See the [delivery order](angular-material-catalog-review.md#delivery-order).

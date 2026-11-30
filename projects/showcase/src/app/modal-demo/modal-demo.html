@@ -26,8 +26,20 @@
       }
       <div id="modal-examples" class="component-page-section-heading">
         <h2>Explore variations</h2>
-        <p>Compare the available patterns and choose the one that fits your interface.</p>
+        <p>
+          Open a component with data or control the placement and dismissal of a projected modal.
+        </p>
       </div>
+
+      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+        <demo-inline-preview-shell
+          [component]="preview.component"
+          [title]="preview.title"
+          [showTypescript]="preview.showTypescript ?? false"
+          description="The dialog starts with the current project name. Save to apply the returned name, or dismiss to keep the current one."
+          presentation="split"
+        />
+      }
 
       <div class="demo-card">
         <h3>Placement and dismissal</h3>

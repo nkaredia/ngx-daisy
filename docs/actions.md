@@ -130,6 +130,8 @@ The Angular state API replaces checkbox/URL/native-dialog opening tricks. The pa
 
 Theme and utility styling works on host/panel/backdrop; tokens include `--radius-box`, `--color-base-100`, `--color-base-content`, `--dsy-modal-duration`, `--dsy-modal-z-index`.
 
+Use `DsyDialog` from the same entry point to create a component on demand. Its `dialog` reference carries the input data and returns a typed result when the component closes. The service reuses `DsyModal` and its shared stack. See [Component dialogs](../projects/ngx-daisy/modal/README.md#open-a-component-from-code).
+
 ## Swap
 
 Import `DsySwap` and optionally Angular `FormsModule` or `ReactiveFormsModule`.
