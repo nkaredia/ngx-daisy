@@ -36,7 +36,7 @@ Masks shape the value while leaving completeness, calendar validity, country rul
 
 Browser undo may skip edits that inserted or removed mask separators.
 
-The directive also accepts [opt-in locale-aware number formatters](../input-mask/README.md). Use the `@ngx-daisy/cdk/input-mask` directive when a component only uses formatter objects and needs the smallest mask bundle.
+The directive also accepts [opt-in formatters](../input-mask/README.md), including locale-aware numbers and country-aware phone numbers and postal codes. Use the `@ngx-daisy/cdk/input-mask` directive when a component only uses formatter objects and needs the smallest mask bundle.
 
 ## daisyUI alignment
 

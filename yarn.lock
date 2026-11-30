@@ -4283,6 +4283,7 @@ __metadata:
     "@tailwindcss/postcss": "npm:^4.3.3"
     daisyui: "npm:^5.7.50"
     jsdom: "npm:^30.0.0"
+    libphonenumber-js: "npm:^1.13.17"
     ng-packagr: "npm:^22.2.0"
     postcss: "npm:^8.5.31"
     prettier: "npm:^3.8.1"
@@ -10023,6 +10024,13 @@ __metadata:
   bin:
     lessc: bin/lessc
   checksum: 10c0/6f4e9efb3356cfb7ed7458f3eda436de470e2058dc0d2d99f2555a2fa4c22f594ff2c78ad6acd4d843545f03ccbacfaeb685710d5e25da48218e5c1d99292441
+  languageName: node
+  linkType: hard
+
+"libphonenumber-js@npm:^1.13.17":
+  version: 1.13.17
+  resolution: "libphonenumber-js@npm:1.13.17"
+  checksum: 10c0/ad6f13045a740d168d2802aa356c3246e3d36bc7b673bf306441a7f7fd61f32771f8fd1a139c20ec2a8ae167474be3253fa210dbe9b4f308840aba9c2b7ca5ed
   languageName: node
   linkType: hard
 
