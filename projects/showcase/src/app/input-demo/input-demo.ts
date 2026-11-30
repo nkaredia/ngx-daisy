@@ -48,6 +48,8 @@ export class InputDemo {
       'Try Indian digit grouping, German currency formatting, and US percentage formatting. Each formatter has its own import.',
     'Hexadecimal masks':
       'Try raw or formatted values. The asset tag shows a custom hexadecimal token and an optional suffix.',
+    'Variable-length masks':
+      'Enter a dotted IPv4 address or paste a UK postcode. The form shows the formatted value and checks the completed format.',
   };
   readonly model = signal({ value: '' });
   readonly fields = form(this.model);

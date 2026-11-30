@@ -49,6 +49,11 @@ export const documentation = {
       description:
         'Import uuidMask, macAddressMask, or hexColorMask from the matching uuid, mac-address, or hex-color entry point. To build your own formatter, import patternMask from @ngx-daisy/cdk/input-mask/pattern. Define a token with a regular expression and wrap an optional group in brackets, as in HH[-####].',
     },
+    {
+      name: 'Variable-length formatters',
+      description:
+        'Import ipv4Mask from @ngx-daisy/cdk/input-mask/ipv4 to preserve dots between variable-length octets, or ukPostcodeMask from @ngx-daisy/cdk/input-mask/uk-postcode to capitalize and space a postcode. Form validators check completed addresses and postcode syntax.',
+    },
   ],
   files: [
     {
