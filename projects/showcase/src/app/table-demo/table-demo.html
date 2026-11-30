@@ -44,25 +44,44 @@
           <table
             dsy-table
             dsySort
-            #sort="dsySort"
             [dataSource]="source"
             [zebra]="true"
-            (activeChange)="source.sort.set({ active: $event, direction: sort.direction() })"
-            (directionChange)="source.sort.set({ active: sort.active(), direction: $event })"
+            (sortChange)="source.sort.set($event)"
           >
             <caption>
               Project contributors
             </caption>
             <ng-container dsyColumnDef="name">
-              <th dsy-header-cell *dsyHeaderCellDef dsySortHeader="name">Name</th>
+              <th
+                dsy-header-cell
+                *dsyHeaderCellDef
+                dsySortHeader="name"
+                sortActionDescription="Sort by name"
+              >
+                Name
+              </th>
               <td dsy-cell *dsyCellDef="let row">{{ row.name }}</td>
             </ng-container>
             <ng-container dsyColumnDef="role">
-              <th dsy-header-cell *dsyHeaderCellDef dsySortHeader="role">Role</th>
+              <th
+                dsy-header-cell
+                *dsyHeaderCellDef
+                dsySortHeader="role"
+                sortActionDescription="Sort by role"
+              >
+                Role
+              </th>
               <td dsy-cell *dsyCellDef="let row">{{ row.role }}</td>
             </ng-container>
             <ng-container dsyColumnDef="tasks">
-              <th dsy-header-cell *dsyHeaderCellDef dsySortHeader="tasks">Tasks</th>
+              <th
+                dsy-header-cell
+                *dsyHeaderCellDef
+                dsySortHeader="tasks"
+                sortActionDescription="Sort by task count"
+              >
+                Tasks
+              </th>
               <td dsy-cell *dsyCellDef="let row">{{ row.tasks }}</td>
             </ng-container>
             <tr dsy-header-row *dsyHeaderRowDef="columns"></tr>
