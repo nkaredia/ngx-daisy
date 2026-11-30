@@ -164,6 +164,8 @@ try {
     { name: 'uuid', factory: 'uuidMask' },
     { name: 'mac-address', factory: 'macAddressMask' },
     { name: 'hex-color', factory: 'hexColorMask' },
+    { name: 'ipv4', factory: 'ipv4Mask' },
+    { name: 'uk-postcode', factory: 'ukPostcodeMask' },
   ];
   const cdk = JSON.parse(await readFile(join(modules, '@ngx-daisy/cdk/package.json'), 'utf8'));
   const maskConsumers = [
