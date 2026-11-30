@@ -54,6 +54,11 @@ export const documentation = {
       description:
         'Import ipv4Mask from @ngx-daisy/cdk/input-mask/ipv4 to preserve dots between variable-length octets, or ukPostcodeMask from @ngx-daisy/cdk/input-mask/uk-postcode to capitalize and space a postcode. Form validators check completed addresses and postcode syntax.',
     },
+    {
+      name: 'Country-aware formatters',
+      description:
+        'Import phoneMask from @ngx-daisy/cdk/input-mask/phone or postalCodeMask from @ngx-daisy/cdk/input-mask/postal-code. Pass a two-letter country code such as US or GB. The phone formatter requires libphonenumber-js and uses an explicit + calling code when present. Use form validators to check completeness and validity.',
+    },
   ],
   files: [
     {
