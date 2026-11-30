@@ -10,7 +10,12 @@ import {
   booleanAttribute,
   signal,
   Injector,
+  afterRenderEffect,
+  ElementRef,
+  output,
+  viewChild,
 } from '@angular/core';
+import { AriaDescriber, LiveAnnouncer } from '@angular/cdk/a11y';
 import { injectDaisyUIClasses } from '@ngx-daisy/cdk/config';
 import { DataSource, CollectionViewer } from '@angular/cdk/collections';
 import { toObservable } from '@angular/core/rxjs-interop';
@@ -20,6 +25,34 @@ export interface DsyTableSort {
   active: string;
   direction: 'asc' | 'desc' | '';
 }
+
+type SortKey = string | number | undefined;
+const decimalNumber = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+
+function sortKey(value: unknown): SortKey {
+  if (value == null || Number.isNaN(value)) return undefined;
+  if (typeof value === 'number') return value;
+  if (typeof value !== 'string') return String(value);
+
+  const trimmed = value.trim();
+  if (decimalNumber.test(trimmed)) {
+    const number = Number(trimmed);
+    if (Math.abs(number) <= Number.MAX_SAFE_INTEGER) return number;
+  }
+  return value;
+}
+
+function compareSortKeys(left: SortKey, right: SortKey, direction: number): number {
+  if (left === right) return 0;
+  if (left === undefined) return 1;
+  if (right === undefined) return -1;
+  if (typeof left === 'number') {
+    return (typeof right === 'number' ? left - right : -1) * direction;
+  }
+  if (typeof right === 'number') return direction;
+  return left.localeCompare(right) * direction;
+}
+
 /** Client-side data source. Use a custom CDK DataSource for server-side paging. */
 export class DsyTableDataSource<T> extends DataSource<T> {
   readonly data = signal<readonly T[]>([]);
@@ -51,21 +84,19 @@ export class DsyTableDataSource<T> extends DataSource<T> {
     Math.max(0, Math.min(this.pageCount() - 1, Math.floor(this.pageIndex()) || 0)),
   );
   readonly rows = computed(() => {
-    const rows = [...this.filteredData()],
-      sort = this.sort(),
-      accessor = this.sortingDataAccessor();
-    if (sort.direction && sort.active)
-      rows.sort((a, b) => {
-        const x = accessor(a, sort.active) ?? '',
-          y = accessor(b, sort.active) ?? '';
-        return (
-          (typeof x === 'number' && typeof y === 'number'
-            ? x - y
-            : String(x).localeCompare(String(y))) * (sort.direction === 'asc' ? 1 : -1)
-        );
-      });
-    const start = this.effectivePageIndex() * this.effectivePageSize();
-    return rows.slice(start, start + this.effectivePageSize());
+    const rows = this.filteredData();
+    const { active, direction } = this.sort();
+    const pageSize = this.effectivePageSize();
+    const start = this.effectivePageIndex() * pageSize;
+    if (!active || !direction) return rows.slice(start, start + pageSize);
+
+    const accessor = this.sortingDataAccessor();
+    const order = direction === 'asc' ? 1 : -1;
+    return rows
+      .map((row) => ({ row, key: sortKey(accessor(row, active)) }))
+      .sort((a, b) => compareSortKeys(a.key, b.key, order))
+      .slice(start, start + pageSize)
+      .map(({ row }) => row);
   });
   private readonly stream: Observable<readonly T[]>;
   constructor(data: readonly T[] = [], injector: Injector = inject(Injector)) {
@@ -97,44 +128,64 @@ export class DsyTable {
     ),
   );
 }
+
+const nextDirection = { '': 'asc', asc: 'desc', desc: '' } as const;
+
+function defaultSortAnnouncement({ direction }: DsyTableSort, label: string): string {
+  if (!direction) return 'Sorting cleared.';
+
+  const order = direction === 'asc' ? 'ascending' : 'descending';
+  return label ? `${label} sorted ${order}.` : `Sorted ${order}.`;
+}
+
 @Directive({ selector: '[dsySort]', exportAs: 'dsySort' })
 export class DsySort {
   readonly active = model('');
-  readonly direction = model<'asc' | 'desc' | ''>('');
+  readonly direction = model<DsyTableSort['direction']>('');
   readonly disabled = input(false, { transform: booleanAttribute });
-  toggle(key: string) {
+  readonly sortChange = output<DsyTableSort>();
+  readonly sortAnnouncement = input<((sort: DsyTableSort, label: string) => string) | null>(
+    defaultSortAnnouncement,
+  );
+  private readonly announcer = inject(LiveAnnouncer);
+
+  toggle(key: string, label?: string): void {
     if (this.disabled()) return;
-    this.direction.set(
-      this.active() !== key
-        ? 'asc'
-        : this.direction() === 'asc'
-          ? 'desc'
-          : this.direction() === 'desc'
-            ? ''
-            : 'asc',
-    );
-    this.active.set(key);
+
+    const current = this.active() === key ? this.direction() : '';
+    const change: DsyTableSort = { active: key, direction: nextDirection[current] };
+    this.direction.set(change.direction);
+    this.active.set(change.active);
+    this.sortChange.emit(change);
+
+    if (label !== undefined) {
+      const message = this.sortAnnouncement()?.(change, label).trim();
+      if (message) void this.announcer.announce(message, 'polite');
+    }
   }
 }
 @Component({
   selector: 'th[dsySortHeader]',
   imports: [LucideArrowUp, LucideArrowDown, LucideArrowUpDown],
-  template: `<button type="button" [disabled]="sort.disabled()" (click)="sort.toggle(key())">
+  template: `<button
+    #sortButton
+    type="button"
+    [disabled]="sort.disabled()"
+    [attr.aria-label]="sortLabel().trim() || null"
+    (click)="activate()"
+  >
     <ng-content />
     <span aria-hidden="true">
-      @if (sort.active() === key() && sort.direction() === 'asc') {
+      @if (sortDirection() === 'asc') {
         <svg lucideArrowUp size="1em"></svg>
-      } @else if (sort.active() === key() && sort.direction() === 'desc') {
+      } @else if (sortDirection() === 'desc') {
         <svg lucideArrowDown size="1em"></svg>
       } @else {
         <svg lucideArrowUpDown size="1em"></svg>
       }
     </span>
   </button>`,
-  host: {
-    '[attr.aria-sort]':
-      'sort.active()===key() && sort.direction() ? (sort.direction()==="asc"?"ascending":"descending") : "none"',
-  },
+  host: { '[attr.aria-sort]': 'ariaSort()' },
   styleUrl: './table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -142,6 +193,35 @@ export class DsySort {
 export class DsySortHeader {
   readonly sort = inject(DsySort);
   readonly key = input.required<string>({ alias: 'dsySortHeader' });
+  readonly sortActionDescription = input('Sort');
+  readonly sortLabel = input('');
+  protected readonly sortDirection = computed(() =>
+    this.sort.active() === this.key() ? this.sort.direction() : '',
+  );
+  protected readonly ariaSort = computed(() => {
+    const direction = this.sortDirection();
+    if (!direction) return null;
+    return direction === 'asc' ? 'ascending' : 'descending';
+  });
+  private readonly sortButton = viewChild.required<ElementRef<HTMLButtonElement>>('sortButton');
+  private readonly describer = inject(AriaDescriber);
+
+  constructor() {
+    afterRenderEffect((onCleanup) => {
+      const button = this.sortButton().nativeElement;
+      const description = this.sortActionDescription().trim();
+      if (!description) return;
+
+      this.describer.describe(button, description);
+      onCleanup(() => this.describer.removeDescription(button, description));
+    });
+  }
+
+  protected activate(): void {
+    const button = this.sortButton().nativeElement;
+    const label = this.sortLabel().trim() || button.textContent?.trim().replace(/\s+/g, ' ') || '';
+    this.sort.toggle(this.key(), label);
+  }
 }
 
 @Directive({ selector: 'tr[dsyTableRow]', standalone: true, host: { '[class]': 'classes()' } })

@@ -23,6 +23,14 @@ Use CDK bindings such as `trackBy`, `fixedLayout`, and `multiTemplateDataRows` o
 
 For a simple field, import `DsyTextColumn` and add `<dsy-text-column name="project" />`. Include `project` in the rendered column list. Set `headerText` or `dataAccessor` when the default property name is insufficient.
 
+## Sorting
+
+Import `DsySort` and `DsySortHeader`. Put `dsySort` on the table and `dsySortHeader="project"` on its sortable column header. Use `(sortChange)="source.sort.set($event)"` to receive one `{ active, direction }` event per action. `direction` cycles through `'asc'`, `'desc'`, and `''`. Change the `active` and `direction` models directly to initialize or restore sort state silently.
+
+The native button takes its accessible name from the heading or an explicit `sortLabel`. Use `sortActionDescription` to describe the action in the app's language. Only the sorted header has `aria-sort`. Activating a sort button announces the column and direction through a polite live region. Set `sortAnnouncement` on `dsySort` to a formatter `(sort, label) => string`, or bind `null` when the app announces after server results arrive.
+
+The local data source compares numbers and decimal numeric strings within JavaScript's safe numeric range numerically. Ascending places numeric values before text, which sorts by locale. Descending reverses that order. Equal keys retain their original row order. `null`, `undefined`, and `NaN` stay at the end in both directions.
+
 ## daisyUI alignment
 
 `DsyDataTable` exposes `size`, `zebra`, `pinRows`, and `pinCols`. `DsyRow` exposes `hover`. For authored table sections, import `DsyTable` (`table[dsyTable]`) and `DsyTableRow` (`tr[dsyTableRow]`). The styling directives also compose with the original CDK declarations on a `cdk-table` host.

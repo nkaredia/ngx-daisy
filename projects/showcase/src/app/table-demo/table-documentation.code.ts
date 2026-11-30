@@ -15,7 +15,7 @@ export const documentation = {
     'Apply size, zebra and pinned-row/column options to the table. Set overflow and available height on an application container; responsive column decisions remain application-owned.',
   ],
   accessibility: [
-    'Keep header-cell scope and readable column names. Sort headers provide buttons and aria-sort; avoid putting other controls inside a sortable heading.',
+    'Use readable column names and a sortActionDescription such as “Sort by name.” The active header exposes aria-sort and the table announces each user-initiated change. Customize or disable those announcements with sortAnnouncement.',
   ],
   apiNotes: [
     {
@@ -26,12 +26,12 @@ export const documentation = {
     {
       name: 'DsyTableDataSource',
       description:
-        'Construct in an Angular injection context. data, filter, sort, pageSize and pageIndex signals drive derived rows; original arrays are not mutated.',
+        'Construct in an Angular injection context. The source sorts numbers and numeric strings together, compares text by locale, and keeps missing values last.',
     },
     {
       name: 'DsySort / DsySortHeader',
       description:
-        'Bind active/direction models to the data source. Sorting cycles ascending, descending and unsorted; disabled groups prevent user sorting.',
+        'Bind (sortChange) to the data source or a server query. Each action emits one active/direction pair and cycles ascending, descending, and unsorted.',
     },
   ],
   files: [
