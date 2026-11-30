@@ -1,4 +1,4 @@
-import type { Type } from '@angular/core';
+type ComponentClass = new (...args: never[]) => unknown;
 
 export type PlaygroundLiteral = string | number | boolean;
 
@@ -14,7 +14,7 @@ export type PlaygroundActionKind = PlaygroundAction['kind'];
 
 /** The playground renderer supplies an implementation for each supported action kind. */
 export type PlaygroundActionComponents = {
-  readonly [Kind in PlaygroundActionKind]: Type<unknown>;
+  readonly [Kind in PlaygroundActionKind]: ComponentClass;
 };
 
 export interface PlaygroundProperty {
@@ -40,7 +40,7 @@ export interface PlaygroundProperty {
 export interface PlaygroundComponent {
   /** Stable source class name injected by the loader (not a bundled constructor name). */
   readonly name?: string;
-  readonly class: Type<unknown>;
+  readonly class: ComponentClass;
   /** Injected in memory by the build loader; absent from the authored object. */
   readonly props?: readonly PlaygroundProperty[];
 }
@@ -50,7 +50,7 @@ export interface PlaygroundInlinePreview {
   readonly showTypescript?: boolean;
   /** Showcase heading, intentionally kept out of the example source. */
   readonly title: string;
-  readonly component: Type<unknown>;
+  readonly component: ComponentClass;
 }
 
 export interface PlaygroundSourceToken {
@@ -68,8 +68,13 @@ export interface PlaygroundSourceFile {
 }
 
 export interface PlaygroundExampleSource {
-  readonly component: Type<unknown>;
+  readonly component: ComponentClass;
   readonly files: readonly PlaygroundSourceFile[];
+  /** Web build metadata for an independently bootstrapped example. */
+  readonly app?: {
+    readonly id: string;
+    readonly packages: readonly string[];
+  };
 }
 
 export interface Playground {
@@ -77,7 +82,7 @@ export interface Playground {
   readonly exampleSources?: readonly PlaygroundExampleSource[];
   readonly components: readonly PlaygroundComponent[];
   /** Example component classes, each declaring a values input receiving the full component-array state. */
-  readonly previews: readonly Type<unknown>[];
+  readonly previews: readonly ComponentClass[];
   /** Compact standalone examples: rendered without property controls or injected values. */
   readonly inlinePreviews?: readonly PlaygroundInlinePreview[];
 }

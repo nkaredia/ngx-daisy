@@ -28,6 +28,7 @@ import { DsyIcon } from '@ngx-daisy/cdk/icon';
 import { DsyButton } from '@ngx-daisy/cdk/button';
 import { DsyDrawer, DsyDrawerContainer, DsyDrawerContent } from '@ngx-daisy/cdk/drawer';
 import { showcaseGroups } from './showcase-pages';
+import { PREVIEW_THEME } from './playground/preview-protocol';
 import libraryPackage from '../../../ngx-daisy/package.json';
 import { NgStyle } from '@angular/common';
 import { ThemeStore } from './theme-builder/theme-store';
@@ -47,6 +48,7 @@ import {
 
 @Component({
   selector: 'demo-root',
+  providers: [{ provide: PREVIEW_THEME, useFactory: () => inject(App).previewTheme }],
   imports: [
     NgStyle,
     LucideDynamicIcon,
@@ -82,6 +84,10 @@ export class App {
   readonly daisyThemes = daisyThemes.filter((theme) => theme !== 'light' && theme !== 'dark');
   readonly displayThemeName = displayThemeName;
   readonly theme = signal<DaisyThemeName>('light');
+  readonly previewTheme = computed(() => ({
+    name: this.customThemes.active()?.name ?? this.theme(),
+    styles: this.customThemes.styles(),
+  }));
   readonly themeSelection = computed(() =>
     this.customThemes.active()
       ? `custom:${this.customThemes.active()!.name}`

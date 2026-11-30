@@ -1,56 +1,14 @@
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { basename, dirname, join, resolve } from 'node:path';
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { performCompilation, readConfiguration } from '@angular/compiler-cli';
 
+import { readDocumentationExamples } from './documentation-examples.mjs';
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const app = join(root, 'projects/showcase/src/app');
-const snippets = [];
-for (const directory of await readdir(app, { withFileTypes: true })) {
-  if (!directory.isDirectory() || !directory.name.endsWith('-demo')) continue;
-  for (const name of await readdir(join(app, directory.name))) {
-    if (!name.endsWith('.code.ts')) continue;
-    const path = join(app, directory.name, name);
-    const file = ts.createSourceFile(
-      path,
-      await readFile(path, 'utf8'),
-      ts.ScriptTarget.Latest,
-      true,
-    );
-    function visit(node) {
-      if (ts.isObjectLiteralExpression(node)) {
-        const fields = new Map(
-          node.properties
-            .filter(ts.isPropertyAssignment)
-            .map((property) => [property.name.getText(file), property.initializer]),
-        );
-        const content = fields.get('content');
-        const language = fields.get('language');
-        const label = fields.get('path');
-        const literal = (value) =>
-          value && (ts.isStringLiteral(value) || ts.isNoSubstitutionTemplateLiteral(value));
-        if (
-          literal(content) &&
-          literal(language) &&
-          literal(label) &&
-          language.text === 'typescript'
-        ) {
-          snippets.push({
-            name: `${directory.name}-${basename(label.text)}`,
-            content: content.text,
-          });
-        }
-      }
-      ts.forEachChild(node, visit);
-    }
-    visit(file);
-  }
-}
-if (snippets.length < 72)
-  throw new Error(
-    `Expected standalone documentation examples across the catalog, found ${snippets.length}.`,
-  );
+const snippets = await readDocumentationExamples(app);
 await mkdir(join(root, '.angular'), { recursive: true });
 const workspace = await mkdtemp(join(root, '.angular/documentation-examples-'));
 try {

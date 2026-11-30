@@ -1,0 +1,14 @@
+:root:has(.preview-app-stage) {
+  background: transparent;
+}
+
+.preview-app-stage {
+  display: grid;
+  min-block-size: 100vh;
+  align-content: center;
+}
+
+.preview-app-content {
+  display: flow-root;
+  min-inline-size: 0;
+}

@@ -26,6 +26,7 @@ import { DsyButton } from '@ngx-daisy/cdk/button';
 import { playgroundActions } from './playground-actions';
 import { ExampleCode } from './example-code';
 import { PLAYGROUND_CONFIGURATIONS } from './provide-playground';
+import { PreviewFrame } from './preview-frame';
 import type {
   PlaygroundProperty,
   PlaygroundPropsPosition,
@@ -44,6 +45,7 @@ let nextPlaygroundId = 0;
     DsyButton,
     NgComponentOutlet,
     ExampleCode,
+    PreviewFrame,
   ],
   selector: 'demo-playground',
   styleUrl: './playground.scss',
@@ -71,15 +73,17 @@ export class Playground {
     }
     return matches[0];
   });
-  readonly sourceFiles = computed(
-    () =>
-      this.config().exampleSources?.find((source) => source.component === this.component())
-        ?.files ?? [],
+  private readonly exampleSource = computed(() =>
+    this.config().exampleSources?.find((source) => source.component === this.component()),
   );
+  readonly previewApp = computed(() => this.exampleSource()?.app);
+  readonly sourceFiles = computed(() => this.exampleSource()?.files ?? []);
   readonly propsPosition = model<PlaygroundPropsPosition>('side');
   readonly valuesChange = output<PlaygroundValues>();
   private readonly previewGeneration = signal(0);
-  readonly previewGenerations = computed(() => [this.previewGeneration()]);
+  readonly previewGenerations = computed(() => [
+    `${this.previewApp()?.id ?? ''}:${this.previewGeneration()}`,
+  ]);
   readonly actions = playgroundActions;
   readonly id = `playground-${nextPlaygroundId++}`;
   private readonly overrides = linkedSignal({

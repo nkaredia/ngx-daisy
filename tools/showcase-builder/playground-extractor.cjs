@@ -1,6 +1,7 @@
 const ts = require('typescript');
 const { extractExampleFiles } = require('./example-source-extractor.cjs');
-const { basename, resolve } = require('node:path');
+const { basename, relative, resolve, sep } = require('node:path');
+const { externalImports, packageName } = require('./preview-dependencies.cjs');
 
 const START = '/**  Generate props during build  */';
 const END = '/** End generated props */';
@@ -135,7 +136,12 @@ function extractProps(checker, declaration) {
   return props;
 }
 
-async function extractPlaygrounds(tsConfig, workspaceRoot, logger) {
+async function extractPlaygrounds(
+  tsConfig,
+  workspaceRoot,
+  logger,
+  { isolatedPreviews = false } = {},
+) {
   const configPath = resolve(workspaceRoot, tsConfig);
   const loaded = ts.readConfigFile(configPath, ts.sys.readFile);
   if (loaded.error)
@@ -154,7 +160,8 @@ async function extractPlaygrounds(tsConfig, workspaceRoot, logger) {
         .join('\n'),
     );
   const paths = config.fileNames.filter((path) => basename(path) === 'playground.ts');
-  if (!paths.length) return { modules: new Map(), watchFiles: [configPath] };
+  if (!paths.length)
+    return { modules: new Map(), previewApps: new Map(), watchFiles: [configPath] };
   // Resolve this workspace's library references to authored source, not stale dist declarations.
   const options = {
     ...config.options,
@@ -172,6 +179,7 @@ async function extractPlaygrounds(tsConfig, workspaceRoot, logger) {
   const program = ts.createProgram(paths, options);
   const checker = program.getTypeChecker();
   const transformed = new Map();
+  const previewApps = new Map();
   const watchFiles = new Set([
     configPath,
     ...program.getSourceFiles().map((file) => file.fileName),
@@ -246,8 +254,18 @@ async function extractPlaygrounds(tsConfig, workspaceRoot, logger) {
         if (seen.has(identity)) continue;
         seen.add(identity);
         const files = await extractExampleFiles(checker, declaration, watchFiles);
+        let app = '';
+        if (isolatedPreviews && previews?.elements.includes(reference)) {
+          const sourceFile = declaration.getSourceFile();
+          const path = relative(workspaceRoot, sourceFile.fileName).split(sep).join('/');
+          const name = declaration.name.text;
+          const id = `${path}#${name}`;
+          const packages = externalImports(sourceFile.text).map(packageName);
+          previewApps.set(id, { path, name });
+          app = `, app: ${JSON.stringify({ id, packages: [...new Set(packages)].sort() })}`;
+        }
         sources.push(
-          `{ component: ${reference.getText(source)}, files: ${JSON.stringify(files)} }`,
+          `{ component: ${reference.getText(source)}, files: ${JSON.stringify(files)}${app} }`,
         );
       }
       const object = variable.initializer;
@@ -268,7 +286,7 @@ async function extractPlaygrounds(tsConfig, workspaceRoot, logger) {
     transformed.set(resolve(path), output);
   }
   logger.info(`[ngx-daisy-playground] prepared ${paths.length} playground module(s) in memory.`);
-  return { modules: transformed, watchFiles: [...watchFiles] };
+  return { modules: transformed, previewApps, watchFiles: [...watchFiles] };
 }
 
 module.exports = { extractPlaygrounds, extractProps, actionForType };

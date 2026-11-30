@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import { DsyTooltip } from '@ngx-daisy/cdk/tooltip';
 import { Playground } from './playground.component';
 import { providePlayground } from './provide-playground';
+import { channelParameter, previewParameter } from './preview-protocol';
 import type {
   Playground as PlaygroundConfig,
   PlaygroundProperty,
@@ -128,6 +129,61 @@ function change(element: HTMLInputElement | HTMLSelectElement, value: string) {
 }
 
 describe('Playground', () => {
+  it('updates the registered iframe and replaces only that frame on Reset', async () => {
+    const appId = 'example.ts#ExamplePreview';
+    TestBed.configureTestingModule({
+      providers: providePlayground({
+        ...config,
+        exampleSources: [
+          { component: ExamplePreview, files: [], app: { id: appId, packages: [] } },
+        ],
+      }),
+    });
+    const fixture = TestBed.createComponent(Playground);
+    fixture.componentRef.setInput('component', ExamplePreview);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const frame = root.querySelector('iframe')!;
+    const url = new URL(frame.src);
+    const channel = url.searchParams.get(channelParameter);
+    const source = frame.contentWindow!;
+    const post = vi.spyOn(source, 'postMessage');
+    const ready = { type: 'dsy-preview-ready', channel };
+    const notify = (origin: string, sender: Window) =>
+      window.dispatchEvent(new MessageEvent('message', { source: sender, origin, data: ready }));
+
+    expect(url.searchParams.get(previewParameter)).toBe(appId);
+    expect(root.querySelector('[data-preview]')).toBeNull();
+    notify('https://other.example', source);
+    notify(location.origin, window);
+    await fixture.whenStable();
+    expect(post).not.toHaveBeenCalled();
+
+    notify(location.origin, source);
+    await fixture.whenStable();
+    expect(post).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        channel,
+        state: expect.objectContaining({ values: [expect.objectContaining({ variant: 'solid' })] }),
+      }),
+      location.origin,
+    );
+    change(root.querySelector('select[aria-label="variant"]')!, '1');
+    await fixture.whenStable();
+    expect(post).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        state: expect.objectContaining({
+          values: [expect.objectContaining({ variant: 'outline' })],
+        }),
+      }),
+      location.origin,
+    );
+    expect(root.querySelector('iframe')).toBe(frame);
+    root.querySelector<HTMLButtonElement>('[aria-label="Reset"]')!.click();
+    await fixture.whenStable();
+    expect(root.querySelector('iframe')).not.toBe(frame);
+  });
+
   it('selects a non-first literal default and preserves numeric option types through editing and Reset', async () => {
     const fixture = await create();
     const root: HTMLElement = fixture.nativeElement;

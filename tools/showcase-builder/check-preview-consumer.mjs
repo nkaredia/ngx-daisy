@@ -1,0 +1,163 @@
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { performCompilation, readConfiguration } from '@angular/compiler-cli';
+import { build } from 'esbuild';
+import ts from 'typescript';
+import dependencies from './preview-dependencies.cjs';
+import { readDocumentationExamples } from './documentation-examples.mjs';
+
+const { externalImports, packageName } = dependencies;
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const app = join(root, 'projects/showcase/src/app');
+const workspace = await mkdtemp(join(tmpdir(), 'ngx-daisy-preview-consumer-'));
+const modules = join(workspace, 'node_modules');
+const installed = new Set();
+const imports = new Set();
+const packages = new Set(['@angular/platform-browser', 'daisyui', 'tailwindcss']);
+
+async function installBuiltPackage(folder) {
+  const output = join(root, 'dist', folder);
+  const manifest = JSON.parse(await readFile(join(output, 'package.json'), 'utf8'));
+  const target = join(modules, manifest.name);
+  await mkdir(dirname(target), { recursive: true });
+  await cp(output, target, { recursive: true });
+  installed.add(manifest.name);
+  const declared = new Set([
+    ...Object.keys(manifest.dependencies ?? {}),
+    ...Object.keys(manifest.peerDependencies ?? {}),
+  ]);
+  for (const name of declared) packages.add(name);
+  for (const [directory, extension] of [
+    ['fesm2022', '.mjs'],
+    ['types', '.d.ts'],
+  ]) {
+    for (const file of await readdir(join(target, directory), { recursive: true })) {
+      if (!file.endsWith(extension)) continue;
+      for (const specifier of externalImports(
+        await readFile(join(target, directory, file), 'utf8'),
+      )) {
+        const name = packageName(specifier);
+        if (name !== manifest.name && !declared.has(name)) {
+          throw new Error(
+            `${manifest.name}/${file} imports ${specifier} without declaring ${name}.`,
+          );
+        }
+        if (extension === '.mjs') imports.add(specifier);
+      }
+    }
+  }
+}
+
+try {
+  await installBuiltPackage('ngx-daisy');
+  await installBuiltPackage('ngx-daisy-core');
+  const examples = [];
+  for (const directory of await readdir(app, { withFileTypes: true })) {
+    if (!directory.isDirectory() || !directory.name.endsWith('-demo')) continue;
+    const source = join(app, directory.name, 'example');
+    const files = await readdir(source).catch((error) => {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    });
+    if (!files.length) continue;
+    const destination = join(workspace, 'src', directory.name, 'example');
+    await mkdir(dirname(destination), { recursive: true });
+    await cp(source, destination, { recursive: true });
+    for (const file of files.filter((file) => file.endsWith('.ts'))) {
+      const path = join(destination, file);
+      examples.push(path);
+      for (const specifier of externalImports(await readFile(path, 'utf8'))) {
+        imports.add(specifier);
+        packages.add(packageName(specifier));
+      }
+    }
+  }
+  if (!examples.length) throw new Error('No showcase examples found.');
+  const snippets = await readDocumentationExamples(app);
+  const docs = join(workspace, 'docs');
+  await mkdir(docs);
+  for (const { name, content } of snippets) {
+    await writeFile(join(docs, name), content);
+    for (const specifier of externalImports(content)) {
+      imports.add(specifier);
+      packages.add(packageName(specifier));
+    }
+  }
+  // The consumer is outside the workspace and sees only these explicitly installed packages.
+  for (const name of packages) {
+    if (installed.has(name)) continue;
+    const target = join(modules, name);
+    await mkdir(dirname(target), { recursive: true });
+    await symlink(join(root, 'node_modules', name), target, 'dir');
+  }
+  await writeFile(
+    join(workspace, 'package.json'),
+    JSON.stringify({ name: 'ngx-daisy-preview-consumer', private: true, type: 'module' }),
+  );
+  const configPath = join(workspace, 'tsconfig.json');
+  await writeFile(
+    configPath,
+    JSON.stringify({
+      compilerOptions: {
+        module: 'preserve',
+        target: 'ES2022',
+        strict: true,
+        noEmit: true,
+        skipLibCheck: true,
+        preserveSymlinks: true,
+        types: [],
+      },
+      angularCompilerOptions: { strictTemplates: true },
+      files: [...examples, ...snippets.map(({ name }) => join(docs, name))],
+    }),
+  );
+  const config = readConfiguration(configPath);
+  const result = performCompilation({ rootNames: config.rootNames, options: config.options });
+  const errors = [...config.errors, ...result.diagnostics].filter(
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error,
+  );
+  if (errors.length) {
+    throw new Error(
+      ts.formatDiagnosticsWithColorAndContext(errors, {
+        getCurrentDirectory: () => workspace,
+        getCanonicalFileName: (name) => name,
+        getNewLine: () => '\n',
+      }),
+    );
+  }
+  // Validate browser exports separately from TypeScript's declaration exports.
+  for (const name of ['@ngx-daisy/cdk', '@ngx-daisy/core']) {
+    const manifest = JSON.parse(await readFile(join(modules, name, 'package.json'), 'utf8'));
+    for (const [key, target] of Object.entries(manifest.exports)) {
+      if (target.default?.endsWith('.mjs')) imports.add(name + key.slice(1));
+    }
+  }
+  const entries = [...imports].map((specifier, index) => ({
+    specifier,
+    name: `package${index}`,
+  }));
+  await build({
+    absWorkingDir: workspace,
+    bundle: true,
+    write: false,
+    platform: 'browser',
+    format: 'esm',
+    preserveSymlinks: true,
+    stdin: {
+      contents: [
+        ...entries.map(
+          ({ name, specifier }) => `import * as ${name} from ${JSON.stringify(specifier)};`,
+        ),
+        `export { ${entries.map(({ name }) => name).join(', ')} };`,
+      ].join('\n'),
+      resolveDir: workspace,
+    },
+  });
+  process.stdout.write(
+    `Verified ${examples.length} playground examples and ${snippets.length} documentation examples in an independent Angular consumer.\n`,
+  );
+} finally {
+  await rm(workspace, { recursive: true, force: true });
+}
