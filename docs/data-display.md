@@ -101,7 +101,7 @@ Countdown displays an application-owned value; it never starts a background time
 
 ## Tables
 
-`DsyTable` decorates a native `<table>` with `size`, `zebra`, `pinRows` and `pinCols`. Scrolling and its available height belong to an application container. It also works with `CdkTable` and custom CDK data sources. The entry point re-exports the CDK column, cell, row, header/footer and no-data declarations; no Material visual styles are included.
+Use `DsyDataTable` (`table[dsy-table]`) for dynamic rows. It extends `CdkTable` and accepts its array, observable, and `DataSource` inputs. `dsyColumnDef`, `*dsyHeaderCellDef`, `*dsyCellDef`, `*dsyFooterCellDef` and the corresponding row definitions follow the Angular Material composition. `*dsyNoDataRow` provides an empty state. For static markup or a table using the original CDK selectors, apply `DsyTable` (`table[dsyTable]`). Both styles support `size`, `zebra`, `pinRows`, and `pinCols`. Use an application container for scrolling. See the [standalone imports and Material markup mapping](../projects/ngx-daisy/table/README.md#dynamic-tables).
 
 ```ts
 import { DsyTableDataSource } from '@ngx-daisy/cdk/table';

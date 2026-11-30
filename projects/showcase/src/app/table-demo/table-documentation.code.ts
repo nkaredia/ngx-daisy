@@ -3,12 +3,12 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'table',
   entryPoint: '@ngx-daisy/cdk/table',
-  summary: 'Style a native or CDK data table with optional sorting and client-side data helpers.',
+  summary: 'Render dynamic CDK tables with daisyUI styling, sorting, and client-side data helpers.',
   usage: [
     'Use a caption, semantic headings and appropriate columns. Put wide tables in an application-owned scrolling container; pinned rows and columns require suitable height and overflow.',
   ],
   angular: [
-    'DsyTable decorates native markup. For dynamic collections, the entry point re-exports CDK table declarations and DsyTableDataSource for signal-based client filtering, sorting and paging. Use an application data source for server queries.',
+    'Use DsyDataTable and column, cell, and row definitions for dynamic collections. DsyTableDataSource supports signal-based local filtering, sorting, and paging. For server queries, pass the returned rows or an application data source. Use DsyTable for authored table markup or alongside the original CDK declarations.',
   ],
   styling: [
     'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
@@ -18,6 +18,11 @@ export const documentation = {
     'Keep header-cell scope and readable column names. Sort headers provide buttons and aria-sort; avoid putting other controls inside a sortable heading.',
   ],
   apiNotes: [
+    {
+      name: 'DsyDataTable',
+      description:
+        'Use table[dsy-table] with a readonly array, observable, or CDK DataSource. The table supports CDK trackBy, fixedLayout, and multiTemplateDataRows bindings.',
+    },
     {
       name: 'DsyTableDataSource',
       description:
@@ -33,8 +38,47 @@ export const documentation = {
     {
       path: 'table-example.ts',
       language: 'typescript',
-      content:
-        'import { Component } from \'@angular/core\';\nimport { DsyTable } from \'@ngx-daisy/cdk/table\';\n\n@Component({\n  selector: \'app-table-example\',\n  imports: [DsyTable],\n  template: `\n    <table dsyTable zebra>\n      <caption>\n        Project workload\n      </caption>\n      <thead>\n        <tr>\n          <th scope="col">Project</th>\n          <th scope="col">Tasks</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope="row">Website</th>\n          <td>12</td>\n        </tr>\n      </tbody>\n    </table>\n  `,\n})\nexport class TableUsageExample {}\n',
+      content: `import { Component } from '@angular/core';
+import {
+  DsyDataTable,
+  DsyColumnDef,
+  DsyHeaderCellDef,
+  DsyCellDef,
+  DsyHeaderCell,
+  DsyCell,
+  DsyHeaderRowDef,
+  DsyRowDef,
+  DsyHeaderRow,
+  DsyRow,
+} from '@ngx-daisy/cdk/table';
+
+@Component({
+  selector: 'app-table-example',
+  imports: [
+    DsyDataTable, DsyColumnDef, DsyHeaderCellDef, DsyCellDef,
+    DsyHeaderCell, DsyCell, DsyHeaderRowDef, DsyRowDef, DsyHeaderRow, DsyRow,
+  ],
+  template: \`
+    <table dsy-table [dataSource]="rows" zebra>
+      <caption>Project workload</caption>
+      <ng-container dsyColumnDef="project">
+        <th dsy-header-cell *dsyHeaderCellDef>Project</th>
+        <td dsy-cell *dsyCellDef="let row">{{ row.project }}</td>
+      </ng-container>
+      <ng-container dsyColumnDef="tasks">
+        <th dsy-header-cell *dsyHeaderCellDef>Tasks</th>
+        <td dsy-cell *dsyCellDef="let row">{{ row.tasks }}</td>
+      </ng-container>
+      <tr dsy-header-row *dsyHeaderRowDef="columns"></tr>
+      <tr dsy-row *dsyRowDef="let row; columns: columns"></tr>
+    </table>
+  \`,
+})
+export class TableUsageExample {
+  readonly columns = ['project', 'tasks'];
+  readonly rows = [{ project: 'Website', tasks: 12 }];
+}
+`,
     },
   ],
 } satisfies ComponentDocumentationContent;
