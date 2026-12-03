@@ -11,7 +11,13 @@
     "@ngx-daisy/core": "^0.0.1",
     "@lucide/angular": "^1.61.0",
     "@angular/aria": "^22.2.3",
-    "rxjs": "^7.8.0"
+    "rxjs": "^7.8.0",
+    "libphonenumber-js": "^1.13.17"
+  },
+  "peerDependenciesMeta": {
+    "libphonenumber-js": {
+      "optional": true
+    }
   },
   "dependencies": {
     "tslib": "^2.3.0"

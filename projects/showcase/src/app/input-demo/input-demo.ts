@@ -50,6 +50,8 @@ export class InputDemo {
       'Try raw or formatted values. The asset tag shows a custom hexadecimal token and an optional suffix.',
     'Variable-length masks':
       'Enter a dotted IPv4 address or paste a UK postcode. The form shows the formatted value and checks the completed format.',
+    'Country-aware masks':
+      'Choose a country to try its national phone and postal formats. Start a phone number with + to use its international calling code.',
   };
   readonly model = signal({ value: '' });
   readonly fields = form(this.model);

@@ -166,8 +166,11 @@ try {
     { name: 'hex-color', factory: 'hexColorMask' },
     { name: 'ipv4', factory: 'ipv4Mask' },
     { name: 'uk-postcode', factory: 'ukPostcodeMask' },
+    { name: 'phone', factory: 'phoneMask', options: { country: 'GB' } },
+    { name: 'postal-code', factory: 'postalCodeMask', options: { country: 'CA' } },
   ];
   const cdk = JSON.parse(await readFile(join(modules, '@ngx-daisy/cdk/package.json'), 'utf8'));
+  assert.equal(cdk.peerDependenciesMeta?.['libphonenumber-js']?.optional, true);
   const maskConsumers = [
     ...maskFormatters,
     { name: 'pattern', factory: 'patternMask', options: { pattern: 'AA-##[-##]' } },
@@ -206,7 +209,7 @@ try {
       const included = contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${entry}`));
       assert.equal(
         included,
-        name === formatter.name,
+        name === formatter.name || (name === 'postal-code' && formatter.name === 'uk-postcode'),
         `${name} consumer includes ${formatter.name}`,
       );
     }
@@ -219,7 +222,16 @@ try {
         `${name} consumer includes ${engine.name}`,
       );
     }
-    process.stdout.write(`Optimized ${name} consumer excludes unrelated mask formatters.\n`);
+    const phoneDependencies = contributed.filter(([path]) => path.includes('/libphonenumber-js/'));
+    if (name === 'phone') {
+      assert(phoneDependencies.some(([path]) => /\/metadata\.min\.json(?:\.js)?$/.test(path)));
+      assert(
+        !phoneDependencies.some(([path]) => /\/metadata\.(max|mobile)\.json(?:\.js)?$/.test(path)),
+      );
+    } else {
+      assert.equal(phoneDependencies.length, 0, `${name} consumer includes phone dependencies`);
+    }
+    process.stdout.write(`Optimized ${name} consumer excludes unrelated mask code and data.\n`);
   }
   process.stdout.write(
     `Verified ${examples.length} playground examples and ${snippets.length} documentation examples in an independent Angular consumer.\n`,

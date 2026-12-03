@@ -57,3 +57,31 @@ Bind `[dsyInputMask]="assetTag"` to format `3f` or `3f1275` as `3f` or `3f-1275`
 Type dots between IPv4 octets. The mask trims space around each octet and converts full-width digits and dots to ASCII. It preserves partial or malformed drafts, including extra digits and octets, so validation can show what needs correcting. Validate completed IPv4 addresses as four decimal octets from 0 to 255. [IPv4 dotted-decimal grammar](https://www.rfc-editor.org/rfc/rfc3986#section-3.2.2)
 
 The UK postcode mask uppercases letters and separates the variable-length outward code from the three-character inward code. It accepts compact and spaced postcodes, including `GIR 0AA`, and normalizes common formatting punctuation. The form can check completeness and use an address lookup to verify an assigned postcode. [UK postcode structure](https://www.ons.gov.uk/methodology/geography/ukgeographies/postalgeography#postcode-structure) · [GOV.UK address guidance](https://design-system.service.gov.uk/patterns/addresses/#allow-different-postcode-formats)
+
+## Country-aware phone numbers and postal codes
+
+Import each formatter from its own entry point. Install `libphonenumber-js` with `yarn add libphonenumber-js` if you use the phone formatter. It uses the package's `min` numbering metadata to format national and international numbers as users type. The postal formatter uses its own country profiles. [libphonenumber-js AsYouType](https://gitlab.com/catamphetamine/libphonenumber-js#asyoutype)
+
+```ts
+import { phoneMask } from '@ngx-daisy/cdk/input-mask/phone';
+import { postalCodeMask } from '@ngx-daisy/cdk/input-mask/postal-code';
+
+// In the component class
+protected readonly phone = phoneMask({ country: 'GB' });
+protected readonly postal = postalCodeMask({ country: 'GB' });
+```
+
+```html
+<dsy-form-field label="Phone number">
+  <input dsyInput type="tel" autocomplete="tel" [dsyInputMask]="phone" [formField]="fields.phone" />
+</dsy-form-field>
+<dsy-form-field label="Postcode">
+  <input dsyInput autocomplete="postal-code" [dsyInputMask]="postal" [formField]="fields.postal" />
+</dsy-form-field>
+```
+
+The example also imports `DsyInput`, `DsyInputMask`, `DsyFormField`, and Angular's `FormField` in the component. The phone formatter uses `country` for national digits such as `020 7946 0958`. A leading `+` uses the number's calling code, so `+1 202 555 0146` can be entered in the same field. Omit `country` when you only want international formatting for numbers starting with `+`.
+
+Postal codes use a case-insensitive country code. For example, `US` accepts `02108` and `02108-1234`, `CA` formats `K1A 0B1`, and `GB` uses the variable-length UK postcode mask. The supported codes are `AT`, `AU`, `BE`, `BR`, `CA`, `CH`, `CN`, `CZ`, `DE`, `DK`, `ES`, `FI`, `FR`, `GB`, `GR`, `IE`, `IN`, `IT`, `JP`, `KR`, `MX`, `NL`, `NO`, `NZ`, `PL`, `PT`, `SE`, `SG`, `SK`, `US`, and `ZA`. An unsupported country keeps the input unchanged. [UPU postal formats](https://www.upu.int/UPU/media/upu/documents/PostCode/General-Addressing-Issues.pdf)
+
+Both masks preserve the displayed string in the form model, including drafts. Keep phone-number validity, extension handling, postcode completeness, and address verification in the form or app. If the country can change, derive the formatter from that selection. To reformat a value already in the model, use `formatDsyInputMask`.
