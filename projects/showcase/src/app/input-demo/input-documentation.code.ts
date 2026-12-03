@@ -59,6 +59,11 @@ export const documentation = {
       description:
         'Import phoneMask from @ngx-daisy/cdk/input-mask/phone or postalCodeMask from @ngx-daisy/cdk/input-mask/postal-code. Pass a two-letter country code such as US or GB. The phone formatter requires libphonenumber-js and uses an explicit + calling code when present. Use form validators to check completeness and validity.',
     },
+    {
+      name: 'IBAN and card number formatters',
+      description:
+        'Import ibanMask from @ngx-daisy/cdk/input-mask/iban or cardNumberMask from @ngx-daisy/cdk/input-mask/card-number. The IBAN prefix selects a country format. Card prefixes select spacing for brands such as American Express. Use form or provider validation for completed values.',
+    },
   ],
   files: [
     {
