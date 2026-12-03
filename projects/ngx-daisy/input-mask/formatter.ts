@@ -31,3 +31,12 @@ export interface DsyInputMaskFormatter {
 export function formatDsyInputMask(value: string, mask: DsyInputMaskFormatter): string {
   return mask.format(value).text;
 }
+
+/** Return the formatted value's editable characters, including meaningful editable punctuation. */
+export function getDsyInputMaskEditableValue(value: string, mask: DsyInputMaskFormatter): string {
+  const { text, positions } = mask.format(value);
+  return [...positions]
+    .sort((a, b) => a.display - b.display)
+    .map(({ display, displayLength = 1 }) => text.slice(display, display + displayLength))
+    .join('');
+}
