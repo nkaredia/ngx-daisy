@@ -14,13 +14,25 @@ import type { DsyInputMaskFormatter, DsyInputMaskResult } from './formatter';
 
 const editableTypes = new Set(['text', 'search', 'tel', 'url', 'password']);
 
+interface EditSnapshot {
+  readonly value: string;
+  readonly selectionStart: number | null;
+  readonly selectionEnd: number | null;
+  readonly selectionDirection: HTMLInputElement['selectionDirection'];
+}
+
 @Directive()
 export abstract class DsyInputMaskBase<Config> {
   readonly mask = input<Config | null>(null, { alias: 'dsyInputMask' });
   protected abstract format(value: string, mask: Config): DsyInputMaskResult;
+  protected formatter(_mask: Config): DsyInputMaskFormatter | undefined {
+    return undefined;
+  }
   private readonly element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
-  private compositionStart?: string;
+  private compositionStart?: EditSnapshot;
   private compositionInput?: ReturnType<typeof setTimeout>;
+  private editStart?: EditSnapshot;
+  private editExpiry?: ReturnType<typeof setTimeout>;
 
   constructor() {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
@@ -47,7 +59,7 @@ export abstract class DsyInputMaskBase<Config> {
         this.element,
         'compositionstart',
         () => {
-          this.compositionStart = this.activeMask() ? this.element.value : undefined;
+          this.compositionStart = this.activeMask() ? this.snapshot() : undefined;
         },
         capture,
       ),
@@ -61,6 +73,7 @@ export abstract class DsyInputMaskBase<Config> {
     inject(DestroyRef).onDestroy(() => {
       for (const unlisten of cleanup) unlisten();
       clearTimeout(this.compositionInput);
+      clearTimeout(this.editExpiry);
     });
   }
 
@@ -73,6 +86,9 @@ export abstract class DsyInputMaskBase<Config> {
 
   private onInput(event: InputEvent): void {
     clearTimeout(this.compositionInput);
+    clearTimeout(this.editExpiry);
+    const previous = this.editStart;
+    this.editStart = undefined;
     const mask = this.activeMask();
     if (!mask) return;
     if (this.compositionStart !== undefined || event.isComposing) {
@@ -80,7 +96,9 @@ export abstract class DsyInputMaskBase<Config> {
       event.stopImmediatePropagation();
       return;
     }
-    this.normalize(mask);
+    if (!this.normalize(mask, previous, event.inputType?.startsWith('delete'))) {
+      event.stopImmediatePropagation();
+    }
   }
 
   private endComposition(accessorCommits: boolean): void {
@@ -88,8 +106,8 @@ export abstract class DsyInputMaskBase<Config> {
     this.compositionStart = undefined;
     const mask = this.activeMask();
     if (!mask) return;
-    this.normalize(mask);
-    if (accessorCommits || previous === this.element.value) return;
+    if (!this.normalize(mask, previous)) return;
+    if (accessorCommits || previous?.value === this.element.value) return;
     // Some browsers send the commit input before compositionend and some after it.
     this.compositionInput = setTimeout(() => {
       if (this.activeMask()) this.emitInput('insertCompositionText');
@@ -100,17 +118,35 @@ export abstract class DsyInputMaskBase<Config> {
     const backward = event.inputType === 'deleteContentBackward';
     const forward = event.inputType === 'deleteContentForward';
     const mask = this.activeMask();
-    if (
-      !mask ||
-      !event.cancelable ||
-      event.defaultPrevented ||
-      event.isComposing ||
-      this.compositionStart !== undefined ||
-      (!backward && !forward)
-    )
+    if (!mask || event.defaultPrevented || event.isComposing || this.compositionStart !== undefined)
       return;
 
     const { selectionStart, selectionEnd, value } = this.element;
+    const formatter = this.formatter(mask);
+    if (formatter?.acceptsEdit) {
+      if (
+        event.cancelable &&
+        selectionStart !== null &&
+        selectionEnd !== null &&
+        (event.inputType === 'insertText' || event.inputType === 'insertFromPaste')
+      ) {
+        const inserted = event.data ?? event.dataTransfer?.getData('text/plain');
+        if (inserted !== undefined) {
+          const draft = value.slice(0, selectionStart) + inserted + value.slice(selectionEnd);
+          if (!formatter.acceptsEdit(draft)) {
+            event.preventDefault();
+            return;
+          }
+        }
+      }
+
+      // Some editors do not provide the proposed text before modifying the input.
+      this.editStart = this.snapshot();
+      clearTimeout(this.editExpiry);
+      this.editExpiry = setTimeout(() => (this.editStart = undefined));
+    }
+    if (!event.cancelable || (!backward && !forward)) return;
+
     if (selectionStart === null || selectionStart !== selectionEnd) return;
     const adjacent = selectionStart - (backward ? 1 : 0);
     if (adjacent < 0 || adjacent >= value.length) return;
@@ -136,13 +172,32 @@ export abstract class DsyInputMaskBase<Config> {
     this.emitInput(event.inputType);
   }
 
-  private normalize(mask: Config): void {
+  private snapshot(): EditSnapshot {
+    const { value, selectionStart, selectionEnd, selectionDirection } = this.element;
+    return { value, selectionStart, selectionEnd, selectionDirection };
+  }
+
+  private normalize(mask: Config, previous?: EditSnapshot, deleting = false): boolean {
     const element = this.element;
     const { value, selectionStart, selectionEnd, selectionDirection } = element;
+    const formatter = previous && this.formatter(mask);
+    if (previous && formatter?.acceptsEdit && !formatter.acceptsEdit(value)) {
+      // Deletion can repair a malformed value written by the form before editing began.
+      if (deleting && !formatter.acceptsEdit(previous.value)) return true;
+      element.value = previous.value;
+      if (previous.selectionStart !== null && previous.selectionEnd !== null) {
+        element.setSelectionRange(
+          previous.selectionStart,
+          previous.selectionEnd,
+          previous.selectionDirection ?? 'none',
+        );
+      }
+      return false;
+    }
     const { text, positions, caretEnd = text.length } = this.format(value, mask);
-    if (text === value) return;
+    if (text === value) return true;
     element.value = text;
-    if (selectionStart === null || selectionEnd === null) return;
+    if (selectionStart === null || selectionEnd === null) return true;
 
     const editable = [...positions].sort((a, b) => a.source - b.source);
     const toDisplay = (offset: number) => {
@@ -163,6 +218,7 @@ export abstract class DsyInputMaskBase<Config> {
       toDisplay(selectionEnd),
       selectionDirection ?? 'none',
     );
+    return true;
   }
 
   private emitInput(inputType: string): void {
@@ -174,6 +230,10 @@ export abstract class DsyInputMaskBase<Config> {
 
 @Directive({ selector: 'input[dsyInputMask]' })
 export class DsyInputMask extends DsyInputMaskBase<DsyInputMaskFormatter> {
+  protected override formatter(mask: DsyInputMaskFormatter): DsyInputMaskFormatter {
+    return mask;
+  }
+
   protected override format(value: string, mask: DsyInputMaskFormatter): DsyInputMaskResult {
     return mask.format(value);
   }

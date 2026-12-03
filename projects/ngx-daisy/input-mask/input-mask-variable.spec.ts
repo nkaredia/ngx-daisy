@@ -61,26 +61,32 @@ describe('variable-length input masks', () => {
       ['１９２．１６８．１．１０', '192.168.1.10'],
       ['192。168。1。10', '192.168.1.10'],
       ['192 .', '192.'],
-      ['192168142', '192168142'],
+      ['192..1.42', '192..1.42'],
+      ['255.255.255.255', '255.255.255.255'],
     ]) {
       expect(formatDsyInputMask(input, mask)).toBe(expected);
       expect(formatDsyInputMask(expected, mask)).toBe(expected);
     }
   });
 
-  it('preserves malformed IPv4 data for correction and validation', () => {
+  it('rejects IPv4 text outside the editable shape and leaves numeric range to validation', () => {
     const mask = ipv4Mask();
 
     for (const value of [
-      '256.168.1.42',
-      '012.168.1.42',
+      '192168142',
+      '192-168.1.42',
       '192.168.1.4234',
       '192.168.1.42.5',
-      '192..1.42',
+      '192.168.1.42.',
       '192.168.1.42:8080',
       '192.168.1.42/24',
       '192.16 8.1.42',
+      '192.168.1.42💡',
     ]) {
+      expect(mask.acceptsEdit?.(value)).toBe(false);
+      expect(formatDsyInputMask(value, mask)).toBe('');
+    }
+    for (const value of ['256.168.1.42', '012.168.1.42']) {
       expect(formatDsyInputMask(value, mask)).toBe(value);
     }
   });
@@ -119,6 +125,40 @@ describe('variable-length input masks', () => {
 });
 
 describe('variable-length input masks with Angular Forms', () => {
+  it('rejects invalid IPv4 edits without replacing digits or changing the form value', async () => {
+    const fixture = TestBed.createComponent(VariableMaskHost);
+    await fixture.whenStable();
+    const input = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('#ipv4')!;
+    const { model } = fixture.componentInstance;
+    input.focus();
+    model.update((value) => ({ ...value, ipv4: '192.168.1.42' }));
+    await fixture.whenStable();
+
+    input.setSelectionRange(3, 3);
+    expect(
+      input.dispatchEvent(
+        new InputEvent('beforeinput', { inputType: 'insertText', data: '-', cancelable: true }),
+      ),
+    ).toBe(false);
+    expect(input.value).toBe('192.168.1.42');
+    expect(input.selectionStart).toBe(3);
+
+    for (const [inputType, text, start, end] of [
+      ['insertText', '192-.168.1.42', 3, 3],
+      ['insertText', '192.1768.1.42', 5, 5],
+      ['insertText', '192.168.1.42.', 12, 12],
+      ['insertFromPaste', '192.168.1.42/24', 0, 12],
+    ] as const) {
+      input.setSelectionRange(start, end, 'backward');
+      input.dispatchEvent(new InputEvent('beforeinput', { inputType, cancelable: true }));
+      edit(input, text, inputType);
+      await fixture.whenStable();
+      expect(input.value).toBe('192.168.1.42');
+      expect([input.selectionStart, input.selectionEnd]).toEqual([start, end]);
+      expect(model().ipv4).toBe(input.value);
+    }
+  });
+
   it('stores the formatted IPv4 value, preserves the caret, and leaves ranges to validators', async () => {
     const fixture = TestBed.createComponent(VariableMaskHost);
     await fixture.whenStable();

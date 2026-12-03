@@ -1,36 +1,41 @@
 import type { DsyInputMaskFormatter, DsyInputMaskPosition } from '@ngx-daisy/cdk/input-mask';
 
+function readOctets(value: string): string[] | undefined {
+  const octets = value.split(/[.．。]/u, 5);
+  if (octets.length <= 4 && octets.every((octet) => /^[0-9０-９]{0,3}$/u.test(octet.trim()))) {
+    return octets;
+  }
+  return undefined;
+}
+
 /** Normalize a dotted IPv4 draft while preserving the octet boundaries supplied by the user. */
 export function ipv4Mask(): DsyInputMaskFormatter {
   return {
+    acceptsEdit: (value) => readOctets(value) !== undefined,
     format(value) {
+      const octets = readOctets(value);
+      if (!octets) return { text: '', positions: [] };
+
       const positions: DsyInputMaskPosition[] = [];
       let text = '';
-      let segmentStart = 0;
+      let octetStart = 0;
 
-      // Keep incomplete and malformed segments visible for form validation.
-      for (const segment of value.split(/[.．。]/u)) {
-        const trimmed = segment.trimStart();
-        let source = segmentStart + segment.length - trimmed.length;
-        for (const character of trimmed.trimEnd()) {
-          positions.push({
-            source,
-            display: text.length,
-            ...(character.length > 1 && {
-              sourceLength: character.length,
-              displayLength: character.length,
-            }),
-          });
-          text += /^[０-９]$/u.test(character) ? character.normalize('NFKC') : character;
-          source += character.length;
+      for (const octet of octets) {
+        const leftTrimmed = octet.trimStart();
+        const digits = leftTrimmed.trimEnd();
+        let source = octetStart + octet.length - leftTrimmed.length;
+        for (const digit of digits) {
+          positions.push({ source, display: text.length });
+          text += digit.normalize('NFKC');
+          source++;
         }
 
-        const separator = segmentStart + segment.length;
+        const separator = octetStart + octet.length;
         if (separator < value.length) {
           positions.push({ source: separator, display: text.length });
           text += '.';
         }
-        segmentStart = separator + 1;
+        octetStart = separator + 1;
       }
 
       return { text, positions };

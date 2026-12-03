@@ -52,7 +52,7 @@ export const documentation = {
     {
       name: 'Variable-length formatters',
       description:
-        'Import ipv4Mask from @ngx-daisy/cdk/input-mask/ipv4 to preserve dots between variable-length octets, or ukPostcodeMask from @ngx-daisy/cdk/input-mask/uk-postcode to capitalize and space a postcode. Form validators check completed addresses and postcode syntax.',
+        'Import ipv4Mask from @ngx-daisy/cdk/input-mask/ipv4 for up to four dot-separated octets of at most three digits each. The mask rejects edits outside that shape. Import ukPostcodeMask from @ngx-daisy/cdk/input-mask/uk-postcode to capitalize and space a postcode. Form validators check completed addresses and postcode syntax.',
     },
     {
       name: 'Country-aware formatters',

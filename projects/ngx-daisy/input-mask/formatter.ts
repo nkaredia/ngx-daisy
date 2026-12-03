@@ -16,6 +16,8 @@ export interface DsyInputMaskResult {
 
 export interface DsyInputMaskFormatter {
   format(value: string): DsyInputMaskResult;
+  /** Check the proposed native value, including incomplete drafts, before formatting it. */
+  acceptsEdit?(value: string): boolean;
 }
 
 /** Format a value before setting it programmatically on the input or its form model. */

@@ -54,7 +54,9 @@ Bind `[dsyInputMask]="assetTag"` to format `3f` or `3f1275` as `3f` or `3f-1275`
 | `ipv4Mask()`       | `@ngx-daisy/cdk/input-mask/ipv4`        | `192.168.1.10` |
 | `ukPostcodeMask()` | `@ngx-daisy/cdk/input-mask/uk-postcode` | `SW1A 1AA`     |
 
-Type dots between IPv4 octets. The mask trims space around each octet and converts full-width digits and dots to ASCII. It preserves partial or malformed drafts, including extra digits and octets, so validation can show what needs correcting. Validate completed IPv4 addresses as four decimal octets from 0 to 255. [IPv4 dotted-decimal grammar](https://www.rfc-editor.org/rfc/rfc3986#section-3.2.2)
+Type dots between IPv4 octets. The mask accepts up to four octets of three digits each, for a maximum of 15 characters including dots. It trims space around each octet and normalizes full-width digits and dots. Typing or pasting a hyphen, an extra digit, or an extra dot rejects the entire edit and keeps the previous value. `formatDsyInputMask(value, ipv4Mask())` returns an empty string for text outside the mask.
+
+Incomplete IPv4 drafts are allowed while editing. Use form validation to require four octets from 0 to 255 and check for leading zeroes. [IPv4 dotted-decimal grammar](https://www.rfc-editor.org/rfc/rfc3986#section-3.2.2)
 
 The UK postcode mask uppercases letters and separates the variable-length outward code from the three-character inward code. It accepts compact and spaced postcodes, including `GIR 0AA`, and normalizes common formatting punctuation. The form can check completeness and use an address lookup to verify an assigned postcode. [UK postcode structure](https://www.ons.gov.uk/methodology/geography/ukgeographies/postalgeography#postcode-structure) · [GOV.UK address guidance](https://design-system.service.gov.uk/patterns/addresses/#allow-different-postcode-formats)
 
