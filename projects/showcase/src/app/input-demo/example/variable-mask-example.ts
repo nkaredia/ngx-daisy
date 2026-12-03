@@ -50,7 +50,7 @@ export class VariableMaskExample {
     {
       id: 'ipv4',
       label: 'IPv4 address',
-      hint: 'Try 192.0.2.7. Use dots to separate up to four groups of at most three digits.',
+      hint: 'Try typing 192168100254. The next digit starts a new group after three digits. Type dots after shorter groups, as in 192.0.2.7.',
       error: 'Enter four numbers from 0 to 255, separated by dots, with no leading zeroes.',
       mask: ipv4Mask(),
       autocomplete: 'off',

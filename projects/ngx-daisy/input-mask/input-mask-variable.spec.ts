@@ -63,6 +63,8 @@ describe('variable-length input masks', () => {
       ['192 .', '192.'],
       ['192..1.42', '192..1.42'],
       ['255.255.255.255', '255.255.255.255'],
+      ['192168100254', '192.168.100.254'],
+      ['１９２１６８１００２５４', '192.168.100.254'],
     ]) {
       expect(formatDsyInputMask(input, mask)).toBe(expected);
       expect(formatDsyInputMask(expected, mask)).toBe(expected);
@@ -73,7 +75,8 @@ describe('variable-length input masks', () => {
     const mask = ipv4Mask();
 
     for (const value of [
-      '192168142',
+      '1921681420009',
+      'abc192168100254',
       '192-168.1.42',
       '192.168.1.4234',
       '192.168.1.42.5',
@@ -125,6 +128,45 @@ describe('variable-length input masks', () => {
 });
 
 describe('variable-length input masks with Angular Forms', () => {
+  it('inserts IPv4 dots during continuous typing and bounds the value to four octets', async () => {
+    const fixture = TestBed.createComponent(VariableMaskHost);
+    await fixture.whenStable();
+    const input = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>('#ipv4')!;
+    const { model } = fixture.componentInstance;
+    input.focus();
+
+    const insert = (data: string, inputType = 'insertText') => {
+      const allowed = input.dispatchEvent(
+        new InputEvent('beforeinput', { inputType, data, cancelable: true }),
+      );
+      if (allowed) {
+        input.setRangeText(data, input.selectionStart!, input.selectionEnd!, 'end');
+        inputEvent(input, inputType);
+      }
+      return allowed;
+    };
+
+    expect(insert('a')).toBe(false);
+    expect(input.value).toBe('');
+    for (const digit of '192168100254') expect(insert(digit)).toBe(true);
+    await fixture.whenStable();
+    expect(input.value).toBe('192.168.100.254');
+    expect(input.selectionStart).toBe(15);
+    expect(model().ipv4).toBe(input.value);
+    expect(insert('7')).toBe(false);
+    expect(insert('Z')).toBe(false);
+
+    input.select();
+    expect(insert('192.168.100254', 'insertFromPaste')).toBe(false);
+    expect(input.value).toBe('192.168.100.254');
+    expect([input.selectionStart, input.selectionEnd]).toEqual([0, 15]);
+
+    expect(insert('100200250255', 'insertFromPaste')).toBe(true);
+    await fixture.whenStable();
+    expect(input.value).toBe('100.200.250.255');
+    expect(model().ipv4).toBe(input.value);
+  });
+
   it('rejects invalid IPv4 edits without replacing digits or changing the form value', async () => {
     const fixture = TestBed.createComponent(VariableMaskHost);
     await fixture.whenStable();

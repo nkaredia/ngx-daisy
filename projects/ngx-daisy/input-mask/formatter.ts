@@ -14,10 +14,17 @@ export interface DsyInputMaskResult {
   readonly caretEnd?: number;
 }
 
+export interface DsyInputMaskEdit {
+  readonly inputType: string;
+  readonly previousValue: string;
+  readonly selectionStart: number | null;
+  readonly selectionEnd: number | null;
+}
+
 export interface DsyInputMaskFormatter {
-  format(value: string): DsyInputMaskResult;
+  format(value: string, edit?: DsyInputMaskEdit): DsyInputMaskResult;
   /** Check the proposed native value, including incomplete drafts, before formatting it. */
-  acceptsEdit?(value: string): boolean;
+  acceptsEdit?(value: string, edit?: DsyInputMaskEdit): boolean;
 }
 
 /** Format a value before setting it programmatically on the input or its form model. */

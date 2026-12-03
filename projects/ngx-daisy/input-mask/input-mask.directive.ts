@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { COMPOSITION_BUFFER_MODE, NgControl } from '@angular/forms';
 import { FormField } from '@angular/forms/signals';
-import type { DsyInputMaskFormatter, DsyInputMaskResult } from './formatter';
+import type { DsyInputMaskEdit, DsyInputMaskFormatter, DsyInputMaskResult } from './formatter';
 
 const editableTypes = new Set(['text', 'search', 'tel', 'url', 'password']);
 
@@ -24,7 +24,11 @@ interface EditSnapshot {
 @Directive()
 export abstract class DsyInputMaskBase<Config> {
   readonly mask = input<Config | null>(null, { alias: 'dsyInputMask' });
-  protected abstract format(value: string, mask: Config): DsyInputMaskResult;
+  protected abstract format(
+    value: string,
+    mask: Config,
+    edit?: DsyInputMaskEdit,
+  ): DsyInputMaskResult;
   protected formatter(_mask: Config): DsyInputMaskFormatter | undefined {
     return undefined;
   }
@@ -96,7 +100,7 @@ export abstract class DsyInputMaskBase<Config> {
       event.stopImmediatePropagation();
       return;
     }
-    if (!this.normalize(mask, previous, event.inputType?.startsWith('delete'))) {
+    if (!this.normalize(mask, previous, event.inputType)) {
       event.stopImmediatePropagation();
     }
   }
@@ -106,7 +110,7 @@ export abstract class DsyInputMaskBase<Config> {
     this.compositionStart = undefined;
     const mask = this.activeMask();
     if (!mask) return;
-    if (!this.normalize(mask, previous)) return;
+    if (!this.normalize(mask, previous, 'insertCompositionText')) return;
     if (accessorCommits || previous?.value === this.element.value) return;
     // Some browsers send the commit input before compositionend and some after it.
     this.compositionInput = setTimeout(() => {
@@ -133,7 +137,14 @@ export abstract class DsyInputMaskBase<Config> {
         const inserted = event.data ?? event.dataTransfer?.getData('text/plain');
         if (inserted !== undefined) {
           const draft = value.slice(0, selectionStart) + inserted + value.slice(selectionEnd);
-          if (!formatter.acceptsEdit(draft)) {
+          if (
+            !formatter.acceptsEdit(draft, {
+              inputType: event.inputType,
+              previousValue: value,
+              selectionStart,
+              selectionEnd,
+            })
+          ) {
             event.preventDefault();
             return;
           }
@@ -177,13 +188,19 @@ export abstract class DsyInputMaskBase<Config> {
     return { value, selectionStart, selectionEnd, selectionDirection };
   }
 
-  private normalize(mask: Config, previous?: EditSnapshot, deleting = false): boolean {
+  private normalize(mask: Config, previous?: EditSnapshot, inputType = ''): boolean {
     const element = this.element;
     const { value, selectionStart, selectionEnd, selectionDirection } = element;
     const formatter = previous && this.formatter(mask);
-    if (previous && formatter?.acceptsEdit && !formatter.acceptsEdit(value)) {
+    const edit: DsyInputMaskEdit | undefined = previous && {
+      inputType,
+      previousValue: previous.value,
+      selectionStart: previous.selectionStart,
+      selectionEnd: previous.selectionEnd,
+    };
+    if (previous && formatter?.acceptsEdit && !formatter.acceptsEdit(value, edit)) {
       // Deletion can repair a malformed value written by the form before editing began.
-      if (deleting && !formatter.acceptsEdit(previous.value)) return true;
+      if (inputType.startsWith('delete') && !formatter.acceptsEdit(previous.value)) return true;
       element.value = previous.value;
       if (previous.selectionStart !== null && previous.selectionEnd !== null) {
         element.setSelectionRange(
@@ -194,7 +211,7 @@ export abstract class DsyInputMaskBase<Config> {
       }
       return false;
     }
-    const { text, positions, caretEnd = text.length } = this.format(value, mask);
+    const { text, positions, caretEnd = text.length } = this.format(value, mask, edit);
     if (text === value) return true;
     element.value = text;
     if (selectionStart === null || selectionEnd === null) return true;
@@ -234,7 +251,11 @@ export class DsyInputMask extends DsyInputMaskBase<DsyInputMaskFormatter> {
     return mask;
   }
 
-  protected override format(value: string, mask: DsyInputMaskFormatter): DsyInputMaskResult {
-    return mask.format(value);
+  protected override format(
+    value: string,
+    mask: DsyInputMaskFormatter,
+    edit?: DsyInputMaskEdit,
+  ): DsyInputMaskResult {
+    return mask.format(value, edit);
   }
 }

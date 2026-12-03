@@ -54,7 +54,9 @@ Bind `[dsyInputMask]="assetTag"` to format `3f` or `3f1275` as `3f` or `3f-1275`
 | `ipv4Mask()`       | `@ngx-daisy/cdk/input-mask/ipv4`        | `192.168.1.10` |
 | `ukPostcodeMask()` | `@ngx-daisy/cdk/input-mask/uk-postcode` | `SW1A 1AA`     |
 
-Type dots between IPv4 octets. The mask accepts up to four octets of three digits each, for a maximum of 15 characters including dots. It trims space around each octet and normalizes full-width digits and dots. Typing or pasting a hyphen, an extra digit, or an extra dot rejects the entire edit and keeps the previous value. `formatDsyInputMask(value, ipv4Mask())` returns an empty string for text outside the mask.
+Keep typing after three digits to start the next IPv4 octet. The mask inserts a dot before the next digit. Type a dot yourself after a shorter octet, as in `192.0.2.7`. You can paste up to 12 digits without dots (`192168100254` becomes `192.168.100.254`) or paste an address with dots already in place.
+
+The mask allows at most four octets of three digits each, for a maximum of 15 characters including dots. It trims spaces around octets and normalizes full-width digits and dots to ASCII. Edits with letters, hyphens, excess digits, or extra dots are rejected as a whole. A dotted paste with an overlong octet is also rejected. `formatDsyInputMask(value, ipv4Mask())` returns an empty string for text outside the mask.
 
 Incomplete IPv4 drafts are allowed while editing. Use form validation to require four octets from 0 to 255 and check for leading zeroes. [IPv4 dotted-decimal grammar](https://www.rfc-editor.org/rfc/rfc3986#section-3.2.2)
 

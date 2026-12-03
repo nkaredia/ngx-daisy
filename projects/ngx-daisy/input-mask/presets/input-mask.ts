@@ -1,4 +1,5 @@
 import type {
+  DsyInputMaskEdit,
   DsyInputMaskFormatter,
   DsyInputMaskPosition,
   DsyInputMaskResult,
@@ -48,8 +49,9 @@ export type DsyInputMaskConfig = DsyInputMaskPreset | { readonly pattern: string
 export function applyInputMask(
   value: string,
   mask: DsyInputMaskConfig | DsyInputMaskFormatter,
+  edit?: DsyInputMaskEdit,
 ): DsyInputMaskResult {
-  if (typeof mask === 'object' && 'format' in mask) return mask.format(value);
+  if (typeof mask === 'object' && 'format' in mask) return mask.format(value, edit);
   const definition: MaskDefinition | undefined =
     typeof mask === 'string' && Object.hasOwn(presets, mask)
       ? presets[mask]

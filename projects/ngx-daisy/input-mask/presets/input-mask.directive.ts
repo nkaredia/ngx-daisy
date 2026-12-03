@@ -1,6 +1,7 @@
 import { Directive } from '@angular/core';
 import {
   ɵDsyInputMaskBase,
+  type DsyInputMaskEdit,
   type DsyInputMaskFormatter,
   type DsyInputMaskResult,
 } from '@ngx-daisy/cdk/input-mask';
@@ -17,7 +18,8 @@ export class DsyInputMask extends ɵDsyInputMaskBase<DsyInputMaskConfig | DsyInp
   protected override format(
     value: string,
     mask: DsyInputMaskConfig | DsyInputMaskFormatter,
+    edit?: DsyInputMaskEdit,
   ): DsyInputMaskResult {
-    return applyInputMask(value, mask);
+    return applyInputMask(value, mask, edit);
   }
 }
