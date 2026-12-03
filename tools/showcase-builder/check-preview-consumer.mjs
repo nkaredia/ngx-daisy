@@ -168,6 +168,8 @@ try {
     { name: 'uk-postcode', factory: 'ukPostcodeMask' },
     { name: 'phone', factory: 'phoneMask', options: { country: 'GB' } },
     { name: 'postal-code', factory: 'postalCodeMask', options: { country: 'CA' } },
+    { name: 'iban', factory: 'ibanMask' },
+    { name: 'card-number', factory: 'cardNumberMask' },
   ];
   const cdk = JSON.parse(await readFile(join(modules, '@ngx-daisy/cdk/package.json'), 'utf8'));
   assert.equal(cdk.peerDependenciesMeta?.['libphonenumber-js']?.optional, true);

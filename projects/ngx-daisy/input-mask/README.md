@@ -85,3 +85,43 @@ The example also imports `DsyInput`, `DsyInputMask`, `DsyFormField`, and Angular
 Postal codes use a case-insensitive country code. For example, `US` accepts `02108` and `02108-1234`, `CA` formats `K1A 0B1`, and `GB` uses the variable-length UK postcode mask. The supported codes are `AT`, `AU`, `BE`, `BR`, `CA`, `CH`, `CN`, `CZ`, `DE`, `DK`, `ES`, `FI`, `FR`, `GB`, `GR`, `IE`, `IN`, `IT`, `JP`, `KR`, `MX`, `NL`, `NO`, `NZ`, `PL`, `PT`, `SE`, `SG`, `SK`, `US`, and `ZA`. An unsupported country keeps the input unchanged. [UPU postal formats](https://www.upu.int/UPU/media/upu/documents/PostCode/General-Addressing-Issues.pdf)
 
 Both masks preserve the displayed string in the form model, including drafts. Keep phone-number validity, extension handling, postcode completeness, and address verification in the form or app. If the country can change, derive the formatter from that selection. To reformat a value already in the model, use `formatDsyInputMask`.
+
+## IBAN and card numbers
+
+Use `DsyInputMask` from `@ngx-daisy/cdk/input-mask` and import the formatter each field needs. Both formatters are dependency-free and have independent entry points.
+
+```ts
+import { ibanMask } from '@ngx-daisy/cdk/input-mask/iban';
+import { cardNumberMask } from '@ngx-daisy/cdk/input-mask/card-number';
+
+// In the component class
+protected readonly iban = ibanMask();
+protected readonly card = cardNumberMask();
+```
+
+```html
+<dsy-form-field label="IBAN">
+  <input
+    dsyInput
+    autocapitalize="characters"
+    spellcheck="false"
+    [dsyInputMask]="iban"
+    [formField]="fields.iban"
+  />
+</dsy-form-field>
+<dsy-form-field label="Card number">
+  <input
+    dsyInput
+    inputmode="numeric"
+    autocomplete="cc-number"
+    [dsyInputMask]="card"
+    [formField]="fields.card"
+  />
+</dsy-form-field>
+```
+
+`ibanMask()` reads the two-letter country prefix and uses that country's registered length and character pattern. It uppercases letters and inserts spaces every four characters, as in `GB29 NWBK 6016 1331 9268 19`. The included profiles cover all 89 prefixes in release 103 (September 2026). [SWIFT IBAN registry](https://www.swift.com/swift-resource/9606/download)
+
+`cardNumberMask()` uses 4-6-5 spacing for American Express and 4-6-4 for 14-digit Diners Club numbers. Other numbers use groups of four, with up to 19 digits. For example, a Braintree American Express test number formats as `3782 822463 10005`. [Visa card input guidance](https://design.visa.com/patterns/card-input/#recognizing-the-network) · [Braintree test cards](https://developer.paypal.com/braintree/docs/reference/general/testing/node#credit-card-numbers)
+
+Forms receive the displayed string, including spaces and incomplete drafts. Both formatters preserve malformed and overlong input for correction, including unrecognized IBAN prefixes. Use form validators for completeness and checksums. Payment handling and verification belong to the consuming app and its payment provider.
