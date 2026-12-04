@@ -2,6 +2,27 @@
 
 Run `yarn build` and serve `dist/showcase/browser` with SPA fallback. For the Safari and Firefox compatibility checks, start at `/buttons?ngsw-bypass=1` on a local origin. Run each case against the full interactive playground.
 
+## Input masking regression suite
+
+Run the cross-browser suite against the current showcase build.
+
+```sh
+yarn test:masking-browser
+yarn test:masking-browser firefox
+```
+
+The first command runs Chrome, Firefox, and native Safari. Pass browser names to select particular browsers. The command builds the library and showcase and serves the production output on a fresh loopback port. An unavailable driver, a failed session, or a failed check makes the command fail.
+
+- Install a ChromeDriver that matches Chrome and make it available on `PATH` or set `CHROMEDRIVER`. Use `CHROME_BINARY` for a custom browser location. [ChromeDriver version selection](https://developer.chrome.com/docs/chromedriver/downloads/version-selection)
+- Put geckodriver on `PATH` or set `GECKODRIVER`. Use `FIREFOX_BINARY` for a custom browser location. [Mozilla geckodriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/)
+- On macOS, enable **Allow remote automation** in **Safari → Develop → Developer Settings**. The suite uses `safaridriver` from `PATH` or `SAFARIDRIVER`. Safari opens an automation window. [Apple WebDriver setup](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver)
+
+Chrome and Firefox run headlessly by default. Set `MASK_HEADLESS=0` to watch them. The suite runs browsers sequentially and replaces the clipboard contents with test text to exercise native copy and paste. It covers IPv4 typing, caret and selection, valid and rejected paste, Undo after rejected edits, dynamic patterns, textarea predicates, and Angular Forms writes and resets in raw and typed modes. The regular unit suite also covers Reactive Forms, `ngModel`, and composition events.
+
+Chrome and Firefox exercise Undo with the platform keyboard shortcut. Safari WebDriver does not invoke Undo through that shortcut, even on a plain input. The Safari test invokes the browser's Undo command and checks the resulting input and Angular model values.
+
+All four checks passed on December 3, 2026 in Chrome 158.0.8127.108, Firefox 161.0, and Safari 26.5 on macOS.
+
 ## macOS Safari
 
 First pass on November 29, 2026 against `e493903`. Safari 26.5 (`21624.2.5.11.4`) on macOS 26.5.1. The narrow check used Safari Responsive Design Mode at 375 × 812 CSS pixels.

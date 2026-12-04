@@ -14,6 +14,7 @@
     "postinstall": "node tools/showcase-builder/sync-schemas.cjs",
     "test:docs": "node tools/showcase-builder/check-documentation-examples.mjs",
     "test:consumer": "node tools/showcase-builder/check-preview-consumer.mjs",
+    "test:masking-browser": "yarn build && node scripts/test-masking-browser.mjs",
     "build:core": "ng build ngx-daisy-core",
     "build:native": "yarn build:core && ng build ngx-daisy-native",
     "native:ios": "yarn build:native && yarn workspace @ngx-daisy/native-showcase ios",
