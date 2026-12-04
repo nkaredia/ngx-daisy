@@ -11,61 +11,61 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/card/"
       >
-        Compose semantic headings, figures and actions inside responsive cards.
+        Give a trip, product, or other item its own heading, details, and actions.
       </demo-documentation-header>
-      <div id="card-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="card-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <div class="demo-grid">
-        <dsy-card border="solid" class="bg-base-200"
-          ><figure
-            class="display-art art-mountain"
-            role="img"
-            aria-label="Alpine escape landscape"
-          ></figure>
-          <dsy-card-body
-            ><h3 dsyCardTitle>Alpine escape</h3>
-            <p>A quiet weekend above the clouds.</p>
-            <dsy-card-actions
-              ><button type="button" (click)="selected.set('Alpine escape')" class="display-button">
-                Explore
-              </button></dsy-card-actions
-            ></dsy-card-body
-          ></dsy-card
-        ><dsy-card border="dash" class="bg-base-200"
-          ><figure
-            class="display-art art-coast"
-            role="img"
-            aria-label="Coastal trails landscape"
-          ></figure>
-          <dsy-card-body
-            ><h3 dsyCardTitle>Coastal trails</h3>
-            <p>Follow the shoreline at your own pace.</p>
-            <dsy-card-actions
-              ><button
-                type="button"
-                (click)="selected.set('Coastal trails')"
-                class="display-button"
-              >
-                Explore
-              </button></dsy-card-actions
-            ></dsy-card-body
-          ></dsy-card
-        >
-      </div>
-      <p aria-live="polite">Selected: {{ selected() }}</p>
+      <section id="card-start" class="component-page-section" aria-labelledby="card-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="card-start-heading">Start with one item</h2>
+          <p>
+            Use <code>dsyCard</code> on an article for a self-contained item. Put its heading and
+            supporting details together in the card body.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="tripSummary.component"
+          [title]="tripSummary.title"
+          [showTypescript]="tripSummary.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="card-playground"
+        class="component-page-section"
+        aria-labelledby="card-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="card-playground-heading">Try it with a trip listing</h2>
+          <p>
+            Try <code>side</code> for an image beside the details, or <code>imageFull</code> for
+            details over the image. Save the trip to see the card action update.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="card-examples"
+        class="component-page-section"
+        aria-labelledby="card-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="card-examples-heading">Compare cards side by side</h2>
+          <p>
+            Keep the headings and actions in the same order across a grid. These cards illustrate
+            solid and dashed borders around two destinations.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="tripChoices.component"
+          [title]="tripChoices.title"
+          [showTypescript]="tripChoices.showTypescript ?? false"
+          presentation="framed"
+        />
+      </section>
     </section>
   </div>
   <demo-component-documentation [content]="documentation" [playground]="playground" />

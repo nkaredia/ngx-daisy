@@ -4,24 +4,39 @@
   [border]="props().border ?? 'none'"
   [side]="props().side ?? false"
   [imageFull]="props().imageFull ?? false"
+  [class.card-example-side]="props().side && !props().imageFull"
 >
   <figure>
-    <img src="/display/mountain.svg" alt="Alpine landscape" class="h-40 w-full object-cover" />
+    <img
+      src="/display/mountain.svg"
+      alt="Illustrated alpine landscape"
+      width="960"
+      height="540"
+      class="h-40 w-full object-cover"
+      loading="lazy"
+    />
   </figure>
-  <dsy-card-body
-    ><h3 dsyCardTitle>Alpine escape</h3>
+  <dsy-card-body class="min-w-0">
+    <h3 dsyCardTitle>Alpine escape</h3>
     <p class="card-example-eyebrow">3 nights · Innsbruck</p>
     <p>A quiet weekend above the clouds, with breakfast and guided trails included.</p>
     <div class="card-example-meta">
-      <span
-        ><svg lucideStar size="1em" class="inline-block fill-current" aria-hidden="true"></svg>
-        4.9</span
-      ><span>From $680</span>
+      <span>
+        <svg lucideStar size="1em" class="inline-block fill-current" aria-hidden="true"></svg>
+        <span class="sr-only">Rating </span>4.9<span class="sr-only"> out of 5</span>
+      </span>
+      <span>From $680</span>
     </div>
-    <dsy-card-actions
-      ><button dsyButton type="button" color="primary" (click)="saved.update(toggle)">
+    <dsy-card-actions>
+      <button
+        dsyButton
+        type="button"
+        color="primary"
+        [attr.aria-label]="saved() ? 'Saved. Remove Alpine escape from saved trips' : null"
+        (click)="saved.set(!saved())"
+      >
         {{ saved() ? 'Saved' : 'Save trip' }}
-      </button></dsy-card-actions
-    ></dsy-card-body
-  >
+      </button>
+    </dsy-card-actions>
+  </dsy-card-body>
 </dsy-card>
