@@ -23,7 +23,7 @@ const styles = [
   'navbar/navbar.scss',
   'pagination/pagination.scss',
   'steps/steps.scss',
-  'stepper/stepper.scss',
+  'steps/stepper.scss',
   'tabs/tabs.scss',
   'alert/alert.scss',
   'progress/progress.scss',
