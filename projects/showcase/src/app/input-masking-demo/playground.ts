@@ -46,6 +46,27 @@ export interface MaskingExample extends PlaygroundInlinePreview {
 export const playground: Omit<Playground, 'inlinePreviews'> & {
   readonly inlinePreviews: readonly MaskingExample[];
 } = {
+  apiEntryPoints: [
+    '@ngx-daisy/cdk/input-mask',
+    '@ngx-daisy/cdk/input-mask/forms',
+    '@ngx-daisy/cdk/input-mask/presets',
+    '@ngx-daisy/cdk/input-mask/pattern',
+    '@ngx-daisy/cdk/input-mask/dynamic',
+    '@ngx-daisy/cdk/input-mask/predicate',
+    '@ngx-daisy/cdk/input-mask/number',
+    '@ngx-daisy/cdk/input-mask/currency',
+    '@ngx-daisy/cdk/input-mask/percentage',
+    '@ngx-daisy/cdk/input-mask/date',
+    '@ngx-daisy/cdk/input-mask/uuid',
+    '@ngx-daisy/cdk/input-mask/mac-address',
+    '@ngx-daisy/cdk/input-mask/hex-color',
+    '@ngx-daisy/cdk/input-mask/ipv4',
+    '@ngx-daisy/cdk/input-mask/uk-postcode',
+    '@ngx-daisy/cdk/input-mask/phone',
+    '@ngx-daisy/cdk/input-mask/postal-code',
+    '@ngx-daisy/cdk/input-mask/iban',
+    '@ngx-daisy/cdk/input-mask/card-number',
+  ],
   components: [
     { class: DsyInputMask /** Generate props during build */ },
     { class: DsyInputMaskValue /** Generate props during build */ },

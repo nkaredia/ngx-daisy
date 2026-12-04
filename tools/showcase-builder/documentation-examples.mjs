@@ -5,7 +5,7 @@ import ts from 'typescript';
 export async function readDocumentationExamples(app) {
   const snippets = [];
   for (const directory of await readdir(app, { withFileTypes: true })) {
-    if (!directory.isDirectory() || !directory.name.endsWith('-demo')) continue;
+    if (!directory.isDirectory()) continue;
     for (const name of await readdir(join(app, directory.name))) {
       if (!name.endsWith('.code.ts')) continue;
       const path = join(app, directory.name, name);

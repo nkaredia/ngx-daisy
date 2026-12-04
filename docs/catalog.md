@@ -6,7 +6,7 @@ All **73 component routes** include a full playground with live examples and aut
 
 The showcase also includes the Input Masking guide at `/input-masking` under Data Input. Text Inputs and Textareas link to its interactive examples and source for presets, specialized formatters, and Angular form values.
 
-Every component page includes description and composition guidance, Angular integration, highlighted standalone examples, styling notes, an API reference and accessibility guidance. A shared right-hand section navigator provides smooth scrolling and a narrow-screen fallback. API input tables read build-time property metadata. Events and methods have authored notes. Angular template checking verifies the copyable TypeScript documentation snippets. See the [documentation authoring guide](../projects/showcase/src/app/documentation/README.md).
+Every component page includes description and composition guidance, Angular integration, highlighted standalone examples, styling notes, an API reference and accessibility guidance. A shared right-hand section navigator provides smooth scrolling and a narrow-screen fallback. API references extract public declarations, bindings, events, methods and supporting exports from the package source during builds. Authored notes explain application behavior and composition. Angular template checking verifies the copyable TypeScript documentation snippets. See the [documentation authoring guide](../projects/showcase/src/app/documentation/README.md).
 
 | Family             | Import                            | Showcase route       |
 | ------------------ | --------------------------------- | -------------------- |
@@ -85,6 +85,7 @@ Additional helpers: `@ngx-daisy/cdk/icon` at `/icons`, and `@ngx-daisy/cdk/form-
 
 ## Guides
 
+- [Getting Started](getting-started.md)
 - [Actions](actions.md)
 - [Data Input](data-inputs.md)
 - [Data Display](data-display.md)

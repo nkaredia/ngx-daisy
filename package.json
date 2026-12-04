@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve showcase",
-    "build:lib": "yarn build:core && ng build ngx-daisy",
+    "build:lib": "yarn build:core && ng build ngx-daisy && node scripts/package-web-docs.mjs",
     "build:showcase": "ng build showcase",
     "build": "yarn build:lib && yarn build:showcase",
     "watch:lib": "ng build ngx-daisy --watch --configuration development",

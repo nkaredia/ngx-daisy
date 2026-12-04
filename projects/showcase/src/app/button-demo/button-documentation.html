@@ -81,49 +81,12 @@
 </section>
 <section class="button-doc-section" id="button-api" aria-labelledby="button-api-heading">
   <h2 id="button-api-heading">Button API</h2>
-  <div class="button-doc-selector">
-    <code>button[dsyButton]</code><code>a[dsyButton]</code
-    ><span>Export: <code>DsyButton</code></span>
-  </div>
-  <div
-    class="button-doc-table-scroll rounded-box"
-    tabindex="0"
-    role="region"
-    aria-label="Button input reference"
-  >
-    <table class="table">
-      <thead class="bg-base-200">
-        <tr>
-          <th scope="col">Input</th>
-          <th scope="col">Type and accepted values</th>
-          <th scope="col">Default</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (input of inputs; track input.name) {
-          <tr>
-            <th scope="row">
-              <code>{{ input.name }}</code>
-              <p>{{ input.description }}</p>
-            </th>
-            <td>
-              <code>{{ input.type }}</code>
-              <p>{{ input.values }}</p>
-            </td>
-            <td>
-              <code>{{ input.default }}</code>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
+  <demo-api-reference [entries]="apiReference" />
   <h3>Events and state</h3>
   <p class="text-base-content/78">
-    Use native <code>(click)</code>, <code>(focus)</code>, and <code>(blur)</code> events. There are
-    no custom outputs or two-way models. The read-only <code>isDisabled()</code> computed state is
-    true when either <code>disabled</code> or <code>loading</code> is true. Boolean inputs accept
-    bare attributes, such as <code>&lt;button dsyButton disabled&gt;</code>, and property bindings.
+    Use native <code>(click)</code>, <code>(focus)</code>, and <code>(blur)</code> events. Boolean
+    inputs accept bare attributes, such as <code>&lt;button dsyButton disabled&gt;</code>, and
+    property bindings.
   </p>
 </section>
 <section

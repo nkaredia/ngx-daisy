@@ -21,7 +21,7 @@ export const documentation = {
     {
       name: 'DsyDataTable',
       description:
-        'Use table[dsy-table] with a readonly array, observable, or CDK DataSource. The table supports CDK trackBy, fixedLayout, and multiTemplateDataRows bindings.',
+        'Use table[dsy-table] with a readonly array, observable, or CDK DataSource. Use trackBy for stable row identities, fixedLayout for fixed column widths, and multiTemplateDataRows for multiple rows per item.',
     },
     {
       name: 'DsyTableDataSource',
@@ -31,7 +31,7 @@ export const documentation = {
     {
       name: 'DsySort / DsySortHeader',
       description:
-        'Bind (sortChange) to the data source or a server query. Each action emits one active/direction pair and cycles ascending, descending, and unsorted.',
+        'Bind (sortChange) to the data source or a server query. Each action emits one active/direction pair. Bind active and direction to restore sorting from application state.',
     },
   ],
   files: [

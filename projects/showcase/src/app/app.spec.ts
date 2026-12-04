@@ -171,6 +171,25 @@ describe('Showcase routes', () => {
     expect(root.querySelector('main h1, main h2')?.textContent?.trim()).toBe('Buttons');
   });
 
+  it('links to the standalone setup guide outside the component catalog', async () => {
+    const { root } = await renderShowcase('/getting-started');
+    const guideLink = root.querySelector('nav[aria-label="Documentation"] a');
+    expect(guideLink?.getAttribute('href')).toBe('/getting-started');
+    expect(guideLink?.getAttribute('aria-current')).toBe('page');
+    expect(
+      root.querySelector('nav[aria-label="Components"] a[href="/getting-started"]'),
+    ).toBeNull();
+    expect(root.querySelector('main h1')?.textContent?.trim()).toBe('Getting Started');
+    expect(document.title).toBe('Getting Started | ngx-daisy');
+    const guide = root.querySelector('demo-getting-started')!;
+    expect(guide.querySelector('#getting-started-styles')?.textContent).toContain(
+      '.postcssrc.json',
+    );
+    expect(guide.querySelector('#getting-started-delivery pre code')?.textContent).toContain(
+      'DsyDatepicker',
+    );
+  });
+
   it('keeps the current component path and query parameters when skipping to the examples', async () => {
     const { fixture, router, root } = await renderShowcase('/icons?example=home');
     const skipLink = root.querySelector<HTMLAnchorElement>('.showcase-skip-link');
@@ -529,6 +548,7 @@ describe('Showcase routes', () => {
         );
       }
 
+      expect(main?.querySelector('demo-api-reference')).not.toBeNull();
       expect(main?.querySelectorAll('demo-playground').length).toBeGreaterThan(0);
       expect(
         main?.querySelector('demo-playground .playground-example')?.children.length,

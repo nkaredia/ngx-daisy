@@ -87,22 +87,22 @@
       padding: 0;
       list-style: none;
     }
-    a {
-      display: block;
-      padding: 0.5rem 0.75rem;
-      border-radius: 0.5rem;
-      color: inherit;
-      text-decoration: none;
-      font-size: 0.875rem;
-      line-height: 1.5;
-      &:hover {
-        background: var(--color-base-200);
-      }
-      &.showcase-navigation-active {
-        background: color-mix(in oklab, var(--color-primary) 12%, var(--color-base-100));
-        color: var(--dsy-color-primary-text, var(--color-primary));
-        font-weight: 650;
-      }
+  }
+  :is(.showcase-navigation, .showcase-guide-navigation) a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    &:hover {
+      background: var(--color-base-200);
+    }
+    &.showcase-navigation-active {
+      background: color-mix(in oklab, var(--color-primary) 12%, var(--color-base-100));
+      color: var(--dsy-color-primary-text, var(--color-primary));
+      font-weight: 650;
     }
   }
   .showcase-sidebar-footer {

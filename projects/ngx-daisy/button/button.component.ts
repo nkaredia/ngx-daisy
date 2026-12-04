@@ -74,20 +74,30 @@ const layouts = { auto: '', wide: 'btn-wide', block: 'btn-block' };
   },
 })
 export class DsyButton {
+  /** Semantic theme color. Omit for the default daisyUI button surface. */
   readonly color = input<DsyButtonColor>();
   /** Omit to use daisyUI's default size or a consumer-supplied responsive size class. */
   readonly size = input<DsyButtonSize>();
+  /** Surface treatment. Use an actual anchor when the button navigates. */
   readonly variant = input<DsyButtonVariant>('solid');
+  /** Prevents activation. Anchors leave the tab order and expose aria-disabled. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Shows a decorative spinner, sets aria-busy and prevents activation. */
   readonly loading = input(false, { transform: booleanAttribute });
+  /** Applies the pressed appearance. Bind aria-pressed separately for toggle buttons. */
   readonly active = input(false, { transform: booleanAttribute });
+  /** Square and circle reserve equal dimensions for icon actions. */
   readonly shape = input<DsyButtonShape>('normal');
+  /** Use intrinsic width, a wider button or the full width of its container. */
   readonly layout = input<DsyButtonLayout>('auto');
+  /** Native behavior for a button element. Set submit explicitly for form submission. */
   readonly type = input<'button' | 'submit' | 'reset'>('button');
+  /** Overrides the native tab index. Prefer the document's natural order. */
   readonly tabIndex = input<number | undefined, unknown>(undefined, {
     alias: 'tabindex',
     transform: (value) => (value == null ? undefined : numberAttribute(value, 0)),
   });
+  /** True while the button is disabled or loading. */
   readonly isDisabled = computed(() => this.disabled() || this.loading());
   protected readonly anchor =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName === 'A';

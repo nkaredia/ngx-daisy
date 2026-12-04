@@ -1,0 +1,193 @@
+<ng-template #members let-methods="methods" let-properties="properties">
+  @if (methods.length) {
+    <div>
+      <p class="mb-3 text-sm font-semibold">Methods</p>
+      <dl class="api-reference-members">
+        @for (method of methods; track method.name) {
+          <div>
+            <dt>
+              @for (signature of method.signatures; track $index) {
+                <code class="api-reference-signature">{{ method.name }}{{ signature }}</code>
+              }
+            </dt>
+            @if (method.description) {
+              <dd>{{ method.description }}</dd>
+            }
+          </div>
+        }
+      </dl>
+    </div>
+  }
+  @if (properties.length) {
+    <div>
+      <p class="mb-3 text-sm font-semibold">Properties</p>
+      <dl class="api-reference-members">
+        @for (property of properties; track property.name) {
+          <div>
+            <dt>
+              <code
+                >{{ property.readonly ? 'readonly ' : '' }}{{ property.name
+                }}{{ property.optional ? '?' : '' }}: {{ property.type }}</code
+              >
+            </dt>
+            @if (property.description) {
+              <dd>{{ property.description }}</dd>
+            }
+          </div>
+        }
+      </dl>
+    </div>
+  }
+</ng-template>
+
+@for (group of groups(); track group.entryPoint) {
+  <section class="api-reference-entry">
+    <h3>
+      <code>{{ group.entryPoint }}</code>
+    </h3>
+    @for (declaration of group.declarations; track declaration.name) {
+      <article class="api-reference-declaration" [attr.data-api-declaration]="declaration.name">
+        <h4>
+          <code translate="no">{{ declaration.name }}</code>
+        </h4>
+        @if (declaration.selector) {
+          <p class="text-sm">
+            <code>{{ declaration.selector }}</code>
+          </p>
+        }
+        @if (declaration.description) {
+          <p class="text-sm">{{ declaration.description }}</p>
+        }
+        @for (signature of declaration.signatures ?? []; track $index) {
+          <code class="api-reference-signature"
+            >{{ declaration.kind === 'function' ? declaration.name : '' }}{{ signature }}</code
+          >
+        }
+        @if (declaration.inputs.length) {
+          <div
+            class="api-reference-table rounded-box border border-base-300"
+            role="region"
+            tabindex="0"
+            [attr.aria-label]="declaration.name + ' inputs and models'"
+          >
+            <table class="table">
+              <thead class="bg-base-200">
+                <tr>
+                  <th scope="col">Input or model</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (property of declaration.inputs; track property.name) {
+                  <tr>
+                    <th scope="row">
+                      <code>{{ property.name }}</code>
+                      @if (property.kind === 'model') {
+                        <small>Two-way model</small>
+                      }
+                      @if (property.description) {
+                        <p>{{ property.description }}</p>
+                      }
+                    </th>
+                    <td>
+                      <code>{{ property.type }}</code>
+                      @if (property.values?.length) {
+                        <p>{{ property.values?.join(' · ') }}</p>
+                      }
+                      @if (property.acceptedType && property.acceptedType !== property.type) {
+                        <p>
+                          Accepts <code>{{ property.acceptedType }}</code>
+                        </p>
+                      }
+                    </td>
+                    <td>
+                      <code>{{ defaultValue(property) }}</code>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+        @if (declaration.outputs.length) {
+          <div
+            class="api-reference-table rounded-box border border-base-300"
+            role="region"
+            tabindex="0"
+            [attr.aria-label]="declaration.name + ' outputs'"
+          >
+            <table class="table">
+              <thead class="bg-base-200">
+                <tr>
+                  <th scope="col">Output</th>
+                  <th scope="col">Event value</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (output of declaration.outputs; track output.name) {
+                  <tr>
+                    <th scope="row">
+                      <code>({{ output.name }})</code>
+                      @if (output.description) {
+                        <p>{{ output.description }}</p>
+                      }
+                    </th>
+                    <td>
+                      <code>{{ output.type }}</code>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+        <ng-container [ngTemplateOutlet]="members" [ngTemplateOutletContext]="declaration" />
+        @if (
+          declaration.selector &&
+          !declaration.inputs.length &&
+          !declaration.outputs.length &&
+          !declaration.methods.length &&
+          !declaration.properties.length
+        ) {
+          <p class="text-sm">This declaration has no configurable inputs or custom events.</p>
+        }
+      </article>
+    }
+    @if (group.supporting.length) {
+      <details class="rounded-box border border-base-300 p-4">
+        <summary class="cursor-pointer font-semibold">Types and constants</summary>
+        <dl class="api-reference-members mt-3">
+          @for (declaration of group.supporting; track declaration.name) {
+            <div [attr.data-api-declaration]="declaration.name">
+              <dt>
+                <code>{{ declaration.name }}</code>
+              </dt>
+              @if (
+                declaration.description ||
+                declaration.signatures?.length ||
+                declaration.properties.length ||
+                declaration.methods.length
+              ) {
+                <dd>
+                  @if (declaration.description) {
+                    <p>{{ declaration.description }}</p>
+                  }
+                  @for (signature of declaration.signatures ?? []; track $index) {
+                    <code class="api-reference-signature">{{ signature }}</code>
+                  }
+                  <ng-container
+                    [ngTemplateOutlet]="members"
+                    [ngTemplateOutletContext]="declaration"
+                  />
+                </dd>
+              }
+            </div>
+          }
+        </dl>
+      </details>
+    }
+  </section>
+} @empty {
+  <p class="text-sm">API details are unavailable in this view.</p>
+}

@@ -4,6 +4,10 @@ Angular CLI monorepo for a reusable Angular design system backed by daisyUI, Tai
 
 The recovered project decisions and full intended scope are recorded in [docs/requirements.md](docs/requirements.md). This local starter was recreated from the previous chat history on October 20, 2026.
 
+## Getting Started
+
+Follow the [Getting Started guide](docs/getting-started.md) to install both packages in a standalone Angular app, configure SCSS and daisyUI, and render your first component. The [showcase guide](http://localhost:4200/getting-started) also includes a delivery form with a Datepicker and a typed confirmation dialog.
+
 ## Development
 
 Use the Node.js version pinned in `package.json` and Yarn 4 with the node-modules linker. If needed, run `corepack enable` to make the pinned Yarn version available.
@@ -96,10 +100,6 @@ Import it from `@ngx-daisy/cdk/loader`. The showcase demonstrates the variants, 
 
 Compose `DsyDrawerContainer`, `DsyDrawerContent` and `DsyDrawer` from `@ngx-daisy/cdk/drawer` for a persistent side panel or a modal viewport drawer. The panel projects app navigation and controls, supports logical start/end positions and exposes a two-way `opened` model. Modal mode manages the backdrop, focus trap, background interaction and scroll locking. See the [drawer guide](projects/ngx-daisy/drawer/README.md) for layout, dismissal and accessible controls.
 
-## Current scope
-
-Implemented: all 15 daisyUI Data Input families with Signal Forms, typed Reactive Forms and ngModel support; shared form-field composition; all six daisyUI Actions families (Button, Dropdown, FAB/Speed Dial, Modal, Swap, Theme Controller), projected Icons, Loaders and Drawers. Every family has a secondary entry point and a dedicated lazy showcase page. See the [Data Input integration and API guide](docs/data-inputs.md) and [Actions guide](docs/actions.md). The broader Material/daisyUI catalog and full documentation site remain future work.
-
 ## Consumer styling
 
 Open **Theme Builder** from the showcase sidebar to design and save custom themes, preview them across the showcase, and copy a daisyUI-compatible SCSS export. Runtime theme helpers are available from `@ngx-daisy/cdk/theme`; see the [theme guide](projects/ngx-daisy/theme/README.md).
@@ -114,9 +114,7 @@ All 19 daisyUI Data Display families are implemented with dedicated showcase pag
 
 ## Complete daisyUI family catalog
 
-All 68 daisyUI 5.7.50 families now have entry points and dedicated showcase pages, plus Icon and Form Field helpers (70 routes). See the [catalog](docs/catalog.md) and [navigation, feedback, layout and mockup guide](docs/remaining-components.md). Existing issues are reserved for the follow-up refinement pass.
-
-Component documentation is available on all 70 showcase routes, alongside the live playgrounds. Pages cover UI composition, Angular integration, styling, inputs and accessibility, with highlighted code and shared section navigation. Run `yarn test:docs` to compile the standalone documentation examples against the built library.
+The web showcase covers all 68 daisyUI 5.7.50 families. Its catalog has 73 component pages and an Input Masking guide. Component pages include live playgrounds, copyable starters, Angular integration, styling, API and accessibility guidance. Run `yarn test:docs` to compile the standalone documentation examples against the built library. See the [catalog](docs/catalog.md) and [navigation, feedback, layout and mockup guide](docs/remaining-components.md).
 
 ## Offline showcase (PWA)
 

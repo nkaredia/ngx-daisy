@@ -1,4 +1,5 @@
 import {
+  LucideBookOpen,
   LucideDynamicIcon,
   LucideMenu,
   LucideMoon,
@@ -54,6 +55,7 @@ import {
   providers: [{ provide: PREVIEW_THEME, useFactory: () => inject(App).previewTheme }],
   imports: [
     NgStyle,
+    LucideBookOpen,
     LucideDynamicIcon,
     LucideMenu,
     LucideMoon,
@@ -187,7 +189,7 @@ export class App {
     else void this.router.navigateByUrl(url);
   }
 
-  protected skipToExamples(event: MouseEvent): void {
+  protected skipToContent(event: MouseEvent): void {
     if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
       return;
     this.content().nativeElement.focus();
