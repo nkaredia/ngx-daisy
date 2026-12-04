@@ -26,7 +26,6 @@ import { DsyButton } from '@ngx-daisy/cdk/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './theme-controller-demo.html',
-  styleUrl: './theme-controller-demo.scss',
 })
 export class ThemeControllerDemo {
   readonly playground = playground;

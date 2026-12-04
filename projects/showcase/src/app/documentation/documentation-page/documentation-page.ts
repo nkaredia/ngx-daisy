@@ -6,7 +6,7 @@ import { DocumentationSection } from '../documentation.types';
   selector: 'demo-documentation-page',
   imports: [DocumentationNavigation],
   templateUrl: './documentation-page.html',
-  styleUrl: './documentation-page.scss',
+  styleUrls: ['../../action-demo.scss', '../../_component-page.scss', './documentation-page.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
