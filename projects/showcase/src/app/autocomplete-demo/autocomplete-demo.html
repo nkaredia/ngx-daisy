@@ -1,0 +1,45 @@
+<demo-documentation-page
+  [sections]="documentationSections"
+  navigationLabel="Autocomplete documentation sections"
+>
+  <div id="autocomplete-overview" class="component-documentation-demo">
+    <section class="component-page grid max-w-280" aria-labelledby="autocomplete-title">
+      <demo-documentation-header
+        title="Autocomplete"
+        headingId="autocomplete-title"
+        category="Data Input"
+        [entryPoint]="documentation.entryPoint"
+        reference="https://daisyui.com/components/input/"
+      >
+        Suggest matching values as someone types. They can choose a suggestion or keep the text they
+        entered.
+      </demo-documentation-header>
+
+      <section id="autocomplete-playground" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Try it in context</h2>
+          <p>Type a destination for a site visit. Try “port” to see several matches.</p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section id="autocomplete-examples" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Use it in a form</h2>
+          <p>Let Angular own the field value, required validation, and reset.</p>
+        </div>
+        @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+          <demo-inline-preview-shell
+            [component]="preview.component"
+            [title]="preview.title"
+            [showTypescript]="preview.showTypescript ?? false"
+            presentation="split"
+          />
+        }
+      </section>
+    </section>
+  </div>
+  <demo-component-documentation [content]="documentation" [playground]="playground" />
+</demo-documentation-page>

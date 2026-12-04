@@ -1,0 +1,31 @@
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { ComponentDocumentation } from '../documentation/component-documentation';
+import { componentDocumentationSections } from '../documentation/component-documentation.types';
+import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
+import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
+import { Playground } from '../playground/playground.component';
+import { providePlayground } from '../playground/provide-playground';
+import { documentation } from './autocomplete-documentation.code';
+import { playground } from './playground';
+
+@Component({
+  selector: 'demo-autocomplete-demo',
+  standalone: true,
+  providers: providePlayground(playground),
+  imports: [
+    ComponentDocumentation,
+    DocumentationHeader,
+    DocumentationPage,
+    InlinePreviewShell,
+    Playground,
+  ],
+  templateUrl: './autocomplete-demo.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+export class AutocompleteDemo {
+  protected readonly playground = playground;
+  protected readonly documentation = documentation;
+  protected readonly documentationSections = componentDocumentationSections(documentation.id);
+}

@@ -62,6 +62,7 @@ const styles = [
   'timeline/timeline.scss',
   'form-field/form-field.component.scss',
   'textarea/textarea.scss',
+  'autocomplete/autocomplete.scss',
   'calendar/calendar.component.scss',
   'datepicker/datepicker.component.scss',
   'file-input/file-input.component.scss',
@@ -798,6 +799,15 @@ for (const config of cases) {
           hasDeclaration(rule, 'overflow', 'auto'),
       ),
       `${config.name}: datepicker popup uses the inherited theme and bounds scrolling`,
+    );
+    assert.ok(
+      rulesContaining(libraryStyles, '.dsy-autocomplete-panel').some(
+        (rule) =>
+          hasDeclaration(rule, 'background', 'var(--color-base-100)') &&
+          hasDeclaration(rule, 'color', 'var(--color-base-content)') &&
+          hasDeclaration(rule, 'overflow', 'auto'),
+      ),
+      `${config.name}: autocomplete popup uses the inherited theme and bounds scrolling`,
     );
   }
 
