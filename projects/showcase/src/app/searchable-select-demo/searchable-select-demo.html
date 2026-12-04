@@ -1,0 +1,45 @@
+<demo-documentation-page
+  [sections]="documentationSections"
+  navigationLabel="Searchable Select documentation sections"
+>
+  <div id="searchable-select-overview" class="component-documentation-demo">
+    <section class="component-page grid max-w-280" aria-labelledby="searchable-select-title">
+      <demo-documentation-header
+        title="Searchable Select"
+        headingId="searchable-select-title"
+        category="Data Input"
+        [entryPoint]="documentation.entryPoint"
+        reference="https://daisyui.com/components/input/"
+      >
+        Let people search a list and choose one option. Display its label and store its value in the
+        form.
+      </demo-documentation-header>
+
+      <section id="searchable-select-examples" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Examples</h2>
+          <p>Assign a request to an existing workspace and see the ID written to Signal Forms.</p>
+        </div>
+        @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+          <demo-inline-preview-shell
+            [component]="preview.component"
+            [title]="preview.title"
+            [showTypescript]="preview.showTypescript ?? false"
+            presentation="split"
+          />
+        }
+      </section>
+
+      <section id="searchable-select-playground" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Try it in context</h2>
+          <p>Search for “studio” and choose a workspace to update the stored ID.</p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+    </section>
+  </div>
+  <demo-component-documentation [content]="documentation" [playground]="playground" />
+</demo-documentation-page>

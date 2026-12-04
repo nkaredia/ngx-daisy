@@ -59,7 +59,7 @@ describe('Showcase routes', () => {
     ]);
     const paths = showcaseGroups.flatMap((group) => group.pages.map((page) => page.path));
     expect(new Set(paths).size).toBe(showcasePages.length);
-    expect(paths).toHaveLength(73);
+    expect(paths).toHaveLength(74);
     const dataInputPaths = showcaseGroups
       .find((group) => group.id === 'data-input')!
       .pages.map((page) => page.path);
@@ -179,6 +179,7 @@ describe('Showcase routes', () => {
       ['/autocompletes', 'Autocomplete', 'demo-autocomplete-demo'],
       ['/textareas', 'Textareas', 'demo-textarea-demo'],
       ['/selects', 'Selects', 'demo-select-demo'],
+      ['/searchable-selects', 'Searchable Select', 'demo-searchable-select-demo'],
       ['/checkboxes', 'Checkboxes', 'demo-checkbox-demo'],
       ['/toggles', 'Toggles', 'demo-toggle-demo'],
       ['/ranges', 'Range Sliders', 'demo-range-demo'],

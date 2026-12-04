@@ -413,6 +413,16 @@ export const showcasePages = [
     loadComponent: () => import('./select-demo/select-demo').then((page) => page.SelectDemo),
   },
   {
+    path: 'searchable-selects',
+    category: 'data-input',
+    label: 'Searchable Select',
+    title: 'Searchable Select | ngx-daisy',
+    loadComponent: () =>
+      import('./searchable-select-demo/searchable-select-demo').then(
+        (page) => page.SearchableSelectDemo,
+      ),
+  },
+  {
     path: 'inputs',
     category: 'data-input',
     label: 'Text Inputs',

@@ -1,31 +1,32 @@
 # Data Inputs and Angular forms
 
-All 15 families in the [daisyUI Data Input catalog](https://daisyui.com/components/input/) have dedicated secondary entry points and lazy showcase pages. The catalog also includes Autocomplete, the popup Datepicker, and shared Form Field composition.
+All 15 families in the [daisyUI Data Input catalog](https://daisyui.com/components/input/) have dedicated secondary entry points and lazy showcase pages. The catalog also includes Autocomplete, Searchable Select, the popup Datepicker, and shared Form Field composition.
 
 The functional approach follows Angular Material's [native input](https://raw.githubusercontent.com/angular/components/main/src/material/input/input.md), [native select](https://raw.githubusercontent.com/angular/components/main/src/material/select/select.md), [radio group](https://raw.githubusercontent.com/angular/components/main/src/material/radio/radio.md) and [form-field](https://raw.githubusercontent.com/angular/components/main/src/material/form-field/form-field.md) patterns. CDK provides focus monitoring, radio navigation and textarea autosizing. There is no Angular Material dependency or Material visual theme.
 
 ## Catalog
 
-| Family            | Import                        | Public control                                                  | Showcase         |
-| ----------------- | ----------------------------- | --------------------------------------------------------------- | ---------------- |
-| Calendar          | `@ngx-daisy/cdk/calendar`     | `DsyCalendar`, `DsyDateAdapter`                                 | `/calendars`     |
-| Datepicker        | `@ngx-daisy/cdk/datepicker`   | `DsyDatepicker`                                                 | `/datepickers`   |
-| Checkbox          | `@ngx-daisy/cdk/checkbox`     | `DsyCheckbox`                                                   | `/checkboxes`    |
-| Fieldset          | `@ngx-daisy/cdk/fieldset`     | `DsyFieldset`, `DsyLegend`                                      | `/fieldsets`     |
-| File Input        | `@ngx-daisy/cdk/file-input`   | `DsyFileInput`                                                  | `/file-inputs`   |
-| Filter            | `@ngx-daisy/cdk/filter`       | `DsyFilter`                                                     | `/filters`       |
-| Label             | `@ngx-daisy/cdk/label`        | `DsyLabel`, `DsyNativeLabel`, `DsyFloatingLabel`                | `/labels`        |
-| Radio             | `@ngx-daisy/cdk/radio`        | `DsyRadioGroup`, `DsyRadioButton`                               | `/radios`        |
-| Range             | `@ngx-daisy/cdk/range`        | `DsyRange`                                                      | `/ranges`        |
-| Rating            | `@ngx-daisy/cdk/rating`       | `DsyRating`                                                     | `/ratings`       |
-| Select            | `@ngx-daisy/cdk/select`       | `DsySelect`                                                     | `/selects`       |
-| Text Input        | `@ngx-daisy/cdk/input`        | `DsyInput`                                                      | `/inputs`        |
-| Autocomplete      | `@ngx-daisy/cdk/autocomplete` | `DsyAutocomplete`, `DsyAutocompleteOption`                      | `/autocompletes` |
-| Textarea          | `@ngx-daisy/cdk/textarea`     | `DsyTextarea`                                                   | `/textareas`     |
-| Toggle            | `@ngx-daisy/cdk/toggle`       | `DsyToggle`                                                     | `/toggles`       |
-| Validator         | `@ngx-daisy/cdk/validator`    | `DsyValidator`, `DsyValidatorHint`                              | `/validators`    |
-| OTP               | `@ngx-daisy/cdk/otp`          | `DsyOtp`                                                        | `/otp`           |
-| Shared Form Field | `@ngx-daisy/cdk/form-field`   | `DsyFormField`, `DsyHint`, `DsyError`, `DsyPrefix`, `DsySuffix` | `/form-fields`   |
+| Family            | Import                             | Public control                                                  | Showcase              |
+| ----------------- | ---------------------------------- | --------------------------------------------------------------- | --------------------- |
+| Calendar          | `@ngx-daisy/cdk/calendar`          | `DsyCalendar`, `DsyDateAdapter`                                 | `/calendars`          |
+| Datepicker        | `@ngx-daisy/cdk/datepicker`        | `DsyDatepicker`                                                 | `/datepickers`        |
+| Checkbox          | `@ngx-daisy/cdk/checkbox`          | `DsyCheckbox`                                                   | `/checkboxes`         |
+| Fieldset          | `@ngx-daisy/cdk/fieldset`          | `DsyFieldset`, `DsyLegend`                                      | `/fieldsets`          |
+| File Input        | `@ngx-daisy/cdk/file-input`        | `DsyFileInput`                                                  | `/file-inputs`        |
+| Filter            | `@ngx-daisy/cdk/filter`            | `DsyFilter`                                                     | `/filters`            |
+| Label             | `@ngx-daisy/cdk/label`             | `DsyLabel`, `DsyNativeLabel`, `DsyFloatingLabel`                | `/labels`             |
+| Radio             | `@ngx-daisy/cdk/radio`             | `DsyRadioGroup`, `DsyRadioButton`                               | `/radios`             |
+| Range             | `@ngx-daisy/cdk/range`             | `DsyRange`                                                      | `/ranges`             |
+| Rating            | `@ngx-daisy/cdk/rating`            | `DsyRating`                                                     | `/ratings`            |
+| Select            | `@ngx-daisy/cdk/select`            | `DsySelect`                                                     | `/selects`            |
+| Searchable Select | `@ngx-daisy/cdk/searchable-select` | `DsySearchableSelect`, `DsySearchableSelectOption`              | `/searchable-selects` |
+| Text Input        | `@ngx-daisy/cdk/input`             | `DsyInput`                                                      | `/inputs`             |
+| Autocomplete      | `@ngx-daisy/cdk/autocomplete`      | `DsyAutocomplete`, `DsyAutocompleteOption`                      | `/autocompletes`      |
+| Textarea          | `@ngx-daisy/cdk/textarea`          | `DsyTextarea`                                                   | `/textareas`          |
+| Toggle            | `@ngx-daisy/cdk/toggle`            | `DsyToggle`                                                     | `/toggles`            |
+| Validator         | `@ngx-daisy/cdk/validator`         | `DsyValidator`, `DsyValidatorHint`                              | `/validators`         |
+| OTP               | `@ngx-daisy/cdk/otp`               | `DsyOtp`                                                        | `/otp`                |
+| Shared Form Field | `@ngx-daisy/cdk/form-field`        | `DsyFormField`, `DsyHint`, `DsyError`, `DsyPrefix`, `DsySuffix` | `/form-fields`        |
 
 ## Signal Forms first
 
@@ -137,7 +138,11 @@ Add `DsyInputMask` to a native text input or textarea to format typing and paste
 
 Locale-aware numbers, currencies, percentages, UUIDs, MAC addresses, hex colors, IPv4 addresses, UK postcodes, country-aware phone numbers and postal codes, IBANs, and card numbers use separate opt-in formatter entry points with the shared `DsyInputMask` directive from `@ngx-daisy/cdk/input-mask`. The opt-in pattern builder supports custom tokens and optional groups. See [Opt-in input masks](../projects/ngx-daisy/input-mask/README.md) for usage and format behavior.
 
-Select intentionally follows Material's **native select** approach. Reactive/Template Forms support `[ngValue]`, `compareWith`, object values and multiple selections through Angular's standard accessors. Signal Forms native selects use their native value bindings. There is no custom listbox overlay, HTML option rendering, search or arbitrary projected interactive option content in this family. Use native option text, disabled attributes and optgroups.
+Select follows Material's **native select** approach. Reactive/Template Forms support `[ngValue]`, `compareWith`, object values and multiple selections through Angular's standard accessors. Signal Forms native selects use their native value bindings. Use native option text, disabled attributes and optgroups.
+
+### Searchable Select
+
+`<dsy-searchable-select>` offers single selection with search by option label. Each option has a string ID, a label and an optional disabled state. The form receives the ID when the user chooses a suggestion. Dismissing the popup restores the committed label. See [Searchable Select usage](../projects/ngx-daisy/searchable-select/README.md).
 
 ## Composed input APIs
 

@@ -1,0 +1,88 @@
+<div class="dsy-searchable-select-control">
+  <input
+    #origin
+    #combobox="ngCombobox"
+    ngCombobox
+    class="dsy-searchable-select-input"
+    type="text"
+    autocomplete="off"
+    [class]="inputClasses() + ' ' + inputClass()"
+    [id]="id()"
+    [placeholder]="placeholder()"
+    [value]="text()"
+    [expanded]="expanded()"
+    [disabled]="isDisabled() || hidden()"
+    [readonly]="readonly()"
+    [softDisabled]="false"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-describedby]="describedBy()"
+    [attr.aria-invalid]="errorState() || null"
+    [attr.aria-required]="isRequired() || null"
+    (input)="updateDraft(origin.value)"
+    (expandedChange)="onExpandedChange($event)"
+    (focus)="openFromField(origin)"
+    (click)="openFromField(origin)"
+    (keydown)="dismissOnEscape($event)"
+    (compositionstart)="startComposition()"
+    (compositionend)="finishComposition(origin)"
+  />
+  <svg lucideChevronDown class="dsy-searchable-select-chevron" size="1em" aria-hidden="true"></svg>
+</div>
+@if (name()) {
+  <input
+    type="hidden"
+    [name]="name()"
+    [value]="value() ?? ''"
+    [disabled]="isDisabled() || hidden()"
+  />
+}
+<span class="dsy-searchable-select-status" role="status">{{ status() }}</span>
+<ng-template ngComboboxPopup [combobox]="combobox">
+  <ng-template
+    cdkConnectedOverlay
+    cdkConnectedOverlayUsePopover="inline"
+    cdkConnectedOverlayMatchWidth
+    cdkConnectedOverlayPush
+    [cdkConnectedOverlayDisableClose]="true"
+    [cdkConnectedOverlayOrigin]="origin"
+    [cdkConnectedOverlayOpen]="expanded()"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayViewportMargin]="8"
+    (overlayOutsideClick)="closeOptions()"
+  >
+    <div class="dsy-searchable-select-theme" [dsyOverlayTheme]="host">
+      <div
+        #listbox="ngListbox"
+        ngListbox
+        ngComboboxWidget
+        class="dsy-searchable-select-panel"
+        focusMode="activedescendant"
+        selectionMode="explicit"
+        [class]="panelClass()"
+        [id]="listboxId()"
+        [value]="selectedValues()"
+        [softDisabled]="false"
+        [tabindex]="-1"
+        [activeDescendant]="listbox.activeDescendant()"
+        [attr.aria-label]="ariaLabel() || (labelledBy() ? null : 'Options')"
+        [attr.aria-labelledby]="labelledBy()"
+        (mousedown)="$event.preventDefault()"
+        (keydown.enter)="selectActive()"
+      >
+        @for (option of matches(); track option.value) {
+          <div
+            ngOption
+            class="dsy-searchable-select-option"
+            [value]="option.value"
+            [label]="option.label"
+            [disabled]="option.disabled"
+            (click)="select(option.value)"
+          >
+            {{ option.label }}
+          </div>
+        }
+      </div>
+    </div>
+  </ng-template>
+</ng-template>
