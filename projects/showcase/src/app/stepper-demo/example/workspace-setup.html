@@ -3,7 +3,7 @@
   <dsy-stepper
     #stepper="dsyStepper"
     [aria-label]="props().ariaLabel ?? 'Workspace setup'"
-    [aria-labelledby]="props().ariaLabelledBy ?? 'workspace-setup-heading'"
+    [aria-labelledby]="props().ariaLabelledBy ?? null"
     [linear]="true"
     [color]="props().color ?? 'primary'"
     [headerClass]="props().headerClass ?? ''"
