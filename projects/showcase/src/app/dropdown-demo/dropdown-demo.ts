@@ -36,7 +36,6 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './dropdown-demo.html',
-  styleUrl: './dropdown-demo.scss',
 })
 export class DropdownDemo {
   readonly playground = playground;

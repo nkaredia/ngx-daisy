@@ -52,7 +52,6 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './fab-demo.html',
-  styleUrl: './fab-demo.scss',
 })
 export class FabDemo {
   readonly playground = playground;

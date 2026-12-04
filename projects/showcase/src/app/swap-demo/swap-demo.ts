@@ -31,7 +31,6 @@ import { LucideLaugh, LucideSmile, LucideVolume2, LucideVolumeX } from '@lucide/
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './swap-demo.html',
-  styleUrl: './swap-demo.scss',
 })
 export class SwapDemo {
   readonly playground = playground;

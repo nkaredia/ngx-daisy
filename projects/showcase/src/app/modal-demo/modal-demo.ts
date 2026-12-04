@@ -37,7 +37,6 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './modal-demo.html',
-  styleUrl: './modal-demo.scss',
 })
 export class ModalDemo {
   readonly playground = playground;
