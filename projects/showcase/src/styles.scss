@@ -1,7 +1,6 @@
-@use 'tailwindcss';
-@source "../../../dist/ngx-daisy";
-@source not "../../../.agents";
-@source not "../../../.claude";
+@import 'tailwindcss' source(none);
+@source './';
+@source '../../../dist/ngx-daisy/fesm2022/*.mjs';
 @plugin "daisyui" {
   themes: all;
 }
