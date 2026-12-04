@@ -10,6 +10,7 @@ import { injectDaisyUIClasses } from '@ngx-daisy/cdk/config';
   selector: 'ul[dsyList], ol[dsyList]',
   standalone: true,
   template: `<ng-content />`,
+  styleUrl: './list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { '[class]': 'classes()' },
@@ -19,7 +20,7 @@ export class DsyList {
   readonly classes = computed(() => this.daisy('list', ''));
 }
 @Component({
-  selector: 'li[dsyListRow]',
+  selector: 'li[dsyListRow], div[dsyListRow]',
   standalone: true,
   template: `<ng-content />`,
   changeDetection: ChangeDetectionStrategy.OnPush,

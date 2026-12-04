@@ -11,7 +11,7 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/list/"
       >
-        Native lists with growing columns and wrapping descriptions.
+        Present collections in rows or add tree navigation for hierarchical content.
       </demo-documentation-header>
       <div id="list-playground" class="component-page-section-heading">
         <h2>Try it in context</h2>
@@ -57,7 +57,17 @@
           </li>
         </ul>
       </section>
+
+      <section id="list-tree" class="component-page-section" aria-labelledby="list-tree-title">
+        <div class="component-page-section-heading">
+          <h2 id="list-tree-title">Browse a hierarchy</h2>
+          <p>Add tree behavior to a list when items expand and lead to nested choices.</p>
+        </div>
+        @for (preview of treePlayground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
     </section>
   </div>
-  <demo-component-documentation [content]="documentation" [playground]="playground" />
+  <demo-component-documentation [content]="documentation" [playground]="documentedComponents" />
 </demo-documentation-page>

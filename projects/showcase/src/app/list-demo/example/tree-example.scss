@@ -1,0 +1,16 @@
+.list-tree-example {
+  max-inline-size: 30rem;
+  margin-inline: auto;
+  padding-block-end: 0.5rem;
+
+  > ul {
+    margin-inline: 0.5rem;
+  }
+}
+
+.list-tree-example-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: 2.25rem;
+}
