@@ -11,73 +11,65 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/carousel/"
       >
-        Swipe, scroll or use the buttons and arrow keys to navigate. Home and End jump to the first
-        and last slides.
+        Let people browse related content at their own pace, from featured destinations to a strip
+        of compact cards.
       </demo-documentation-header>
-      <div id="carousel-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="carousel-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Featured destinations</h3>
-        <dsy-carousel
-          label="Featured destinations"
-          slideSize="full"
-          [(activeIndex)]="slide"
-          [loop]="loop()"
-          ><div dsyCarouselItem label="Alpine mornings">
-            <div class="display-slide art-mountain">
-              <span>01</span>
-              <h3>Alpine mornings</h3>
-              <p>A fresh perspective above the clouds.</p>
-            </div>
-          </div>
-          <div dsyCarouselItem label="Coastal afternoons">
-            <div class="display-slide art-coast">
-              <span>02</span>
-              <h3>Coastal afternoons</h3>
-              <p>Find your own rhythm along the shore.</p>
-            </div>
-          </div>
-          <div dsyCarouselItem label="Desert evenings">
-            <div class="display-slide art-desert">
-              <span>03</span>
-              <h3>Desert evenings</h3>
-              <p>Warm light and wide open spaces.</p>
-            </div>
-          </div></dsy-carousel
-        ><label class="mt-4"
-          ><input
-            type="checkbox"
-            [checked]="loop()"
-            (change)="loop.set($any($event.target).checked)"
-          />
-          Loop navigation</label
-        >
-        <p class="demo-status">Selected slide: {{ slide() + 1 }}</p>
+      <section
+        id="carousel-start"
+        class="component-page-section"
+        aria-labelledby="carousel-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="carousel-start-heading">Show one destination at a time</h2>
+          <p>
+            Set <code>slideSize="full"</code> when each slide should fill the viewport. Use Previous
+            and Next to browse, and turn on Loop navigation to wrap from the last slide to the
+            first.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="featuredDestinations.component"
+          [title]="featuredDestinations.title"
+          [showTypescript]="featuredDestinations.showTypescript ?? false"
+          presentation="split"
+        />
       </section>
-      <section class="demo-card">
-        <h3>Intrinsic-width slides</h3>
-        <dsy-carousel label="Project cards" viewportClass="gap-4" [controls]="false"
-          ><div dsyCarouselItem class="w-48">
-            <div class="display-slide art-mountain">Mountain</div>
-          </div>
-          <div dsyCarouselItem class="w-48"><div class="display-slide art-coast">Coast</div></div>
-          <div dsyCarouselItem class="w-48">
-            <div class="display-slide art-desert">Desert</div>
-          </div></dsy-carousel
-        >
+
+      <section
+        id="carousel-playground"
+        class="component-page-section"
+        aria-labelledby="carousel-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="carousel-playground-heading">Try it with travel stays</h2>
+          <p>
+            Switch between intrinsic and full-width slides, change where they snap, or turn on
+            vertical scrolling within the preview.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="carousel-examples"
+        class="component-page-section"
+        aria-labelledby="carousel-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="carousel-examples-heading">Show a strip of compact cards</h2>
+          <p>
+            Give each slide its own width and let the next card peek into view. Swipe, scroll, or
+            focus the viewport and use the arrow keys to browse centered cards.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="dayTripRail.component"
+          [title]="dayTripRail.title"
+          presentation="framed"
+        />
       </section>
     </section>
   </div>
