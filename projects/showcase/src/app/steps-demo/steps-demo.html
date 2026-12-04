@@ -11,35 +11,54 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/steps/"
       >
-        Show where a process stands. Use <code>dsySteps</code> for the list and <code>dsyStep</code>
-        for each milestone. Your app supplies the current status. Use
-        <a routerLink="/steppers" class="underline">Stepper</a> when people need to work through
-        form panels.
+        Show where a process stands or guide people through it one panel at a time. Both use the
+        same step indicators. Try the two examples with Name, Contact, and Review.
       </demo-documentation-header>
-      <div id="steps-playground" class="component-page-section-heading">
-        <h2>Show workspace setup progress</h2>
-        <p>
-          Name, Contact, and Review appear as milestones. Toggle <code>current</code> in the
-          playground to change the sample status.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="steps-examples" class="component-page-section-heading">
-        <h2>Show progress in a narrow column</h2>
-      </div>
+      <section id="steps-playground" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Show workspace setup progress</h2>
+          <p>
+            Use <code>dsySteps</code> on a list when your app supplies the status. Toggle
+            <code>current</code> in the playground to change the sample milestone.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+        <section id="steps-examples" class="demo-card">
+          <h3>Show progress in a narrow column</h3>
+          <p>Workspace and contact details are saved. Review is in progress.</p>
+          <ol dsySteps orientation="vertical" class="mt-4" aria-label="Workspace setup status">
+            <li dsyStep color="primary">Name</li>
+            <li dsyStep color="primary">Contact</li>
+            <li dsyStep color="primary" current>Review</li>
+          </ol>
+        </section>
+      </section>
 
-      <section class="demo-card">
-        <h3>Workspace setup status</h3>
-        <p>Workspace and contact details are saved. Review is in progress.</p>
-        <ol dsySteps orientation="vertical" class="mt-4" aria-label="Workspace setup status">
-          <li dsyStep color="primary">Name</li>
-          <li dsyStep color="primary">Contact</li>
-          <li dsyStep color="primary" current>Review</li>
-        </ol>
+      <section id="stepper-playground" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Complete the workspace setup</h2>
+          <p>
+            Use <code>&lt;dsy-steps&gt;</code> to guide people through panels. Try Next with the
+            workspace name blank, then enter a name and contact email to reach Review.
+          </p>
+        </div>
+        @for (preview of workflow.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+        <div id="stepper-examples">
+          @for (preview of workflow.inlinePreviews ?? []; track preview.component) {
+            <demo-inline-preview-shell
+              [component]="preview.component"
+              [title]="preview.title"
+              [showTypescript]="preview.showTypescript ?? false"
+              presentation="split"
+            />
+          }
+        </div>
       </section>
     </section>
   </div>
-  <demo-component-documentation [content]="documentation" [playground]="playground" />
+  <demo-component-documentation [content]="documentation" [playground]="api" />
 </demo-documentation-page>

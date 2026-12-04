@@ -3,7 +3,7 @@ import { form, FormField, required } from '@angular/forms/signals';
 import { DsyButton } from '@ngx-daisy/cdk/button';
 import { DsyError, DsyFormField } from '@ngx-daisy/cdk/form-field';
 import { DsyInput } from '@ngx-daisy/cdk/input';
-import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/stepper';
+import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/steps';
 
 @Component({
   selector: 'demo-project-setup',
@@ -12,8 +12,8 @@ import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/stepper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   template: `
-    <dsy-stepper #stepper="dsyStepper" aria-label="Project setup" linear>
-      <dsy-stepper-step
+    <dsy-steps #stepper="dsyStepper" aria-label="Project setup" linear>
+      <dsy-step
         label="Name"
         [stepControl]="fields.name"
         (interacted)="fields.name().markAsTouched()"
@@ -25,12 +25,12 @@ import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/stepper';
           }
         </dsy-form-field>
         <button dsyButton type="button" class="mt-3" (click)="stepper.next()">Next</button>
-      </dsy-stepper-step>
-      <dsy-stepper-step label="Review">
+      </dsy-step>
+      <dsy-step label="Review">
         <p class="wrap-anywhere">Project name: {{ fields.name().value() }}</p>
         <button dsyButton type="button" class="mt-3" (click)="stepper.previous()">Back</button>
-      </dsy-stepper-step>
-    </dsy-stepper>
+      </dsy-step>
+    </dsy-steps>
   `,
 })
 export class ProjectSetup {

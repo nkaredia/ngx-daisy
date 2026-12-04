@@ -15,7 +15,7 @@ Import the declarations a template uses from their secondary entry point and add
 | `@ngx-daisy/cdk/menu`        | `DsyMenu` on `<ul>`/`<ol>`: `size`, `orientation`, `paged`; `DsyMenuItem` on a/button: `active`, `disabled`, `focused`; `DsyMenuTitle`, `DsyMenuDropdown`, `DsyMenuDropdownToggle`; `DsyMenuSubmenu` on `<details>`: `opened` model                                                               | `/menus`       |
 | `@ngx-daisy/cdk/navbar`      | `DsyNavbar`: `label`; `DsyNavbarStart`, `DsyNavbarCenter`, `DsyNavbarEnd`                                                                                                                                                                                                                         | `/navbars`     |
 | `@ngx-daisy/cdk/pagination`  | `DsyPagination`: `pageIndex` model (zero-based), `length`, `pageSize`, `disabled`, `size`, `label`, `previousLabel`, `nextLabel`, `pageLabel`; `pageChange` output                                                                                                                                | `/pagination`  |
-| `@ngx-daisy/cdk/steps`       | `DsySteps` on ol/ul: `orientation`; `DsyStep` on li: `color`, `current`; `DsyStepIcon`                                                                                                                                                                                                            | `/steps`       |
+| `@ngx-daisy/cdk/steps`       | `DsySteps`, `DsyStep`, and `DsyStepIcon` for progress lists. `DsyStepper` and `DsyStepperStep` for interactive workflows.                                                                                                                                                                         | `/steps`       |
 | `@ngx-daisy/cdk/tabs`        | `DsyTabs`: `selectedIndex` and `selectedValue` models, `label`, `variant` default/border/box/lift, `size`, `placement` top/bottom, `orientation`, `activation` automatic/manual, `listClass`; `DsyTab` on button: `value`, `disabled`, `label`; `DsyTabPanel`: `value` or index via `dsyTabPanel` | `/tabs`        |
 
 ### Tabs
@@ -58,9 +58,7 @@ Menu, Dock, Navbar and Breadcrumbs preserve normal link/list/navigation semantic
 
 Use native links, Angular RouterLink and application state as appropriate. Active navigation items expose `aria-current="page"`. Disabled link directives remove keyboard participation and intercept clicks before application handlers. Disabled button items also receive the native disabled attribute. The menu dropdown part directives supply styling only; native `<details>` is the composed disclosure API.
 
-Use [Steps](../projects/ngx-daisy/steps/README.md) to display progress that the app supplies. `DsySteps` styles the list, and each `DsyStep` is one milestone. The `current` input marks a list item with `aria-current="step"`. See `/steps` for the workspace setup status.
-
-Use [Stepper](../projects/ngx-daisy/stepper/README.md) to run an interactive workflow. `DsyStepper` manages panel selection and can gate navigation with validation, and each `DsyStepperStep` supplies one panel. See `/steppers` to complete the same workspace setup.
+Use [Steps](../projects/ngx-daisy/steps/README.md) for progress lists and interactive workflows. `DsySteps` styles a list whose status comes from the app. `DsyStepper` renders `<dsy-steps>` and uses the same indicators to guide users through panels, with optional validation. The `/steps` showcase demonstrates both with the same workspace setup.
 
 Dock is fixed to the viewport bottom by daisyUI. Applications should reserve space for it and account for their own page layout. The showcase deliberately positions the dock within its preview card.
 

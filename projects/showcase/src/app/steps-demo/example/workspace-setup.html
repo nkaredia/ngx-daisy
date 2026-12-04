@@ -1,6 +1,6 @@
 <section class="workspace-setup-card grid gap-4" aria-labelledby="workspace-setup-heading">
   <h3 id="workspace-setup-heading" class="text-lg font-semibold">Set up a workspace</h3>
-  <dsy-stepper
+  <dsy-steps
     #stepper="dsyStepper"
     [aria-label]="props().ariaLabel ?? 'Workspace setup'"
     [aria-labelledby]="props().ariaLabelledBy ?? null"
@@ -10,7 +10,7 @@
     [panelClass]="props().panelClass ?? ''"
     (selectionChange)="created.set(false)"
   >
-    <dsy-stepper-step
+    <dsy-step
       label="Name"
       [stepControl]="fields.workspaceName"
       (interacted)="fields.workspaceName().markAsTouched()"
@@ -39,8 +39,8 @@
           Next
         </button>
       </div>
-    </dsy-stepper-step>
-    <dsy-stepper-step
+    </dsy-step>
+    <dsy-step
       label="Contact"
       [stepControl]="fields.contactEmail"
       (interacted)="fields.contactEmail().markAsTouched()"
@@ -79,8 +79,8 @@
           </button>
         </div>
       </div>
-    </dsy-stepper-step>
-    <dsy-stepper-step label="Review">
+    </dsy-step>
+    <dsy-step label="Review">
       <div class="grid gap-4">
         <dl class="grid gap-3 rounded-field bg-base-200 p-3 text-sm">
           <div>
@@ -123,6 +123,6 @@
           </button>
         </div>
       </div>
-    </dsy-stepper-step>
-  </dsy-stepper>
+    </dsy-step>
+  </dsy-steps>
 </section>
