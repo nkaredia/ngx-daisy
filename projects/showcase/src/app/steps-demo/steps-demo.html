@@ -11,37 +11,36 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/steps/"
       >
-        Show where a process stands or guide people through it one panel at a time. Both use the
-        same step indicators. Try the two examples with Name, Contact, and Review.
+        Use <code>&lt;dsy-steps&gt;</code> and <code>&lt;dsy-step&gt;</code> to show progress or
+        guide people through the same steps one panel at a time.
       </demo-documentation-header>
       <section id="steps-playground" class="component-page-section">
         <div class="component-page-section-heading">
           <h2>Show workspace setup progress</h2>
           <p>
-            Use <code>dsySteps</code> on a list when your app supplies the status. Toggle
-            <code>current</code> in the playground to change the sample milestone.
+            Set <code>mode="progress"</code> to show a list. Your app sets <code>current</code> on
+            the active milestone and chooses the indicator colors.
           </p>
         </div>
-        @for (preview of playground.previews; track preview) {
-          <demo-playground [component]="preview" />
-        }
-        <section id="steps-examples" class="demo-card">
-          <h3>Show progress in a narrow column</h3>
-          <p>Workspace and contact details are saved. Review is in progress.</p>
-          <ol dsySteps orientation="vertical" class="mt-4" aria-label="Workspace setup status">
-            <li dsyStep color="primary">Name</li>
-            <li dsyStep color="primary">Contact</li>
-            <li dsyStep color="primary" current>Review</li>
-          </ol>
-        </section>
+        <div id="steps-examples">
+          @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+            <demo-inline-preview-shell
+              [component]="preview.component"
+              [title]="preview.title"
+              [showTypescript]="preview.showTypescript ?? false"
+              presentation="split"
+            />
+          }
+        </div>
       </section>
 
       <section id="stepper-playground" class="component-page-section">
         <div class="component-page-section-heading">
-          <h2>Complete the workspace setup</h2>
+          <h2>Run a workflow and display its progress</h2>
           <p>
-            Use <code>&lt;dsy-steps&gt;</code> to guide people through panels. Try Next with the
-            workspace name blank, then enter a name and contact email to reach Review.
+            In <code>workflow</code> mode, try Next with the workspace name blank. Enter a name,
+            then set <code>mode</code> to <code>progress</code> in the playground to see the current
+            milestone. Switch back to continue the setup.
           </p>
         </div>
         @for (preview of workflow.previews; track preview) {
@@ -60,5 +59,5 @@
       </section>
     </section>
   </div>
-  <demo-component-documentation [content]="documentation" [playground]="api" />
+  <demo-component-documentation [content]="documentation" [playground]="workflow" />
 </demo-documentation-page>

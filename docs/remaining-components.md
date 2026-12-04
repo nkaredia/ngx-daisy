@@ -58,7 +58,7 @@ Menu, Dock, Navbar and Breadcrumbs preserve normal link/list/navigation semantic
 
 Use native links, Angular RouterLink and application state as appropriate. Active navigation items expose `aria-current="page"`. Disabled link directives remove keyboard participation and intercept clicks before application handlers. Disabled button items also receive the native disabled attribute. The menu dropdown part directives supply styling only; native `<details>` is the composed disclosure API.
 
-Use [Steps](../projects/ngx-daisy/steps/README.md) for progress lists and interactive workflows. `DsySteps` styles a list whose status comes from the app. `DsyStepper` renders `<dsy-steps>` and uses the same indicators to guide users through panels, with optional validation. The `/steps` showcase demonstrates both with the same workspace setup.
+Use [Steps](../projects/ngx-daisy/steps/README.md) for progress lists and interactive workflows. Both use `<dsy-steps>` and `<dsy-step>`. Set `mode="progress"` to render labels with app-owned status, or `mode="workflow"` to navigate panels with optional validation. The `/steps` showcase lets you switch modes in the same workspace setup.
 
 Dock is fixed to the viewport bottom by daisyUI. Applications should reserve space for it and account for their own page layout. The showcase deliberately positions the dock within its preview card.
 

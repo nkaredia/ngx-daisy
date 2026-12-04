@@ -1,17 +1,24 @@
+@let mode = props().mode ?? 'workflow';
+@let indicatorColor = props().color ?? 'primary';
+
 <section class="workspace-setup-card grid gap-4" aria-labelledby="workspace-setup-heading">
   <h3 id="workspace-setup-heading" class="text-lg font-semibold">Set up a workspace</h3>
   <dsy-steps
     #stepper="dsyStepper"
+    [mode]="mode"
     [aria-label]="props().ariaLabel ?? 'Workspace setup'"
     [aria-labelledby]="props().ariaLabelledBy ?? null"
     [linear]="true"
-    [color]="props().color ?? 'primary'"
+    [color]="indicatorColor"
+    [listClass]="props().listClass ?? ''"
     [headerClass]="props().headerClass ?? ''"
     [panelClass]="props().panelClass ?? ''"
     (selectionChange)="created.set(false)"
   >
     <dsy-step
       label="Name"
+      [color]="indicatorColor"
+      [current]="progressIndex() === 0"
       [stepControl]="fields.workspaceName"
       (interacted)="fields.workspaceName().markAsTouched()"
     >
@@ -42,6 +49,8 @@
     </dsy-step>
     <dsy-step
       label="Contact"
+      [color]="progressIndex() >= 1 ? indicatorColor : 'inherit'"
+      [current]="progressIndex() === 1"
       [stepControl]="fields.contactEmail"
       (interacted)="fields.contactEmail().markAsTouched()"
     >
@@ -80,7 +89,11 @@
         </div>
       </div>
     </dsy-step>
-    <dsy-step label="Review">
+    <dsy-step
+      label="Review"
+      [color]="progressIndex() >= 2 ? indicatorColor : 'inherit'"
+      [current]="progressIndex() === 2"
+    >
       <div class="grid gap-4">
         <dl class="grid gap-3 rounded-field bg-base-200 p-3 text-sm">
           <div>
@@ -125,4 +138,22 @@
       </div>
     </dsy-step>
   </dsy-steps>
+  @if (mode === 'progress') {
+    <p class="text-sm">
+      @switch (progressIndex()) {
+        @case (0) {
+          The workspace name is in progress.
+        }
+        @case (1) {
+          The workspace name is set. Contact details are in progress.
+        }
+        @case (2) {
+          The workspace name and contact details are set. Review is in progress.
+        }
+        @default {
+          Workspace setup is complete.
+        }
+      }
+    </p>
+  }
 </section>
