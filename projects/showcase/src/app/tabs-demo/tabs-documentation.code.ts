@@ -5,17 +5,18 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/tabs',
   summary: 'Switch between related panels while retaining each panel’s Angular state.',
   usage: [
-    'Use short tab labels for closely related content. Match each panel to a projected tab by its position or a unique value.',
+    'Use short tab labels for panels within the same view, such as pickup and returns. Use links when each destination has its own URL.',
+    'Match panels by index for a fixed order or by a unique value when tabs can be reordered.',
   ],
   angular: [
-    'Use DsyTabs, DsyTab and DsyTabPanel for both selection styles. Bind selectedIndex for positional selection, or use selectedValue and give the tab and panel matching unique values. Automatic activation selects on focus. Manual activation waits for Enter or Space. Inactive panels remain instantiated, hidden and inert.',
+    'Bind selectedIndex to control positional selection, or bind selectedValue and share each value between a tab and its panel. Inactive panels stay instantiated, hidden and inert, so they can retain local state.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Use variant, placement, size and listClass for the tab strip. Panels accept ordinary classes. Keep hidden/inert panel semantics and the lifted-tab bridge intact.',
+    'Use variant, placement and size for the strip. Use listClass for the strip’s layout and ordinary classes for the panel content. Keep the strip and panel aligned when using lifted tabs.',
   ],
   accessibility: [
-    'CDK manages arrows, Home/End, typeahead and RTL navigation. Tabs and panels have linked IDs and selected state; moving selection away from focused panel content returns focus to the new tab.',
+    'Give each tablist a label that identifies its panels. Automatic activation selects on focus. In manual mode, arrow keys move focus and Enter or Space selects the focused tab.',
+    'Tabs and panels share linked IDs. When selection moves away from a focused panel, focus returns to the new tab.',
   ],
   apiNotes: [
     {

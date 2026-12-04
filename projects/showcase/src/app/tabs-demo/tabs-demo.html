@@ -11,32 +11,47 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/tabs/"
       >
-        CDK keyboard navigation with roving focus, labelled panels and automatic or manual
-        activation.
+        Switch between related panels in one view and keep each panel’s state as readers move
+        between them.
       </demo-documentation-header>
+
+      <section id="tabs-start" class="component-page-section" aria-labelledby="tabs-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="tabs-start-heading">Match panels to tabs in order</h2>
+          <p>
+            Give the first panel index <code>0</code> and the second index <code>1</code>. This
+            works well for a short, fixed set of panels such as pickup and returns.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="orderServiceTabs.component"
+          [title]="orderServiceTabs.title"
+          [showTypescript]="orderServiceTabs.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
       <div id="tabs-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Try tabs in a project workspace</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Explore the project overview, activity and settings. Change the strip placement, layout or
+          activation mode using the controls.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="tabs-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Choose selection and layout</h2>
+        <p>Use a stable value when tabs may move, and choose how focus activates a panel.</p>
       </div>
-      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
-        <demo-inline-preview-shell
-          [component]="preview.component"
-          [title]="preview.title"
-          [showTypescript]="true"
-          presentation="split"
-          description="Use matching values to keep a tab linked to its panel when the tabs move."
-        />
-      }
+      <demo-inline-preview-shell
+        [component]="namedTabs.component"
+        [title]="namedTabs.title"
+        [showTypescript]="namedTabs.showTypescript ?? false"
+        presentation="split"
+        description="Use matching values to keep a tab linked to its panel when the tabs move."
+      />
 
       <section class="demo-card">
         <h3>Project details</h3>

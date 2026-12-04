@@ -103,3 +103,11 @@ All 20 Data Display pages now open with copyable Angular examples. The final 13 
 - Status Indicators, Tables, Text Rotate, Timelines, and Icons show service availability, a native table, reader-controlled motion, delivery history, and a decorative icon next to visible status text.
 
 Chrome checked the category’s 35 presets at 320px and 1440px across 1,400 page layouts and 1,540 isolated playground frames. Checks also covered copyable starter source, the disclosure trigger, the comparison slider, gallery selection, table filtering and sorting, and reduced-motion behavior in the rotating text starter.
+
+## Navigation completion
+
+- Breadcrumbs, Docks, and Links use real showcase destinations. The breadcrumb trail and dock identify the current page, and the link example names its destination in a sentence.
+- Megamenus, Menus, and Navbars show grouped destinations, an active route in a navigation list, and a compact app header.
+- Pagination, Steps, and Tabs show paged release notes, a status list and a validated workflow, and order-support panels. Steps retains the workspace playground and the redirect from `/steppers`. Tabs retains its named-value example.
+
+Chrome checked all 35 themes at 320px and 1440px across 630 page layouts and 630 isolated playground frames. The open Megamenu panel fit within the viewport and inherited the chosen theme. Checks also covered source copying, the active destination, page changes, workflow validation and mode switching, and tab selection.

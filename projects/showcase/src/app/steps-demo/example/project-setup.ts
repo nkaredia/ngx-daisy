@@ -12,7 +12,7 @@ import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/steps';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   template: `
-    <dsy-steps #stepper="dsyStepper" aria-label="Project setup" linear>
+    <dsy-steps #stepper="dsyStepper" mode="workflow" aria-label="Project setup" linear>
       <dsy-step
         label="Name"
         [stepControl]="fields.name"

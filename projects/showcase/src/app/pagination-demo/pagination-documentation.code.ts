@@ -5,17 +5,18 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/pagination',
   summary: 'Navigate a bounded result set with compact page controls.',
   usage: [
-    'Show pagination when result sets have stable page boundaries. Keep page size and total result count consistent with the data being displayed.',
+    'Use pagination when results have stable page boundaries. Show the visible result range alongside the controls so readers can see what changed.',
+    'When each page has its own URL, use links so readers can bookmark or open a specific page directly.',
   ],
   angular: [
-    'pageIndex is zero-based. User changes emit pageChange with current/previous indexes, page size and length. The component clamps displayed indexes but does not fetch data; connect it to your source or server query.',
+    'Bind the zero-based pageIndex to select a slice of local results. With server data, use pageChange to request the selected page and bind length to the total result count.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Place the controls near the result list and let their container fit the available width. Use size to match nearby controls.',
   ],
   accessibility: [
-    'Buttons have readable page labels, current-page state and disabled boundary actions. Empty results retain one disabled page.',
+    'Give the navigation a label that identifies its results when a page has multiple paginators. The current page is identified with aria-current and the boundary buttons disable when no page exists in that direction.',
+    'If results update in place, announce a short result range with a polite status message.',
   ],
   apiNotes: [
     {

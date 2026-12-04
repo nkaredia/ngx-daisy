@@ -11,15 +11,20 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/steps/"
       >
-        Use <code>&lt;dsy-steps&gt;</code> and <code>&lt;dsy-step&gt;</code> to show progress or
-        guide people through the same steps one panel at a time.
+        Show where someone is in a process, or guide them through a task one panel at a time. Both
+        modes use the same Steps markup.
       </demo-documentation-header>
-      <section id="steps-playground" class="component-page-section">
+      <section
+        id="steps-playground"
+        class="component-page-section"
+        aria-labelledby="steps-progress-heading"
+      >
         <div class="component-page-section-heading">
-          <h2>Show workspace setup progress</h2>
+          <h2 id="steps-progress-heading">Show the current milestone</h2>
           <p>
-            Set <code>mode="progress"</code> to show a list. Your app sets <code>current</code> on
-            the active milestone and chooses the indicator colors.
+            Set <code>mode="progress"</code> for a dashboard or status page. Set
+            <code>current</code>
+            on the active step and keep a short status message beside the indicators.
           </p>
         </div>
         <div id="steps-examples">
@@ -34,28 +39,45 @@
         </div>
       </section>
 
-      <section id="stepper-playground" class="component-page-section">
+      <section
+        id="stepper-examples"
+        class="component-page-section"
+        aria-labelledby="steps-workflow-heading"
+      >
         <div class="component-page-section-heading">
-          <h2>Run a workflow and display its progress</h2>
+          <h2 id="steps-workflow-heading">Require a value before advancing</h2>
           <p>
-            In <code>workflow</code> mode, try Next with the workspace name blank. Enter a name,
-            then set <code>mode</code> to <code>progress</code> in the playground to see the current
-            milestone. Switch back to continue the setup.
+            Use workflow mode when each step has its own content. Set <code>linear</code> and bind
+            <code>stepControl</code> to an Angular form field. Try Next with the project name blank,
+            then enter a name and try again.
+          </p>
+        </div>
+        @for (preview of workflow.inlinePreviews ?? []; track preview.component) {
+          <demo-inline-preview-shell
+            [component]="preview.component"
+            [title]="preview.title"
+            [showTypescript]="preview.showTypescript ?? false"
+            presentation="split"
+          />
+        }
+      </section>
+
+      <section
+        id="stepper-playground"
+        class="component-page-section"
+        aria-labelledby="steps-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="steps-playground-heading">Try a three-step workspace setup</h2>
+          <p>
+            Enter a workspace name and select Next. Switch <code>mode</code> to
+            <code>progress</code> to see the current milestone, then return to
+            <code>workflow</code> to continue.
           </p>
         </div>
         @for (preview of workflow.previews; track preview) {
           <demo-playground [component]="preview" />
         }
-        <div id="stepper-examples">
-          @for (preview of workflow.inlinePreviews ?? []; track preview.component) {
-            <demo-inline-preview-shell
-              [component]="preview.component"
-              [title]="preview.title"
-              [showTypescript]="preview.showTypescript ?? false"
-              presentation="split"
-            />
-          }
-        </div>
       </section>
     </section>
   </div>
