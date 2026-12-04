@@ -433,7 +433,7 @@ describe('Showcase routes', () => {
       const sectionLinks = main!.querySelectorAll<HTMLAnchorElement>(
         'demo-documentation-navigation a',
       );
-      expect(sectionLinks).toHaveLength(path === '/buttons' ? 8 : 7);
+      expect(sectionLinks).toHaveLength(path === '/buttons' || path === '/accordions' ? 8 : 7);
       for (const link of sectionLinks) {
         const id = new URL(link.href).hash.slice(1);
         expect(

@@ -3,12 +3,13 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'accordion',
   entryPoint: '@ngx-daisy/cdk/accordion',
-  summary: 'Organize related disclosures with coordinated expansion.',
+  summary: 'Group related disclosures and choose how many can stay open.',
   usage: [
-    'Use one panel per topic and clear headings that describe hidden content. Enable multi only when simultaneous expansion helps comparison.',
+    'Use one panel per topic. The default shows at most one panel at a time, which suits a list of independent questions.',
+    'Use multi when people need to compare details or follow several requirements together. Use Collapse on its own for a single disclosure.',
   ],
   angular: [
-    'Project DsyCollapse children inside DsyAccordion. CDK coordinates items; use each child opened model or the parent openAll()/closeAll() methods.',
+    'Import DsyAccordion from @ngx-daisy/cdk/accordion and DsyCollapse from @ngx-daisy/cdk/collapse. Each panel has an opened model. The group coordinates which panels can be open.',
   ],
   styling: [
     'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
@@ -19,17 +20,44 @@ export const documentation = {
   ],
   apiNotes: [
     {
-      name: 'openAll() / closeAll()',
-      description:
-        'Expand enabled coordination according to the accordion multi setting, or close every item. Child opened models remain available.',
+      name: 'multi',
+      description: 'Allows more than one panel to stay open. Defaults to false.',
+    },
+    {
+      name: 'openAll()',
+      description: 'Opens enabled panels when multi is enabled.',
+    },
+    {
+      name: 'closeAll()',
+      description: 'Closes enabled panels in either mode.',
     },
   ],
   files: [
     {
-      path: 'accordion-example.ts',
+      path: 'workspace-help.ts',
       language: 'typescript',
-      content:
-        "import { Component } from '@angular/core';\nimport { DsyAccordion } from '@ngx-daisy/cdk/accordion';\nimport { DsyCollapse } from '@ngx-daisy/cdk/collapse';\n\n@Component({\n  selector: 'app-accordion-example',\n  imports: [DsyAccordion, DsyCollapse],\n  template: `\n    <dsy-accordion\n      ><dsy-collapse title=\"Shipping\">Orders ship in two business days.</dsy-collapse\n      ><dsy-collapse title=\"Returns\"\n        >Returns are accepted within 30 days.</dsy-collapse\n      ></dsy-accordion\n    >\n  `,\n})\nexport class AccordionUsageExample {}\n",
+      content: `import { Component, signal } from '@angular/core';
+import { DsyAccordion } from '@ngx-daisy/cdk/accordion';
+import { DsyCollapse } from '@ngx-daisy/cdk/collapse';
+
+@Component({
+  selector: 'app-workspace-help',
+  imports: [DsyAccordion, DsyCollapse],
+  template: \`
+    <dsy-accordion>
+      <dsy-collapse title="Billing" [(opened)]="billingOpen">
+        <p>Find previous invoices in Workspace settings.</p>
+      </dsy-collapse>
+      <dsy-collapse title="Team access">
+        <p>Invite teammates from the Members page.</p>
+      </dsy-collapse>
+    </dsy-accordion>
+  \`,
+})
+export class WorkspaceHelp {
+  readonly billingOpen = signal(true);
+}
+`,
     },
   ],
 } satisfies ComponentDocumentationContent;
