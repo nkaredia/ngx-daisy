@@ -45,7 +45,6 @@
     "@tailwindcss/postcss": "^4.3.3",
     "daisyui": "^5.7.50",
     "jsdom": "^30.0.0",
-    "libphonenumber-js": "^1.13.17",
     "ng-packagr": "^22.2.0",
     "postcss": "^8.5.31",
     "prettier": "^3.8.1",

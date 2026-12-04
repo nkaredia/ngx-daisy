@@ -25,7 +25,26 @@ For currency, pass the currency code. Set `currencyDisplay` to `symbol`, `narrow
 
 Use the selected locale's decimal separator while typing or pasting. Forms receive the displayed string, including separators, symbols, and intermediate text such as a trailing decimal separator. Keep numeric range, completeness, and domain rules in the form. Use `formatDsyInputMask(value, formatter)` from this entry point when setting or resetting a formatted string programmatically.
 
-The directive and each formatter have separate package entry points. The consumer build checks which mask modules contribute bytes when an app imports one formatter and the `DsyInput` styling directive. To use both string presets and formatter objects in one component, import the [compatibility directive](../input/README.md#input-masking) from `@ngx-daisy/cdk/input-mask/presets` or `@ngx-daisy/cdk/input`.
+The directive and each formatter have separate package entry points. You can apply the directive to an input or textarea. The consumer build checks which mask modules contribute bytes when an app imports one formatter and the `DsyInput` styling directive. To use both string presets and formatter objects in one component, import the [compatibility directive](../input/README.md#input-masking) from `@ngx-daisy/cdk/input-mask/presets` or `@ngx-daisy/cdk/input`.
+
+## Dynamic masks and custom rules
+
+Import `dynamicMask` from `@ngx-daisy/cdk/input-mask/dynamic` to choose a formatter from the draft being edited. The selector receives the draft and optional edit context and should return the same formatter for equivalent input.
+
+```ts
+import { dynamicMask } from '@ngx-daisy/cdk/input-mask/dynamic';
+import { patternMask } from '@ngx-daisy/cdk/input-mask/pattern';
+import { predicateMask } from '@ngx-daisy/cdk/input-mask/predicate';
+
+const numericCode = patternMask({ pattern: '###-###' });
+const letterCode = patternMask({ pattern: 'AA-####' });
+const shipmentCode = dynamicMask((draft) => (/^\d/.test(draft) ? numericCode : letterCode));
+const relatedCodes = predicateMask(/[A-Z0-9\n-]{0,40}/);
+```
+
+Bind `shipmentCode` to an input and `relatedCodes` to a textarea. The pattern follows the draft's prefix. A predicate mask accepts a regular expression that matches the entire draft or a callback that accepts or rejects the draft. Include empty and incomplete values in the rule when they should be editable. Angular Forms continues to own validation and receive the displayed text.
+
+`getDsyInputMaskEditableValue(value, formatter)` returns the characters the formatter marks as editable. With the shipment code it returns `AB1234` for `AB-1234`. Editable punctuation such as an IPv4 dot or localized decimal separator can remain in the result. Apps can use their own parsing rules for typed or canonical data. For custom editors, `applyDsyInputMaskEdit` applies a proposed value and UTF-16 selection without a DOM target. Pass prior value, selection and input type as edit context to restore the selection on rejection.
 
 ## Hexadecimal masks and custom patterns
 
@@ -64,7 +83,7 @@ The UK postcode mask uppercases letters and separates the variable-length outwar
 
 ## Country-aware phone numbers and postal codes
 
-Import each formatter from its own entry point. Install `libphonenumber-js` with `yarn add libphonenumber-js` if you use the phone formatter. It uses the package's `min` numbering metadata to format national and international numbers as users type. The postal formatter uses its own country profiles. [libphonenumber-js AsYouType](https://gitlab.com/catamphetamine/libphonenumber-js#asyoutype)
+Import each formatter from its own entry point. The phone formatter uses bundled numbering plans for 245 geographic regions and nine non-geographic services. The postal formatter uses its own country profiles. Both work with the packages already installed for ngx-daisy. [Numbering data source](../THIRD_PARTY_NOTICES.md)
 
 ```ts
 import { phoneMask } from '@ngx-daisy/cdk/input-mask/phone';

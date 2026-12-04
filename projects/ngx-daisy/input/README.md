@@ -19,7 +19,7 @@ Import `DsyInputMask` from `@ngx-daisy/cdk/input`. It works on its own or alongs
 </dsy-form-field>
 ```
 
-The form receives the displayed string, such as `(202) 555-0146`. The mask runs on user edits, including typing and paste. Use `formatDsyInputMask(value, mask)` when loading or resetting a value that needs formatting. The same mask works with `[formField]`, `[formControl]`, `ngModel`, or a plain native input. Supported input types are `text`, `tel`, `search`, `url`, and `password`.
+The form receives the displayed string, such as `(202) 555-0146`. The mask runs on user edits, including typing and paste. Use `formatDsyInputMask(value, mask)` when loading or resetting a value that needs formatting. The same mask works with `[formField]`, `[formControl]`, `ngModel`, or plain native editing. The directive supports textareas and inputs of type `text`, `tel`, `search`, `url`, and `password`.
 
 | Format        | Presets                                                                                                                             |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -36,7 +36,7 @@ Masks shape the value while leaving completeness, calendar validity, country rul
 
 Browser undo may skip edits that inserted or removed mask separators.
 
-The directive also accepts [opt-in formatters](../input-mask/README.md), including locale-aware numbers, country-aware phone numbers and postal codes, IBANs, and card numbers. Use the `@ngx-daisy/cdk/input-mask` directive when a component only uses formatter objects and needs the smallest mask bundle.
+The directive also accepts [opt-in formatters](../input-mask/README.md), including locale-aware numbers, phone numbers, postal codes, IBANs, card numbers, dynamic masks, and predicates. Use the `@ngx-daisy/cdk/input-mask` directive when a component only uses formatter objects and needs the smallest mask bundle.
 
 ## daisyUI alignment
 

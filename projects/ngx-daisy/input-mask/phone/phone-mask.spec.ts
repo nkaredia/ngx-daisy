@@ -63,6 +63,30 @@ describe('phone mask', () => {
     expect(mask.format('+44 20').positions[0]).toEqual({ source: 0, display: 0 });
   });
 
+  it('handles shared calling codes, national prefixes and global services from built-in plans', () => {
+    for (const [country, input, expected] of [
+      ['CA', '4165550123', '(416) 555-0123'],
+      ['GB', '+14165550123', '+1 416 555 0123'],
+      ['US', '011442079460958', '011 44 20 7946 0958'],
+      ['AU', '0293744000', '(02) 9374 4000'],
+      ['IT', '+390236618300', '+39 02 3661 8300'],
+      ['BY', '80294911911', '8 029 491-19-11'],
+      ['AR', '0111512345678', '011 15-1234-5678'],
+      ['GB', '0080012345678', '00 800 1234 5678'],
+      [undefined, '+80012345678', '+800 1234 5678'],
+    ] as const) {
+      const mask = phoneMask({ country });
+      expect(formatDsyInputMask(input, mask)).toBe(expected);
+      for (let length = 1; length <= input.length; length++) {
+        const draft = input.slice(0, length);
+        const formatted = mask.format(draft);
+        expect(formatted.text.replace(/[^+0-9]/g, '')).toBe(draft);
+        expect(formatted.positions).toHaveLength(length);
+        expect(mask.format(formatted.text).text).toBe(formatted.text);
+      }
+    }
+  });
+
   it('maps paste selection across inserted punctuation and removes adjacent data on backspace', async () => {
     const fixture = TestBed.createComponent(PhoneMaskHost);
     await fixture.whenStable();

@@ -1,6 +1,7 @@
 import { DsyInput } from '@ngx-daisy/cdk/input';
 import type { Playground } from '../playground/playground.types';
 import { CountryMaskExample } from './example/country-mask-example';
+import { CustomMaskExample } from './example/custom-mask-example';
 import { FinancialMaskExample } from './example/financial-mask-example';
 import { HexMaskExample } from './example/hex-mask-example';
 import { InputExample } from './example/input-example';
@@ -13,6 +14,7 @@ export const playground: Playground = {
   previews: [InputExample],
   inlinePreviews: [
     { title: 'Input masks', component: InputMaskExample, showTypescript: true },
+    { title: 'Custom formatters', component: CustomMaskExample, showTypescript: true },
     { title: 'Locale-aware number masks', component: NumericMaskExample, showTypescript: true },
     { title: 'Hexadecimal masks', component: HexMaskExample, showTypescript: true },
     { title: 'Variable-length masks', component: VariableMaskExample, showTypescript: true },

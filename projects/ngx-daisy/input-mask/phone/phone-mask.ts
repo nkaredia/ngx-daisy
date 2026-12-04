@@ -1,12 +1,20 @@
 import type { DsyInputMaskFormatter, DsyInputMaskResult } from '@ngx-daisy/cdk/input-mask';
-import { AsYouType, parseDigits, type CountryCode } from 'libphonenumber-js/min';
+import { formatPhoneNumber } from './phone-format';
+import type { DsyPhoneCountryCode } from './phone-numbering-plans';
 
 export interface DsyPhoneMaskOptions {
   /** Numbering plan for national numbers. A leading + selects an international plan. */
-  readonly country?: CountryCode;
+  readonly country?: DsyPhoneCountryCode;
 }
 
 const separators = /[\s().\u002d\u2010-\u2015]/u;
+const digitZeros = [0x0030, 0x0660, 0x06f0, 0xff10];
+
+function normalizeDigit(character: string): string | undefined {
+  const code = character.charCodeAt(0);
+  const zero = digitZeros.find((base) => code >= base && code <= base + 9);
+  return zero === undefined ? undefined : String(code - zero);
+}
 
 function readPhoneNumber(value: string): { number: string; offsets: number[] } | null {
   let number = '';
@@ -14,7 +22,7 @@ function readPhoneNumber(value: string): { number: string; offsets: number[] } |
 
   for (let index = 0; index < value.length; index++) {
     const character = value[index];
-    const symbol = character === '+' || character === '＋' ? '+' : parseDigits(character);
+    const symbol = character === '+' || character === '＋' ? '+' : normalizeDigit(character);
     if (symbol === '+' && number) return null;
     if (symbol) {
       number += symbol;
@@ -41,11 +49,12 @@ export function phoneMask({ country }: DsyPhoneMaskOptions = {}): DsyInputMaskFo
   return {
     format(value) {
       const source = readPhoneNumber(value);
-      if (!source || (!country && !source.number.startsWith('+'))) return preserveInput(value);
+      if (!source) return preserveInput(value);
 
-      const text = new AsYouType(country).input(source.number);
+      const text = formatPhoneNumber(source.number, country);
+      if (text === undefined) return preserveInput(value);
       const display = readPhoneNumber(text);
-      // Keep extensions, malformed input and digits that the provider would discard editable.
+      // Keep extensions, malformed input and digits that a numbering plan cannot format editable.
       if (!display || display.number !== source.number) return preserveInput(value);
 
       return {

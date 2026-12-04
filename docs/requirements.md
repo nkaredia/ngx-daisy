@@ -59,6 +59,8 @@ All 15 current daisyUI Data Input families are implemented with their own entry 
 
 Use stable Angular 22 Signal Forms contracts for composed controls, retaining typed Reactive Forms and ngModel support through Angular's integration. Native control directives preserve built-in Angular bindings and accessors. Validation and availability belong to the form schema/validators. See [Data Inputs](data-inputs.md) for the implemented contracts, routes and scope, including the inline Calendar and single-date popup Datepicker.
 
+Build input masking into ngx-daisy without external mask runtime packages. Keep editor logic reusable outside the Angular directive, retain native Forms bindings, and keep each formatter and its data opt-in through secondary entry points. Bundle published numbering data for the phone formatter with source attribution and a reproducible update path. See [Opt-in input masks](../projects/ngx-daisy/input-mask/README.md).
+
 ## Data Display implementation
 
 All 19 families from the installed daisyUI 5.7 catalog are implemented with standalone secondary entry points and dedicated lazy showcase routes. See [Data Display](data-display.md). CDK coordinates accordions and renders data-source tables; native controls support carousel navigation, comparisons, sortable headings and galleries. Native content markup, signals, prefix/theme customization and reduced-motion behavior remain supported. The showcase now has 44 component routes.

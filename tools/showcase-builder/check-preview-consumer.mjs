@@ -17,6 +17,7 @@ const modules = join(workspace, 'node_modules');
 const installed = new Set();
 const imports = new Set();
 const packages = new Set(['@angular/platform-browser', 'daisyui', 'tailwindcss']);
+const externalMaskLibrary = /^(?:libphonenumber-js|imask|@maskito\/)/;
 
 async function installBuiltPackage(folder) {
   const output = join(root, 'dist', folder);
@@ -29,6 +30,7 @@ async function installBuiltPackage(folder) {
     ...Object.keys(manifest.dependencies ?? {}),
     ...Object.keys(manifest.peerDependencies ?? {}),
   ]);
+  assert(![...declared].some((name) => externalMaskLibrary.test(name)));
   for (const name of declared) packages.add(name);
   for (const [directory, extension] of [
     ['fesm2022', '.mjs'],
@@ -170,9 +172,14 @@ try {
     { name: 'postal-code', factory: 'postalCodeMask', options: { country: 'CA' } },
     { name: 'iban', factory: 'ibanMask' },
     { name: 'card-number', factory: 'cardNumberMask' },
+    {
+      name: 'dynamic',
+      factory: 'dynamicMask',
+      args: '() => ({ format: (text) => ({ text, positions: [] }) })',
+    },
+    { name: 'predicate', factory: 'predicateMask', args: '/[A-Z]{0,4}/' },
   ];
   const cdk = JSON.parse(await readFile(join(modules, '@ngx-daisy/cdk/package.json'), 'utf8'));
-  assert.equal(cdk.peerDependenciesMeta?.['libphonenumber-js']?.optional, true);
   const maskConsumers = [
     ...maskFormatters,
     { name: 'pattern', factory: 'patternMask', options: { pattern: 'AA-##[-##]' } },
@@ -182,7 +189,7 @@ try {
     { name: 'pattern', usedBy: ['uuid', 'mac-address', 'hex-color', 'pattern'] },
     { name: 'presets', usedBy: [] },
   ];
-  for (const { name, factory, options } of maskConsumers) {
+  for (const { name, factory, options, args } of maskConsumers) {
     const result = await build({
       absWorkingDir: workspace,
       bundle: true,
@@ -199,7 +206,7 @@ try {
           import { DsyInputMask } from '@ngx-daisy/cdk/input-mask';
           import { ${factory} } from '@ngx-daisy/cdk/input-mask/${name}';
           export const directives = [DsyInput, DsyInputMask];
-          export const mask = ${factory}(${options ? JSON.stringify(options) : ''});`,
+          export const mask = ${factory}(${args ?? (options ? JSON.stringify(options) : '')});`,
         resolveDir: workspace,
       },
     });
@@ -224,15 +231,10 @@ try {
         `${name} consumer includes ${engine.name}`,
       );
     }
-    const phoneDependencies = contributed.filter(([path]) => path.includes('/libphonenumber-js/'));
-    if (name === 'phone') {
-      assert(phoneDependencies.some(([path]) => /\/metadata\.min\.json(?:\.js)?$/.test(path)));
-      assert(
-        !phoneDependencies.some(([path]) => /\/metadata\.(max|mobile)\.json(?:\.js)?$/.test(path)),
-      );
-    } else {
-      assert.equal(phoneDependencies.length, 0, `${name} consumer includes phone dependencies`);
-    }
+    assert(
+      !contributed.some(([path]) => externalMaskLibrary.test(path.split('node_modules/').at(-1))),
+      `${name} consumer includes an external masking package`,
+    );
     process.stdout.write(`Optimized ${name} consumer excludes unrelated mask code and data.\n`);
   }
   process.stdout.write(
