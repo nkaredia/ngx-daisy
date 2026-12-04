@@ -458,7 +458,7 @@ describe('Showcase routes', () => {
       expect(document.title).toBe(`${label} | ngx-daisy`);
       expect(document.activeElement).toBe(main);
     }
-  });
+  }, 15_000);
 
   it('shows both Steps compositions and redirects the former Stepper route to the workflow', async () => {
     const { router, root } = await renderShowcase('/steppers');

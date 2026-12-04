@@ -133,7 +133,7 @@ test('resolves multiple source classes and transforms metadata without changing 
     function contractDiagnostics(expression) {
       const virtualPath = join(directory, 'contract-check.ts');
       const contractPath = join(root, 'projects/ngx-daisy-core/playground/playground');
-      const text = `import type { PlaygroundProperty } from '${contractPath}';
+      const text = `import type { PlaygroundProperty } from ${JSON.stringify(contractPath)};
         const props: readonly PlaygroundProperty[] = ${expression};`;
       const options = {
         strict: true,
@@ -144,7 +144,7 @@ test('resolves multiple source classes and transforms metadata without changing 
       const host = ts.createCompilerHost(options);
       const originalGetSourceFile = host.getSourceFile.bind(host);
       host.getSourceFile = (path, languageVersion, ...args) =>
-        path === virtualPath
+        resolve(path) === virtualPath
           ? ts.createSourceFile(path, text, languageVersion, true)
           : originalGetSourceFile(path, languageVersion, ...args);
       const program = ts.createProgram([virtualPath], options, host);

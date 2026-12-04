@@ -91,9 +91,15 @@ try {
   // The consumer is outside the workspace and sees only these explicitly installed packages.
   for (const name of packages) {
     if (installed.has(name)) continue;
+    const source = join(root, 'node_modules', name);
     const target = join(modules, name);
     await mkdir(dirname(target), { recursive: true });
-    await symlink(join(root, 'node_modules', name), target, 'dir');
+    if (process.platform === 'win32') {
+      // Directory links can require privileges that the developer or CI user lacks.
+      await cp(source, target, { recursive: true, dereference: true });
+    } else {
+      await symlink(source, target, 'dir');
+    }
   }
   await writeFile(
     join(workspace, 'package.json'),
