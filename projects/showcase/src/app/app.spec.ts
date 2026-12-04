@@ -43,6 +43,22 @@ function buttonNamed(root: HTMLElement, name: string) {
   return button;
 }
 
+function componentSearch(root: HTMLElement): HTMLInputElement {
+  return root.querySelector<HTMLInputElement>(
+    '#showcase-navigation input[role="combobox"][aria-label="Search components"]',
+  )!;
+}
+
+function enterSearchQuery(search: HTMLInputElement, query: string): void {
+  search.value = query;
+  search.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText' }));
+}
+
+function searchResults(search: HTMLInputElement): HTMLElement[] {
+  const listbox = document.getElementById(search.getAttribute('aria-controls') ?? '');
+  return Array.from(listbox?.querySelectorAll<HTMLElement>('[role="option"]') ?? []);
+}
+
 describe('Showcase routes', () => {
   beforeEach(() => localStorage.removeItem('ngx-daisy.showcase-theme'));
 
@@ -157,6 +173,81 @@ describe('Showcase routes', () => {
     expect(root.querySelector('main#showcase-content')).toBe(main);
     expect(document.activeElement).toBe(main);
   });
+
+  it('filters the component catalog and navigates from the sidebar with Enter', async () => {
+    const { fixture, router, root } = await renderShowcase('/buttons');
+    const search = componentSearch(root);
+    const navigation = root.querySelector('nav[aria-label="Components"]')!;
+
+    expect(
+      search.compareDocumentPosition(navigation) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    search.focus();
+    await fixture.whenStable();
+    expect(searchResults(search)).toHaveLength(showcasePages.length);
+    enterSearchQuery(search, 'not a component');
+    await fixture.whenStable();
+    expect(searchResults(search)).toHaveLength(0);
+    expect(search.getAttribute('aria-expanded')).toBe('false');
+    expect(router.url).toBe('/buttons');
+
+    enterSearchQuery(search, 'DaTePi');
+    await fixture.whenStable();
+    expect(searchResults(search).map((option) => option.textContent.trim())).toEqual([
+      'Datepickers',
+    ]);
+    expect(navigation.querySelectorAll('a')).toHaveLength(showcasePages.length);
+    search.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+    );
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/datepickers');
+    expect(navigation.querySelector('a[aria-current="page"]')?.textContent.trim()).toBe(
+      'Datepickers',
+    );
+    expect(search.value).toBe('');
+    expect(search.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(root.querySelector('main#showcase-content'));
+  });
+
+  it.each(['/buttons', '/icons'])(
+    'closes mobile navigation and focuses Icons when searching from %s',
+    async (currentPath) => {
+      const { fixture, router, root } = await renderShowcase(currentPath, false);
+      const menu = buttonNamed(root, 'Open component navigation');
+      const main = root.querySelector('main#showcase-content')!;
+      const search = componentSearch(root);
+
+      menu.focus();
+      menu.click();
+      await fixture.whenStable();
+      search.focus();
+      enterSearchQuery(search, 'icons');
+      await fixture.whenStable();
+      search.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+      );
+      await fixture.whenStable();
+      expect(menu.getAttribute('aria-expanded')).toBe('true');
+      expect(search.getAttribute('aria-expanded')).toBe('false');
+
+      enterSearchQuery(search, 'icons');
+      await fixture.whenStable();
+      const [option] = searchResults(search);
+      expect(option?.textContent.trim()).toBe('Icons');
+
+      option.click();
+      await fixture.whenStable();
+
+      expect(router.url).toBe('/icons');
+      expect(search.value).toBe('');
+      expect(menu.getAttribute('aria-expanded')).toBe('false');
+      expect(main.closest('[inert]')).toBeNull();
+      expect(document.activeElement).toBe(main);
+    },
+  );
 
   it('renders each component route in isolation with its active navigation link, title and focused main', async () => {
     const { fixture, router, root } = await renderShowcase('/buttons');
