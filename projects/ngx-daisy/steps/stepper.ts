@@ -10,10 +10,10 @@ import {
   ViewChildren,
   ViewEncapsulation,
 } from '@angular/core';
-import { DsyStep, DsyStepIcon, DsySteps } from '@ngx-daisy/cdk/steps';
+import { DsyStep, DsyStepIcon, DsySteps } from './steps';
 
 @Component({
-  selector: 'dsy-stepper',
+  selector: 'dsy-steps, dsy-stepper',
   exportAs: 'dsyStepper',
   standalone: true,
   imports: [CdkStepHeader, DsyStep, DsyStepIcon, DsySteps, NgTemplateOutlet],

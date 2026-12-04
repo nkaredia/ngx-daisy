@@ -2,7 +2,7 @@ import { CdkStep } from '@angular/cdk/stepper';
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
 
 @Component({
-  selector: 'dsy-stepper-step',
+  selector: 'dsy-step, dsy-stepper-step',
   standalone: true,
   providers: [{ provide: CdkStep, useExisting: DsyStepperStep }],
   host: { hidden: '' },

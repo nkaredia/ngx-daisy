@@ -8,6 +8,7 @@ export const routes: Routes = [
     loadComponent: () => import('./theme-builder/theme-builder').then((page) => page.ThemeBuilder),
   },
   { path: '', pathMatch: 'full', redirectTo: 'buttons' },
+  { path: 'steppers', pathMatch: 'full', redirectTo: '/steps#stepper-playground' },
   ...showcasePages.map((page) => ({
     path: page.path,
     title: page.title,

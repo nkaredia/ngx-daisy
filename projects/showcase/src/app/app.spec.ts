@@ -93,7 +93,7 @@ describe('Showcase routes', () => {
     ]);
     const paths = showcaseGroups.flatMap((group) => group.pages.map((page) => page.path));
     expect(new Set(paths).size).toBe(showcasePages.length);
-    expect(paths).toHaveLength(75);
+    expect(paths).toHaveLength(74);
     const dataInputPaths = showcaseGroups
       .find((group) => group.id === 'data-input')!
       .pages.map((page) => page.path);
@@ -397,7 +397,6 @@ describe('Showcase routes', () => {
       ['/navbars', 'Navbars', 'demo-navbar-demo'],
       ['/pagination', 'Pagination', 'demo-pagination-demo'],
       ['/steps', 'Steps', 'demo-steps-demo'],
-      ['/steppers', 'Stepper', 'demo-stepper-demo'],
       ['/tabs', 'Tabs', 'demo-tabs-demo'],
       ['/megamenus', 'Megamenus', 'demo-megamenu-demo'],
       ['/alerts', 'Alerts', 'demo-alert-demo'],
@@ -459,6 +458,14 @@ describe('Showcase routes', () => {
       expect(document.title).toBe(`${label} | ngx-daisy`);
       expect(document.activeElement).toBe(main);
     }
+  });
+
+  it('shows both Steps compositions and redirects the former Stepper route to the workflow', async () => {
+    const { router, root } = await renderShowcase('/steppers');
+    expect(router.url).toBe('/steps#stepper-playground');
+    expect(root.querySelector('#steps-playground demo-playground')).not.toBeNull();
+    expect(root.querySelector('#stepper-playground demo-playground')).not.toBeNull();
+    expect(root.querySelector('nav[aria-label="Components"] a[href="/steppers"]')).toBeNull();
   });
 
   it('links the native text controls to the input masking guide and its examples', async () => {

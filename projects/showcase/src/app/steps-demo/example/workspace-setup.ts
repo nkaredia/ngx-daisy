@@ -10,7 +10,7 @@ import { email, form, FormField, required } from '@angular/forms/signals';
 import { DsyButton } from '@ngx-daisy/cdk/button';
 import { DsyError, DsyFormField } from '@ngx-daisy/cdk/form-field';
 import { DsyInput } from '@ngx-daisy/cdk/input';
-import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/stepper';
+import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/steps';
 
 type WorkspaceSetupValues = Partial<{
   [Key in 'color' | 'headerClass' | 'panelClass' | 'ariaLabel' | 'ariaLabelledBy']: ReturnType<

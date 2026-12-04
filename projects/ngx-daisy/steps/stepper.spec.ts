@@ -3,19 +3,23 @@ import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl } from '@angular/forms';
 import { email, form, FormField, required } from '@angular/forms/signals';
-import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/stepper';
+import {
+  DsyStepper as LegacyStepper,
+  DsyStepperStep as LegacyStepperStep,
+} from '@ngx-daisy/cdk/stepper';
+import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/steps';
 
 @Component({
   imports: [DsyStepper, DsyStepperStep, FormField],
   template: `
-    <dsy-stepper
+    <dsy-steps
       #stepper="dsyStepper"
       [linear]="linear()"
       [orientation]="orientation()"
       [(selectedIndex)]="index"
       (selectionChange)="selections.push($event)"
     >
-      <dsy-stepper-step
+      <dsy-step
         label="Workspace"
         [stepControl]="useReactiveControl() ? reactiveWorkspace : fields.workspace"
         [editable]="workspaceEditable()"
@@ -23,21 +27,17 @@ import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/stepper';
       >
         <input aria-label="Workspace name" [formField]="fields.workspace" />
         <button type="button" (click)="stepper.next()">Next to contact</button>
-      </dsy-stepper-step>
-      <dsy-stepper-step
-        label="Contact"
-        [stepControl]="fields.contact"
-        [optional]="contactOptional()"
-      >
+      </dsy-step>
+      <dsy-step label="Contact" [stepControl]="fields.contact" [optional]="contactOptional()">
         <input aria-label="Contact email" type="email" [formField]="fields.contact" />
         <button type="button" (click)="stepper.previous()">Back to workspace</button>
         <button type="button" (click)="stepper.next()">Next to review</button>
-      </dsy-stepper-step>
-      <dsy-stepper-step label="Review">
+      </dsy-step>
+      <dsy-step label="Review">
         <p>{{ details().workspace }} / {{ details().contact }}</p>
         <button type="button" (click)="stepper.reset()">Reset setup</button>
-      </dsy-stepper-step>
-    </dsy-stepper>
+      </dsy-step>
+    </dsy-steps>
   `,
 })
 class StepperHost {
@@ -59,12 +59,25 @@ class StepperHost {
 
 @Component({
   imports: [DsyStepper],
-  template: `<dsy-stepper (selectionChange)="selections.push($event)" />`,
+  template: `<dsy-steps (selectionChange)="selections.push($event)" />`,
 })
 class EmptyStepperHost {
   readonly stepper = viewChild.required(DsyStepper);
   readonly selections: StepperSelectionEvent[] = [];
 }
+
+@Component({
+  imports: [LegacyStepper, LegacyStepperStep],
+  template: `
+    <dsy-stepper #setup="dsyStepper">
+      <dsy-stepper-step label="Start">
+        <button type="button" (click)="setup.next()">Next</button>
+      </dsy-stepper-step>
+      <dsy-stepper-step label="Review">Review your setup</dsy-stepper-step>
+    </dsy-stepper>
+  `,
+})
+class LegacyStepperHost {}
 
 async function renderStepper() {
   const fixture = TestBed.createComponent(StepperHost);
@@ -102,6 +115,21 @@ function press(target: HTMLElement, key: string, keyCode: number): boolean {
 }
 
 describe('DsyStepper', () => {
+  it('supports the existing selectors and import as the same interactive components', async () => {
+    expect(LegacyStepper).toBe(DsyStepper);
+    expect(LegacyStepperStep).toBe(DsyStepperStep);
+    const fixture = TestBed.createComponent(LegacyStepperHost);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+
+    root.querySelector<HTMLButtonElement>('button:not([role])')!.click();
+    await fixture.whenStable();
+
+    expect(root.querySelector('[role="tabpanel"]:not([hidden])')?.textContent?.trim()).toBe(
+      'Review your setup',
+    );
+  });
+
   it('links headers to panels and hides and isolates inactive panels', async () => {
     const { root, headers, panels } = await renderStepper();
     expect(root.querySelectorAll('[role="tablist"]')).toHaveLength(1);
