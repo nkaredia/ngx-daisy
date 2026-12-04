@@ -2,6 +2,12 @@ demo-root {
   display: block;
 }
 
+// Leave room for keyboard focus when the mobile header is pinned to the viewport.
+:root:has(.showcase-mobile-titlebar) {
+  --showcase-titlebar-scroll-space: 5rem;
+  scroll-padding-block-start: var(--showcase-titlebar-scroll-space);
+}
+
 .showcase-shell {
   min-block-size: 100dvh;
   background: var(--color-base-100);
@@ -59,7 +65,7 @@ demo-root {
     }
     .showcase-content {
       padding-block: 1.5rem;
-      scroll-margin-block-start: 5rem;
+      scroll-margin-block-start: calc(5rem - var(--showcase-titlebar-scroll-space, 0px));
     }
   }
 }

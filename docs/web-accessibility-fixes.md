@@ -88,9 +88,16 @@ Chromium's browser zoom was set to 200% and 400% starting at a 1264 CSS pixel vi
 
 Real Chrome key presses verified skip-link focus, drawer search and Escape order, nested modal focus confinement and restoration, dropdown and datepicker return focus, code file tabs and copy feedback, carousel navigation and OTP input. The form check verified that the visible error is referenced by the field, is inside a polite live region, and clears when the field is corrected. This is browser evidence of the input and live-region markup.
 
+### Keyboard and screen-reader follow-up
+
+The follow-up used real Chrome 158 key presses to traverse forward and backward from the skip link through the content on all 75 routes, including interactive preview frames. It recorded 2,114 forward and 2,114 reverse stops at 1280 CSS pixels, and 2,262 in each direction at 320 CSS pixels. In the first mobile run, the sticky titlebar completely covered some controls reached with Shift+Tab. The shared shell now reserves scroll space for that header, keeping anchors at their existing offsets. No reviewed focus stop was fully covered by the titlebar after the fix. The affected pages also retained titlebar clearance in all 35 presets with default and increased text spacing. [WCAG focus not obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
+
+The 16 targeted checks included modal focus traps, Escape and focus restoration, tab and accordion navigation, the Diff slider, disabled combobox choices, tooltip dismissal, OTP entry, and form errors and code copy feedback in the browser. These checks covered the tested states of those controls.
+
+NVDA 2026.3.2 Speech Viewer in Chrome on Windows confirmed the Buttons and Form Fields page titles. At the start of the Buttons page it reported “Skip to examples link” on the first Tab and “Component examples main landmark” after activation. The Windows automation session lost its verified browser target before the remaining speech checks, so this is a partial screen-reader result. VoiceOver on Safari was unavailable.
+
 ### Remaining manual checks
 
-- With NVDA on Windows and VoiceOver on Safari, confirm spoken output and reading order for the page title, navigation landmarks, drawer search options, nested dialog names, field errors, Toast preferences and code viewer copy feedback.
-- Traverse the remaining components and open, disabled, and error states with Tab and Shift+Tab. Use each control's supported arrow and Escape keys. Check for lost or obscured focus, especially inside overlays and at high zoom.
+- Finish NVDA and VoiceOver reading order and speech checks for the drawer search, nested dialogs, form errors, Toast preferences and code viewer copy feedback.
 - Inspect text clipping and completion of the affected journeys at 200% and 400% zoom and with text spacing. Review timing controls for any app-owned animation or status update.
 - Known contrast, target-size and focus-area limitations are documented in the historical audit. Context-menu navigation from a disabled link with a retained URL remains a documented limitation. Complete app-owned workflows require separate verification. These checks do not establish WCAG conformance.
