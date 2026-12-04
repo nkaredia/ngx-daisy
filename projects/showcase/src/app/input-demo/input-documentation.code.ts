@@ -10,7 +10,7 @@ export const documentation = {
   ],
   angular: [
     'Native editing, IME, selection and Angular value conversion remain available. Bind one value owner: Signal Forms, Reactive Forms, ngModel, or a supported value model. Do not combine them on the same field. Angular owns validation and disabled state; imports for a forms approach belong in the consuming standalone component.',
-    'The form receives the formatted string when the user edits the field. Use form validators to check completeness and application rules, such as whether a calendar date exists.',
+    'The form receives the formatted string by default. Opt into raw text or a formatter’s typed value when the model needs a different representation. Use form validators to check required values and application rules.',
   ],
   styling: [
     'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
@@ -27,7 +27,7 @@ export const documentation = {
     {
       name: 'Form state',
       description:
-        'Native directives use Angular’s built-in accessors. Composed controls expose value and touch through Angular 22 custom-control integration; do not add a second value owner.',
+        'Native directives use Angular’s built-in accessors by default. Import DsyInputMaskValue to opt into raw or typed mask values. Bind one forms API per field.',
     },
     {
       name: 'dsyInputMask',
@@ -47,12 +47,22 @@ export const documentation = {
     {
       name: 'Editable value',
       description:
-        'Use getDsyInputMaskEditableValue(value, formatter) from @ngx-daisy/cdk/input-mask to read editable characters while skipping fixed formatting. The form stores the displayed string.',
+        'Use getDsyInputMaskEditableValue(value, formatter) from @ngx-daisy/cdk/input-mask to read editable characters while skipping fixed formatting. To bind raw text to the form model, use dsyInputMaskValue="raw".',
+    },
+    {
+      name: 'dsyInputMaskValue',
+      description:
+        'Import DsyInputMaskValue from @ngx-daisy/cdk/input-mask/forms alongside DsyInputMask. Use dsyInputMaskValue="raw" for editable text or dsyInputMaskValue="typed" with a formatter that supports typed values. A model update or reset formats the input again.',
+    },
+    {
+      name: 'Typed numbers and dates',
+      description:
+        'Numeric formatters store a number in typed mode. Currency uses major units and percentages use percentage points. Import dateMask from @ngx-daisy/cdk/input-mask/date for an ISO date that stores a Date at midnight UTC. Empty values and date drafts that cannot be parsed store null.',
     },
     {
       name: 'Locale-aware formatters',
       description:
-        'Import DsyInputMask from @ngx-daisy/cdk/input-mask and bind a formatter to [dsyInputMask]. Import numberMask, currencyMask, or percentageMask from the matching number, currency, or percentage entry point. The form stores the formatted string. Enter 12.5 to get 12.5% with a US locale.',
+        'Import DsyInputMask from @ngx-daisy/cdk/input-mask and bind a formatter to [dsyInputMask]. Import numberMask, currencyMask, or percentageMask from the matching number, currency, or percentage entry point. Enter 12.5 to get 12.5% with a US locale.',
     },
     {
       name: 'Pattern formatters',

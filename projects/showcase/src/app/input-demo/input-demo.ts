@@ -46,6 +46,8 @@ export class InputDemo {
       'Try all 15 presets and a custom pattern. Type or paste a sample to see the value stored by the form.',
     'Custom formatters':
       'Choose a pattern from the typed code or define which drafts a multiline field accepts.',
+    'Raw and typed form values':
+      'Edit the fields or load example model values to see how Angular Forms stores each format and writes it back.',
     'Locale-aware number masks':
       'Try Indian digit grouping, German currency formatting, and US percentage formatting. Each formatter has its own import.',
     'Hexadecimal masks':

@@ -141,6 +141,50 @@ describe('locale-aware input mask formatters', () => {
     expect(french.format('12,5').text).toBe('12,5\u00a0%');
     expect(turkish.format('12,5').text).toBe('%12,5');
   });
+
+  it('round trips raw ASCII digits and radix through localized numeric display', () => {
+    const german = numberMask({ locale: 'de-DE' });
+    const arabic = numberMask({ locale: 'ar-EG-u-nu-arab' });
+
+    expect(german.format(german.rawValue.format('001234.50')).text).toBe('001.234,50');
+    expect(german.rawValue.parse('001.234,50')).toBe('001234.50');
+    expect(german.rawValue.parse('-0,')).toBe('-0.');
+    expect(arabic.format(arabic.rawValue.format('1234.50')).text).toBe('١٬٢٣٤٫٥٠');
+    expect(arabic.rawValue.parse('١٬٢٣٤٫٥٠')).toBe('1234.50');
+  });
+
+  it('uses major currency units and percentage points in typed values', () => {
+    const accounting = currencyMask({
+      locale: 'en-US',
+      currency: 'USD',
+      currencySign: 'accounting',
+    });
+    const percent = percentageMask({ locale: 'tr-TR' });
+
+    expect(accounting.rawValue.parse('($1,234.50)')).toBe('-1234.50');
+    expect(accounting.typedValue.parse('($1,234.50)')).toBe(-1234.5);
+    expect(accounting.format(accounting.typedValue.format(-1234.5)).text).toBe('($1,234.5)');
+    expect(percent.rawValue.parse('%12,50')).toBe('12.50');
+    expect(percent.typedValue.parse('%12,50')).toBe(12.5);
+    expect(percent.format(percent.typedValue.format(12.5)).text).toBe('%12,5');
+  });
+
+  it('preserves incomplete raw drafts and represents empty or nonfinite typed values as null', () => {
+    const mask = numberMask({ locale: 'en-US' });
+    const unsigned = numberMask({ locale: 'en-US', allowNegative: false });
+
+    for (const draft of ['', '-', '-.', '.']) {
+      expect(mask.rawValue.parse(draft)).toBe(draft);
+      expect(mask.typedValue.parse(draft)).toBeNull();
+    }
+    expect(mask.typedValue.parse('0.')).toBe(0);
+    expect(mask.typedValue.parse('9'.repeat(400))).toBeNull();
+    expect(mask.typedValue.format(0)).toBe('0');
+    for (const value of [null, NaN, Infinity, -Infinity]) {
+      expect(mask.typedValue.format(value)).toBe('');
+    }
+    expect(unsigned.typedValue.format(-1)).toBe('');
+  });
 });
 
 describe('numeric masks with Angular Forms', () => {

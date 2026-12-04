@@ -1,6 +1,6 @@
-import type { DsyInputMaskFormatter } from '@ngx-daisy/cdk/input-mask';
 import {
   ɵcreateNumericInputMask,
+  type DsyNumericInputMaskFormatter,
   type DsyNumericMaskOptions,
 } from '@ngx-daisy/cdk/input-mask/numeric';
 
@@ -11,7 +11,7 @@ export interface DsyCurrencyMaskOptions extends DsyNumericMaskOptions {
 }
 
 /** Format currency in its own units, using the currency's fractional precision by default. */
-export function currencyMask(options: DsyCurrencyMaskOptions): DsyInputMaskFormatter {
+export function currencyMask(options: DsyCurrencyMaskOptions): DsyNumericInputMaskFormatter {
   return ɵcreateNumericInputMask(options, {
     style: 'currency',
     currency: options.currency,

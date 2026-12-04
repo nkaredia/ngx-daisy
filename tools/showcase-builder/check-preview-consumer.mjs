@@ -172,6 +172,7 @@ try {
     { name: 'postal-code', factory: 'postalCodeMask', options: { country: 'CA' } },
     { name: 'iban', factory: 'ibanMask' },
     { name: 'card-number', factory: 'cardNumberMask' },
+    { name: 'date', factory: 'dateMask' },
     {
       name: 'dynamic',
       factory: 'dynamicMask',
@@ -180,16 +181,26 @@ try {
     { name: 'predicate', factory: 'predicateMask', args: '/[A-Z]{0,4}/' },
   ];
   const cdk = JSON.parse(await readFile(join(modules, '@ngx-daisy/cdk/package.json'), 'utf8'));
+  const patternConsumer = {
+    name: 'pattern',
+    factory: 'patternMask',
+    options: { pattern: 'AA-##[-##]' },
+  };
   const maskConsumers = [
     ...maskFormatters,
-    { name: 'pattern', factory: 'patternMask', options: { pattern: 'AA-##[-##]' } },
+    patternConsumer,
+    ...[
+      patternConsumer,
+      ...maskFormatters.filter(({ name }) => name === 'number' || name === 'date'),
+    ].map((consumer) => ({ ...consumer, formValues: true })),
   ];
   const maskEngines = [
     { name: 'numeric', usedBy: ['number', 'currency', 'percentage'] },
-    { name: 'pattern', usedBy: ['uuid', 'mac-address', 'hex-color', 'pattern'] },
+    { name: 'pattern', usedBy: ['uuid', 'mac-address', 'hex-color', 'pattern', 'date'] },
     { name: 'presets', usedBy: [] },
   ];
-  for (const { name, factory, options, args } of maskConsumers) {
+  const formValuesEntry = cdk.exports['./input-mask/forms'].default.slice(1);
+  for (const { name, factory, options, args, formValues } of maskConsumers) {
     const result = await build({
       absWorkingDir: workspace,
       bundle: true,
@@ -205,13 +216,19 @@ try {
         contents: `import { DsyInput } from '@ngx-daisy/cdk/input';
           import { DsyInputMask } from '@ngx-daisy/cdk/input-mask';
           import { ${factory} } from '@ngx-daisy/cdk/input-mask/${name}';
-          export const directives = [DsyInput, DsyInputMask];
+          ${formValues ? "import { DsyInputMaskValue } from '@ngx-daisy/cdk/input-mask/forms';" : ''}
+          export const directives = [DsyInput, DsyInputMask${formValues ? ', DsyInputMaskValue' : ''}];
           export const mask = ${factory}(${args ?? (options ? JSON.stringify(options) : '')});`,
         resolveDir: workspace,
       },
     });
     const contributed = Object.values(result.metafile.outputs).flatMap((output) =>
       Object.entries(output.inputs).filter(([, input]) => input.bytesInOutput > 0),
+    );
+    assert.equal(
+      contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${formValuesEntry}`)),
+      Boolean(formValues),
+      `${name} consumer should only include the form value adapter when imported`,
     );
     for (const formatter of maskFormatters) {
       const entry = cdk.exports[`./input-mask/${formatter.name}`].default.slice(1);
@@ -235,7 +252,9 @@ try {
       !contributed.some(([path]) => externalMaskLibrary.test(path.split('node_modules/').at(-1))),
       `${name} consumer includes an external masking package`,
     );
-    process.stdout.write(`Optimized ${name} consumer excludes unrelated mask code and data.\n`);
+    process.stdout.write(
+      `Optimized ${name}${formValues ? ' with form values' : ''} consumer excludes unrelated mask code and data.\n`,
+    );
   }
   process.stdout.write(
     `Verified ${examples.length} playground examples and ${snippets.length} documentation examples in an independent Angular consumer.\n`,

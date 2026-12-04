@@ -21,10 +21,19 @@ export interface DsyInputMaskEdit {
   readonly selectionEnd: number | null;
 }
 
-export interface DsyInputMaskFormatter {
+export interface DsyInputMaskValueCodec<T> {
+  /** Read a formatted draft as a model value. */
+  parse(display: string): T;
+  /** Convert a model value into text accepted by the formatter. */
+  format(value: T): string;
+}
+
+export interface DsyInputMaskFormatter<T = unknown> {
   format(value: string, edit?: DsyInputMaskEdit): DsyInputMaskResult;
   /** Check the proposed native value, including incomplete drafts, before formatting it. */
   acceptsEdit?(value: string, edit?: DsyInputMaskEdit): boolean;
+  readonly rawValue?: DsyInputMaskValueCodec<string>;
+  readonly typedValue?: DsyInputMaskValueCodec<T>;
 }
 
 /** Format a value before setting it programmatically on the input or its form model. */

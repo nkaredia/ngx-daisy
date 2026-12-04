@@ -6,6 +6,7 @@ import {
   PLATFORM_ID,
   Renderer2,
   computed,
+  forwardRef,
   inject,
   input,
 } from '@angular/core';
@@ -16,6 +17,7 @@ import {
   findDsyInputMaskLiteralDeletion,
   type DsyInputMaskState,
 } from './edit';
+import { DSY_INPUT_MASK_CONTROL } from './form-integration';
 import type { DsyInputMaskEdit, DsyInputMaskFormatter } from './formatter';
 
 const editableTypes = new Set(['text', 'textarea', 'search', 'tel', 'url', 'password']);
@@ -28,7 +30,7 @@ interface EditSnapshot extends DsyInputMaskState {
 export abstract class DsyInputMaskBase<Config> {
   readonly mask = input<Config | null>(null, { alias: 'dsyInputMask' });
   protected abstract formatter(mask: Config): DsyInputMaskFormatter;
-  private readonly resolvedMask = computed(() => {
+  readonly resolvedMask = computed(() => {
     const mask = this.mask();
     return mask === null ? null : this.formatter(mask);
   });
@@ -38,6 +40,11 @@ export abstract class DsyInputMaskBase<Config> {
   private compositionInput?: ReturnType<typeof setTimeout>;
   private editStart?: EditSnapshot;
   private editExpiry?: ReturnType<typeof setTimeout>;
+  private commitValue?: (display: string) => void;
+
+  registerValueAccessor(commit: (display: string) => void): void {
+    this.commitValue = commit;
+  }
 
   constructor() {
     if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
@@ -64,7 +71,7 @@ export abstract class DsyInputMaskBase<Config> {
         this.element,
         'compositionstart',
         () => {
-          this.compositionStart = this.activeMask() ? this.snapshot() : undefined;
+          this.compositionStart = this.canCommitInput() ? this.snapshot() : undefined;
         },
         capture,
       ),
@@ -82,11 +89,13 @@ export abstract class DsyInputMaskBase<Config> {
     });
   }
 
-  private activeMask(): DsyInputMaskFormatter | null {
+  private canEdit(): boolean {
     const element = this.element;
-    return !element.matches(':disabled') && !element.readOnly && editableTypes.has(element.type)
-      ? this.resolvedMask()
-      : null;
+    return !element.matches(':disabled') && !element.readOnly && editableTypes.has(element.type);
+  }
+
+  private canCommitInput(): boolean {
+    return this.canEdit() && (this.resolvedMask() !== null || this.commitValue !== undefined);
   }
 
   private onInput(event: InputEvent): void {
@@ -94,35 +103,37 @@ export abstract class DsyInputMaskBase<Config> {
     clearTimeout(this.editExpiry);
     const previous = this.editStart;
     this.editStart = undefined;
-    const mask = this.activeMask();
-    if (!mask) return;
+    if (!this.canCommitInput()) return;
     if (this.compositionStart !== undefined || event.isComposing) {
       // The native editor keeps the draft. Forms receive only the committed, formatted text.
       event.stopImmediatePropagation();
       return;
     }
-    if (!this.normalize(mask, previous, event.inputType)) {
+    const mask = this.resolvedMask();
+    if (mask && !this.normalize(mask, previous, event.inputType)) {
       event.stopImmediatePropagation();
+      return;
     }
+    this.commitValue?.(this.element.value);
   }
 
   private endComposition(accessorCommits: boolean): void {
     const previous = this.compositionStart;
     this.compositionStart = undefined;
-    const mask = this.activeMask();
-    if (!mask) return;
-    if (!this.normalize(mask, previous, 'insertCompositionText')) return;
-    if (accessorCommits || previous?.value === this.element.value) return;
+    if (!this.canCommitInput()) return;
+    const mask = this.resolvedMask();
+    if (mask && !this.normalize(mask, previous, 'insertCompositionText')) return;
+    if ((!this.commitValue && accessorCommits) || previous?.value === this.element.value) return;
     // Some browsers send the commit input before compositionend and some after it.
     this.compositionInput = setTimeout(() => {
-      if (this.activeMask()) this.emitInput('insertCompositionText');
+      if (this.canCommitInput()) this.emitInput('insertCompositionText');
     });
   }
 
   private beforeInput(event: InputEvent): void {
     const backward = event.inputType === 'deleteContentBackward';
     const forward = event.inputType === 'deleteContentForward';
-    const mask = this.activeMask();
+    const mask = this.canEdit() ? this.resolvedMask() : null;
     if (!mask || event.defaultPrevented || event.isComposing || this.compositionStart !== undefined)
       return;
 
@@ -213,7 +224,10 @@ export abstract class DsyInputMaskBase<Config> {
   }
 }
 
-@Directive({ selector: 'input[dsyInputMask], textarea[dsyInputMask]' })
+@Directive({
+  selector: 'input[dsyInputMask], textarea[dsyInputMask]',
+  providers: [{ provide: DSY_INPUT_MASK_CONTROL, useExisting: forwardRef(() => DsyInputMask) }],
+})
 export class DsyInputMask extends DsyInputMaskBase<DsyInputMaskFormatter> {
   protected override formatter(mask: DsyInputMaskFormatter): DsyInputMaskFormatter {
     return mask;
