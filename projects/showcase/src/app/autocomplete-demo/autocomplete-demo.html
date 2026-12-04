@@ -11,14 +11,13 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/input/"
       >
-        Suggest matching values as someone types. They can choose a suggestion or keep the text they
-        entered.
+        Suggest matching text or offer a list of times. Both modes use the same input and popup.
       </demo-documentation-header>
 
       <section id="autocomplete-examples" class="component-page-section">
         <div class="component-page-section-heading">
           <h2>Examples</h2>
-          <p>Customize suggestion content or connect the input to Angular Signal Forms.</p>
+          <p>Pick a time, customize suggestions, or connect the input to Angular Signal Forms.</p>
         </div>
         @for (preview of playground.inlinePreviews ?? []; track preview.component) {
           <demo-inline-preview-shell
@@ -33,7 +32,10 @@
       <section id="autocomplete-playground" class="component-page-section">
         <div class="component-page-section-heading">
           <h2>Try it in context</h2>
-          <p>Type “port” to see suggestions with city names, regions, and location icons.</p>
+          <p>
+            Type “port” to find a city. Switch <code>mode</code> to <code>time</code> to pick a
+            visit time.
+          </p>
         </div>
         @for (preview of playground.previews; track preview) {
           <demo-playground [component]="preview" />

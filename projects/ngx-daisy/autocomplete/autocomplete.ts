@@ -3,22 +3,27 @@ import { Listbox, Option } from '@angular/aria/listbox';
 import { CdkConnectedOverlay } from '@angular/cdk/overlay';
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
   Directive,
+  effect,
   forwardRef,
   inject,
   input,
+  Injector,
+  LOCALE_ID,
   numberAttribute,
   output,
   signal,
   TemplateRef,
+  untracked,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import type { FormValueControl } from '@angular/forms/signals';
+import { transformedValue, type FormValueControl } from '@angular/forms/signals';
 import { injectDaisyUIClasses } from '@ngx-daisy/cdk/config';
 import { DSY_FIELD_CONTROL, DsyValueControl } from '@ngx-daisy/cdk/form-field';
 import {
@@ -26,9 +31,16 @@ import {
   DsyOverlayTheme,
   injectDsyEditableCombobox,
 } from '@ngx-daisy/cdk/overlay';
+import {
+  clockTimeValue,
+  createClockFormat,
+  LAST_CLOCK_MINUTE,
+  parseClockTime,
+} from './time-format';
 
 export interface DsyAutocompleteOption {
   readonly value: string;
+  readonly label?: string;
   readonly disabled?: boolean;
 }
 
@@ -79,6 +91,13 @@ export class DsyAutocomplete
   implements FormValueControl<string | null>
 {
   readonly options = input<readonly DsyAutocompleteOption[]>([]);
+  /** Time mode accepts a clock time and offers localized time suggestions. */
+  readonly mode = input<'text' | 'time'>('text');
+  /** Spacing in minutes between generated time suggestions. */
+  readonly interval = input(30, { transform: numberAttribute });
+  readonly minTime = input('');
+  readonly maxTime = input('');
+  readonly locale = input(inject(LOCALE_ID));
   readonly minQueryLength = input(1, { transform: numberAttribute });
   readonly placeholder = input('');
   readonly inputClass = input('');
@@ -96,16 +115,91 @@ export class DsyAutocomplete
     () => this.hidden() || this.isDisabled() || this.readonly(),
   );
   private readonly daisy = injectDaisyUIClasses();
+  private readonly injector = inject(Injector);
 
-  protected readonly text = computed(() => this.value() ?? '');
+  private readonly timeMode = computed(() => this.mode() === 'time');
+  private readonly timeFormat = computed(() => createClockFormat(this.locale()));
+  private readonly timeBounds = computed(() => ({
+    min: parseClockTime(this.minTime()) ?? 0,
+    max: parseClockTime(this.maxTime()) ?? LAST_CLOCK_MINUTE,
+  }));
+  private readonly timeDraft = transformedValue(this.value, {
+    format: (value) => (this.timeMode() ? this.formatTimeValue(value) : (value ?? '')),
+    parse: (text) => {
+      if (!this.timeMode()) return { value: this.value() };
+      if (!text.trim()) return { value: null };
+      const minutes = this.timeFormat().parse(text);
+      if (minutes === undefined) {
+        return { error: { kind: 'timeParse', message: 'Enter a valid time.' } };
+      }
+      const { min, max } = this.timeBounds();
+      if (minutes < min || minutes > max) {
+        const format = this.timeFormat().format;
+        return {
+          error: {
+            kind: minutes < min ? 'timeMin' : 'timeMax',
+            message: `Enter a time between ${format(min)} and ${format(max)}.`,
+          },
+        };
+      }
+      return { value: clockTimeValue(minutes) };
+    },
+  });
+  override readonly errorState = computed(() => {
+    const state = this.formState();
+    return this.errorStateMatcher().isErrorState({
+      ...state,
+      invalid: state.invalid || (this.timeMode() && this.timeDraft.parseErrors().length > 0),
+    });
+  });
+  protected readonly timeMessage = computed(() =>
+    this.timeMode() && this.errorState() ? this.timeDraft.parseErrors()[0]?.message : undefined,
+  );
+  protected readonly timeErrorId = computed(() => `${this.id()}-time-error`);
+  protected readonly inputDescription = computed(() =>
+    [this.describedBy(), this.timeMessage() ? this.timeErrorId() : null].filter(Boolean).join(' '),
+  );
+  protected readonly text = computed(() =>
+    this.timeMode() ? this.timeDraft() : (this.value() ?? ''),
+  );
   private readonly query = computed(() => this.text().trim().toLowerCase());
   private readonly eligible = computed(() => {
+    if (this.timeMode()) return true;
     const minimum = this.minQueryLength();
     return this.query().length >= (Number.isFinite(minimum) ? Math.max(0, Math.floor(minimum)) : 1);
   });
   protected readonly matches = computed(() => {
+    if (this.timeMode()) return this.timeSuggestions();
     const query = this.query();
-    return this.options().filter((option) => option.value.toLowerCase().includes(query));
+    return this.options().filter(
+      ({ value, label }) =>
+        value.toLowerCase().includes(query) || label?.toLowerCase().includes(query),
+    );
+  });
+  private readonly timeSuggestions = computed<readonly DsyAutocompleteOption[]>(() => {
+    const { min, max } = this.timeBounds();
+    const options = this.options();
+    const format = this.timeFormat().format;
+    if (options.length > 0) {
+      return options.flatMap((option) => {
+        const minutes = parseClockTime(option.value);
+        return minutes === undefined || minutes < min || minutes > max
+          ? []
+          : [{ ...option, label: option.label ?? format(minutes) }];
+      });
+    }
+    const requestedInterval = this.interval();
+    const interval =
+      Number.isFinite(requestedInterval) && requestedInterval >= 1
+        ? Math.floor(requestedInterval)
+        : 30;
+    return Array.from(
+      { length: Math.max(0, Math.floor((max - min) / interval) + 1) },
+      (_, index) => {
+        const minutes = min + index * interval;
+        return { value: clockTimeValue(minutes), label: format(minutes) };
+      },
+    );
   });
   private readonly showSuggestions = computed(
     () =>
@@ -127,6 +221,12 @@ export class DsyAutocomplete
 
   constructor() {
     super();
+    effect(() => {
+      if (this.timeMode()) return;
+      untracked(() => {
+        if (this.timeDraft.parseErrors().length) this.timeDraft.set(this.value() ?? '');
+      });
+    });
     injectDsyEditableCombobox({
       combobox: this.combobox,
       listbox: this.listbox,
@@ -161,9 +261,26 @@ export class DsyAutocomplete
     else if (this.expanded()) this.closeSuggestions();
   }
 
+  protected alignTimeSuggestions(): void {
+    if (!this.timeMode()) return;
+    afterNextRender(
+      () => {
+        const popup = this.listbox();
+        const index = this.matches().findIndex(
+          (option) => option.value === this.value() && !option.disabled,
+        );
+        if (!popup || !this.expanded() || index < 0) return;
+        popup.gotoIndex(index);
+        popup.scrollActiveItemIntoView({ block: 'nearest', inline: 'nearest' });
+      },
+      { injector: this.injector },
+    );
+  }
+
   protected updateText(text: string): void {
     if (this.unavailable() || this.composing()) return;
-    this.value.set(text);
+    if (this.timeMode()) this.timeDraft.set(text);
+    else this.value.set(text);
     this.openSuggestions();
   }
 
@@ -178,7 +295,13 @@ export class DsyAutocomplete
   }
 
   protected leaveAutocomplete(event: FocusEvent): void {
-    if (!this.host.contains(event.relatedTarget as Node)) this.closeSuggestions();
+    if (!this.host.contains(event.relatedTarget as Node)) {
+      this.closeSuggestions();
+      if (this.timeMode() && !this.unavailable() && !this.timeDraft.parseErrors().length) {
+        const formatted = this.formatTimeValue(this.value());
+        if (formatted !== this.timeDraft()) this.timeDraft.set(formatted);
+      }
+    }
     this.leave(event);
   }
 
@@ -186,8 +309,14 @@ export class DsyAutocomplete
     if (!this.expanded() || values.length === 0) return;
     const value = values[0];
     if (!this.matches().some((option) => option.value === value && !option.disabled)) return;
-    this.value.set(value);
+    if (this.timeMode()) this.timeDraft.set(this.formatTimeValue(value));
+    else this.value.set(value);
     this.closeSuggestions();
     this.optionSelected.emit(value);
+  }
+
+  private formatTimeValue(value: string | null): string {
+    const minutes = parseClockTime(value ?? '');
+    return minutes === undefined ? (value ?? '') : this.timeFormat().format(minutes);
   }
 }

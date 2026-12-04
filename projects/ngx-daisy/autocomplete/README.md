@@ -38,6 +38,24 @@ The first available suggestion is highlighted when the list opens. Use Arrow Dow
 
 Use `DsyFormField` or supply `aria-label` or `aria-labelledby`. The field supports form hints, error descriptions, and disabled and read-only state. Use `inputClass` and `panelClass` for app-owned styles. The popup inherits its field’s daisyUI theme. Try the playground at `/autocompletes`.
 
+## Pick a time
+
+Set `mode="time"` to reuse the same input and popup for clock times. The model uses 24-hour `HH:mm` strings and `null` for an empty field. The input accepts `HH:mm` or the format shown in the selected `locale`. Choosing a suggestion stores `HH:mm` and displays the localized time. A bad entry stays visible with a parse error while the last valid value stays in the model.
+
+```html
+<dsy-autocomplete
+  mode="time"
+  aria-label="Visit time"
+  locale="en-US"
+  minTime="08:30"
+  maxTime="17:00"
+  [interval]="30"
+  [(value)]="visitTime"
+/>
+```
+
+The `interval` is measured in minutes, starting from `minTime` or midnight. The upper bound defaults to `23:59`. Suggestions can also come from `options` with canonical time values and optional `label` and `disabled` fields. People can type any valid time within the bounds, including times between suggestions. Use your Angular form schema for business rules that apply to programmatic model changes. The default `mode="text"` still accepts and suggests ordinary text.
+
 ## Customize suggestions
 
 Add `DsyAutocompleteOptionTemplate` from `@ngx-daisy/cdk/autocomplete` to your component's imports. Place a `<ng-template dsyAutocompleteOption>` inside the Autocomplete. The template renders once for each matching suggestion and can use data from the surrounding component. [Angular template fragments](https://angular.dev/guide/templates/ng-template)
