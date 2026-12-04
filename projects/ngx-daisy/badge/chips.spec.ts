@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { form, FormField, readonly, required } from '@angular/forms/signals';
+import { form, FormField, minLength, readonly } from '@angular/forms/signals';
 import { DsyChips } from '@ngx-daisy/cdk/badge';
 import { DsyError, DsyFormField } from '@ngx-daisy/cdk/form-field';
 
@@ -14,7 +14,7 @@ import { DsyError, DsyFormField } from '@ngx-daisy/cdk/form-field';
         [options]="options"
         [multiple]="multiple()"
       />
-      @if (fields.tags().getError('required')?.message; as error) {
+      @if (fields.tags().getError('minLength')?.message; as error) {
         <dsy-error>{{ error }}</dsy-error>
       }
     </dsy-form-field>
@@ -25,7 +25,7 @@ class ChipsHost {
   readonly data = signal({ tags: ['Design'] as readonly string[] });
   readonly locked = signal(false);
   readonly fields = form(this.data, (path) => {
-    required(path.tags, { message: 'Add at least one chip.' });
+    minLength(path.tags, 1, { message: 'Add at least one chip.' });
     readonly(path.tags, () => this.locked());
   });
   readonly mode = signal<'entry' | 'selection'>('entry');

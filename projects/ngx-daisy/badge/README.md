@@ -26,4 +26,4 @@ export class ProjectTags {
 
 Set `mode="selection"` and pass `options` with unique string `value` keys, visible `label` text, and optional `disabled` flags. Selection uses native checkboxes by default. Set `[multiple]="false"` for radios and bind an empty array or a one-item array. The form value always contains option IDs. Disabled and read-only states prevent changes in both modes.
 
-Use `[(value)]` for app-owned state or Angular Signal Forms and `DsyFormField` for reactive labels, hints, validation and touch. Build constraints such as a required collection into the schema. Use `color`, `size`, `chipClass` and `inputClass` to style the badges and entry field. See the [Data Display guide](../../../docs/data-display.md) for static badge variants.
+Use `[(value)]` for app-owned state or Angular Signal Forms and `DsyFormField` for reactive labels, hints, validation and touch. Use `minLength(path.tags, 1)` in the schema to require at least one chip. Use `color`, `size`, `chipClass` and `inputClass` to style the badges and entry field. See the [Data Display guide](../../../docs/data-display.md) for static badge variants.

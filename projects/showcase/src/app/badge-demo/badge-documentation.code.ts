@@ -11,7 +11,7 @@ export const documentation = {
   ],
   angular: [
     'Apply DsyBadge to a span or use the component wrapper for a passive label. Import DsyChips from the same entry point for entry or selection.',
-    'Bind DsyChips with [(value)] or a Signal Forms field. The value holds entered labels or selected option IDs. Put form constraints such as required tags in your schema.',
+    'Bind DsyChips with [(value)] or a Signal Forms field. The value holds entered labels or selected option IDs. Use minLength in your schema to require a minimum number of tags.',
   ],
   styling: [
     'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
@@ -43,7 +43,7 @@ export const documentation = {
       path: 'project-tags.ts',
       language: 'typescript',
       content: `import { Component, signal } from '@angular/core';
-import { form, FormField, required } from '@angular/forms/signals';
+import { form, FormField, minLength } from '@angular/forms/signals';
 import { DsyChips } from '@ngx-daisy/cdk/badge';
 import { DsyError, DsyFormField } from '@ngx-daisy/cdk/form-field';
 
@@ -53,7 +53,7 @@ import { DsyError, DsyFormField } from '@ngx-daisy/cdk/form-field';
   template: \`
     <dsy-form-field label="Project tags">
       <dsy-chips [formField]="fields.tags" />
-      @if (fields.tags().getError('required')?.message; as error) {
+      @if (fields.tags().getError('minLength')?.message; as error) {
         <dsy-error>{{ error }}</dsy-error>
       }
     </dsy-form-field>
@@ -62,7 +62,7 @@ import { DsyError, DsyFormField } from '@ngx-daisy/cdk/form-field';
 export class ProjectTags {
   readonly project = signal({ tags: ['Design'] as readonly string[] });
   readonly fields = form(this.project, (path) => {
-    required(path.tags, { message: 'Add at least one tag.' });
+    minLength(path.tags, 1, { message: 'Add at least one tag.' });
   });
 }
 `,
