@@ -27,7 +27,8 @@
         @for (file of files(); track file.path) {
           <button dsyTab>{{ file.path }}</button>
         }
-        @for (file of files(); track file.path; let index = $index) {
+        @for (rendered of renderedFiles(); track rendered.file.path; let index = $index) {
+          @let file = rendered.file;
           <div
             [dsyTabPanel]="index"
             class="example-code-panel"
@@ -54,7 +55,7 @@
             <pre
               tabindex="0"
               [attr.aria-label]="'Source code: ' + file.path"
-            ><code [attr.data-language]="file.language">@if (file.tokens; as tokens) {@for (token of tokens; track $index) {<span [style.color]="token.color" [style.font-style]="(token.fontStyle ?? 0) % 2 ? 'italic' : null" [style.font-weight]="(token.fontStyle ?? 0) % 4 >= 2 ? 'bold' : null" [style.text-decoration]="(token.fontStyle ?? 0) % 8 >= 4 ? 'underline' : null" [textContent]="token.content"></span>}}@else {<span [textContent]="file.content"></span>}</code></pre>
+            ><code [attr.data-language]="file.language">@if (rendered.tokens; as tokens) {@for (token of tokens; track $index) {<span [style.color]="token.color" [style.font-style]="(token.fontStyle ?? 0) % 2 ? 'italic' : null" [style.font-weight]="(token.fontStyle ?? 0) % 4 >= 2 ? 'bold' : null" [style.text-decoration]="(token.fontStyle ?? 0) % 8 >= 4 ? 'underline' : null" [textContent]="token.content"></span>}}@else {<span [textContent]="file.content"></span>}</code></pre>
           </div>
         }
       </dsy-tabs>

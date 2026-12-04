@@ -70,7 +70,10 @@ function createPlaygroundPlugin(logger, tsConfig) {
             watchFiles: [sourcePath],
           };
         }
-        extraction ??= extractPlaygrounds(tsConfig, root, logger, { isolatedPreviews: true });
+        extraction ??= extractPlaygrounds(tsConfig, root, logger, {
+          isolatedPreviews: true,
+          compactHighlighting: true,
+        });
         const { modules, previewApps, watchFiles } = await extraction;
         if (sourcePath.endsWith('preview-apps.ts')) {
           const entries = [...previewApps].map(

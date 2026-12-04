@@ -1,7 +1,7 @@
 const ts = require('typescript');
-const { highlightSource } = require('./highlight-source.cjs');
+const { compactHighlight, highlightSource } = require('./highlight-source.cjs');
 
-/** Adds tokens to static source-file objects without executing the authored module. */
+/** Highlights static source-file objects without executing the authored module. */
 async function highlightSnippets(source, path) {
   const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
   const snippets = [];
@@ -35,7 +35,7 @@ async function highlightSnippets(source, path) {
   const edits = await Promise.all(
     snippets.map(async ({ node, content, language }) => ({
       position: node.end - 1,
-      text: `${node.properties.hasTrailingComma ? '' : ','} tokens: ${JSON.stringify(await highlightSource(content, language))}`,
+      text: `${node.properties.hasTrailingComma ? '' : ','} highlight: ${JSON.stringify(compactHighlight(await highlightSource(content, language)))}`,
     })),
   );
   for (const edit of edits.sort((a, b) => b.position - a.position)) {

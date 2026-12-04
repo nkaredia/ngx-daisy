@@ -140,7 +140,7 @@ async function extractPlaygrounds(
   tsConfig,
   workspaceRoot,
   logger,
-  { isolatedPreviews = false } = {},
+  { isolatedPreviews = false, compactHighlighting = false } = {},
 ) {
   const configPath = resolve(workspaceRoot, tsConfig);
   const loaded = ts.readConfigFile(configPath, ts.sys.readFile);
@@ -253,7 +253,12 @@ async function extractPlaygrounds(
         const identity = `${declaration.getSourceFile().fileName}:${declaration.pos}`;
         if (seen.has(identity)) continue;
         seen.add(identity);
-        const files = await extractExampleFiles(checker, declaration, watchFiles);
+        const files = await extractExampleFiles(
+          checker,
+          declaration,
+          watchFiles,
+          compactHighlighting,
+        );
         let app = '';
         if (isolatedPreviews && previews?.elements.includes(reference)) {
           const sourceFile = declaration.getSourceFile();

@@ -469,6 +469,26 @@ describe('Showcase routes', () => {
   });
 
   it('links the native text controls to the input masking guide and its examples', async () => {
+    const observed = vi.fn();
+    const disconnected = vi.fn();
+    let enterViewport: (() => void) | undefined;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          enterViewport = () =>
+            callback(
+              [{ isIntersecting: true } as IntersectionObserverEntry],
+              this as unknown as IntersectionObserver,
+            );
+        }
+        observe = observed;
+        disconnect = disconnected;
+      },
+    );
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
     const { fixture, router, root } = await renderShowcase('/inputs');
     const main = root.querySelector<HTMLElement>('main#showcase-content')!;
     const maskingLink = 'a[href="/input-masking"]';
@@ -483,7 +503,11 @@ describe('Showcase routes', () => {
     expect(document.title).toBe('Input Masking | ngx-daisy');
     expect(main.querySelector('h1')?.textContent?.trim()).toBe('Input Masking');
     expect(main.querySelector('demo-input-masking-demo')).not.toBeNull();
-    expect(main.querySelectorAll('demo-inline-preview-shell')).toHaveLength(9);
+    expect(main.querySelectorAll('demo-inline-preview-shell')).toHaveLength(3);
+    expect(
+      main.querySelector('#input-masking-get-started demo-inline-preview-shell'),
+    ).not.toBeNull();
+    expect(main.querySelector('demo-country-mask-example')).toBeNull();
     expect(
       root
         .querySelector(`nav[aria-label="Components"] ${maskingLink}`)
@@ -499,6 +523,17 @@ describe('Showcase routes', () => {
     for (const link of sectionLinks) {
       expect(ids.has(new URL(link.href).hash.slice(1))).toBe(true);
     }
+
+    expect(observed).toHaveBeenCalledTimes(2);
+    enterViewport?.();
+    await vi.waitFor(() =>
+      expect(main.querySelectorAll('demo-inline-preview-shell')).toHaveLength(9),
+    );
+    expect(disconnected).toHaveBeenCalled();
+    expect(main.querySelector('#input-masking-presets demo-input-mask-example')).not.toBeNull();
+    expect(
+      main.querySelector('#input-masking-specialized-formats demo-country-mask-example'),
+    ).not.toBeNull();
   });
 
   it('keeps static button examples and icon color controls on their own pages', async () => {

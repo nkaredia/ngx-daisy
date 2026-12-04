@@ -1,10 +1,10 @@
 const ts = require('typescript');
-const { highlightSource } = require('./highlight-source.cjs');
+const { compactHighlight, highlightSource } = require('./highlight-source.cjs');
 const { readFileSync } = require('node:fs');
 const { basename, dirname, extname, relative, resolve } = require('node:path');
 
 /** Capture authored files, never compiled output or showcase shell markup. */
-async function extractExampleFiles(checker, declaration, watchFiles) {
+async function extractExampleFiles(checker, declaration, watchFiles, compactHighlighting) {
   const source = declaration.getSourceFile();
   const files = new Map();
   function capture(path) {
@@ -73,10 +73,12 @@ async function extractExampleFiles(checker, declaration, watchFiles) {
     }
   }
   return Promise.all(
-    [...files.values()].map(async (file) => ({
-      ...file,
-      tokens: await highlightSource(file.content, file.language),
-    })),
+    [...files.values()].map(async (file) => {
+      const tokens = await highlightSource(file.content, file.language);
+      return compactHighlighting
+        ? { ...file, highlight: compactHighlight(tokens) }
+        : { ...file, tokens };
+    }),
   );
 }
 

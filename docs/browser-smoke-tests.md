@@ -83,4 +83,8 @@ The November 29 production build reported **597.19 kB** of initial files and **9
 
 The build also reported existing component stylesheet warnings for the documentation page (4.46 kB) and Theme Builder (6.70 kB) against the 4 kB stylesheet warning threshold.
 
+On December 4, the `/input-masking` entry chunk dropped from 441.01 kB to 51.28 kB before compression and from 36.35 kB to 11.72 kB with Brotli. Web code samples now store the authored source once and encode the highlighting separately. Presets and specialized examples share a chunk that loads when either section enters view. On a fresh direct navigation with service workers bypassed, the browser requested 943.27 kB of JavaScript before scrolling, down from 1,334.35 kB. The shared app's initial assets grew by 47 bytes.
+
+Chrome verified the starter mask, deferred examples, and source tabs at 320px and 1440px across all 35 themes. The deferred examples also worked on a first visit to `/input-masking` after the PWA had finished installing on `/buttons` and the origin was taken offline.
+
 See [Web follow-ups](web-todo.md) for the remaining coverage.
