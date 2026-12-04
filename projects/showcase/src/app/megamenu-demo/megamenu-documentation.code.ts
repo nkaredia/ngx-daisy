@@ -5,17 +5,17 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/megamenu',
   summary: 'Organize grouped navigation links in connected nonmodal panels.',
   usage: [
-    'Use when a navigation category needs multiple destinations or rich supporting content. Set wide/full/auto width to suit the surrounding layout.',
+    'Use a megamenu when a top-level category needs several destinations. Give each group a short heading and keep link text specific.',
+    'Choose auto for compact panels or wide and full when groups need room to sit together. Use vertical when the triggers need to stack.',
   ],
   angular: [
-    'Project each category with ng-template dsyMegamenuItem. activeIndex is number or null and only one panel opens at a time. CDK overlays handle positioning, outside focus and pointer dismissal; projected actions can set activeIndex to null.',
+    'Project each category with ng-template dsyMegamenuItem and use RouterLink or href for the destinations. activeIndex is the index of the open panel or null when all panels are closed.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Use panelClass and buttonClass for internal surfaces. Connected panels are outside their authored DOM ancestors, so use global panel selectors or utility classes rather than descendant selectors.',
+    'Use buttonClass for triggers and panelClass for the overlay. Apply styles to the panel class directly because CDK renders it outside the authored container.',
   ],
   accessibility: [
-    'Panels retain ordinary link semantics, not application menuitems. Opening focuses content, Escape returns focus to its trigger and outside focus closes without trapping the user.',
+    'Use ordinary links in the panel. Opening moves focus into the panel. Escape closes it and returns focus to the trigger.',
   ],
   apiNotes: [],
   files: [

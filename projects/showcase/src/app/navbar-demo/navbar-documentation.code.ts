@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/navbar',
   summary: 'Compose a navigation bar with start, center and end regions.',
   usage: [
-    'Prioritize brand, main destinations and supporting actions. Choose which content remains visible at smaller widths in the application layout.',
+    'Put the brand or home link first. Place common destinations and actions where they fit, and use the center slot only when you need it.',
   ],
   angular: [
-    'The wrapper provides structure and a navigation label. Project ordinary links, RouterLink or other controls into DsyNavbarStart, Center and End. It does not create a mobile menu automatically.',
+    'Project RouterLink, native anchors or buttons into DsyNavbarStart, DsyNavbarCenter, and DsyNavbarEnd. Compose a drawer or dropdown if you need a separate mobile navigation control.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Use theme utilities for the bar’s surface and responsive layout utilities to manage the available space. The projected regions retain their daisyUI styling.',
   ],
   accessibility: [
-    'Use native links for destinations, named buttons for actions and a clear navigation label. Keep responsive hidden controls out of keyboard focus.',
+    'Name the navigation region, use links for destinations, and use buttons for actions. Keep controls hidden at a breakpoint out of the tab order.',
   ],
   apiNotes: [],
   files: [
