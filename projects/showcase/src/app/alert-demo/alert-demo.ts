@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { LucideCheck, LucideX } from '@lucide/angular';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
@@ -27,6 +28,7 @@ import { DsyAlert } from '@ngx-daisy/cdk/alert';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyAlert,
   ],
   templateUrl: './alert-demo.html',
@@ -37,5 +39,11 @@ import { DsyAlert } from '@ngx-daisy/cdk/alert';
 export class AlertDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'alert-overview', label: 'Overview' },
+    { id: 'alert-start', label: 'Get started' },
+    { id: 'alert-playground', label: 'Playground' },
+    { id: 'alert-examples', label: 'Variants' },
+  ]);
 }

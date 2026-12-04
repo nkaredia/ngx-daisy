@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -24,6 +25,7 @@ import { DsyRadialProgress } from '@ngx-daisy/cdk/radial-progress';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyRadialProgress,
   ],
   templateUrl: './radial-progress-demo.html',
@@ -34,6 +36,12 @@ import { DsyRadialProgress } from '@ngx-daisy/cdk/radial-progress';
 export class RadialProgressDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'radial-progress-overview', label: 'Overview' },
+    { id: 'radial-progress-start', label: 'Get started' },
+    { id: 'radial-progress-playground', label: 'Playground' },
+    { id: 'radial-progress-examples', label: 'Ring variants' },
+  ]);
   readonly value = signal(72);
 }

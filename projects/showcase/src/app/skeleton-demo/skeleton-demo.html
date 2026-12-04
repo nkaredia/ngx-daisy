@@ -11,22 +11,41 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/skeleton/"
       >
-        Decorative placeholders while the application owns loading state and busy-region
-        announcements.
+        Reserve room for content that has a known shape while it loads.
       </demo-documentation-header>
+
+      <section
+        id="skeleton-start"
+        class="component-page-section"
+        aria-labelledby="skeleton-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="skeleton-start-title">Reserve space for incoming content</h2>
+          <p>
+            Match each placeholder to the shape of its eventual content and mark the containing
+            region busy. Select Show account to replace the placeholders with content.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
       <div id="skeleton-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Try a loading layout</h2>
+        <p>Adjust the placeholder shape and animation in the live preview.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="skeleton-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Choose block or text placeholders</h2>
+        <p>
+          Use blocks for known media and surface sizes, and text placeholders for lines of content.
+        </p>
       </div>
 
       <section class="demo-card" [attr.aria-busy]="loading()">
