@@ -11,22 +11,39 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/validator/"
       >
-        Angular validation is the source of truth. Errors appear after touch or submission; pending,
-        disabled and programmatic changes stay reactive.
+        Use the form’s validation state to show what needs correcting.
       </demo-documentation-header>
+      <section
+        id="validator-start"
+        class="component-page-section"
+        aria-labelledby="validator-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="validator-start-title">Explain how to correct an invalid address</h2>
+          <p>
+            Enter an address without a domain and leave the field to see its error. Keep the label
+            and correction text visible alongside the control.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="true"
+          presentation="split"
+        />
+      </section>
       <div id="validator-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Playground</h2>
+        <p>Change the field’s form state to see when the validation styling appears.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="validator-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Examples</h2>
+        <p>
+          See how Signal Forms and typed Reactive Forms surface errors after the field is touched.
+        </p>
       </div>
 
       <div class="demo-grid">

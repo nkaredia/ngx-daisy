@@ -11,22 +11,40 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/toggle/"
       >
-        Switch a setting on or off. Keep the label stable and connect the checked value to your
-        application or Angular form.
+        Turn an immediate setting on or off with a switch that keeps its label.
       </demo-documentation-header>
+      <section
+        id="toggle-start"
+        class="component-page-section"
+        aria-labelledby="toggle-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="toggle-start-title">Give the switch a stable label</h2>
+          <p>
+            Put the setting name beside the switch. Update the form’s checked value immediately and
+            describe the effect below it.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="true"
+          presentation="split"
+        />
+      </section>
       <div id="toggle-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Playground</h2>
+        <p>Try the checked and disabled states, then compare the available switch sizes.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="toggle-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Examples</h2>
+        <p>
+          The Signal Forms and typed Reactive Forms examples use the same native switch. Try
+          changing or resetting their checked state.
+        </p>
       </div>
 
       <div class="demo-grid">

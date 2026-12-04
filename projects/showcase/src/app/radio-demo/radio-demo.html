@@ -11,22 +11,36 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/radio/"
       >
-        Radio groups share one form value, with CDK arrow-key navigation, disabled-option skipping
-        and projected labels.
+        Offer a single choice when people need to compare a short list of options at a glance.
       </demo-documentation-header>
+      <section id="radio-start" class="component-page-section" aria-labelledby="radio-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="radio-start-title">Choose one delivery option</h2>
+          <p>
+            Bind the group to one Signal Forms field. Each radio provides a value and keeps its full
+            option label visible.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="true"
+          presentation="split"
+        />
+      </section>
       <div id="radio-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Playground</h2>
+        <p>Adjust the group’s color, size, and label position while keeping the same selection.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="radio-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Examples</h2>
+        <p>
+          Compare a Signal Forms group with the typed Reactive Forms version. Try the unavailable
+          option and the disabled group.
+        </p>
       </div>
 
       <div class="demo-grid">

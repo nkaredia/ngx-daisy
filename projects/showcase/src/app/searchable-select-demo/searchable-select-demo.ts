@@ -29,7 +29,7 @@ export class SearchableSelectDemo {
   protected readonly documentation = documentation;
   protected readonly documentationSections = componentDocumentationSections(documentation.id, [
     { id: 'searchable-select-overview', label: 'Overview' },
-    { id: 'searchable-select-examples', label: 'Examples' },
+    { id: 'searchable-select-examples', label: 'Get started' },
     { id: 'searchable-select-playground', label: 'Playground' },
   ]);
 }
