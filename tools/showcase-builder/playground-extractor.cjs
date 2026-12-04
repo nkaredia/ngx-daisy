@@ -1,4 +1,10 @@
 const ts = require('typescript');
+const {
+  createApiReferenceReader,
+  explicitApiEntryPoints,
+  importedApiEntryPoint,
+  resolveEntryPoint,
+} = require('./api-reference-extractor.cjs');
 const { extractExampleFiles } = require('./example-source-extractor.cjs');
 const { basename, relative, resolve, sep } = require('node:path');
 const { externalImports, packageName } = require('./preview-dependencies.cjs');
@@ -74,7 +80,7 @@ function actionForType(type) {
   return { kind: 'unsupported', reason: 'This type requires a specialized action component.' };
 }
 
-function extractProps(checker, declaration) {
+function extractProps(checker, declaration, resolveInheritedTypes = false) {
   const props = [];
   for (const member of checker.getPropertiesOfType(checker.getTypeAtLocation(declaration))) {
     const node = member.valueDeclaration;
@@ -86,7 +92,9 @@ function extractProps(checker, declaration) {
     )
       continue;
     const call = node.initializer;
-    const signalType = checker.getTypeAtLocation(call);
+    const signalType = resolveInheritedTypes
+      ? checker.getTypeOfSymbolAtLocation(member, declaration)
+      : checker.getTypeAtLocation(call);
     const signalName = signalType.getSymbol()?.getName();
     if (!['InputSignal', 'InputSignalWithTransform', 'ModelSignal'].includes(signalName)) continue;
     // Verify the signal type comes from Angular, not a same-named application type.
@@ -140,7 +148,7 @@ async function extractPlaygrounds(
   tsConfig,
   workspaceRoot,
   logger,
-  { isolatedPreviews = false, compactHighlighting = false } = {},
+  { isolatedPreviews = false, compactHighlighting = false, apiReference = false } = {},
 ) {
   const configPath = resolve(workspaceRoot, tsConfig);
   const loaded = ts.readConfigFile(configPath, ts.sys.readFile);
@@ -176,8 +184,23 @@ async function extractPlaygrounds(
       '@ngx-daisy/cdk/*': [resolve(workspaceRoot, 'projects/ngx-daisy/*/public-api.ts')],
     },
   };
-  const program = ts.createProgram(paths, options);
+  const entryPointRoots = apiReference
+    ? paths.flatMap((file) => {
+        const source = ts.createSourceFile(
+          file,
+          ts.sys.readFile(file),
+          ts.ScriptTarget.Latest,
+          true,
+        );
+        const object = playgroundObject(source);
+        return explicitApiEntryPoints(object).map((entryPoint) =>
+          resolveEntryPoint(workspaceRoot, entryPoint),
+        );
+      })
+    : [];
+  const program = ts.createProgram([...paths, ...new Set(entryPointRoots)], options);
   const checker = program.getTypeChecker();
+  const apiReader = apiReference && createApiReferenceReader(program, workspaceRoot, extractProps);
   const transformed = new Map();
   const previewApps = new Map();
   const watchFiles = new Set([
@@ -186,21 +209,18 @@ async function extractPlaygrounds(
   ]);
   for (const path of paths) {
     const source = program.getSourceFile(path);
-    const variable = source.statements
-      .filter(ts.isVariableStatement)
-      .flatMap((statement) => statement.declarationList.declarations)
-      .find((item) => item.name.getText(source) === 'playground');
-    if (!variable?.initializer || !ts.isObjectLiteralExpression(variable.initializer))
-      throw new Error(`${path}: expected a playground object.`);
-    const components = property(variable.initializer, 'components')?.initializer;
+    const object = playgroundObject(source);
+    const components = property(object, 'components')?.initializer;
     if (!components || !ts.isArrayLiteralExpression(components))
       throw new Error(`${path}: expected playground.components array.`);
     const edits = [];
+    let inferredEntryPoint;
     for (const entry of components.elements) {
       if (!ts.isObjectLiteralExpression(entry))
         throw new Error(`${path}: component entries must be object literals.`);
       const reference = property(entry, 'class')?.initializer;
       if (!reference) throw new Error(`${path}: component entry is missing class.`);
+      if (apiReader) inferredEntryPoint ??= importedApiEntryPoint(checker, reference);
       const declaration = resolveClass(checker, reference);
       const props = extractProps(checker, declaration);
       const entryText = source.text.slice(entry.getStart(source), entry.getEnd());
@@ -224,14 +244,29 @@ async function extractPlaygrounds(
         text: `${separator}${START}\nname: ${JSON.stringify(declaration.name.text)},\nprops: ${JSON.stringify(props, null, 2)},\n${END}`,
       });
     }
+    const generated = [];
+    if (apiReader) {
+      if (property(object, 'apiReference'))
+        throw new Error(`${path}: apiReference is generated in memory; do not author it.`);
+      const configured = explicitApiEntryPoints(object);
+      const entryPoints = configured.length
+        ? configured
+        : inferredEntryPoint
+          ? [inferredEntryPoint]
+          : [];
+      if (entryPoints.length) {
+        const references = [...new Set(entryPoints)].map(apiReader);
+        generated.push(`apiReference: ${JSON.stringify(references)}`);
+      }
+    }
     const previewReferences = [];
-    const previews = property(variable.initializer, 'previews')?.initializer;
+    const previews = property(object, 'previews')?.initializer;
     if (previews) {
       if (!ts.isArrayLiteralExpression(previews))
         throw new Error(`${path}: previews must be a static array.`);
       previewReferences.push(...previews.elements);
     }
-    const inlinePreviews = property(variable.initializer, 'inlinePreviews')?.initializer;
+    const inlinePreviews = property(object, 'inlinePreviews')?.initializer;
     if (inlinePreviews) {
       if (!ts.isArrayLiteralExpression(inlinePreviews))
         throw new Error(`${path}: inlinePreviews must be a static array.`);
@@ -244,7 +279,7 @@ async function extractPlaygrounds(
       }
     }
     if (previewReferences.length) {
-      if (property(variable.initializer, 'exampleSources'))
+      if (property(object, 'exampleSources'))
         throw new Error(`${path}: exampleSources is generated in memory; do not author it.`);
       const seen = new Set();
       const sources = [];
@@ -273,13 +308,15 @@ async function extractPlaygrounds(
           `{ component: ${reference.getText(source)}, files: ${JSON.stringify(files)}${app} }`,
         );
       }
-      const object = variable.initializer;
+      generated.push(`exampleSources: [${sources.join(',')}]`);
+    }
+    if (generated.length) {
       const position = object.getEnd() - 1;
       const separator = object.properties.length && !object.properties.hasTrailingComma ? ',' : '';
       edits.push({
         start: position,
         end: position,
-        text: `${separator}\nexampleSources: [${sources.join(',')}],\n`,
+        text: `${separator}\n${generated.join(',\n')},\n`,
       });
     }
     let output = source.text;
@@ -292,6 +329,16 @@ async function extractPlaygrounds(
   }
   logger.info(`[ngx-daisy-playground] prepared ${paths.length} playground module(s) in memory.`);
   return { modules: transformed, previewApps, watchFiles: [...watchFiles] };
+}
+
+function playgroundObject(source) {
+  const variable = source.statements
+    .filter(ts.isVariableStatement)
+    .flatMap((statement) => statement.declarationList.declarations)
+    .find((item) => item.name.getText(source) === 'playground');
+  if (!variable?.initializer || !ts.isObjectLiteralExpression(variable.initializer))
+    throw new Error(`${source.fileName}: expected a playground object.`);
+  return variable.initializer;
 }
 
 module.exports = { extractPlaygrounds, extractProps, actionForType };

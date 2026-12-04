@@ -30,6 +30,11 @@ export const documentation = {
       description: 'Open on days (month), months (year), or years (multi-year).',
     },
     {
+      name: '(monthSelected) and (yearSelected)',
+      description:
+        'Each event emits the first ISO date of the chosen period. Pick an actual day to update the date or range value.',
+    },
+    {
       name: 'open() and close()',
       description: 'Open or dismiss the popup programmatically.',
     },

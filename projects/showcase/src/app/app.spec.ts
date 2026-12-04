@@ -548,6 +548,7 @@ describe('Showcase routes', () => {
         );
       }
 
+      expect(main?.querySelector('demo-api-reference')).not.toBeNull();
       expect(main?.querySelectorAll('demo-playground').length).toBeGreaterThan(0);
       expect(
         main?.querySelector('demo-playground .playground-example')?.children.length,

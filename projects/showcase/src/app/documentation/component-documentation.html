@@ -28,68 +28,9 @@
 </section>
 <section class="component-documentation-section" [id]="content().id + '-api'">
   <h2>API reference</h2>
-  <p class="text-base-content/78">
-    Inputs, two-way models and defaults for the declarations used by this component. Native HTML
-    attributes and Angular forms bindings remain available where the control supports them.
-  </p>
-  @for (component of playground().components; track component.class) {
-    <h3>{{ component.name ?? component.class.name }}</h3>
-    @if (component.props?.length) {
-      <div
-        class="component-documentation-table rounded-box"
-        tabindex="0"
-        role="region"
-        [attr.aria-label]="(component.name ?? component.class.name) + ' inputs'"
-      >
-        <table class="table">
-          <thead class="bg-base-200">
-            <tr>
-              <th scope="col">Input / model</th>
-              <th scope="col">Type</th>
-              <th scope="col">Default</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (property of component.props; track property.property) {
-              <tr>
-                <th scope="row">
-                  <code>{{ property.name }}</code>
-                  @if (property.kind === 'model') {
-                    <small>Two-way model</small>
-                  }
-                  @if (property.required) {
-                    <small>Required</small>
-                  }
-                  @if (property.description) {
-                    <p>{{ property.description }}</p>
-                  }
-                </th>
-                <td>
-                  <code>{{ property.type }}</code>
-                  @if (property.values?.length) {
-                    <p>{{ property.values?.join(' · ') }}</p>
-                  }
-                </td>
-                <td>
-                  <code>{{ defaultValue(property) }}</code>
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    } @else {
-      <p class="text-base-content/78">
-        {{
-          component.props
-            ? 'This declaration has no configurable inputs. Compose its projected content with native markup and application classes.'
-            : 'API metadata is unavailable in this preview. Use the integration example for this declaration.'
-        }}
-      </p>
-    }
-  }
+  <demo-api-reference [entries]="playground().apiReference" />
   @if (content().apiNotes.length) {
-    <h3>Events, methods and composition</h3>
+    <h3>Usage notes</h3>
     <dl class="component-documentation-api-notes">
       @for (note of content().apiNotes; track note.name) {
         <div>

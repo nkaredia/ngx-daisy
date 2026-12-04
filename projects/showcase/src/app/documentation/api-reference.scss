@@ -1,0 +1,68 @@
+demo-api-reference,
+.api-reference-entry,
+.api-reference-declaration {
+  display: grid;
+  min-inline-size: 0;
+  gap: 1.5rem;
+}
+
+.api-reference-entry + .api-reference-entry,
+.api-reference-declaration + .api-reference-declaration {
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-base-300);
+}
+
+.api-reference-declaration {
+  gap: 0.75rem;
+
+  h4 {
+    font-weight: 650;
+  }
+}
+
+demo-api-reference {
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  .api-reference-signature {
+    display: block;
+    white-space: pre-wrap;
+  }
+}
+
+.api-reference-table {
+  max-inline-size: 100%;
+  overflow-x: auto;
+
+  table {
+    min-inline-size: 30rem;
+  }
+
+  th,
+  td {
+    vertical-align: top;
+  }
+
+  tbody th {
+    font-weight: 400;
+  }
+
+  p,
+  small {
+    display: block;
+    margin-block-start: 0.25rem;
+    font-size: 0.75rem;
+    white-space: normal;
+  }
+}
+
+.api-reference-members {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+
+  dd {
+    margin-block-start: 0.25rem;
+  }
+}
