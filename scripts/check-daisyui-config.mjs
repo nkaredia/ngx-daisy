@@ -23,6 +23,7 @@ const styles = [
   'navbar/navbar.scss',
   'pagination/pagination.scss',
   'steps/steps.scss',
+  'stepper/stepper.scss',
   'tabs/tabs.scss',
   'alert/alert.scss',
   'progress/progress.scss',
@@ -829,6 +830,18 @@ for (const config of cases) {
       rule.selector.includes('dsy-tabs'),
     ),
     `${config.name}: tabs panel layout uses its stable host class`,
+  );
+  assert.ok(
+    rulesContaining(libraryStyles, '.dsy-stepper-panel[hidden]').some((rule) =>
+      rule.nodes.some(
+        (node) =>
+          node.type === 'decl' &&
+          node.prop === 'display' &&
+          node.value === 'none' &&
+          node.important,
+      ),
+    ),
+    `${config.name}: inactive stepper panels stay hidden with consumer utilities`,
   );
   assert.ok(
     styles.includes('min-inline-size: 44px') &&

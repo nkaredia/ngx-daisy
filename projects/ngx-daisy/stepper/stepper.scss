@@ -1,0 +1,58 @@
+@layer components {
+  :where(dsy-stepper) {
+    display: grid;
+    gap: 1rem;
+    min-inline-size: 0;
+  }
+
+  :where(.dsy-stepper-headers) {
+    inline-size: 100%;
+  }
+
+  :where(.dsy-stepper-header) {
+    display: grid;
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template-rows: subgrid;
+    z-index: 2;
+    place-self: stretch;
+    min-inline-size: 0;
+    cursor: pointer;
+
+    &:where([aria-disabled='true']) {
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+  }
+
+  :where(.dsy-stepper-label) {
+    grid-row: 2;
+    place-self: center;
+    overflow-wrap: anywhere;
+  }
+
+  :where([data-orientation='vertical'] > .dsy-stepper-headers) {
+    :where(.dsy-stepper-header) {
+      grid-template-rows: none;
+      grid-template-columns: subgrid;
+    }
+
+    :where(.dsy-stepper-label) {
+      grid-row: 1;
+      grid-column: 2;
+      justify-self: start;
+      text-align: start;
+    }
+  }
+
+  :where(.dsy-stepper-panel) {
+    min-inline-size: 0;
+  }
+}
+
+:where(.dsy-stepper-panel[hidden]) {
+  display: none !important;
+}
