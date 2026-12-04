@@ -77,3 +77,11 @@ The user authorized richer page/example design. [The inline-example follow-up](i
 The Accordions page starts with an order-help example that opens one answer at a time, with copyable HTML and TypeScript. The full playground keeps its account questions and expansion control. A release checklist demonstrates `multi`, `openAll()`, and `closeAll()`. The guide also shows how to bind an individual panel's `opened` model and links to Collapse for an independent panel.
 
 Chrome layout checks covered all 35 showcase themes at 320px and 1440px, including the playground frame, with no horizontal overflow in the checked containers. The browser checks exercised both expansion modes, the section links, and copying the authored HTML and TypeScript for both starter examples.
+
+## Avatars, Auras, and Badges
+
+- Avatars starts with an initials fallback beside a member name. Copyable examples show presence with visible text and a group with member names. The playground switches between an image and initials and updates the presence text with its status control.
+- Auras starts with a still border around a featured workshop. The finish and effect samples stay still, and the product playground lets readers start and pause motion. Reduced-motion preferences keep the effect still.
+- Badges starts with release approval states. Its playground and variant samples show how to choose a treatment. A separate section demonstrates when to use editable or selectable chips.
+
+Chrome checked all 35 showcase presets at 320px and 1440px. The 210 page cases and 280 isolated playground frames fit horizontally and used the selected theme. Browser checks also covered copying starter HTML, switching source tabs, updating avatar presence, controlling aura motion, and adding a chip before switching to selection mode.

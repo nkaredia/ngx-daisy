@@ -11,61 +11,97 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/badge/"
       >
-        Display a status with a badge, or use the same visual style for tags people can edit or
-        select.
+        Put a short status, category, or count beside the item it describes. Use chips when people
+        need to add or choose a label.
       </demo-documentation-header>
-      <div id="badge-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="badge-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-      </div>
 
-      <section class="component-page-section" aria-labelledby="badge-chips-title">
+      <section id="badge-start" class="component-page-section" aria-labelledby="badge-start-title">
         <div class="component-page-section-heading">
-          <h3 id="badge-chips-title">Editable and selectable chips</h3>
+          <h2 id="badge-start-title">Get started with status labels</h2>
           <p>
-            Type a project tag and press Enter to add it. Change <code>mode</code> to
-            <code>selection</code> to choose from a group of options.
+            Apply <code>dsyBadge</code> to a span. Use a word or short phrase that tells readers
+            what each state means, such as Approved or Blocked.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="releaseApprovals.component"
+          [title]="releaseApprovals.title"
+          [showTypescript]="releaseApprovals.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="badge-playground"
+        class="component-page-section"
+        aria-labelledby="badge-playground-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="badge-playground-title">Try it on a release note</h2>
+          <p>
+            Change the New badge’s color, size, and style. Open the code panel to copy the example.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="badge-examples"
+        class="component-page-section"
+        aria-labelledby="badge-examples-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="badge-examples-title">Choose a color, style, and size</h2>
+          <p>
+            Use the same color for the same state throughout your app. Soft and outline badges work
+            well beside other text, and solid badges give important labels more emphasis.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Semantic colors</h3>
+          <div class="demo-row">
+            <dsy-badge color="neutral">Neutral</dsy-badge>
+            <dsy-badge color="primary">Primary</dsy-badge>
+            <dsy-badge color="secondary">Secondary</dsy-badge>
+            <dsy-badge color="accent">Accent</dsy-badge>
+            <dsy-badge color="info">Info</dsy-badge>
+            <dsy-badge color="success">Success</dsy-badge>
+            <dsy-badge color="warning">Warning</dsy-badge>
+            <dsy-badge color="error">Error</dsy-badge>
+          </div>
+        </section>
+        <section class="demo-card">
+          <h3>Styles and sizes</h3>
+          <div class="demo-row">
+            <dsy-badge variant="solid" color="primary">Solid</dsy-badge>
+            <dsy-badge variant="outline" color="primary">Outline</dsy-badge>
+            <dsy-badge variant="dash" color="primary">Dash</dsy-badge>
+            <dsy-badge variant="soft" color="primary">Soft</dsy-badge>
+            <dsy-badge variant="ghost" color="primary">Ghost</dsy-badge>
+          </div>
+          <div class="demo-row mt-4">
+            <dsy-badge size="xs">XS</dsy-badge>
+            <dsy-badge size="sm">SM</dsy-badge>
+            <dsy-badge size="md">MD</dsy-badge>
+            <dsy-badge size="lg">LG</dsy-badge>
+            <dsy-badge size="xl">XL</dsy-badge>
+          </div>
+        </section>
+      </section>
+
+      <section id="badge-chips" class="component-page-section" aria-labelledby="badge-chips-title">
+        <div class="component-page-section-heading">
+          <h2 id="badge-chips-title">Let people edit or select chips</h2>
+          <p>
+            Use <code>DsyChips</code> for labels people can change. Add a project tag with Enter, or
+            set <code>mode</code> to <code>selection</code> to choose review teams.
           </p>
         </div>
         @for (preview of chipPlayground.previews; track preview) {
           <demo-playground [component]="preview" />
         }
-      </section>
-
-      <section class="demo-card">
-        <h3>Semantic colors</h3>
-        <div class="demo-row">
-          <dsy-badge color="neutral">Neutral</dsy-badge
-          ><dsy-badge color="primary">Primary</dsy-badge
-          ><dsy-badge color="secondary">Secondary</dsy-badge
-          ><dsy-badge color="accent">Accent</dsy-badge><dsy-badge color="info">Info</dsy-badge
-          ><dsy-badge color="success">Success</dsy-badge
-          ><dsy-badge color="warning">Warning</dsy-badge><dsy-badge color="error">Error</dsy-badge>
-        </div>
-      </section>
-      <section class="demo-card">
-        <h3>Styles and scale</h3>
-        <div class="demo-row">
-          <dsy-badge variant="solid" color="primary">Solid</dsy-badge
-          ><dsy-badge variant="outline" color="primary">Outline</dsy-badge
-          ><dsy-badge variant="dash" color="primary">Dash</dsy-badge
-          ><dsy-badge variant="soft" color="primary">Soft</dsy-badge
-          ><dsy-badge variant="ghost" color="primary">Ghost</dsy-badge>
-        </div>
-        <div class="demo-row mt-4">
-          <dsy-badge size="xs">XS</dsy-badge><dsy-badge size="sm">SM</dsy-badge
-          ><dsy-badge size="md">MD</dsy-badge><dsy-badge size="lg">LG</dsy-badge
-          ><dsy-badge size="xl">XL</dsy-badge>
-        </div>
       </section>
     </section>
   </div>
