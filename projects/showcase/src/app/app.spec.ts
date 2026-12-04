@@ -93,7 +93,7 @@ describe('Showcase routes', () => {
     ]);
     const paths = showcaseGroups.flatMap((group) => group.pages.map((page) => page.path));
     expect(new Set(paths).size).toBe(showcasePages.length);
-    expect(paths).toHaveLength(75);
+    expect(paths).toHaveLength(74);
     const dataInputPaths = showcaseGroups
       .find((group) => group.id === 'data-input')!
       .pages.map((page) => page.path);
