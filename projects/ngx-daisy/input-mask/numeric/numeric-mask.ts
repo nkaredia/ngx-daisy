@@ -1,4 +1,8 @@
-import type { DsyInputMaskFormatter, DsyInputMaskResult } from '@ngx-daisy/cdk/input-mask';
+import type {
+  DsyInputMaskFormatter,
+  DsyInputMaskResult,
+  DsyInputMaskValueCodec,
+} from '@ngx-daisy/cdk/input-mask';
 
 export interface DsyNumericMaskOptions {
   readonly locale?: string;
@@ -7,13 +11,18 @@ export interface DsyNumericMaskOptions {
   readonly maximumFractionDigits?: number;
 }
 
+export interface DsyNumericInputMaskFormatter extends DsyInputMaskFormatter<number | null> {
+  readonly rawValue: DsyInputMaskValueCodec<string>;
+  readonly typedValue: DsyInputMaskValueCodec<number | null>;
+}
+
 interface SourceCharacter {
   readonly index: number;
   readonly length: number;
 }
 
 interface SourceDigit extends SourceCharacter {
-  readonly digit: string;
+  readonly digit: number;
 }
 
 interface NumericDraft {
@@ -41,7 +50,7 @@ export function ɵcreateNumericInputMask(
   options: DsyNumericMaskOptions,
   presentation: Intl.NumberFormatOptions,
   shift = 0,
-): DsyInputMaskFormatter {
+): DsyNumericInputMaskFormatter {
   const { locale, useGrouping, allowNegative = true, maximumFractionDigits } = options;
   const format = new Intl.NumberFormat(locale, {
     ...presentation,
@@ -52,8 +61,11 @@ export function ɵcreateNumericInputMask(
   const precision = format.resolvedOptions().maximumFractionDigits ?? 0;
   const digitFormat = new Intl.NumberFormat(locale, { useGrouping: false });
   const glyphs = Array.from({ length: 10 }, (_, digit) => digitFormat.format(digit));
-  const digits = new Map(glyphs.map((glyph) => [glyph, glyph]));
-  glyphs.forEach((glyph, digit) => digits.set(String(digit), glyph));
+  const digits = new Map<string, number>();
+  glyphs.forEach((glyph, digit) => {
+    digits.set(glyph, digit);
+    digits.set(String(digit), digit);
+  });
 
   // Read the locale's separators even when grouping or fractional input is disabled.
   const symbols = new Intl.NumberFormat(locale, {
@@ -96,7 +108,32 @@ export function ɵcreateNumericInputMask(
     return draft;
   }
 
+  function parseRawValue(display: string): string {
+    const draft = parse(display);
+    const integer = draft.integer.map(({ digit }) => digit).join('');
+    const fraction = draft.fraction.map(({ digit }) => digit).join('');
+    const sign = draft.sign ? '-' : '';
+    return draft.radix && precision ? `${sign}${integer}.${fraction}` : sign + integer;
+  }
+
   return {
+    rawValue: {
+      parse: parseRawValue,
+      format: (value) => value.replace('.', () => radix),
+    },
+    typedValue: {
+      parse(display) {
+        const raw = parseRawValue(display);
+        const value = raw ? Number(raw) : NaN;
+        return Number.isFinite(value) ? value : null;
+      },
+      format(value) {
+        if (typeof value !== 'number' || !Number.isFinite(value) || (!allowNegative && value < 0)) {
+          return '';
+        }
+        return format.format(value / 10 ** shift);
+      },
+    },
     format(value: string): DsyInputMaskResult {
       const draft = parse(value);
       const positions: DsyInputMaskResult['positions'][number][] = [];
@@ -135,11 +172,11 @@ export function ɵcreateNumericInputMask(
         } else if (part.type === 'integer') {
           for (const _ of part.value) {
             const digit = draft.integer[index++];
-            append(digit?.digit ?? glyphs[0], digit);
+            append(glyphs[digit?.digit ?? 0], digit);
           }
           if (index < width) continue;
           if (draft.radix && precision) append(radix, draft.radix);
-          for (const digit of draft.fraction) append(digit.digit, digit);
+          for (const digit of draft.fraction) append(glyphs[digit.digit], digit);
           caretEnd = text.length;
         } else {
           // The opening accounting parenthesis acts as the editable sign.
