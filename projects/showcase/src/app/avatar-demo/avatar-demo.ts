@@ -3,17 +3,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './avatar-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
-import { DsyAvatar, DsyAvatarGroup } from '@ngx-daisy/cdk/avatar';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'demo-avatar-demo',
@@ -22,9 +16,8 @@ import { DsyAvatar, DsyAvatarGroup } from '@ngx-daisy/cdk/avatar';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
-    DsyAvatar,
-    DsyAvatarGroup,
   ],
   templateUrl: './avatar-demo.html',
   styleUrl: './avatar-demo.scss',
@@ -34,5 +27,12 @@ import { DsyAvatar, DsyAvatarGroup } from '@ngx-daisy/cdk/avatar';
 export class AvatarDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly memberProfile = playground.inlinePreviews[0];
+  readonly variations = playground.inlinePreviews.slice(1);
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'avatar-overview', label: 'Overview' },
+    { id: 'avatar-start', label: 'Get started' },
+    { id: 'avatar-playground', label: 'Playground' },
+    { id: 'avatar-examples', label: 'Presence and groups' },
+  ]);
 }

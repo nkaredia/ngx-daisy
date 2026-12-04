@@ -14,6 +14,12 @@ demo-aura-example {
 demo-aura-example dsy-aura {
   inline-size: min(34rem, 100%);
   min-inline-size: 0;
+
+  &.aura-example-still,
+  &.aura-example-still::before,
+  &.aura-example-still::after {
+    animation-play-state: paused;
+  }
 }
 .aura-product-card {
   display: grid;
@@ -72,15 +78,8 @@ demo-aura-example dsy-aura {
 .aura-product-copy p {
   color: color-mix(in oklch, currentColor 72%, transparent);
 }
-.aura-product-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+.aura-product-price {
   margin-top: 0.25rem;
-}
-.aura-product-footer > strong {
   font-size: 1.15rem;
 }
 @container (max-width: 30rem) {

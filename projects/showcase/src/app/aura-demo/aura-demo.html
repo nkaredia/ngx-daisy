@@ -11,42 +11,90 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/aura/"
       >
-        Decorative gradients for featured content. Themes and utilities control the surface.
+        Add a decorative border to a featured card or control.
       </demo-documentation-header>
-      <div id="aura-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="aura-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Presets</h3>
-        <div class="demo-grid">
-          <dsy-aura preset="gold" [glow]="true"
-            ><div class="display-tile bg-base-100 rounded-box">Gold aura</div></dsy-aura
-          ><dsy-aura preset="silver" [glow]="true"
-            ><div class="display-tile bg-base-100 rounded-box">Silver aura</div></dsy-aura
-          ><dsy-aura preset="rainbow" [glow]="true"
-            ><div class="display-tile bg-base-100 rounded-box">Rainbow aura</div></dsy-aura
-          ><dsy-aura preset="holo" [glow]="true"
-            ><div class="display-tile bg-base-100 rounded-box">Holo aura</div></dsy-aura
-          >
+      <section id="aura-start" class="component-page-section" aria-labelledby="aura-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="aura-start-heading">Highlight a featured card</h2>
+          <p>
+            Give the aura one direct child and put a visible label inside it. This example uses a
+            still border, with the text on a separate surface.
+          </p>
         </div>
+        <demo-inline-preview-shell
+          [component]="featuredWorkshop.component"
+          [title]="featuredWorkshop.title"
+          [showTypescript]="featuredWorkshop.showTypescript ?? false"
+          presentation="split"
+        />
       </section>
-      <section class="demo-card">
-        <h3>Dual aura</h3>
-        <dsy-aura preset="holo" [dual]="true" size="lg"
-          ><div class="display-tile bg-base-100 rounded-box">Featured collection</div></dsy-aura
-        >
+
+      <section
+        id="aura-playground"
+        class="component-page-section"
+        aria-labelledby="aura-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="aura-playground-heading">Try it on a product card</h2>
+          <p>
+            Change the finish, border size or effect on a limited release. Select Animate aura to
+            see the effect in motion when your system allows it.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="aura-examples"
+        class="component-page-section"
+        aria-labelledby="aura-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="aura-examples-heading">Compare finishes and effects</h2>
+          <p>Reserve one aura for the item that needs emphasis. The samples here stay still.</p>
+        </div>
+
+        <section class="demo-card" aria-labelledby="aura-finishes-heading">
+          <h3 id="aura-finishes-heading">Preset finishes</h3>
+          <div class="demo-grid">
+            <dsy-aura preset="gold" class="animate-none before:animate-none after:animate-none">
+              <div class="display-tile rounded-box bg-base-100">Gold</div>
+            </dsy-aura>
+            <dsy-aura preset="silver" class="animate-none before:animate-none after:animate-none">
+              <div class="display-tile rounded-box bg-base-100">Silver</div>
+            </dsy-aura>
+            <dsy-aura preset="rainbow" class="animate-none before:animate-none after:animate-none">
+              <div class="display-tile rounded-box bg-base-100">Rainbow</div>
+            </dsy-aura>
+            <dsy-aura preset="holo" class="animate-none before:animate-none after:animate-none">
+              <div class="display-tile rounded-box bg-base-100">Holographic</div>
+            </dsy-aura>
+          </div>
+        </section>
+
+        <section class="demo-card" aria-labelledby="aura-effects-heading">
+          <h3 id="aura-effects-heading">Dual and glow effects</h3>
+          <p class="mb-4">
+            <code>dual</code> uses two highlights. <code>glow</code> uses the wrapper’s text color
+            for a diffuse halo.
+          </p>
+          <div class="demo-grid">
+            <dsy-aura
+              preset="holo"
+              dual
+              size="lg"
+              class="animate-none before:animate-none after:animate-none"
+            >
+              <div class="display-tile rounded-box bg-base-100">Dual border</div>
+            </dsy-aura>
+            <dsy-aura glow class="animate-none before:animate-none after:animate-none">
+              <div class="display-tile rounded-box bg-base-100">Soft glow</div>
+            </dsy-aura>
+          </div>
+        </section>
       </section>
     </section>
   </div>

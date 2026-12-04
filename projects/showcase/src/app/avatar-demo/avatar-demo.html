@@ -11,54 +11,67 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/avatar/"
       >
-        Images and initials, presence indicators and grouped profiles.
+        Identify people or teams with a photo or initials. Add presence where it helps people decide
+        when to reach out.
       </demo-documentation-header>
-      <div id="avatar-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="avatar-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Presence and placeholders</h3>
-        <div class="demo-row">
-          <dsy-avatar status="online" [placeholder]="true"
-            ><div class="display-avatar bg-primary text-primary-content rounded-full">
-              <span role="img" aria-label="Alex Morgan">AM</span>
-            </div></dsy-avatar
-          ><dsy-avatar status="offline" [placeholder]="true"
-            ><div class="display-avatar bg-neutral text-neutral-content rounded-xl">
-              <span role="img" aria-label="Taylor Kim">TK</span>
-            </div></dsy-avatar
-          >
+      <section
+        id="avatar-start"
+        class="component-page-section"
+        aria-labelledby="avatar-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="avatar-start-heading">Start with initials</h2>
+          <p>
+            Use <code>placeholder</code> when a member has no photo. Show their full name beside the
+            avatar and size the projected container to fit the row.
+          </p>
         </div>
+        <demo-inline-preview-shell
+          [component]="memberProfile.component"
+          [title]="memberProfile.title"
+          [showTypescript]="memberProfile.showTypescript ?? false"
+          presentation="split"
+        />
       </section>
-      <section class="demo-card">
-        <h3>Project team</h3>
-        <dsy-avatar-group
-          ><dsy-avatar [placeholder]="true"
-            ><div class="display-avatar rounded-full bg-base-300">
-              <span role="img" aria-label="Alex Morgan">AM</span>
-            </div></dsy-avatar
-          ><dsy-avatar [placeholder]="true"
-            ><div class="display-avatar rounded-full bg-base-300">
-              <span role="img" aria-label="Taylor Kim">TK</span>
-            </div></dsy-avatar
-          ><dsy-avatar [placeholder]="true"
-            ><div class="display-avatar rounded-full bg-base-300">
-              <span role="img" aria-label="Sam Lee">SL</span>
-            </div></dsy-avatar
-          ></dsy-avatar-group
-        >
+
+      <section
+        id="avatar-playground"
+        class="component-page-section"
+        aria-labelledby="avatar-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="avatar-playground-heading">Try it with a profile</h2>
+          <p>
+            Toggle <code>placeholder</code> to switch between an image and initials. Change
+            <code>status</code> to show online or offline presence next to the member’s name.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="avatar-examples"
+        class="component-page-section"
+        aria-labelledby="avatar-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="avatar-examples-heading">Show presence and group teammates</h2>
+          <p>
+            Pair each presence dot with a visible status. Use <code>dsy-avatar-group</code> for a
+            compact team overview and keep the names available in text.
+          </p>
+        </div>
+        @for (variation of variations; track variation.component) {
+          <demo-inline-preview-shell
+            [component]="variation.component"
+            [title]="variation.title"
+            [showTypescript]="variation.showTypescript ?? false"
+            presentation="framed"
+          />
+        }
       </section>
     </section>
   </div>
