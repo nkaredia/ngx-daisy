@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -32,6 +33,7 @@ import {
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyButton,
     DsyLoader,
   ],
@@ -43,7 +45,13 @@ import {
 export class LoaderDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'loader-overview', label: 'Overview' },
+    { id: 'loader-start', label: 'Get started' },
+    { id: 'loader-playground', label: 'Playground' },
+    { id: 'loader-examples', label: 'Placement and styles' },
+  ]);
   readonly variant = signal<DsyLoaderVariant>('spinner');
   readonly animation = signal<DsyLoaderAnimation>('auto');
   readonly speed = signal<DsyLoaderSpeed>('normal');

@@ -11,22 +11,35 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/alert/"
       >
-        Feedback with configurable announcement priority. Static examples have announcements turned
-        off.
+        Send a status message or give someone a clear next step without interrupting their work.
       </demo-documentation-header>
+
+      <section id="alert-start" class="component-page-section" aria-labelledby="alert-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="alert-start-title">Put the next step in the alert</h2>
+          <p>
+            Lead with what happened and follow with the action someone can take. Use
+            <code>announcement="off"</code> for a reminder that is already on the page.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
       <div id="alert-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Try an alert in context</h2>
+        <p>Change the alert’s color, style, orientation, and announcement setting.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="alert-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare tones and styles</h2>
+        <p>Choose a semantic color for the message and keep the reason visible in text.</p>
       </div>
 
       <section class="demo-card">

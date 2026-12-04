@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -20,6 +21,7 @@ import { DsyToggle } from '@ngx-daisy/cdk/toggle';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     FormField,
     ReactiveFormsModule,
     DsyButton,
@@ -33,7 +35,13 @@ import { DsyToggle } from '@ngx-daisy/cdk/toggle';
 export class ToggleDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'toggle-overview', label: 'Overview' },
+    { id: 'toggle-start', label: 'Get started' },
+    { id: 'toggle-playground', label: 'Playground' },
+    { id: 'toggle-examples', label: 'Examples' },
+  ]);
   readonly model = signal({ value: true });
   readonly fields = form(this.model);
   readonly reactive = new FormControl(true, { nonNullable: true });

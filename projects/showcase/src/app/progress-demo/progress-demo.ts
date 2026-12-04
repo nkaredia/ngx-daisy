@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -24,6 +25,7 @@ import { DsyProgress } from '@ngx-daisy/cdk/progress';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyProgress,
   ],
   templateUrl: './progress-demo.html',
@@ -34,6 +36,12 @@ import { DsyProgress } from '@ngx-daisy/cdk/progress';
 export class ProgressDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'progress-overview', label: 'Overview' },
+    { id: 'progress-start', label: 'Get started' },
+    { id: 'progress-playground', label: 'Playground' },
+    { id: 'progress-examples', label: 'Progress states' },
+  ]);
   readonly value = signal(45);
 }

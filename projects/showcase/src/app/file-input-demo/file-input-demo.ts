@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './file-input-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -20,6 +21,7 @@ import { DsyFormField, DsyHint } from '@ngx-daisy/cdk/form-field';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     FormField,
     ReactiveFormsModule,
@@ -36,7 +38,13 @@ import { DsyFormField, DsyHint } from '@ngx-daisy/cdk/form-field';
 export class FileInputDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'file-input-overview', label: 'Overview' },
+    { id: 'file-input-start', label: 'Get started' },
+    { id: 'file-input-playground', label: 'Playground' },
+    { id: 'file-input-examples', label: 'UI examples' },
+  ]);
   readonly model = signal<{ value: readonly File[] | null }>({ value: [] });
   readonly fields = form(this.model);
   readonly reactive = new FormControl<readonly File[] | null>([]);

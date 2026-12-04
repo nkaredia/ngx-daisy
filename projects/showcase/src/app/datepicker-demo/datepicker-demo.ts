@@ -46,7 +46,13 @@ import { playground } from './playground';
 export class DatepickerDemo {
   protected readonly playground = playground;
   protected readonly documentation = documentation;
-  protected readonly documentationSections = componentDocumentationSections(documentation.id);
+  protected readonly starter = playground.inlinePreviews[0];
+  protected readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'datepicker-overview', label: 'Overview' },
+    { id: 'datepicker-start', label: 'Get started' },
+    { id: 'datepicker-playground', label: 'Playground' },
+    { id: 'datepicker-examples', label: 'Single date example' },
+  ]);
   protected readonly today = inject(DsyDateAdapter).today();
   protected readonly model = signal<{ appointment: string | null }>({ appointment: null });
   protected readonly savedDate = signal<string | null>(null);

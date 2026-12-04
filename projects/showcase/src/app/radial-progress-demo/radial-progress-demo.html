@@ -14,21 +14,42 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/radial-progress/"
       >
-        Determinate circular progress with configurable size and thickness.
+        Show a known percentage in a compact ring beside the task it measures.
       </demo-documentation-header>
+
+      <section
+        id="radial-progress-start"
+        class="component-page-section"
+        aria-labelledby="radial-progress-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="radial-progress-start-title">Show completion beside the task</h2>
+          <p>
+            Pass a percentage from 0 to 100 and name the operation with <code>label</code>. Pair the
+            ring with text that explains what has been completed.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
       <div id="radial-progress-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Try size and thickness</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Adjust the ring’s value, size, and thickness to see how it fits alongside the completion
+          details.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="radial-progress-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare sizes and thicknesses</h2>
+        <p>Choose dimensions that leave room for the value and any context beside the ring.</p>
       </div>
 
       <section class="demo-card">

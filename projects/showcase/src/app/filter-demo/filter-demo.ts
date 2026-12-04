@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './filter-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -18,6 +19,7 @@ import { DsyFilter } from '@ngx-daisy/cdk/filter';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     FormField,
     ReactiveFormsModule,
@@ -31,7 +33,13 @@ import { DsyFilter } from '@ngx-daisy/cdk/filter';
 export class FilterDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'filter-overview', label: 'Overview' },
+    { id: 'filter-start', label: 'Get started' },
+    { id: 'filter-playground', label: 'Playground' },
+    { id: 'filter-examples', label: 'UI examples' },
+  ]);
   readonly model = signal<{ value: string | null }>({ value: null });
   readonly fields = form(this.model);
   readonly reactive = new FormControl<string | null>(null);

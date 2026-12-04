@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -21,6 +22,7 @@ import { DsyOtp } from '@ngx-daisy/cdk/otp';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     FormField,
     ReactiveFormsModule,
     DsyFormField,
@@ -36,7 +38,13 @@ import { DsyOtp } from '@ngx-daisy/cdk/otp';
 export class OtpDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'otp-overview', label: 'Overview' },
+    { id: 'otp-start', label: 'Get started' },
+    { id: 'otp-playground', label: 'Playground' },
+    { id: 'otp-examples', label: 'Examples' },
+  ]);
   readonly model = signal<{ value: string | null }>({ value: '' });
   readonly fields = form(this.model);
   readonly reactive = new FormControl<string | null>('');

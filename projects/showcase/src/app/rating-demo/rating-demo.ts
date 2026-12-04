@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -19,6 +20,7 @@ import { DsyRating } from '@ngx-daisy/cdk/rating';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     FormField,
     ReactiveFormsModule,
     DsyRating,
@@ -31,7 +33,13 @@ import { DsyRating } from '@ngx-daisy/cdk/rating';
 export class RatingDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'rating-overview', label: 'Overview' },
+    { id: 'rating-start', label: 'Get started' },
+    { id: 'rating-playground', label: 'Playground' },
+    { id: 'rating-examples', label: 'Examples' },
+  ]);
   readonly model = signal<{ value: number | null }>({ value: 3 });
   readonly fields = form(this.model);
   readonly reactive = new FormControl<number | null>(3.5);

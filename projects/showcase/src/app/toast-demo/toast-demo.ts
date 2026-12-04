@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -24,6 +25,7 @@ import { DsyToast, DsyToastOutlet, DsyToastService } from '@ngx-daisy/cdk/toast'
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyToast,
     DsyToastOutlet,
   ],
@@ -35,7 +37,13 @@ import { DsyToast, DsyToastOutlet, DsyToastService } from '@ngx-daisy/cdk/toast'
 export class ToastDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'toast-overview', label: 'Overview' },
+    { id: 'toast-start', label: 'Get started' },
+    { id: 'toast-playground', label: 'Playground' },
+    { id: 'toast-examples', label: 'Notification patterns' },
+  ]);
   readonly service = inject(DsyToastService);
   constructor() {
     const original = this.service.accessibility();

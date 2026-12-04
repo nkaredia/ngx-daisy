@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -22,6 +23,7 @@ import { DsyValidator } from '@ngx-daisy/cdk/validator';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     FormField,
     ReactiveFormsModule,
 
@@ -41,7 +43,13 @@ import { DsyValidator } from '@ngx-daisy/cdk/validator';
 export class ValidatorDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'validator-overview', label: 'Overview' },
+    { id: 'validator-start', label: 'Get started' },
+    { id: 'validator-playground', label: 'Playground' },
+    { id: 'validator-examples', label: 'Examples' },
+  ]);
   readonly model = signal({ email: '' });
   readonly fields = form(this.model, (s) => {
     required(s.email, { message: 'Email is required' });

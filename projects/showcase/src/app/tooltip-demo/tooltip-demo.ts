@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -19,7 +20,14 @@ import { DsyTooltip } from '@ngx-daisy/cdk/tooltip';
 @Component({
   providers: providePlayground(playground),
   selector: 'demo-tooltip-demo',
-  imports: [DocumentationHeader, DocumentationPage, ComponentDocumentation, Playground, DsyTooltip],
+  imports: [
+    DocumentationHeader,
+    DocumentationPage,
+    ComponentDocumentation,
+    Playground,
+    InlinePreviewShell,
+    DsyTooltip,
+  ],
   templateUrl: './tooltip-demo.html',
   styleUrl: './tooltip-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,5 +36,11 @@ import { DsyTooltip } from '@ngx-daisy/cdk/tooltip';
 export class TooltipDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'tooltip-overview', label: 'Overview' },
+    { id: 'tooltip-start', label: 'Get started' },
+    { id: 'tooltip-playground', label: 'Playground' },
+    { id: 'tooltip-examples', label: 'Tooltip settings' },
+  ]);
 }

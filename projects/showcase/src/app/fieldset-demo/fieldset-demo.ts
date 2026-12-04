@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './fieldset-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -20,6 +21,7 @@ import { DsyInput } from '@ngx-daisy/cdk/input';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     FormField,
     DsyFormField,
@@ -37,7 +39,13 @@ import { DsyInput } from '@ngx-daisy/cdk/input';
 export class FieldsetDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'fieldset-overview', label: 'Overview' },
+    { id: 'fieldset-start', label: 'Get started' },
+    { id: 'fieldset-playground', label: 'Playground' },
+    { id: 'fieldset-examples', label: 'UI examples' },
+  ]);
   readonly model = signal({ name: 'Workspace', updates: true });
   readonly fields = form(this.model);
   readonly locked = signal(false);

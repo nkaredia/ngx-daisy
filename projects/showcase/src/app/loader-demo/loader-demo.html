@@ -11,21 +11,42 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/loading/"
       >
-        A little feedback for every wait. Choose a style, tune its motion, or show real progress. </demo-documentation-header
+        Tell people that work is still running when an operation takes a moment. </demo-documentation-header
       ><span class="badge badge-outline w-fit">Respects reduced motion</span>
+
+      <section
+        id="loader-start"
+        class="component-page-section"
+        aria-labelledby="loader-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="loader-start-title">Show that a request is running</h2>
+          <p>
+            Bind <code>active</code> to the pending state and use a short label that names the
+            operation. Select Refresh inventory, then Finish refresh to simulate its completion.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
       <div id="loader-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Try a product loading state</h2>
+        <p>Compare indicator styles, motion settings, and an optional progress value.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="loader-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Choose where the indicator belongs</h2>
+        <p>
+          Compare inline indicators with section and page previews. Keep the label close to the work
+          it describes.
+        </p>
       </div>
 
       <div class="loader-demo-playground">

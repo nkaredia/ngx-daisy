@@ -11,21 +11,44 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/file-input/"
       >
-        File arrays are the form value. Apps own uploading; resetting clears the native picker.
+        Use the native picker to select attachments. The form stores the files and the app handles
+        the upload.
       </demo-documentation-header>
+      <section
+        id="file-input-start"
+        class="component-page-section"
+        aria-labelledby="file-input-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="file-input-start-heading">Let someone choose a local file</h2>
+          <p>
+            Set accept to guide the native picker. The form field receives the selected File
+            objects, which your app can validate and upload.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="file-input-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Try a file picker in context</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Adjust the picker’s appearance, eligible file types, and whether it can select more than
+          one file.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="file-input-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare form bindings and clearing</h2>
+        <p>
+          Choose one or more attachments and clear the selection with the form reset. Both form APIs
+          keep the native picker in sync.
+        </p>
       </div>
 
       <div class="demo-grid">

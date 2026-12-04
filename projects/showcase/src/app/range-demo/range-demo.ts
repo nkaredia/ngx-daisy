@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -21,6 +22,7 @@ import { DsyRange } from '@ngx-daisy/cdk/range';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     FormField,
     ReactiveFormsModule,
     DsyFormField,
@@ -36,7 +38,13 @@ import { DsyRange } from '@ngx-daisy/cdk/range';
 export class RangeDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'range-overview', label: 'Overview' },
+    { id: 'range-start', label: 'Get started' },
+    { id: 'range-playground', label: 'Playground' },
+    { id: 'range-examples', label: 'Examples' },
+  ]);
   readonly model = signal({ value: 35 });
   readonly fields = form(this.model, (s) => {
     min(s.value, 0);

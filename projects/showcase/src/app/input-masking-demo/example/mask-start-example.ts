@@ -10,6 +10,7 @@ import { patternMask } from '@ngx-daisy/cdk/input-mask/pattern';
   imports: [DsyFormField, DsyHint, DsyInput, DsyInputMask, FormField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  host: { class: 'block w-full max-w-sm' },
   template: `
     <dsy-form-field label="Pickup code">
       <input
@@ -21,6 +22,7 @@ import { patternMask } from '@ngx-daisy/cdk/input-mask/pattern';
       />
       <dsy-hint>Type PK2048 to see it formatted as PK-2048.</dsy-hint>
     </dsy-form-field>
+    <p class="mt-2 text-sm">Form value: {{ fields.pickupCode().value() || 'Empty' }}</p>
   `,
 })
 export class MaskStartExample {

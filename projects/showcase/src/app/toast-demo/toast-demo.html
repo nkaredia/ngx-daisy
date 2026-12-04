@@ -11,22 +11,41 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/toast/"
       >
-        Position notifications around the viewport. Timed notifications pause while hovered or
-        focused.
+        Confirm a completed action with a brief message that does not interrupt the current view.
       </demo-documentation-header>
+
+      <section id="toast-start" class="component-page-section" aria-labelledby="toast-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="toast-start-title">Confirm an action without moving focus</h2>
+          <p>
+            Call <code>DsyToastService.show()</code> after a successful action. Omit the duration to
+            keep the message available until it is dismissed.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
       <div id="toast-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Try toast placement and preferences</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Show a notification, then change its placement or announcement preferences to compare
+          behavior.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="toast-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare service and projected toasts</h2>
+        <p>
+          Use the service for text messages and project content when the notification needs its own
+          layout or action.
+        </p>
       </div>
 
       <section class="demo-card">

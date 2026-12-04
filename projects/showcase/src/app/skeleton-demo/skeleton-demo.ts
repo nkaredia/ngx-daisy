@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -24,6 +25,7 @@ import { DsySkeleton } from '@ngx-daisy/cdk/skeleton';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsySkeleton,
   ],
   templateUrl: './skeleton-demo.html',
@@ -34,7 +36,13 @@ import { DsySkeleton } from '@ngx-daisy/cdk/skeleton';
 export class SkeletonDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'skeleton-overview', label: 'Overview' },
+    { id: 'skeleton-start', label: 'Get started' },
+    { id: 'skeleton-playground', label: 'Playground' },
+    { id: 'skeleton-examples', label: 'Placeholder variants' },
+  ]);
   readonly loading = signal(true);
   readonly toggle = (v: boolean) => !v;
 }

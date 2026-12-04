@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './calendar-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -21,6 +22,7 @@ import { DsyInput } from '@ngx-daisy/cdk/input';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     FormField,
     ReactiveFormsModule,
@@ -37,7 +39,13 @@ import { DsyInput } from '@ngx-daisy/cdk/input';
 export class CalendarDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'calendar-overview', label: 'Overview' },
+    { id: 'calendar-start', label: 'Get started' },
+    { id: 'calendar-playground', label: 'Playground' },
+    { id: 'calendar-examples', label: 'UI examples' },
+  ]);
   readonly model = signal<{ value: string | null }>({ value: '2026-10-20' });
   readonly fields = form(this.model);
   readonly reactive = new FormControl<string | null>('2026-10-23');

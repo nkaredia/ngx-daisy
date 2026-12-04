@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -21,6 +22,7 @@ import { DsySelect, DsySelectWrapper } from '@ngx-daisy/cdk/select';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     FormField,
     ReactiveFormsModule,
     DsyFormField,
@@ -37,7 +39,13 @@ import { DsySelect, DsySelectWrapper } from '@ngx-daisy/cdk/select';
 export class SelectDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'select-overview', label: 'Overview' },
+    { id: 'select-start', label: 'Get started' },
+    { id: 'select-playground', label: 'Playground' },
+    { id: 'select-examples', label: 'Examples' },
+  ]);
   readonly model = signal({ value: 'angular' });
   readonly fields = form(this.model);
   readonly reactive = new FormControl('angular', { nonNullable: true });

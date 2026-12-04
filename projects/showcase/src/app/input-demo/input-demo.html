@@ -15,19 +15,37 @@
         validation. See <a class="link" routerLink="/input-masking">Input Masking</a> for formatting
         as users type or paste.
       </demo-documentation-header>
+
+      <section id="input-start" class="component-page-section" aria-labelledby="input-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="input-start-title">Start with a labeled text input</h2>
+          <p>
+            Keep the label visible and bind <code>formField</code> to the profile model. Set
+            <code>autocomplete</code> when the browser can help fill the field.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="input-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Explore a project name field</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Change the input type and styling on a field that stays connected to its Angular form.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="input-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Connect the input to your form</h2>
+        <p>
+          Compare Signal Forms, a typed Reactive Forms control, and a wrapper that adds text around
+          the input.
+        </p>
       </div>
 
       <div class="demo-grid">

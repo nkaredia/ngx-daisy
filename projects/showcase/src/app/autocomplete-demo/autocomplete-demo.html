@@ -11,27 +11,32 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/input/"
       >
-        Suggest matching text or offer a list of times. Both modes use the same input and popup.
+        Suggest matching entries as people type. They can pick a suggestion or enter their own text.
       </demo-documentation-header>
 
-      <section id="autocomplete-examples" class="component-page-section">
+      <section
+        id="autocomplete-start"
+        class="component-page-section"
+        aria-labelledby="autocomplete-start-heading"
+      >
         <div class="component-page-section-heading">
-          <h2>Examples</h2>
-          <p>Pick a time, customize suggestions, or connect the input to Angular Signal Forms.</p>
+          <h2 id="autocomplete-start-heading">Suggest a category as people type</h2>
+          <p>
+            Focus the category field to see all suggestions, or type “access” to narrow the list.
+            The Angular field stores the text from the input.
+          </p>
         </div>
-        @for (preview of playground.inlinePreviews ?? []; track preview.component) {
-          <demo-inline-preview-shell
-            [component]="preview.component"
-            [title]="preview.title"
-            [showTypescript]="preview.showTypescript ?? false"
-            presentation="split"
-          />
-        }
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
       </section>
 
       <section id="autocomplete-playground" class="component-page-section">
         <div class="component-page-section-heading">
-          <h2>Try it in context</h2>
+          <h2>Try city and time suggestions</h2>
           <p>
             Type “port” to find a city. Switch <code>mode</code> to <code>time</code> to pick a
             visit time.
@@ -39,6 +44,24 @@
         </div>
         @for (preview of playground.previews; track preview) {
           <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section id="autocomplete-examples" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Offer times or customize the suggestion rows</h2>
+          <p>
+            Use time mode for available appointment slots. Use an option template to include
+            supporting text beside each suggestion.
+          </p>
+        </div>
+        @for (preview of examples; track preview.component) {
+          <demo-inline-preview-shell
+            [component]="preview.component"
+            [title]="preview.title"
+            [showTypescript]="preview.showTypescript ?? false"
+            presentation="split"
+          />
         }
       </section>
     </section>

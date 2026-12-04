@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -21,6 +22,7 @@ import { DsyRadioButton, DsyRadioGroup } from '@ngx-daisy/cdk/radio';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     FormField,
     ReactiveFormsModule,
 
@@ -39,7 +41,13 @@ import { DsyRadioButton, DsyRadioGroup } from '@ngx-daisy/cdk/radio';
 export class RadioDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'radio-overview', label: 'Overview' },
+    { id: 'radio-start', label: 'Get started' },
+    { id: 'radio-playground', label: 'Playground' },
+    { id: 'radio-examples', label: 'Examples' },
+  ]);
   readonly model = signal({ value: 'email' });
   readonly fields = form(this.model);
   readonly reactive = new FormControl<string | null>('sms');

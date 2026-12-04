@@ -11,21 +11,42 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/tooltip/"
       >
-        Focus or hover a button to see supporting text. Escape dismisses the tooltip.
+        Add a short description to a control whose visible label already explains its action.
       </demo-documentation-header>
+
+      <section
+        id="tooltip-start"
+        class="component-page-section"
+        aria-labelledby="tooltip-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="tooltip-start-title">Add a short hint to a working control</h2>
+          <p>
+            Hover over Save draft or focus it to see the hint. Keep the action in the button label,
+            then use the tooltip for extra context.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
       <div id="tooltip-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Try the hint on a button</h2>
+        <p>Change the tooltip text, placement, color, or delays and trigger it again.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="tooltip-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare placement and control</h2>
+        <p>
+          Place the hint where it fits around the trigger. Use explicit open state when your
+          application needs to coordinate it.
+        </p>
       </div>
 
       <section class="demo-card">

@@ -11,22 +11,44 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/label/"
       >
-        Labels name native and composed controls. Form fields automatically connect the label, hint
-        and error descriptions.
+        Give each field a visible name. Use a native label or let the form field connect labels,
+        hints, and errors.
       </demo-documentation-header>
+      <section
+        id="label-start"
+        class="component-page-section"
+        aria-labelledby="label-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="label-start-heading">Connect a label to its input</h2>
+          <p>
+            Match the label’s for attribute to the input’s id. Selecting the visible label then
+            moves focus to the input.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="label-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Try a floating label</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Enter a display name and see when the label moves. The preview keeps the entered name as
+          you adjust styling.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="label-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Choose a label placement</h2>
+        <p>
+          Use a form-field label for automatic association, a native label for direct control, or a
+          floating label to keep the field name visible beside its value.
+        </p>
       </div>
 
       <div class="demo-grid">
