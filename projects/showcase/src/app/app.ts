@@ -27,7 +27,8 @@ import { filter } from 'rxjs';
 import { DsyIcon } from '@ngx-daisy/cdk/icon';
 import { DsyButton } from '@ngx-daisy/cdk/button';
 import { DsyDrawer, DsyDrawerContainer, DsyDrawerContent } from '@ngx-daisy/cdk/drawer';
-import { showcaseGroups } from './showcase-pages';
+import { DsySearchableSelect } from '@ngx-daisy/cdk/searchable-select';
+import { showcaseGroups, showcasePages } from './showcase-pages';
 import { PREVIEW_THEME } from './playground/preview-protocol';
 import libraryPackage from '../../../ngx-daisy/package.json';
 import { NgStyle } from '@angular/common';
@@ -70,6 +71,7 @@ import {
     DsyDrawer,
     DsyDrawerContainer,
     DsyDrawerContent,
+    DsySearchableSelect,
     RouterLink,
     RouterLinkActive,
     RouterOutlet,
@@ -94,7 +96,11 @@ export class App {
       : `daisy:${this.theme()}`,
   );
   readonly groups = showcaseGroups;
+  protected readonly componentSearchOptions = showcasePages
+    .map(({ path, label }) => ({ value: path, label }))
+    .sort((left, right) => left.label.localeCompare(right.label));
   readonly version = libraryPackage.version;
+  private readonly injector = inject(Injector);
   private readonly router = inject(Router);
   readonly themeBuilderPage = signal(this.router.url.split(/[?#]/)[0] === '/themes');
   private readonly breakpoints = inject(BreakpointObserver);
@@ -105,7 +111,6 @@ export class App {
   private readonly content = viewChild.required<ElementRef<HTMLElement>>('showcaseContent');
 
   constructor() {
-    const injector = inject(Injector);
     afterNextRender(
       () => {
         try {
@@ -116,7 +121,7 @@ export class App {
           // Theme selection remains available when browser storage is unavailable.
         }
       },
-      { injector },
+      { injector: this.injector },
     );
     this.breakpoints
       .observe('(min-width: 1024px)')
@@ -133,12 +138,23 @@ export class App {
       .subscribe((event) => {
         const wasThemeBuilder = this.themeBuilderPage();
         this.themeBuilderPage.set(event.urlAfterRedirects.split(/[?#]/)[0] === '/themes');
-        if (!this.persistentNavigation()) this.navigation()?.close({ restoreFocus: false });
-        else if (wasThemeBuilder) this.navigationOpened.set(true);
-        afterNextRender(() => this.content().nativeElement.focus({ preventScroll: true }), {
-          injector,
-        });
+        if (wasThemeBuilder && this.persistentNavigation()) this.navigationOpened.set(true);
+        this.finishComponentNavigation();
       });
+  }
+
+  protected selectComponent(path: string, search: DsySearchableSelect): void {
+    search.value.set(null);
+    const url = '/' + path;
+    if (this.router.url === url) this.finishComponentNavigation();
+    else void this.router.navigateByUrl(url);
+  }
+
+  private finishComponentNavigation(): void {
+    if (!this.persistentNavigation()) this.navigation()?.close({ restoreFocus: false });
+    afterNextRender(() => this.content().nativeElement.focus({ preventScroll: true }), {
+      injector: this.injector,
+    });
   }
 
   setColorMode(dark: boolean) {

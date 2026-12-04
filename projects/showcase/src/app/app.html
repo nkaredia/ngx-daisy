@@ -93,6 +93,18 @@
             </button>
           }
         </div>
+        <div class="shrink-0 px-5 pt-3">
+          <dsy-searchable-select
+            #componentSearch
+            aria-label="Search components"
+            placeholder="Search components"
+            inputClass="input-sm"
+            emptyText="No matching components."
+            [options]="componentSearchOptions"
+            [disabled]="!navigationOpened()"
+            (optionSelected)="selectComponent($event, componentSearch)"
+          />
+        </div>
         <nav class="showcase-navigation" aria-label="Components">
           @for (group of groups; track group.id) {
             <section
