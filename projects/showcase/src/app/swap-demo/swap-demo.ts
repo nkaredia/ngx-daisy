@@ -9,6 +9,7 @@ import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DsySwap } from '@ngx-daisy/cdk/swap';
+import { LucideLaugh, LucideSmile, LucideVolume2, LucideVolumeX } from '@lucide/angular';
 @Component({
   selector: 'demo-swap-demo',
   standalone: true,
@@ -20,6 +21,10 @@ import { DsySwap } from '@ngx-daisy/cdk/swap';
     Playground,
     DsySwap,
     FormsModule,
+    LucideLaugh,
+    LucideSmile,
+    LucideVolume2,
+    LucideVolumeX,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,

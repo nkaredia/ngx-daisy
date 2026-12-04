@@ -11,6 +11,7 @@ import { injectDaisyUIClasses } from '@ngx-daisy/cdk/config';
   selector: 'dsy-aura, [dsyAura]',
   standalone: true,
   template: `<ng-content />`,
+  styleUrl: './aura.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { '[class]': 'classes()' },

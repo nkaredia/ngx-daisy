@@ -150,7 +150,10 @@ export class App {
         const wasThemeBuilder = this.themeBuilderPage();
         this.themeBuilderPage.set(event.urlAfterRedirects.split(/[?#]/)[0] === '/themes');
         if (wasThemeBuilder && this.persistentNavigation()) this.navigationOpened.set(true);
-        this.finishComponentNavigation();
+        // Leave focus at the beginning of the document on a fresh load so Tab reaches the skip link.
+        this.finishComponentNavigation(
+          !!this.router.lastSuccessfulNavigation()?.previousNavigation,
+        );
       });
   }
 
@@ -184,9 +187,16 @@ export class App {
     else void this.router.navigateByUrl(url);
   }
 
-  private finishComponentNavigation(): void {
+  protected skipToExamples(event: MouseEvent): void {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+      return;
+    this.content().nativeElement.focus();
+  }
+
+  private finishComponentNavigation(focusContent = true): void {
     this.componentSearchOpen.set(false);
     if (!this.persistentNavigation()) this.navigation()?.close({ restoreFocus: false });
+    if (!focusContent) return;
     afterNextRender(() => this.content().nativeElement.focus({ preventScroll: true }), {
       injector: this.injector,
     });

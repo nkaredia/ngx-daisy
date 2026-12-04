@@ -72,3 +72,32 @@ Validation: production core/library/showcase builds pass with existing bundle/st
 Browser checks use the production build at 1280px in light/dark for Toast and Diff, and light for Tables. Quiet Toast mode left the live announcer empty while retaining a dismissible notification beyond its configured five-second expiry; explicit dismissal removed it. Diff's Arrow Right changed the range and settled value text from 50 to 51 while both comparison groups remained exposed. These are DOM/accessibility-tree and keyboard checks, not listening tests with VoiceOver/NVDA/JAWS. Existing heading-one/region best-practice flags and incomplete contrast checks remain in raw evidence. No new 35-theme visual audit was required because no styling was changed. The source-highlight exclusion remains.
 
 Remaining work: real screen-reader output and form-error/status announcements, complete keyboard/overlay traversal, reading-order/zoom/text-spacing/reduced-motion checks and app-owned contextual help/authentication/submission workflows. Other incomplete audit findings remain review-required. The historical A/AA/AAA reports are not rewritten as passes.
+
+## December web verification
+
+- The first Tab on a fresh page reaches **Skip to examples**. Repeated activation also moves focus to the main content. Mobile navigation removes its focus trap before focusing the new page, and Escape dismisses suggestions, search, and the drawer in that order.
+- The carousel's keyboard stop is on the scrolling slide viewport. The long, text-only breadcrumb example and the Stats and Timeline previews have named scroll stops. OTP keeps one native association to its Form Field label, and clicking the visual boxes still focuses the input.
+- The code viewer exposes a named, focusable source area. The Theme Builder rating preview and standalone avatar placeholders expose image names. The chat avatar repeats information supplied by the message header and is decorative. Loader styles and Hero highlights have named groups. Swap controls use accessible names and decorative icons. The Navbar preview uses its visible brand label as the link name.
+- Aura now loads its reduced-motion stylesheet. Text Rotate and Indicator handle larger text spacing in their narrow previews.
+
+The production showcase was checked in Chrome 158 at 320 and 1280 CSS pixels with reduced motion enabled. The sweep used the 35 shipped presets, all 74 catalog routes plus Theme Builder, and the 73 isolated interactive preview frames. It measured document overflow with default and WCAG text spacing. The text-spacing overrides were 1.5× line height, 2× paragraph spacing, 0.12em letter spacing and 0.16em word spacing. Highlighted source text was excluded. [WCAG reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) · [WCAG text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)
+
+Across both widths, all 20,720 document and frame layout cases had no horizontal document overflow. At 320 CSS pixels, the 148 documents and frames also returned no axe 4.14.1 violations or incomplete results for the enabled WCAG A/AA rules in their default light-theme state. Contrast and target-size rules were disabled for this follow-up, and the automated semantic scan did not exercise open overlays. With reduced motion enabled, the browser reported no running Aura animations in the page or its iframe.
+
+Chromium's browser zoom was set to 200% and 400% starting at a 1264 CSS pixel viewport, yielding 632 and 316 CSS pixels. The 12-page sample covered Buttons, Breadcrumbs, Carousels, Datepickers, Dropdowns, Form Fields, Indicators, Input Masking, Modals, OTP, Text Rotate and Theme Builder in all presets. This measured overflow. Text clipping inside an element or an untested interactive state still needs manual inspection.
+
+Real Chrome key presses verified skip-link focus, drawer search and Escape order, nested modal focus confinement and restoration, dropdown and datepicker return focus, code file tabs and copy feedback, carousel navigation and OTP input. The form check verified that the visible error is referenced by the field, is inside a polite live region, and clears when the field is corrected. This is browser evidence of the input and live-region markup.
+
+### Keyboard and screen-reader follow-up
+
+The follow-up used real Chrome 158 key presses to traverse forward and backward from the skip link through the content on all 75 routes, including interactive preview frames. It recorded 2,114 forward and 2,114 reverse stops at 1280 CSS pixels, and 2,262 in each direction at 320 CSS pixels. In the first mobile run, the sticky titlebar completely covered some controls reached with Shift+Tab. The shared shell now reserves scroll space for that header, keeping anchors at their existing offsets. No reviewed focus stop was fully covered by the titlebar after the fix. The affected pages also retained titlebar clearance in all 35 presets with default and increased text spacing. [WCAG focus not obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
+
+The 16 targeted checks included modal focus traps, Escape and focus restoration, tab and accordion navigation, the Diff slider, disabled combobox choices, tooltip dismissal, OTP entry, and form errors and code copy feedback in the browser. These checks covered the tested states of those controls.
+
+NVDA 2026.3.2 Speech Viewer in Chrome on Windows confirmed the Buttons and Form Fields page titles. At the start of the Buttons page it reported “Skip to examples link” on the first Tab and “Component examples main landmark” after activation. The Windows automation session lost its verified browser target before the remaining speech checks, so this is a partial screen-reader result. VoiceOver on Safari was unavailable.
+
+### Remaining manual checks
+
+- Finish NVDA and VoiceOver reading order and speech checks for the drawer search, nested dialogs, form errors, Toast preferences and code viewer copy feedback.
+- Inspect text clipping and completion of the affected journeys at 200% and 400% zoom and with text spacing. Review timing controls for any app-owned animation or status update.
+- Known contrast, target-size and focus-area limitations are documented in the historical audit. Context-menu navigation from a disabled link with a retained URL remains a documented limitation. Complete app-owned workflows require separate verification. These checks do not establish WCAG conformance.

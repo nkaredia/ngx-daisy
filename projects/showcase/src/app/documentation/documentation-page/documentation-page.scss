@@ -23,7 +23,7 @@ demo-documentation-page {
 .documentation-page-content {
   min-inline-size: 0;
   :where([id]) {
-    scroll-margin-block-start: 6rem;
+    scroll-margin-block-start: calc(6rem - var(--showcase-titlebar-scroll-space, 0px));
   }
   [tabindex='-1']:focus {
     outline: none;

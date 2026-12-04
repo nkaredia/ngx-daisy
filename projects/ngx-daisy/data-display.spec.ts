@@ -172,16 +172,17 @@ describe('Data Display navigation', () => {
   });
   it('navigates with buttons and keys, handles boundaries and makes inactive slides inert', async () => {
     const { fixture, host, root } = await render(CarouselHost);
-    const carousel = root.querySelector<HTMLElement>('dsy-carousel')!,
+    const viewport = root.querySelector<HTMLElement>('.dsy-carousel-viewport')!,
       buttons = root.querySelectorAll('button'),
       slides = root.querySelectorAll('[dsyCarouselItem]');
+    expect(viewport.tabIndex).toBe(0);
     expect(buttons[0].disabled).toBe(true);
     expect(slides[0].hasAttribute('inert')).toBe(false);
     expect(slides[1].hasAttribute('inert')).toBe(true);
     buttons[1].click();
     await fixture.whenStable();
     expect(host.index()).toBe(1);
-    carousel.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    viewport.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
     await fixture.whenStable();
     expect(host.index()).toBe(2);
     expect(buttons[1].disabled).toBe(true);

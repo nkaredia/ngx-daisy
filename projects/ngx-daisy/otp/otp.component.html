@@ -1,4 +1,4 @@
-<label class="dsy-otp-visual" [class]="classes()">
+<div class="dsy-otp-visual" [class]="classes()" (click)="code.focus()">
   @for (index of boxes(); track index) {
     <span aria-hidden="true" [class]="boxClass()"></span>
   }
@@ -17,11 +17,12 @@
     [disabled]="isDisabled()"
     [readOnly]="readonly()"
     [required]="isRequired()"
-    [attr.aria-label]="ariaLabel() || 'Verification code'"
+    [attr.aria-label]="labelledBy() ? null : ariaLabel() || 'Verification code'"
     [attr.aria-labelledby]="labelledBy()"
     [attr.aria-describedby]="describedBy()"
     [attr.aria-invalid]="errorState() || null"
     (input)="update($event)"
     (compositionstart)="startComposition()"
     (compositionend)="endComposition($event)"
-/></label>
+  />
+</div>

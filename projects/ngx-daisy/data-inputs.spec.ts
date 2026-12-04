@@ -96,7 +96,9 @@ const controls = [
     <dsy-filter [formField]="fields.filter" [options]="options" />
     <dsy-rating [formField]="fields.rating" half allowClear />
     <dsy-file-input #files [formField]="fields.files" multiple />
-    <dsy-otp #otp [formField]="fields.code" [length]="4" (completed)="complete = $event" />
+    <dsy-form-field label="Security code">
+      <dsy-otp #otp [formField]="fields.code" [length]="4" (completed)="complete = $event" />
+    </dsy-form-field>
     <dsy-calendar #calendar [formField]="fields.date" />
   `,
 })
@@ -370,6 +372,12 @@ describe('Data Input forms integration', () => {
   it('edits custom controls through Signal Forms and marks touch on blur', async () => {
     const { fixture, host, root } = await render(SignalHost);
     const code = root.querySelector<HTMLInputElement>('dsy-otp input')!;
+    expect(Array.from(code.labels ?? [], (label) => label.textContent?.trim())).toEqual([
+      'Security code',
+    ]);
+    expect(code.hasAttribute('aria-label')).toBe(false);
+    root.querySelector<HTMLElement>('.dsy-otp-visual')!.click();
+    expect(document.activeElement).toBe(code);
     input(code, '12x34');
     await fixture.whenStable();
     expect(host.model().code).toBe('1234');
@@ -560,7 +568,7 @@ describe('Data Input forms integration', () => {
       ['dsy-radio-button input', 'radio'],
       ['dsy-file-input input', 'file-input'],
       ['dsy-rating>div', 'rating'],
-      ['dsy-otp label', 'otp'],
+      ['dsy-otp .dsy-otp-visual', 'otp'],
       ['dsy-filter>div', 'filter'],
     ]) {
       const element = root.querySelector(selector)!;

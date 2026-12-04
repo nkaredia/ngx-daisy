@@ -38,7 +38,7 @@ The user has frozen colors and sizing. Existing contrast, enhanced target-size a
 
 Prioritize semantics, keyboard access, programmatic names/relationships, user-controlled announcements/timing and manual assistive-technology verification. Toast now exposes per-service user preferences for persistent messages and quiet/polite announcements. Diff exposes named comparison groups, external descriptions and localized value text without hiding comparison content. Showcase table scrollers are named keyboard-focusable regions. See the [remediation log](web-accessibility-fixes.md).
 
-Remaining work includes real screen-reader announcements and reading-order testing, complete keyboard/overlay traversal, browser zoom/text-spacing/reduced-motion checks, incomplete-rule review and consuming-page help/authentication/submission flows. Source and DOM checks do not establish spoken output or full AAA compliance.
+The [December browser checks](web-accessibility-fixes.md#december-web-verification) resume keyboard, zoom, text spacing and reduced-motion verification. The [remaining manual checks](web-accessibility-fixes.md#remaining-manual-checks) cover spoken output, reading order, the rest of the keyboard and overlay states, and complete workflows. Source and DOM checks do not establish spoken output or WCAG conformance.
 
 Syntax-highlighting text remains excluded from our audits at the user's request. Its existing palettes remain unchanged. Code-viewer tabs, copy buttons, focus and keyboard behavior remain in scope. A full consuming-page conformance evaluation must still address all applicable content, including code samples.
 

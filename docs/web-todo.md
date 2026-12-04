@@ -5,7 +5,9 @@
 - [x] Run and record the first macOS Firefox smoke pass. See [Browser smoke tests](browser-smoke-tests.md#macos-firefox).
 - [x] Verify the production PWA can reload a deep route offline, open another component route, and pick up a new deployment. See [Production PWA](browser-smoke-tests.md#production-pwa).
 - [x] Review the showcase's initial bundle headroom. See [Production bundle budget](browser-smoke-tests.md#production-bundle-budget).
-- [ ] Resume the parked screen-reader and full keyboard passes when requested. Include zoom, text spacing, and reduced motion. Keep the existing color, sizing, and syntax-highlighting audit decisions. See the [accessibility follow-ups](web-accessibility.md#current-follow-up-scope).
+- [x] Resume web accessibility verification and fix the shared keyboard, semantic and reduced-motion issues found in the first pass. See the [December browser checks](web-accessibility-fixes.md#december-web-verification).
+- [x] Traverse the full showcase by keyboard in Chrome and fix focus obscured by the narrow titlebar. See the [keyboard follow-up](web-accessibility-fixes.md#keyboard-and-screen-reader-follow-up).
+- [ ] Finish NVDA speech checks and run VoiceOver on Safari. See the [remaining manual checks](web-accessibility-fixes.md#remaining-manual-checks).
 - [x] Review the broader Angular Material catalog goal against hexaVU's needs. See the [catalog review](angular-material-catalog-review.md).
 - [x] Verify the native and CDK table paths and compare sorting and paging with Angular Material. See the [Table implementation review](angular-material-catalog-review.md#table-implementation).
 - [x] Add a single-date popup datepicker using the existing Calendar and date adapter. See [Datepicker](../projects/ngx-daisy/datepicker/README.md).

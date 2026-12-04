@@ -53,6 +53,9 @@ describe('ExampleCode', () => {
       const button = panel.querySelector<HTMLButtonElement>('.example-code-copy')!;
       expect(button.getAttribute('aria-label')).toBe('Copy ' + files[index].path);
       expect(panel.querySelectorAll('.example-code-copy')).toHaveLength(1);
+      const source = panel.querySelector<HTMLPreElement>('pre[role="group"]')!;
+      expect(source.getAttribute('aria-label')).toBe('Source code: ' + files[index].path);
+      expect(source.tabIndex).toBe(0);
     });
     panels[0].querySelector<HTMLButtonElement>('.example-code-copy')!.click();
     await fixture.whenStable();
