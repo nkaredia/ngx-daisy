@@ -23,6 +23,12 @@ Chrome and Firefox exercise Undo with the platform keyboard shortcut. Safari Web
 
 All four checks passed on December 3, 2026 in Chrome 158.0.8127.108, Firefox 161.0, and Safari 26.5 on macOS.
 
+## Autocomplete
+
+On December 3, 2026, the production `/autocompletes` page passed in Chrome 158.0.8127.108, Firefox 161.0, and Safari 26.5 on macOS. In the isolated destination playground, typing `port` showed the three matching cities, skipped disabled Portland during navigation, and committed the active option on Enter or click. Escape kept the typed query and focus, Tab dismissed the list, and a nonmatching query collapsed the popup and displayed the status message. The Signal Forms example accepted a suggestion and cleared on reset.
+
+In Chrome, all 35 shipped presets passed at 1440 and 320 CSS pixels. The open popup matched the input width after resizing, stayed within the preview, and used each theme's base surface and text tokens.
+
 ## macOS Safari
 
 First pass on November 29, 2026 against `e493903`. Safari 26.5 (`21624.2.5.11.4`) on macOS 26.5.1. The narrow check used Safari Responsive Design Mode at 375 × 812 CSS pixels.

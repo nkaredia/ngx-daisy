@@ -1,0 +1,13 @@
+demo-autocomplete-example {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  min-inline-size: 0;
+  // Give the suggestion panel room in an auto-sized preview iframe.
+  min-block-size: 20rem;
+}
+
+demo-autocomplete-example .autocomplete-example-card {
+  inline-size: min(100%, 27rem);
+  min-inline-size: 0;
+}

@@ -1,30 +1,31 @@
 # Data Inputs and Angular forms
 
-All 15 families in the [daisyUI Data Input catalog](https://daisyui.com/components/input/) have dedicated secondary entry points and lazy showcase pages. The catalog also includes the popup Datepicker and shared Form Field composition.
+All 15 families in the [daisyUI Data Input catalog](https://daisyui.com/components/input/) have dedicated secondary entry points and lazy showcase pages. The catalog also includes Autocomplete, the popup Datepicker, and shared Form Field composition.
 
 The functional approach follows Angular Material's [native input](https://raw.githubusercontent.com/angular/components/main/src/material/input/input.md), [native select](https://raw.githubusercontent.com/angular/components/main/src/material/select/select.md), [radio group](https://raw.githubusercontent.com/angular/components/main/src/material/radio/radio.md) and [form-field](https://raw.githubusercontent.com/angular/components/main/src/material/form-field/form-field.md) patterns. CDK provides focus monitoring, radio navigation and textarea autosizing. There is no Angular Material dependency or Material visual theme.
 
 ## Catalog
 
-| Family            | Import                      | Public control                                                  | Showcase       |
-| ----------------- | --------------------------- | --------------------------------------------------------------- | -------------- |
-| Calendar          | `@ngx-daisy/cdk/calendar`   | `DsyCalendar`, `DsyDateAdapter`                                 | `/calendars`   |
-| Datepicker        | `@ngx-daisy/cdk/datepicker` | `DsyDatepicker`                                                 | `/datepickers` |
-| Checkbox          | `@ngx-daisy/cdk/checkbox`   | `DsyCheckbox`                                                   | `/checkboxes`  |
-| Fieldset          | `@ngx-daisy/cdk/fieldset`   | `DsyFieldset`, `DsyLegend`                                      | `/fieldsets`   |
-| File Input        | `@ngx-daisy/cdk/file-input` | `DsyFileInput`                                                  | `/file-inputs` |
-| Filter            | `@ngx-daisy/cdk/filter`     | `DsyFilter`                                                     | `/filters`     |
-| Label             | `@ngx-daisy/cdk/label`      | `DsyLabel`, `DsyNativeLabel`, `DsyFloatingLabel`                | `/labels`      |
-| Radio             | `@ngx-daisy/cdk/radio`      | `DsyRadioGroup`, `DsyRadioButton`                               | `/radios`      |
-| Range             | `@ngx-daisy/cdk/range`      | `DsyRange`                                                      | `/ranges`      |
-| Rating            | `@ngx-daisy/cdk/rating`     | `DsyRating`                                                     | `/ratings`     |
-| Select            | `@ngx-daisy/cdk/select`     | `DsySelect`                                                     | `/selects`     |
-| Text Input        | `@ngx-daisy/cdk/input`      | `DsyInput`                                                      | `/inputs`      |
-| Textarea          | `@ngx-daisy/cdk/textarea`   | `DsyTextarea`                                                   | `/textareas`   |
-| Toggle            | `@ngx-daisy/cdk/toggle`     | `DsyToggle`                                                     | `/toggles`     |
-| Validator         | `@ngx-daisy/cdk/validator`  | `DsyValidator`, `DsyValidatorHint`                              | `/validators`  |
-| OTP               | `@ngx-daisy/cdk/otp`        | `DsyOtp`                                                        | `/otp`         |
-| Shared Form Field | `@ngx-daisy/cdk/form-field` | `DsyFormField`, `DsyHint`, `DsyError`, `DsyPrefix`, `DsySuffix` | `/form-fields` |
+| Family            | Import                        | Public control                                                  | Showcase         |
+| ----------------- | ----------------------------- | --------------------------------------------------------------- | ---------------- |
+| Calendar          | `@ngx-daisy/cdk/calendar`     | `DsyCalendar`, `DsyDateAdapter`                                 | `/calendars`     |
+| Datepicker        | `@ngx-daisy/cdk/datepicker`   | `DsyDatepicker`                                                 | `/datepickers`   |
+| Checkbox          | `@ngx-daisy/cdk/checkbox`     | `DsyCheckbox`                                                   | `/checkboxes`    |
+| Fieldset          | `@ngx-daisy/cdk/fieldset`     | `DsyFieldset`, `DsyLegend`                                      | `/fieldsets`     |
+| File Input        | `@ngx-daisy/cdk/file-input`   | `DsyFileInput`                                                  | `/file-inputs`   |
+| Filter            | `@ngx-daisy/cdk/filter`       | `DsyFilter`                                                     | `/filters`       |
+| Label             | `@ngx-daisy/cdk/label`        | `DsyLabel`, `DsyNativeLabel`, `DsyFloatingLabel`                | `/labels`        |
+| Radio             | `@ngx-daisy/cdk/radio`        | `DsyRadioGroup`, `DsyRadioButton`                               | `/radios`        |
+| Range             | `@ngx-daisy/cdk/range`        | `DsyRange`                                                      | `/ranges`        |
+| Rating            | `@ngx-daisy/cdk/rating`       | `DsyRating`                                                     | `/ratings`       |
+| Select            | `@ngx-daisy/cdk/select`       | `DsySelect`                                                     | `/selects`       |
+| Text Input        | `@ngx-daisy/cdk/input`        | `DsyInput`                                                      | `/inputs`        |
+| Autocomplete      | `@ngx-daisy/cdk/autocomplete` | `DsyAutocomplete`, `DsyAutocompleteOption`                      | `/autocompletes` |
+| Textarea          | `@ngx-daisy/cdk/textarea`     | `DsyTextarea`                                                   | `/textareas`     |
+| Toggle            | `@ngx-daisy/cdk/toggle`       | `DsyToggle`                                                     | `/toggles`       |
+| Validator         | `@ngx-daisy/cdk/validator`    | `DsyValidator`, `DsyValidatorHint`                              | `/validators`    |
+| OTP               | `@ngx-daisy/cdk/otp`          | `DsyOtp`                                                        | `/otp`           |
+| Shared Form Field | `@ngx-daisy/cdk/form-field`   | `DsyFormField`, `DsyHint`, `DsyError`, `DsyPrefix`, `DsySuffix` | `/form-fields`   |
 
 ## Signal Forms first
 
@@ -181,6 +182,10 @@ DaisyUI supplies calendar styles for Cally, React DayPicker, and Vanilla Calenda
 ### Datepicker
 
 `<dsy-datepicker>` connects a text field to an anchored `DsyCalendar` popup. Type `YYYY-MM-DD` or pick a day. Both paths write the same date-only model, and an empty field writes `null`. Angular Forms tracks invalid drafts as parse errors. See [Datepicker usage](../projects/ngx-daisy/datepicker/README.md) for date limits, focus behavior, and styling hooks.
+
+### Autocomplete
+
+`<dsy-autocomplete>` edits a string and shows matching suggestions in an anchored listbox. Use `DsyAutocompleteOption` values to suggest text while keeping the field editable. Arrow keys move the active suggestion and Enter accepts it. Angular Forms owns validation and receives the typed or selected value. See [Autocomplete usage](../projects/ngx-daisy/autocomplete/README.md) for filters, events, and styling hooks.
 
 ## Styling and verification
 

@@ -326,6 +326,14 @@ export const showcasePages = [
     loadComponent: () => import('./tooltip-demo/tooltip-demo').then((page) => page.TooltipDemo),
   },
   {
+    path: 'autocompletes',
+    category: 'data-input',
+    label: 'Autocomplete',
+    title: 'Autocomplete | ngx-daisy',
+    loadComponent: () =>
+      import('./autocomplete-demo/autocomplete-demo').then((page) => page.AutocompleteDemo),
+  },
+  {
     path: 'calendars',
     category: 'data-input',
     label: 'Calendars',

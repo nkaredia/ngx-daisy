@@ -23,7 +23,7 @@ The current consumer installs Material and CDK at `22.2.0`. `@ngx-daisy/cdk` req
 
 | Material entry point | ngx-daisy fit and remaining work                                                                                                               |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `autocomplete`       | New control when a consumer needs suggestions for text entry. Evaluate Angular Aria Combobox and Listbox with CDK Overlay.                     |
+| `autocomplete`       | `DsyAutocomplete` offers editable text with suggestions through Angular Aria Combobox, Listbox, and CDK Overlay.                               |
 | `badge`              | Compose `DsyIndicator` and `DsyBadge` for attached status text or counts.                                                                      |
 | `bottom-sheet`       | Start with `DsyModal` at `placement="bottom"`. A dedicated sheet API has no current consumer use.                                              |
 | `button`             | `DsyButton` covers native buttons and links.                                                                                                   |
@@ -77,4 +77,4 @@ hexaVU currently displays server-paged transaction cards. `DsyPagination` can us
 2. Add **on-demand component dialogs** to the Modal entry point. Verify typed data and results, result delivery on explicit close and dismissal, theme inheritance, focus restoration, nested drawer and dialog behavior, and disposal on destruction. Reuse the shared overlay lifecycle. [Material dialog behavior](https://github.com/angular/components/blob/main/src/material/dialog/dialog.md) · [ngx-daisy Modal](actions.md#modal)
 3. Run the **hexaVU integration pilot** with the existing equivalents and the two new capabilities. Use local packages, test both renderer targets, and migrate one form and one programmatically opened dialog before working through the remaining screens.
 
-Revisit autocomplete and searchable selection, editable chips, interactive steppers, and trees as consumer workflows call for them. [Angular Aria Combobox](https://angular.dev/guide/aria/combobox) · [ngx-daisy catalog](catalog.md)
+`DsyAutocomplete` covers suggestions for free-form string fields. Searchable selection with separate option values, editable chips, interactive steppers, and trees remain future catalog work. [Autocomplete guide](../projects/ngx-daisy/autocomplete/README.md) · [ngx-daisy catalog](catalog.md)

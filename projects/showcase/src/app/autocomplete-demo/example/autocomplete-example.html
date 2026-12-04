@@ -1,0 +1,35 @@
+<section
+  class="autocomplete-example-card grid gap-4 rounded-box border border-base-300 bg-base-100 p-4 sm:p-5"
+  aria-labelledby="autocomplete-example-title"
+>
+  <h3 id="autocomplete-example-title" class="text-lg font-semibold">Plan a site visit</h3>
+  <dsy-form-field label="Destination city">
+    <dsy-autocomplete
+      [(value)]="destination"
+      [options]="destinations"
+      [hidden]="props().hidden ?? false"
+      [disabled]="props().disabled ?? false"
+      [readonly]="props().readonly ?? false"
+      [required]="props().required ?? false"
+      [invalid]="props().invalid ?? false"
+      [touched]="props().touched ?? false"
+      [dirty]="props().dirty ?? false"
+      [pending]="props().pending ?? false"
+      [name]="props().name ?? 'destination'"
+      [id]="props().id ?? 'playground-destination'"
+      [aria-label]="props().ariaLabel"
+      [aria-labelledby]="props().ariaLabelledBy"
+      [aria-describedby]="props().ariaDescribedBy ?? ''"
+      [minQueryLength]="props().minQueryLength ?? 1"
+      [placeholder]="props().placeholder ?? 'Search city names'"
+      [inputClass]="props().inputClass ?? ''"
+      [panelClass]="props().panelClass ?? ''"
+      [emptyText]="props().emptyText ?? 'No suggestions found.'"
+    />
+    <dsy-hint>Choose a suggested city or enter a different destination.</dsy-hint>
+  </dsy-form-field>
+  <dl class="grid gap-1 rounded-field bg-base-200 p-3 text-sm sm:flex sm:justify-between sm:gap-4">
+    <dt>Destination</dt>
+    <dd class="min-w-0 font-semibold wrap-anywhere">{{ destination() || 'Enter a city' }}</dd>
+  </dl>
+</section>

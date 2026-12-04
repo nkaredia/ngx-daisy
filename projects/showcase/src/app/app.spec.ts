@@ -59,7 +59,7 @@ describe('Showcase routes', () => {
     ]);
     const paths = showcaseGroups.flatMap((group) => group.pages.map((page) => page.path));
     expect(new Set(paths).size).toBe(showcasePages.length);
-    expect(paths).toHaveLength(72);
+    expect(paths).toHaveLength(73);
     const dataInputPaths = showcaseGroups
       .find((group) => group.id === 'data-input')!
       .pages.map((page) => page.path);
@@ -168,7 +168,7 @@ describe('Showcase routes', () => {
       Array.from(navigation!.querySelectorAll('a'), (link) => link.textContent?.trim()),
     ).toEqual(showcasePages.map((page) => page.label));
 
-    for (const [path, label, selector] of [
+    const routes = [
       ['/buttons', 'Buttons', 'demo-button-demo'],
       ['/dropdowns', 'Dropdowns', 'demo-dropdown-demo'],
       ['/fabs', 'FAB / Speed Dial', 'demo-fab-demo'],
@@ -176,6 +176,7 @@ describe('Showcase routes', () => {
       ['/swaps', 'Swaps', 'demo-swap-demo'],
       ['/theme-controllers', 'Theme Controllers', 'demo-theme-controller-demo'],
       ['/inputs', 'Text Inputs', 'demo-input-demo'],
+      ['/autocompletes', 'Autocomplete', 'demo-autocomplete-demo'],
       ['/textareas', 'Textareas', 'demo-textarea-demo'],
       ['/selects', 'Selects', 'demo-select-demo'],
       ['/checkboxes', 'Checkboxes', 'demo-checkbox-demo'],
@@ -240,7 +241,9 @@ describe('Showcase routes', () => {
       ['/code-mockups', 'Code Mockups', 'demo-mockup-code-demo'],
       ['/phone-mockups', 'Phone Mockups', 'demo-mockup-phone-demo'],
       ['/window-mockups', 'Window Mockups', 'demo-mockup-window-demo'],
-    ]) {
+    ];
+    const demoSelectors = routes.map(([, , selector]) => selector).join(', ');
+    for (const [path, label, selector] of routes) {
       await router.navigateByUrl(path);
       await fixture.whenStable();
       const links = Array.from(navigation!.querySelectorAll('a'));
@@ -273,11 +276,7 @@ describe('Showcase routes', () => {
       expect(
         main?.querySelector('demo-playground .playground-example')?.children.length,
       ).toBeGreaterThan(0);
-      expect(
-        main?.querySelectorAll(
-          'demo-button-demo, demo-icon-demo, demo-drawer-demo, demo-loader-demo, demo-dropdown-demo, demo-fab-demo, demo-modal-demo, demo-swap-demo, demo-theme-controller-demo, demo-input-demo, demo-textarea-demo, demo-select-demo, demo-checkbox-demo, demo-toggle-demo, demo-range-demo, demo-radio-demo, demo-filter-demo, demo-rating-demo, demo-file-input-demo, demo-otp-demo, demo-calendar-demo, demo-datepicker-demo, demo-fieldset-demo, demo-label-demo, demo-validator-demo, demo-form-field-demo, demo-badge-demo, demo-avatar-demo, demo-aura-demo, demo-card-demo, demo-chat-demo, demo-kbd-demo, demo-list-demo, demo-stat-demo, demo-status-demo, demo-timeline-demo, demo-collapse-demo, demo-accordion-demo, demo-countdown-demo, demo-carousel-demo, demo-diff-demo, demo-hover-3d-demo, demo-hover-gallery-demo, demo-text-rotate-demo, demo-table-demo, demo-breadcrumbs-demo, demo-dock-demo, demo-link-demo, demo-menu-demo, demo-navbar-demo, demo-pagination-demo, demo-steps-demo, demo-tabs-demo, demo-megamenu-demo, demo-alert-demo, demo-progress-demo, demo-radial-progress-demo, demo-skeleton-demo, demo-toast-demo, demo-tooltip-demo, demo-divider-demo, demo-footer-demo, demo-hero-demo, demo-indicator-demo, demo-join-demo, demo-mask-demo, demo-stack-demo, demo-mockup-browser-demo, demo-mockup-code-demo, demo-mockup-phone-demo, demo-mockup-window-demo',
-        ),
-      ).toHaveLength(1);
+      expect(main?.querySelectorAll(demoSelectors)).toHaveLength(1);
       expect(activeLink?.getAttribute('href')).toBe(path);
       expect(activeLink?.getAttribute('aria-current')).toBe('page');
       expect(links.filter((link) => link.getAttribute('aria-current') === 'page')).toHaveLength(1);
