@@ -6,7 +6,7 @@ The recovered project decisions and full intended scope are recorded in [docs/re
 
 ## Development
 
-Use Yarn 4 (pinned in package.json) with the node-modules linker. If needed, run `corepack enable` to make the pinned Yarn version available.
+Use the Node.js version pinned in `package.json` and Yarn 4 with the node-modules linker. If needed, run `corepack enable` to make the pinned Yarn version available.
 
 ```sh
 yarn install --immutable
@@ -36,6 +36,19 @@ After `yarn start`, open a component's dedicated demo page:
 See [Data Inputs](docs/data-inputs.md) for the 15 input routes and `/form-fields` for form composition.
 
 The shared shell provides responsive component navigation and a theme switch that keeps its selection as you move between pages. Each page loads lazily and has its own browser title. The root URL and unknown paths redirect to Buttons.
+
+### Windows PowerShell
+
+Run the project launcher from the repository root. It uses the checked-in Yarn release and stores the Yarn cache and any downloaded Node.js executable under `.angular/tooling`. The first Node download comes from nodejs.org and is checked against the release's SHA-256 checksum. No system installation is required.
+
+```powershell
+.\scripts\yarn.ps1 install --immutable
+.\scripts\yarn.ps1 build
+.\scripts\yarn.ps1 test:web
+.\scripts\yarn.ps1 start
+```
+
+`test:web` runs the library, showcase, styling, builder, documentation and standalone consumer checks. `test` also runs the native unit tests.
 
 ## Agreed architecture
 
