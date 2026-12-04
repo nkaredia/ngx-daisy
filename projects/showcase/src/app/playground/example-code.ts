@@ -14,9 +14,25 @@ import {
 } from '@angular/core';
 import { DsyButton } from '@ngx-daisy/cdk/button';
 import { DsyTabs, DsyTab, DsyTabPanel } from '@ngx-daisy/cdk/tabs';
-import type { PlaygroundSourceFile } from './playground.types';
+import type { PlaygroundSourceFile, PlaygroundSourceToken } from './playground.types';
 
 let nextCodeId = 0;
+
+function sourceTokens(file: PlaygroundSourceFile): readonly PlaygroundSourceToken[] | undefined {
+  const highlight = file.highlight;
+  if (!highlight) return file.tokens;
+
+  const { styles, runs } = highlight;
+  const tokens: PlaygroundSourceToken[] = [];
+  let offset = 0;
+  for (let index = 0; index < runs.length; index += 2) {
+    const end = offset + runs[index];
+    const [color, fontStyle] = styles[runs[index + 1]] ?? [];
+    tokens.push({ content: file.content.slice(offset, end), color: color ?? undefined, fontStyle });
+    offset = end;
+  }
+  return tokens;
+}
 
 @Component({
   selector: 'demo-example-code',
@@ -39,6 +55,9 @@ export class ExampleCode {
   readonly languageLabels = { typescript: 'TypeScript', html: 'HTML', scss: 'SCSS', css: 'CSS' };
   readonly selectedIndex = linkedSignal({ source: this.files, computation: () => 0 });
   readonly selectedFile = computed(() => this.files()[this.selectedIndex()] ?? this.files()[0]);
+  protected readonly renderedFiles = computed(() =>
+    this.files().map((file) => ({ file, tokens: sourceTokens(file) })),
+  );
   readonly copyStatus = linkedSignal({ source: this.selectedFile, computation: () => '' });
   readonly bodyId = `example-code-${nextCodeId++}`;
   private readonly clipboard = inject(Clipboard);

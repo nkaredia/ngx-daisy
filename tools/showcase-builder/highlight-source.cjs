@@ -40,4 +40,27 @@ async function highlightSource(content, language) {
   if (cursor < content.length) result.push({ content: content.slice(cursor) });
   return result;
 }
-module.exports = { highlightSource };
+/** Retain source text once and encode the styles applied to its UTF-16 spans. */
+function compactHighlight(tokens) {
+  const styles = [];
+  const palette = new Map();
+  const runs = [];
+  for (const { content, color, fontStyle } of tokens) {
+    let styleIndex = -1;
+    if (color !== undefined || fontStyle !== undefined) {
+      const style = fontStyle === undefined ? [color ?? null] : [color ?? null, fontStyle];
+      const key = JSON.stringify(style);
+      if (!palette.has(key)) {
+        palette.set(key, styles.length);
+        styles.push(style);
+      }
+      styleIndex = palette.get(key);
+    }
+    const previous = runs.length - 1;
+    if (runs[previous] === styleIndex) runs[previous - 1] += content.length;
+    else runs.push(content.length, styleIndex);
+  }
+  return { styles, runs };
+}
+
+module.exports = { compactHighlight, highlightSource };

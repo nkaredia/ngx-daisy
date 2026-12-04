@@ -99,6 +99,7 @@ test('extracts exact authored TS, HTML and SCSS, keeps inline examples single-fi
     );
     for (const source of sources)
       for (const file of source.files) {
+        assert.equal(file.highlight, undefined);
         assert.equal(file.tokens.map((token) => token.content).join(''), file.content);
         assert.ok(file.tokens.some((token) => token.color?.startsWith('light-dark(')));
       }
@@ -124,6 +125,8 @@ test('extracts exact authored TS, HTML and SCSS, keeps inline examples single-fi
       await writeFile(join(directory, 'example.html'), updatedHtml);
       const rebuilt = await context.rebuild();
       assert.match(rebuilt.outputFiles[0].text, /Updated source sentinel/);
+      assert.match(rebuilt.outputFiles[0].text, /highlight:/);
+      assert.doesNotMatch(rebuilt.outputFiles[0].text, /tokens:/);
       assert.ok(Object.keys(rebuilt.metafile.inputs).some((path) => path.endsWith('example.html')));
       assert.equal(await readFile(join(directory, 'playground.ts'), 'utf8'), playground);
     } finally {

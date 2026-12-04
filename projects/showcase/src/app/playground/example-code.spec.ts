@@ -3,24 +3,32 @@ import { TestBed } from '@angular/core/testing';
 import { ExampleCode } from './example-code';
 import type { PlaygroundSourceFile } from './playground.types';
 
+const comment = '// exact 🧰 source';
+const suffix = ' value = 1;\r\n';
 const files: readonly PlaygroundSourceFile[] = [
   {
     path: 'example.ts',
     language: 'typescript',
-    content: '// exact source\r\nconst value = 1;\r\n',
-    tokens: [
-      { content: '// exact source', color: 'light-dark(#6A737D, #6A737D)', fontStyle: 1 },
-      { content: '\r\n' },
-      { content: 'const', color: 'light-dark(#D73A49, #F97583)', fontStyle: 2 },
-      { content: ' value = 1;\r\n' },
-    ],
+    content: `${comment}\r\nconst${suffix}`,
+    highlight: {
+      styles: [
+        ['light-dark(#6A737D, #6A737D)', 1],
+        ['light-dark(#D73A49, #F97583)', 2],
+      ],
+      runs: [comment.length, 0, 2, -1, 5, 1, suffix.length, -1],
+    },
   },
   {
     path: 'example.html',
     language: 'html',
     content: '<img src="missing" onerror="alert(1)">\n<button>Example</button>\n',
   },
-  { path: 'example.scss', language: 'scss', content: ':host { display: block; }\n' },
+  {
+    path: 'example.scss',
+    language: 'scss',
+    content: ':host { display: block; }\n',
+    tokens: [{ content: ':host', fontStyle: 4 }, { content: ' { display: block; }\n' }],
+  },
 ];
 
 describe('ExampleCode', () => {
@@ -52,6 +60,7 @@ describe('ExampleCode', () => {
     expect(root.querySelector('code')?.textContent).toBe(files[0].content);
     expect(root.querySelector('code span')?.getAttribute('style')).toContain('light-dark(');
     expect(root.querySelector<HTMLElement>('code span')?.style.fontStyle).toBe('italic');
+    expect(root.querySelectorAll<HTMLElement>('code span')[2].style.fontWeight).toBe('bold');
     tabs[1].click();
     await fixture.whenStable();
     expect(root.querySelector('img')).toBeNull();
@@ -81,6 +90,9 @@ describe('ExampleCode', () => {
     expect(activePanel.querySelector('.example-code-file-header')?.textContent).toContain('SCSS');
     expect(activePanel.querySelectorAll('.example-code-copy')).toHaveLength(1);
     expect(activePanel.querySelector('code')?.textContent).toBe(files[2].content);
+    expect(activePanel.querySelector<HTMLElement>('code span')?.style.textDecoration).toBe(
+      'underline',
+    );
     toggle.click();
     await fixture.whenStable();
     expect(root.querySelector('pre')).toBeNull();

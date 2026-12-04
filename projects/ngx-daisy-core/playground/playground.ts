@@ -59,8 +59,15 @@ export interface PlaygroundSourceToken {
   readonly fontStyle?: number;
 }
 
+export interface PlaygroundSourceHighlight {
+  readonly styles: readonly (readonly [color: string | null, fontStyle?: number])[];
+  /** Alternating UTF-16 lengths and style indices. An index of -1 leaves text unstyled. */
+  readonly runs: readonly number[];
+}
+
 export interface PlaygroundSourceFile {
   readonly tokens?: readonly PlaygroundSourceToken[];
+  readonly highlight?: PlaygroundSourceHighlight;
   /** Path relative to the example's directory; never an absolute build-machine path. */
   readonly path: string;
   readonly language: 'typescript' | 'html' | 'scss' | 'css';
