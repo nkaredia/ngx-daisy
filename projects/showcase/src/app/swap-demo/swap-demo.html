@@ -32,16 +32,18 @@
       <div class="demo-grid">
         <div class="demo-card">
           <h3>Rotate</h3>
-          <dsy-swap animation="rotate" [(checked)]="sound" aria-label="Enable sound" size="lg"
-            ><span dsySwapOff>🔇</span><span dsySwapOn>🔊</span></dsy-swap
-          >
+          <dsy-swap animation="rotate" [(checked)]="sound" aria-label="Sound" size="lg"
+            ><svg dsySwapOff lucideVolumeX size="1em" aria-hidden="true"></svg
+            ><svg dsySwapOn lucideVolume2 size="1em" aria-hidden="true"></svg
+          ></dsy-swap>
           <p class="demo-status">Sound {{ sound() ? 'on' : 'off' }}</p>
         </div>
         <div class="demo-card">
           <h3>Flip</h3>
           <dsy-swap animation="flip" aria-label="Change expression" size="lg"
-            ><span dsySwapOff>🙂</span><span dsySwapOn>😎</span></dsy-swap
-          >
+            ><svg dsySwapOff lucideSmile size="1em" aria-hidden="true"></svg
+            ><svg dsySwapOn lucideLaugh size="1em" aria-hidden="true"></svg
+          ></dsy-swap>
         </div>
         <div class="demo-card">
           <h3>Select all items</h3>

@@ -1,5 +1,6 @@
 demo-text-rotate-example {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   place-items: center;
   min-width: 0;
@@ -31,6 +32,19 @@ demo-text-rotate-example {
   font-size: clamp(1.8rem, 6vw, 3rem);
   font-weight: 800;
   line-height: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-rotate-example-hero dsy-text-rotate > [data-running] {
+    block-size: auto;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .text-rotate-example-hero dsy-text-rotate > [data-running] > span > :not(:first-child) {
+    display: none;
+  }
 }
 .text-rotate-example-hero > p:not(.text-rotate-example-eyebrow) {
   max-width: 34rem;

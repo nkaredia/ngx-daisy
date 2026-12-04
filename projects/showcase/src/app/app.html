@@ -10,6 +10,7 @@
         [routerLink]="[]"
         fragment="showcase-content"
         queryParamsHandling="preserve"
+        (click)="skipToExamples($event)"
         >Skip to examples</a
       >
       @if (!desktop() && !themeBuilderPage()) {

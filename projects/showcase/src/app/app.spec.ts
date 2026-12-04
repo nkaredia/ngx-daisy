@@ -178,6 +178,7 @@ describe('Showcase routes', () => {
     const shell = root.querySelector('.showcase-shell');
     const iconDemo = root.querySelector('demo-icon-demo');
 
+    expect(document.activeElement).toBe(document.body);
     expect(skipLink?.getAttribute('href')).toBe('/icons?example=home#showcase-content');
     skipLink!.focus();
     expect(document.activeElement).toBe(skipLink);
@@ -189,6 +190,11 @@ describe('Showcase routes', () => {
     expect(root.querySelector('demo-button-demo')).toBeNull();
     expect(root.querySelector('.showcase-shell')).toBe(shell);
     expect(root.querySelector('main#showcase-content')).toBe(main);
+    expect(document.activeElement).toBe(main);
+
+    skipLink!.focus();
+    skipLink!.click();
+    await fixture.whenStable();
     expect(document.activeElement).toBe(main);
   });
 
@@ -456,7 +462,7 @@ describe('Showcase routes', () => {
       expect(activeLink?.getAttribute('aria-current')).toBe('page');
       expect(links.filter((link) => link.getAttribute('aria-current') === 'page')).toHaveLength(1);
       expect(document.title).toBe(`${label} | ngx-daisy`);
-      expect(document.activeElement).toBe(main);
+      expect(document.activeElement).toBe(path === '/buttons' ? document.body : main);
     }
   });
 

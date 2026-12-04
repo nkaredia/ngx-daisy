@@ -2,9 +2,9 @@
   <dsy-avatar [status]="props().status ?? 'none'" [placeholder]="props().placeholder ?? false">
     <div class="avatar-example-image rounded-full bg-primary text-primary-content">
       @if (props().placeholder) {
-        <span aria-label="Alex Morgan">AM</span>
+        <span aria-hidden="true">AM</span>
       } @else {
-        <img src="/display/mountain.svg" alt="Alex Morgan" />
+        <img src="/display/mountain.svg" alt="" />
       }
     </div>
   </dsy-avatar>
