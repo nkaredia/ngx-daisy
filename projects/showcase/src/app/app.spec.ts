@@ -486,7 +486,9 @@ describe('Showcase routes', () => {
         disconnect = disconnected;
       },
     );
-    onTestFinished(() => vi.unstubAllGlobals());
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
     const { fixture, router, root } = await renderShowcase('/inputs');
     const main = root.querySelector<HTMLElement>('main#showcase-content')!;
     const maskingLink = 'a[href="/input-masking"]';
