@@ -27,5 +27,9 @@ import { playground } from './playground';
 export class AutocompleteDemo {
   protected readonly playground = playground;
   protected readonly documentation = documentation;
-  protected readonly documentationSections = componentDocumentationSections(documentation.id);
+  protected readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'autocomplete-overview', label: 'Overview' },
+    { id: 'autocomplete-examples', label: 'Examples' },
+    { id: 'autocomplete-playground', label: 'Playground' },
+  ]);
 }
