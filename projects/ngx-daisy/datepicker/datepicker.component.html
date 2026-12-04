@@ -6,21 +6,48 @@
     type="text"
     spellcheck="false"
     [id]="id()"
-    [attr.name]="name() || null"
+    [attr.name]="name() ? (calendarSelection === 'range' ? name() + '-start' : name()) : null"
     [placeholder]="dateFormat"
-    [value]="draft()"
+    [value]="draft()[0]"
     [disabled]="isDisabled()"
     [readOnly]="readonly()"
-    [attr.aria-label]="ariaLabel() || (labelledBy() ? null : 'Date')"
+    [attr.aria-label]="
+      ariaLabel() || (labelledBy() ? null : calendarSelection === 'range' ? 'Start date' : 'Date')
+    "
     [attr.aria-labelledby]="labelledBy()"
     [attr.aria-describedby]="inputDescription()"
     [attr.aria-invalid]="errorState() || null"
     [attr.aria-required]="isRequired() || null"
-    (input)="update($event)"
+    (input)="update($event, 'start')"
     (compositionstart)="setComposing(true)"
-    (compositionend)="finishComposition($event)"
+    (compositionend)="finishComposition($event, 'start')"
     (keydown)="inputKeydown($event)"
   />
+  @if (calendarSelection === 'range') {
+    <span class="dsy-datepicker-separator" aria-hidden="true">–</span>
+    <input
+      class="dsy-datepicker-text"
+      [class]="inputClass()"
+      type="text"
+      spellcheck="false"
+      [id]="id() + '-end'"
+      [attr.name]="name() ? name() + '-end' : null"
+      [placeholder]="dateFormat"
+      [value]="draft()[1]"
+      [disabled]="isDisabled()"
+      [readOnly]="readonly()"
+      aria-label="End date"
+      [attr.aria-labelledby]="labelledBy() ? labelledBy() + ' ' + endLabelId() : null"
+      [attr.aria-describedby]="inputDescription()"
+      [attr.aria-invalid]="errorState() || null"
+      [attr.aria-required]="isRequired() || null"
+      (input)="update($event, 'end')"
+      (compositionstart)="setComposing(true)"
+      (compositionend)="finishComposition($event, 'end')"
+      (keydown)="inputKeydown($event)"
+    />
+    <span [id]="endLabelId()" hidden>End date</span>
+  }
   <button
     #trigger
     dsyButton
@@ -63,25 +90,34 @@
         [id]="panelId()"
         role="dialog"
         aria-modal="true"
-        aria-label="Choose a date"
+        [attr.aria-label]="calendarSelection === 'range' ? 'Choose a date range' : 'Choose a date'"
         tabindex="-1"
       >
         <dsy-calendar
           [value]="selected()"
+          [selection]="calendarSelection"
+          [range]="selectedRange()"
           [startAt]="calendarStart()"
+          [startView]="startView()"
           [min]="minDate()"
           [max]="maxDate()"
           [dateFilter]="dateFilter()"
           [locale]="locale()"
           [firstDayOfWeek]="firstDayOfWeek()"
           (dateSelected)="select($event)"
+          (rangeSelected)="selectRange($event)"
+          (monthSelected)="monthSelected.emit($event)"
+          (yearSelected)="yearSelected.emit($event)"
         />
         <button dsyButton variant="ghost" size="sm" (click)="close()">Close calendar</button>
       </div>
     </div>
   </ng-template>
 </div>
-<span [id]="formatId()" hidden>Enter a date in {{ dateFormat }} format.</span>
+<span [id]="formatId()" hidden>
+  {{ calendarSelection === 'range' ? 'Enter both dates' : 'Enter a date' }} in
+  {{ dateFormat }} format.
+</span>
 @if (parseMessage(); as message) {
   <p class="dsy-datepicker-error" [id]="errorId()" aria-live="polite">{{ message }}</p>
 }

@@ -8,33 +8,45 @@ import {
   Component,
   computed,
   DestroyRef,
+  Directive,
   ElementRef,
   forwardRef,
   inject,
   Injector,
   input,
   numberAttribute,
+  output,
   signal,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { transformedValue, type FormValueControl } from '@angular/forms/signals';
 import { DsyButton } from '@ngx-daisy/cdk/button';
-import { DsyCalendar, DsyDateAdapter } from '@ngx-daisy/cdk/calendar';
+import {
+  DsyCalendar,
+  DsyDateAdapter,
+  type DsyCalendarView,
+  type DsyDateRange,
+} from '@ngx-daisy/cdk/calendar';
 import { injectDaisyUIClasses } from '@ngx-daisy/cdk/config';
 import { DSY_FIELD_CONTROL, DsyValueControl } from '@ngx-daisy/cdk/form-field';
 import { DsyOverlayTheme, injectDsyModalFocus } from '@ngx-daisy/cdk/overlay';
 import { LucideCalendarDays } from '@lucide/angular';
 
-@Component({
-  selector: 'dsy-datepicker',
-  standalone: true,
-  imports: [CdkConnectedOverlay, Dir, DsyButton, DsyCalendar, DsyOverlayTheme, LucideCalendarDays],
-  templateUrl: './datepicker.component.html',
-  styleUrl: './datepicker.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
-  providers: [{ provide: DSY_FIELD_CONTROL, useExisting: forwardRef(() => DsyDatepicker) }],
+type DateDraft = readonly [start: string, end: string];
+type DateError = { kind: string; message: string };
+type DateParseResult<T> = { value: T | null } | { error: DateError };
+
+const datepickerImports = [
+  CdkConnectedOverlay,
+  Dir,
+  DsyButton,
+  DsyCalendar,
+  DsyOverlayTheme,
+  LucideCalendarDays,
+];
+
+@Directive({
   host: {
     class: 'dsy-datepicker',
     '[attr.id]': 'null',
@@ -42,20 +54,20 @@ import { LucideCalendarDays } from '@lucide/angular';
     '(focusout)': 'leaveField($event)',
   },
 })
-export class DsyDatepicker
-  extends DsyValueControl<string>
-  implements FormValueControl<string | null>
-{
+abstract class DsyDatepickerBase<T extends string | DsyDateRange> extends DsyValueControl<T> {
   private readonly adapter = inject(DsyDateAdapter);
   readonly minDate = input<string>();
   readonly maxDate = input<string>();
   readonly startAt = input<string>();
+  readonly startView = input<DsyCalendarView>('month');
   readonly locale = input(this.adapter.locale);
   readonly firstDayOfWeek = input(0, { transform: numberAttribute });
   readonly dateFilter = input<(date: string) => boolean>(() => true);
   readonly inputClass = input('');
   readonly triggerClass = input('');
   readonly panelClass = input('');
+  readonly monthSelected = output<string>();
+  readonly yearSelected = output<string>();
 
   private readonly popupOpen = signal(false);
   readonly opened = this.popupOpen.asReadonly();
@@ -71,20 +83,13 @@ export class DsyDatepicker
   private opener?: HTMLElement;
   private composing = false;
 
+  protected abstract readonly calendarSelection: 'single' | 'range';
+  protected abstract parseDates(start: string, end: string): DateParseResult<T>;
   protected readonly dateFormat = 'YYYY-MM-DD';
   protected readonly draft = transformedValue(this.value, {
-    format: (date) => date ?? '',
-    parse: (text: string) => {
-      const date = text.trim();
-      if (!date) return { value: null };
-      if (!this.adapter.parse(date)) {
-        return {
-          error: { kind: 'datepickerParse', message: 'Enter a date in YYYY-MM-DD format.' },
-        };
-      }
-      const error = this.dateError(date);
-      return error ? { error } : { value: date };
-    },
+    format: (value): DateDraft =>
+      typeof value === 'string' ? [value, ''] : [value?.start ?? '', value?.end ?? ''],
+    parse: ([start, end]: DateDraft) => this.parseDates(start.trim(), end.trim()),
   });
   override readonly errorState = computed(() => {
     const state = this.formState();
@@ -107,6 +112,7 @@ export class DsyDatepicker
   );
   protected readonly panelId = computed(() => `${this.id()}-calendar`);
   protected readonly formatId = computed(() => `${this.id()}-format`);
+  protected readonly endLabelId = computed(() => `${this.id()}-end-label`);
   protected readonly errorId = computed(() => `${this.id()}-parse-error`);
   protected readonly inputDescription = computed(() =>
     [this.formatId(), this.describedBy(), this.parseMessage() ? this.errorId() : null]
@@ -115,14 +121,25 @@ export class DsyDatepicker
   );
   protected readonly selected = computed(() => {
     const value = this.value();
-    return value && this.adapter.parse(value) && !this.dateError(value) ? value : null;
+    return typeof value === 'string' && !this.dateError(value) ? value : null;
+  });
+  protected readonly selectedRange = computed((): DsyDateRange | null => {
+    const value: string | DsyDateRange | null = this.value();
+    return value &&
+      typeof value !== 'string' &&
+      value.start <= value.end &&
+      !this.dateError(value.start) &&
+      !this.dateError(value.end)
+      ? value
+      : null;
   });
   protected readonly calendarStart = computed(() => {
     const value = this.value();
+    const first = typeof value === 'string' ? value : value?.start;
     const start = this.startAt();
     const day =
-      value && this.adapter.parse(value)
-        ? value
+      first && this.adapter.parse(first)
+        ? first
         : start && this.adapter.parse(start)
           ? start
           : this.adapter.today();
@@ -134,9 +151,13 @@ export class DsyDatepicker
   });
   protected readonly triggerLabel = computed(() => {
     const value = this.selected();
-    return value
-      ? `Change date, ${this.adapter.format(value, { dateStyle: 'full' }, this.locale())}`
-      : 'Open calendar';
+    const range = this.selectedRange();
+    if (this.calendarSelection === 'range') {
+      return range
+        ? `Change date range, ${this.longDate(range.start)} to ${this.longDate(range.end)}`
+        : 'Open date range calendar';
+    }
+    return value ? `Change date, ${this.longDate(value)}` : 'Open calendar';
   });
   protected readonly positions: ConnectedPosition[] = [
     { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 4 },
@@ -167,9 +188,11 @@ export class DsyDatepicker
     this.textInput().nativeElement.focus(options);
   }
 
-  protected update(event: Event): void {
+  protected update(event: Event, part: 'start' | 'end'): void {
     if (!this.composing && !this.unavailable()) {
-      this.draft.set((event.target as HTMLInputElement).value);
+      const text = (event.target as HTMLInputElement).value;
+      const [start, end] = this.draft();
+      this.draft.set(part === 'start' ? [text, end] : [start, text]);
     }
   }
 
@@ -177,9 +200,9 @@ export class DsyDatepicker
     this.composing = composing;
   }
 
-  protected finishComposition(event: CompositionEvent): void {
+  protected finishComposition(event: CompositionEvent, part: 'start' | 'end'): void {
     this.setComposing(false);
-    this.update(event);
+    this.update(event, part);
   }
 
   protected leaveField(event: FocusEvent): void {
@@ -198,7 +221,7 @@ export class DsyDatepicker
       !this.unavailable()
     ) {
       event.preventDefault();
-      this.openFrom(this.textInput().nativeElement);
+      this.openFrom(event.currentTarget as HTMLElement);
     }
   }
 
@@ -224,8 +247,14 @@ export class DsyDatepicker
   }
 
   protected select(date: string): void {
+    this.commitDraft([date, '']);
+  }
+  protected selectRange(range: DsyDateRange): void {
+    this.commitDraft([range.start, range.end]);
+  }
+  private commitDraft(draft: DateDraft): void {
     if (this.unavailable() || !this.opened()) return;
-    this.draft.set(date);
+    this.draft.set(draft);
     this.interacted.set(true);
     this.touch.emit();
     this.close();
@@ -238,7 +267,13 @@ export class DsyDatepicker
     this.popupOpen.set(true);
   }
 
-  private dateError(date: string): { kind: string; message: string } | undefined {
+  private longDate(date: string): string {
+    return this.adapter.format(date, { dateStyle: 'full' }, this.locale());
+  }
+  protected dateError(date: string): DateError | undefined {
+    if (!this.adapter.parse(date)) {
+      return { kind: 'datepickerParse', message: 'Enter a date in YYYY-MM-DD format.' };
+    }
     const min = this.minDate();
     if (min && this.adapter.parse(min) && date < min) {
       return { kind: 'datepickerMin', message: `Enter a date on or after ${min}.` };
@@ -251,5 +286,69 @@ export class DsyDatepicker
       return { kind: 'datepickerFilter', message: 'Choose an available date.' };
     }
     return undefined;
+  }
+}
+
+@Component({
+  selector: 'dsy-datepicker',
+  standalone: true,
+  imports: datepickerImports,
+  templateUrl: './datepicker.component.html',
+  styleUrl: './datepicker.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  providers: [{ provide: DSY_FIELD_CONTROL, useExisting: forwardRef(() => DsyDatepicker) }],
+})
+export class DsyDatepicker
+  extends DsyDatepickerBase<string>
+  implements FormValueControl<string | null>
+{
+  protected readonly calendarSelection: 'single' | 'range' = 'single';
+
+  protected parseDates(date: string): DateParseResult<string> {
+    if (!date) return { value: null };
+    const error = this.dateError(date);
+    return error ? { error } : { value: date };
+  }
+}
+
+/** Datepicker with two typed endpoints, sharing the calendar and popup with DsyDatepicker. */
+@Component({
+  selector: 'dsy-date-range-picker',
+  standalone: true,
+  imports: datepickerImports,
+  templateUrl: './datepicker.component.html',
+  styleUrl: './datepicker.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  providers: [{ provide: DSY_FIELD_CONTROL, useExisting: forwardRef(() => DsyDateRangePicker) }],
+})
+export class DsyDateRangePicker
+  extends DsyDatepickerBase<DsyDateRange>
+  implements FormValueControl<DsyDateRange | null>
+{
+  protected readonly calendarSelection: 'single' | 'range' = 'range';
+
+  protected parseDates(start: string, end: string): DateParseResult<DsyDateRange> {
+    if (!start && !end) return { value: null };
+    if (!start || !end) {
+      return {
+        error: {
+          kind: 'datepickerRangeIncomplete',
+          message: 'Enter both the start and end dates.',
+        },
+      };
+    }
+    const error = this.dateError(start) ?? this.dateError(end);
+    if (error) return { error };
+    if (end < start) {
+      return {
+        error: {
+          kind: 'datepickerRangeOrder',
+          message: 'Enter an end date on or after the start date.',
+        },
+      };
+    }
+    return { value: { start, end } };
   }
 }

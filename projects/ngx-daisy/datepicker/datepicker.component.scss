@@ -23,6 +23,11 @@
     flex: none;
   }
 
+  :where(.dsy-datepicker-separator) {
+    flex: none;
+    margin-inline: 0.25rem;
+  }
+
   :where(.dsy-datepicker-panel) {
     display: grid;
     justify-items: stretch;

@@ -3,7 +3,7 @@ import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, FormRoot, form } from '@angular/forms/signals';
-import { DsyDatepicker } from '@ngx-daisy/cdk/datepicker';
+import { DsyDatepicker, DsyDateRangePicker, type DsyDateRange } from '@ngx-daisy/cdk/datepicker';
 import { DsyError, DsyFormField, DsyHint } from '@ngx-daisy/cdk/form-field';
 import { DsyModal } from '@ngx-daisy/cdk/modal';
 
@@ -91,6 +91,42 @@ class SignalFormHost {
 })
 class ReactiveFormHost {
   readonly date = new FormControl<string | null>('2024-02-29');
+}
+
+@Component({
+  imports: [DsyDateRangePicker, DsyFormField, FormField],
+  template: `
+    <dsy-form-field label="Travel dates">
+      <dsy-date-range-picker
+        id="trip"
+        [formField]="fields.trip"
+        minDate="2024-02-01"
+        maxDate="2024-04-30"
+        startAt="2024-02-01"
+        startView="multi-year"
+        [dateFilter]="available"
+        (yearSelected)="years.push($event)"
+        (monthSelected)="months.push($event)"
+      />
+    </dsy-form-field>
+  `,
+})
+class RangeFormHost {
+  readonly model = signal<{ trip: DsyDateRange | null }>({ trip: null });
+  readonly fields = form(this.model);
+  readonly available = (date: string) => date !== '2024-02-28';
+  readonly months: string[] = [];
+  readonly years: string[] = [];
+}
+
+async function renderRangePicker() {
+  const fixture = TestBed.createComponent(RangeFormHost);
+  await fixture.whenStable();
+  const root = fixture.nativeElement as HTMLElement;
+  const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('input'));
+  const trigger = root.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!;
+  const overlay = TestBed.inject(OverlayContainer).getContainerElement();
+  return { fixture, host: fixture.componentInstance, inputs, trigger, overlay };
 }
 
 async function renderDatepicker() {
@@ -385,5 +421,90 @@ describe('DsyDatepicker', () => {
     enterDate(input, '2024-03-01');
     await fixture.whenStable();
     expect(date.value).toBe('2024-03-01');
+  });
+});
+
+describe('DsyDateRangePicker', () => {
+  it('keeps incomplete and invalid drafts out of the typed range value', async () => {
+    const {
+      fixture,
+      host,
+      inputs: [start, end],
+    } = await renderRangePicker();
+    expect(
+      document.getElementById(end.getAttribute('aria-labelledby')!.split(' ')[1])?.textContent,
+    ).toBe('End date');
+
+    enterDate(start, '2024-02-28');
+    await fixture.whenStable();
+    expect(host.model().trip).toBeNull();
+    expect(host.fields.trip().errors()[0]?.kind).toBe('datepickerRangeIncomplete');
+
+    enterDate(end, '2024-03-02');
+    await fixture.whenStable();
+    expect(host.fields.trip().errors()[0]?.kind).toBe('datepickerFilter');
+
+    enterDate(start, '2024-03-05');
+    await fixture.whenStable();
+    expect(host.fields.trip().errors()[0]?.kind).toBe('datepickerRangeOrder');
+
+    enterDate(start, '2024-02-29');
+    await fixture.whenStable();
+    expect(host.model().trip).toEqual({ start: '2024-02-29', end: '2024-03-02' });
+    expect(host.fields.trip().valid()).toBe(true);
+
+    enterDate(end, '2024-05-01');
+    await fixture.whenStable();
+    expect(host.fields.trip().errors()[0]?.kind).toBe('datepickerMax');
+    expect(host.model().trip).toEqual({ start: '2024-02-29', end: '2024-03-02' });
+
+    enterDate(start, '');
+    enterDate(end, '');
+    await fixture.whenStable();
+    expect(host.model().trip).toBeNull();
+    expect(host.fields.trip().valid()).toBe(true);
+  });
+
+  it('navigates through year and month views before committing two days', async () => {
+    const {
+      fixture,
+      host,
+      inputs: [start, end],
+      trigger,
+      overlay,
+    } = await renderRangePicker();
+    const period = (date: string) =>
+      overlay.querySelector<HTMLButtonElement>(`[data-period="${date}"]`)!;
+    const day = (date: string) =>
+      overlay.querySelector<HTMLButtonElement>(`[data-date="${date}"]`)!;
+
+    trigger.focus();
+    trigger.click();
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(period('2024-01-01'));
+    expect(period('2023-01-01').disabled).toBe(true);
+    period('2024-01-01').click();
+    await fixture.whenStable();
+    expect(host.years).toEqual(['2024-01-01']);
+    expect(document.activeElement).toBe(period('2024-02-01'));
+    expect(period('2024-01-01').disabled).toBe(true);
+
+    period('2024-02-01').click();
+    await fixture.whenStable();
+    expect(host.months).toEqual(['2024-02-01']);
+    expect(host.model().trip).toBeNull();
+    expect(day('2024-02-28').disabled).toBe(true);
+    day('2024-02-29').click();
+    await fixture.whenStable();
+    expect(host.model().trip).toBeNull();
+    expect(overlay.querySelector('[role="dialog"]')).not.toBeNull();
+
+    day('2024-03-02').click();
+    await fixture.whenStable();
+    expect(host.model().trip).toEqual({ start: '2024-02-29', end: '2024-03-02' });
+    expect(start.value).toBe('2024-02-29');
+    expect(end.value).toBe('2024-03-02');
+    expect(overlay.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
   });
 });

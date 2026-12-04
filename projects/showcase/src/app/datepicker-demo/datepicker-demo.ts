@@ -14,6 +14,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { documentation } from './datepicker-documentation.code';
@@ -27,6 +28,7 @@ import { playground } from './playground';
     ComponentDocumentation,
     DocumentationHeader,
     DocumentationPage,
+    InlinePreviewShell,
     Playground,
     FormField,
     FormRoot,

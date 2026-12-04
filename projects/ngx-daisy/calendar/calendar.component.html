@@ -5,14 +5,16 @@
   [attr.aria-describedby]="describedBy()"
   [attr.aria-invalid]="errorState() || null"
 >
-  <span hidden [id]="id() + '-label'">{{ ariaLabel() || 'Choose date' }}</span>
+  <span hidden [id]="id() + '-label'">{{
+    ariaLabel() || (selection() === 'range' ? 'Choose dates' : 'Choose date')
+  }}</span>
   <div [class]="parts('rdp-months')">
     <div class="dsy-calendar-header" [class]="parts('rdp-nav')">
       <button
         type="button"
         class="dsy-calendar-nav"
         [class]="parts('rdp-button_previous')"
-        aria-label="Previous month"
+        [attr.aria-label]="'Previous ' + periodName()"
         [disabled]="!canNavigate(-1)"
         (click)="navigate(-1)"
       >
@@ -22,7 +24,7 @@
         type="button"
         class="dsy-calendar-nav"
         [class]="parts('rdp-button_next')"
-        aria-label="Next month"
+        [attr.aria-label]="'Next ' + periodName()"
         [disabled]="!canNavigate(1)"
         (click)="navigate(1)"
       >
@@ -31,69 +33,113 @@
     </div>
     <div [class]="parts('rdp-month')">
       <div [class]="parts('rdp-month_caption')">
-        <span [class]="parts('rdp-caption_label')" aria-live="polite" [id]="id() + '-month'">{{
-          title()
-        }}</span>
+        <button
+          type="button"
+          class="dsy-calendar-caption"
+          [class]="parts('rdp-caption_label')"
+          [attr.aria-label]="
+            (view() === 'multi-year' ? 'Show days' : 'Choose month and year') + ', ' + title()
+          "
+          [disabled]="isDisabled()"
+          (click)="switchView()"
+        >
+          <span aria-live="polite" [id]="id() + '-month'">{{ title() }}</span>
+        </button>
       </div>
-      <table
-        [class]="parts('rdp-month_grid')"
-        role="grid"
-        [attr.aria-labelledby]="(labelledBy() || id() + '-label') + ' ' + id() + '-month'"
-        [attr.aria-readonly]="readonly() || null"
-      >
-        <thead>
-          <tr [class]="parts('rdp-weekdays')">
-            @for (day of weekdays(); track $index) {
-              <th [class]="parts('rdp-weekday')" scope="col" [attr.aria-label]="day.long">
-                {{ day.short }}
-              </th>
-            }
-          </tr>
-        </thead>
-        <tbody [class]="parts('rdp-weeks')">
-          @for (week of weeks(); track week[0] ?? $index) {
-            <tr [class]="parts('rdp-week')">
-              @for (day of week; track day ?? $index) {
-                @if (day) {
-                  <td
-                    [class]="
-                      parts(
-                        'rdp-day',
-                        selected(day) ? 'rdp-selected' : '',
-                        outsideMonth(day) ? 'rdp-outside' : '',
-                        day === today ? 'rdp-today' : '',
-                        !enabled(day) ? 'rdp-disabled' : ''
-                      )
-                    "
-                    role="gridcell"
-                    [attr.aria-disabled]="!enabled(day)"
-                    [attr.aria-selected]="selected(day)"
-                  >
-                    <button
-                      type="button"
-                      [attr.data-date]="day"
-                      [class]="parts('rdp-day_button') + ' ' + dateClass()(day)"
-                      [attr.data-outside]="outsideMonth(day)"
-                      [attr.aria-label]="label(day)"
-                      [attr.aria-current]="day === today ? 'date' : null"
-                      [attr.data-selected]="selected(day)"
-                      [tabIndex]="tabIndex(day)"
-                      [disabled]="!enabled(day)"
-                      (focus)="activeDate.set(day)"
-                      (keydown)="keydown($event, day)"
-                      (click)="choose(day)"
-                    >
-                      {{ number(day) }}
-                    </button>
-                  </td>
-                } @else {
-                  <td role="gridcell" aria-disabled="true"></td>
-                }
+      @if (view() === 'month') {
+        <table
+          [class]="parts('rdp-month_grid')"
+          role="grid"
+          [attr.aria-labelledby]="(labelledBy() || id() + '-label') + ' ' + id() + '-month'"
+          [attr.aria-readonly]="readonly() || null"
+          [attr.aria-multiselectable]="selection() === 'range' || null"
+        >
+          <thead>
+            <tr [class]="parts('rdp-weekdays')">
+              @for (day of weekdays(); track $index) {
+                <th [class]="parts('rdp-weekday')" scope="col" [attr.aria-label]="day.long">
+                  {{ day.short }}
+                </th>
               }
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody [class]="parts('rdp-weeks')">
+            @for (week of weeks(); track week[0] ?? $index) {
+              <tr [class]="parts('rdp-week')">
+                @for (day of week; track day ?? $index) {
+                  @if (day) {
+                    <td
+                      [class]="
+                        parts(
+                          'rdp-day',
+                          selected(day) ? 'rdp-selected' : '',
+                          outsideMonth(day) ? 'rdp-outside' : '',
+                          day === today ? 'rdp-today' : '',
+                          !enabled(day) ? 'rdp-disabled' : '',
+                          ...rangeParts(day)
+                        )
+                      "
+                      role="gridcell"
+                      [attr.aria-disabled]="!enabled(day)"
+                      [attr.aria-selected]="selected(day)"
+                    >
+                      <button
+                        type="button"
+                        [attr.data-date]="day"
+                        [class]="parts('rdp-day_button') + ' ' + dateClass()(day)"
+                        [attr.data-outside]="outsideMonth(day)"
+                        [attr.aria-label]="label(day)"
+                        [attr.aria-current]="day === today ? 'date' : null"
+                        [attr.data-selected]="selected(day)"
+                        [tabIndex]="tabIndex(day)"
+                        [disabled]="!enabled(day)"
+                        (focus)="activeDate.set(day)"
+                        (keydown)="keydown($event, day)"
+                        (click)="choose(day)"
+                      >
+                        {{ number(day) }}
+                      </button>
+                    </td>
+                  } @else {
+                    <td role="gridcell" aria-disabled="true"></td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <table
+          class="dsy-calendar-periods"
+          role="grid"
+          [attr.aria-labelledby]="(labelledBy() || id() + '-label') + ' ' + id() + '-month'"
+        >
+          <tbody>
+            @for (row of periodRows(); track $index) {
+              <tr>
+                @for (date of row; track $index) {
+                  <td role="gridcell" [attr.aria-disabled]="!date || !periodEnabled(date)">
+                    @if (date) {
+                      <button
+                        type="button"
+                        class="dsy-calendar-period"
+                        [attr.data-period]="date"
+                        [attr.aria-label]="periodAccessibleLabel(date)"
+                        [tabIndex]="date === periodTabStop() ? 0 : -1"
+                        [disabled]="!periodEnabled(date)"
+                        (keydown)="periodKeydown($event, date)"
+                        (click)="choosePeriod(date)"
+                      >
+                        {{ periodLabel(date) }}
+                      </button>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
     </div>
   </div>
 </div>

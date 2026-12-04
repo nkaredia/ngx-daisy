@@ -11,8 +11,8 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/calendar/"
       >
-        Enter an exact date or choose a day from the popup calendar. Both paths update the same
-        date-only value.
+        Enter a date or range directly, or choose it from the popup calendar. Both paths use
+        date-only values.
       </demo-documentation-header>
       <div id="datepicker-playground" class="component-page-section-heading">
         <h2>Try it in context</h2>
@@ -24,7 +24,7 @@
 
       <div id="datepicker-examples" class="component-page-section-heading">
         <h2>Explore variations</h2>
-        <p>Bind the datepicker to a form field and validate a required date before saving.</p>
+        <p>Book a one-day appointment or choose two endpoints for a trip.</p>
       </div>
       <section class="demo-card max-w-md" aria-labelledby="datepicker-form-title">
         <h3 id="datepicker-form-title">Book an appointment</h3>
@@ -44,6 +44,13 @@
           }
         </form>
       </section>
+      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+        <demo-inline-preview-shell
+          [component]="preview.component"
+          [title]="preview.title"
+          [showTypescript]="preview.showTypescript ?? false"
+        />
+      }
     </section>
   </div>
   <demo-component-documentation [content]="documentation" [playground]="playground" />
