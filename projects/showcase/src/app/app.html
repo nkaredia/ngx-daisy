@@ -71,39 +71,74 @@
     >
       <div class="showcase-sidebar">
         <div class="showcase-navigation-header">
-          @if (persistentNavigation()) {
-            <a class="showcase-brand" routerLink="/buttons"
-              ><span class="showcase-brand-name">ngx-daisy</span
-              ><span class="showcase-version bg-base-200 text-base-content/65"
-                >v{{ version }}</span
-              ></a
+          @if (componentSearchOpen()) {
+            <div
+              class="showcase-navigation-header-content showcase-navigation-search"
+              (keydown)="handleComponentSearchKeydown($event)"
             >
+              <dsy-searchable-select
+                class="min-w-0 flex-1"
+                aria-label="Search components"
+                placeholder="Search components"
+                inputClass="input-sm"
+                emptyText="No matching components."
+                [options]="componentSearchOptions"
+                (optionSelected)="selectComponent($event)"
+              />
+              <button
+                dsyButton
+                class="shrink-0"
+                variant="ghost"
+                shape="square"
+                size="sm"
+                type="button"
+                aria-label="Close component search"
+                (click)="closeComponentSearch()"
+              >
+                <dsy-icon size="1rem"><svg lucideX aria-hidden="true"></svg></dsy-icon>
+              </button>
+            </div>
           } @else {
-            <span class="showcase-navigation-title">Components</span>
-            <button
-              dsyButton
-              variant="ghost"
-              shape="square"
-              size="sm"
-              type="button"
-              aria-label="Close component navigation"
-              (click)="navigationDrawer.close()"
-            >
-              <dsy-icon size="1rem"><svg lucideX aria-hidden="true"></svg></dsy-icon>
-            </button>
+            <div class="showcase-navigation-header-content">
+              @if (persistentNavigation()) {
+                <a class="showcase-brand" routerLink="/buttons"
+                  ><span class="showcase-brand-name">ngx-daisy</span
+                  ><span class="showcase-version bg-base-200 text-base-content/65"
+                    >v{{ version }}</span
+                  ></a
+                >
+              } @else {
+                <span class="showcase-navigation-title">Components</span>
+              }
+              <div class="flex shrink-0 items-center gap-1">
+                <button
+                  #searchTrigger
+                  dsyButton
+                  variant="ghost"
+                  shape="square"
+                  size="sm"
+                  type="button"
+                  aria-label="Search components"
+                  (click)="openComponentSearch()"
+                >
+                  <dsy-icon size="1rem"><svg lucideSearch aria-hidden="true"></svg></dsy-icon>
+                </button>
+                @if (!persistentNavigation()) {
+                  <button
+                    dsyButton
+                    variant="ghost"
+                    shape="square"
+                    size="sm"
+                    type="button"
+                    aria-label="Close component navigation"
+                    (click)="navigationDrawer.close()"
+                  >
+                    <dsy-icon size="1rem"><svg lucideX aria-hidden="true"></svg></dsy-icon>
+                  </button>
+                }
+              </div>
+            </div>
           }
-        </div>
-        <div class="shrink-0 px-5 pt-3">
-          <dsy-searchable-select
-            #componentSearch
-            aria-label="Search components"
-            placeholder="Search components"
-            inputClass="input-sm"
-            emptyText="No matching components."
-            [options]="componentSearchOptions"
-            [disabled]="!navigationOpened()"
-            (optionSelected)="selectComponent($event, componentSearch)"
-          />
         </div>
         <nav class="showcase-navigation" aria-label="Components">
           @for (group of groups; track group.id) {

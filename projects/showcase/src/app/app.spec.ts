@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { BreakpointObserver, type BreakpointState } from '@angular/cdk/layout';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
-import { vi } from 'vitest';
+import { onTestFinished, vi } from 'vitest';
 import { showcasePages, showcaseGroups } from './showcase-pages';
 import { App } from './app';
 import { appConfig } from './app.config';
@@ -43,10 +43,28 @@ function buttonNamed(root: HTMLElement, name: string) {
   return button;
 }
 
-function componentSearch(root: HTMLElement): HTMLInputElement {
+function componentSearch(root: HTMLElement): HTMLInputElement | null {
   return root.querySelector<HTMLInputElement>(
     '#showcase-navigation input[role="combobox"][aria-label="Search components"]',
-  )!;
+  );
+}
+
+async function openComponentSearch(fixture: ComponentFixture<App>, root: HTMLElement) {
+  if (!('scrollIntoView' in HTMLElement.prototype)) {
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: vi.fn(),
+      writable: true,
+    });
+    onTestFinished(() => {
+      Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
+    });
+  }
+  buttonNamed(root, 'Search components').click();
+  await fixture.whenStable();
+  const search = componentSearch(root);
+  if (!search) throw new Error('Expected the component search input to open.');
+  return search;
 }
 
 function enterSearchQuery(search: HTMLInputElement, query: string): void {
@@ -174,17 +192,35 @@ describe('Showcase routes', () => {
     expect(document.activeElement).toBe(main);
   });
 
+  it('swaps the header title for search and restores focus when search closes', async () => {
+    const { fixture, root } = await renderShowcase('/buttons');
+    const header = root.querySelector<HTMLElement>('.showcase-navigation-header')!;
+    expect(header.querySelector('.showcase-brand-name')?.textContent).toBe('ngx-daisy');
+    expect(componentSearch(root)).toBeNull();
+    expect(header.contains(buttonNamed(root, 'Search components'))).toBe(true);
+
+    const search = await openComponentSearch(fixture, root);
+    expect(header.contains(search)).toBe(true);
+    expect(header.querySelector('.showcase-brand-name')).toBeNull();
+    expect(header.querySelector('button[aria-label="Search components"]')).toBeNull();
+    expect(document.activeElement).toBe(search);
+
+    buttonNamed(header, 'Close component search').click();
+    await fixture.whenStable();
+    expect(componentSearch(root)).toBeNull();
+    expect(header.querySelector('.showcase-brand-name')?.textContent).toBe('ngx-daisy');
+    expect(document.activeElement).toBe(buttonNamed(header, 'Search components'));
+  });
+
   it('filters the component catalog and navigates from the sidebar with Enter', async () => {
     const { fixture, router, root } = await renderShowcase('/buttons');
-    const search = componentSearch(root);
+    const search = await openComponentSearch(fixture, root);
     const navigation = root.querySelector('nav[aria-label="Components"]')!;
 
     expect(
       search.compareDocumentPosition(navigation) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
 
-    search.focus();
-    await fixture.whenStable();
     expect(searchResults(search)).toHaveLength(showcasePages.length);
     enterSearchQuery(search, 'not a component');
     await fixture.whenStable();
@@ -207,8 +243,7 @@ describe('Showcase routes', () => {
     expect(navigation.querySelector('a[aria-current="page"]')?.textContent.trim()).toBe(
       'Datepickers',
     );
-    expect(search.value).toBe('');
-    expect(search.getAttribute('aria-expanded')).toBe('false');
+    expect(componentSearch(root)).toBeNull();
     expect(document.activeElement).toBe(root.querySelector('main#showcase-content'));
   });
 
@@ -218,21 +253,11 @@ describe('Showcase routes', () => {
       const { fixture, router, root } = await renderShowcase(currentPath, false);
       const menu = buttonNamed(root, 'Open component navigation');
       const main = root.querySelector('main#showcase-content')!;
-      const search = componentSearch(root);
-
       menu.focus();
       menu.click();
       await fixture.whenStable();
-      search.focus();
-      enterSearchQuery(search, 'icons');
-      await fixture.whenStable();
-      search.dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
-      );
-      await fixture.whenStable();
-      expect(menu.getAttribute('aria-expanded')).toBe('true');
-      expect(search.getAttribute('aria-expanded')).toBe('false');
 
+      const search = await openComponentSearch(fixture, root);
       enterSearchQuery(search, 'icons');
       await fixture.whenStable();
       const [option] = searchResults(search);
@@ -242,12 +267,70 @@ describe('Showcase routes', () => {
       await fixture.whenStable();
 
       expect(router.url).toBe('/icons');
-      expect(search.value).toBe('');
+      expect(componentSearch(root)).toBeNull();
       expect(menu.getAttribute('aria-expanded')).toBe('false');
       expect(main.closest('[inert]')).toBeNull();
       expect(document.activeElement).toBe(main);
     },
   );
+
+  it('dismisses suggestions, search and the mobile drawer in Escape order', async () => {
+    const { fixture, root } = await renderShowcase('/buttons', false);
+    const menu = buttonNamed(root, 'Open component navigation');
+    const header = root.querySelector<HTMLElement>('.showcase-navigation-header')!;
+    menu.focus();
+    menu.click();
+    await fixture.whenStable();
+
+    const search = await openComponentSearch(fixture, root);
+    expect(header.querySelector('.showcase-navigation-title')).toBeNull();
+    expect(header.querySelector('[aria-label="Close component navigation"]')).toBeNull();
+    expect(search.getAttribute('aria-expanded')).toBe('true');
+    search.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    );
+    await fixture.whenStable();
+    expect(search.getAttribute('aria-expanded')).toBe('false');
+    expect(componentSearch(root)).toBe(search);
+    expect(menu.getAttribute('aria-expanded')).toBe('true');
+
+    search.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    );
+    await fixture.whenStable();
+    expect(componentSearch(root)).toBeNull();
+    expect(header.querySelector('.showcase-navigation-title')?.textContent).toBe('Components');
+    expect(menu.getAttribute('aria-expanded')).toBe('true');
+    const trigger = buttonNamed(header, 'Search components');
+    expect(document.activeElement).toBe(trigger);
+
+    trigger.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    );
+    await fixture.whenStable();
+    expect(menu.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(menu);
+  });
+
+  it('reopens mobile navigation with its title after the backdrop dismisses search', async () => {
+    const { fixture, root } = await renderShowcase('/buttons', false);
+    const menu = buttonNamed(root, 'Open component navigation');
+    menu.click();
+    await fixture.whenStable();
+
+    const search = await openComponentSearch(fixture, root);
+    enterSearchQuery(search, 'icons');
+    await fixture.whenStable();
+    root.querySelector<HTMLButtonElement>('#showcase-navigation .dsy-drawer-backdrop')!.click();
+    await fixture.whenStable();
+    expect(menu.getAttribute('aria-expanded')).toBe('false');
+
+    menu.click();
+    await fixture.whenStable();
+    expect(componentSearch(root)).toBeNull();
+    expect(root.querySelector('.showcase-navigation-title')?.textContent).toBe('Components');
+    expect((await openComponentSearch(fixture, root)).value).toBe('');
+  });
 
   it('renders each component route in isolation with its active navigation link, title and focused main', async () => {
     const { fixture, router, root } = await renderShowcase('/buttons');

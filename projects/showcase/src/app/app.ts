@@ -3,6 +3,7 @@ import {
   LucideMenu,
   LucideMoon,
   LucidePaintbrush,
+  LucideSearch,
   LucideSun,
   LucideX,
   LucideChevronDown,
@@ -16,6 +17,7 @@ import {
   ElementRef,
   inject,
   Injector,
+  linkedSignal,
   signal,
   viewChild,
   ViewEncapsulation,
@@ -56,6 +58,7 @@ import {
     LucideMenu,
     LucideMoon,
     LucidePaintbrush,
+    LucideSearch,
     LucideSun,
     LucideX,
     LucideChevronDown,
@@ -107,7 +110,15 @@ export class App {
   readonly desktop = signal(this.breakpoints.isMatched('(min-width: 1024px)'));
   readonly persistentNavigation = computed(() => this.desktop() && !this.themeBuilderPage());
   readonly navigationOpened = signal(this.persistentNavigation());
+  protected readonly componentSearchOpen = linkedSignal({
+    source: this.navigationOpened,
+    computation: () => false,
+  });
   private readonly navigation = viewChild<DsyDrawer>('navigationDrawer');
+  private readonly searchTrigger = viewChild('searchTrigger', {
+    read: ElementRef<HTMLButtonElement>,
+  });
+  private readonly componentSearch = viewChild(DsySearchableSelect);
   private readonly content = viewChild.required<ElementRef<HTMLElement>>('showcaseContent');
 
   constructor() {
@@ -143,14 +154,38 @@ export class App {
       });
   }
 
-  protected selectComponent(path: string, search: DsySearchableSelect): void {
-    search.value.set(null);
+  protected openComponentSearch(): void {
+    this.componentSearchOpen.set(true);
+    afterNextRender(() => this.componentSearch()?.focus({ preventScroll: true }), {
+      injector: this.injector,
+    });
+  }
+
+  protected closeComponentSearch(): void {
+    this.componentSearchOpen.set(false);
+    afterNextRender(
+      () => {
+        if (this.navigationOpened())
+          this.searchTrigger()?.nativeElement.focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
+  }
+
+  protected handleComponentSearchKeydown(event: KeyboardEvent): void {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+    event.preventDefault();
+    this.closeComponentSearch();
+  }
+
+  protected selectComponent(path: string): void {
     const url = '/' + path;
     if (this.router.url === url) this.finishComponentNavigation();
     else void this.router.navigateByUrl(url);
   }
 
   private finishComponentNavigation(): void {
+    this.componentSearchOpen.set(false);
     if (!this.persistentNavigation()) this.navigation()?.close({ restoreFocus: false });
     afterNextRender(() => this.content().nativeElement.focus({ preventScroll: true }), {
       injector: this.injector,

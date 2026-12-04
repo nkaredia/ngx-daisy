@@ -17,13 +17,24 @@
     border-inline-end: 1px solid var(--color-base-300);
   }
   .showcase-navigation-header {
+    flex: none;
+    padding: 1.5rem 1.25rem;
+    border-block-end: 1px solid var(--color-base-300);
+  }
+  .showcase-navigation-header-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    flex: none;
-    padding: 1.5rem 1.25rem;
-    border-block-end: 1px solid var(--color-base-300);
+    min-inline-size: 0;
+  }
+  .showcase-navigation-search {
+    align-items: flex-start;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-navigation-header-content {
+      animation: showcase-navigation-header-fade 160ms ease-out;
+    }
   }
   .showcase-navigation-title {
     font-size: 1rem;
@@ -117,6 +128,15 @@
     &:not(:has(input:checked)) > dsy-icon:last-child {
       color: color-mix(in oklab, var(--color-base-content) 35%, transparent);
     }
+  }
+}
+
+@keyframes showcase-navigation-header-fade {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
   }
 }
 
