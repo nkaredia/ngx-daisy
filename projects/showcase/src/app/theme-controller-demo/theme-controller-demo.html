@@ -14,61 +14,98 @@
         Let people choose the appearance that works for them. Apply a theme to a local preview or
         connect the choice to your application.
       </demo-documentation-header>
-      <div id="theme-controller-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Preview a theme choice in isolation. The page theme remains under the showcase sidebar
-          controls.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="theme-controller-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the available patterns and choose the one that fits your interface.</p>
-      </div>
 
-      <div class="demo-card">
-        <h3>Choose a theme</h3>
-        <div class="demo-row">
-          @for (name of themes; track name) {
-            <label
-              ><input
-                type="radio"
-                name="demo-theme"
-                [dsyThemeController]="name"
-                [checked]="theme() === name"
-                (changed)="theme.set($event.theme)"
-              />{{ name }}</label
-            >
-          }
+      <section
+        id="theme-controller-start"
+        class="component-page-section"
+        aria-labelledby="theme-controller-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="theme-controller-start-heading">Switch a reading preview to dark mode</h2>
+          <p>
+            Listen to <code translate="no">changed</code> and apply the selected theme to the
+            preview container. The theme applies inside that container.
+          </p>
         </div>
-      </div>
-      <div class="demo-card" [attr.data-theme]="theme()">
-        <h3>Scoped preview: {{ theme() }}</h3>
-        <p class="mb-4">
-          This preview follows the selected theme while the showcase keeps its shared theme.
-        </p>
-        <div class="demo-row">
-          <button dsyButton color="primary">Primary</button
-          ><button dsyButton color="secondary">Secondary</button
-          ><button dsyButton color="accent" variant="outline">Accent</button>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="theme-controller-playground"
+        class="component-page-section"
+        aria-labelledby="theme-controller-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="theme-controller-playground-heading">Try a theme choice in isolation</h2>
+          <p>
+            Preview a theme choice in isolation. The page theme remains under the showcase sidebar
+            controls.
+          </p>
         </div>
-      </div>
-      <div class="demo-card">
-        <h3>Checkbox / toggle</h3>
-        <label
-          ><input
-            type="checkbox"
-            class="toggle"
-            dsyThemeController="dark"
-            [checked]="theme() === 'dark'"
-            (changed)="theme.set($event.checked ? 'dark' : 'light')"
-          />
-          Dark preview</label
-        >
-      </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="theme-controller-examples"
+        class="component-page-section"
+        aria-labelledby="theme-controller-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="theme-controller-examples-heading">Offer a list or a switch</h2>
+          <p>
+            Use radios to show several theme names at once, or a checkbox to switch between two
+            appearances.
+          </p>
+        </div>
+
+        <div class="demo-card">
+          <h3>Choose a theme</h3>
+          <div class="demo-row">
+            @for (name of themes; track name) {
+              <label
+                ><input
+                  type="radio"
+                  name="demo-theme"
+                  [dsyThemeController]="name"
+                  [checked]="theme() === name"
+                  (changed)="theme.set($event.theme)"
+                />{{ name }}</label
+              >
+            }
+          </div>
+        </div>
+        <div class="demo-card" [attr.data-theme]="theme()">
+          <h3>Scoped preview: {{ theme() }}</h3>
+          <p class="mb-4">
+            This preview follows the selected theme while the showcase keeps its shared theme.
+          </p>
+          <div class="demo-row">
+            <button dsyButton color="primary">Primary</button
+            ><button dsyButton color="secondary">Secondary</button
+            ><button dsyButton color="accent" variant="outline">Accent</button>
+          </div>
+        </div>
+        <div class="demo-card">
+          <h3>Checkbox / toggle</h3>
+          <label
+            ><input
+              type="checkbox"
+              class="toggle"
+              dsyThemeController="dark"
+              [checked]="theme() === 'dark'"
+              (changed)="theme.set($event.checked ? 'dark' : 'light')"
+            />
+            Dark preview</label
+          >
+        </div>
+      </section>
     </section>
   </div>
   <demo-component-documentation [content]="documentation" [playground]="playground" />

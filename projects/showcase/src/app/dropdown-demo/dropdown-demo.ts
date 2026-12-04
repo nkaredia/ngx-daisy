@@ -40,8 +40,15 @@ import {
 })
 export class DropdownDemo {
   readonly playground = playground;
+  readonly starter = playground.inlinePreviews[0];
+  readonly preferences = playground.inlinePreviews[1];
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'dropdown-overview', label: 'Overview' },
+    { id: 'dropdown-start', label: 'Get started' },
+    { id: 'dropdown-playground', label: 'Playground' },
+    { id: 'dropdown-examples', label: 'UI examples' },
+  ]);
   readonly selection = signal('Nothing selected');
   readonly placement = signal<DsyDropdownPlacement>('bottom');
   readonly align = signal<DsyDropdownAlign>('start');

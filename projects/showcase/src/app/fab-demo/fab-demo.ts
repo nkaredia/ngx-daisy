@@ -1,10 +1,13 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import {
   LucidePlus,
   LucideX,
   LucideArrowUpRight,
   LucideCheck,
+  LucideCopy,
   LucideDownload,
+  LucideMail,
 } from '@lucide/angular';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -32,10 +35,13 @@ import {
     LucideX,
     LucideArrowUpRight,
     LucideCheck,
+    LucideCopy,
     LucideDownload,
+    LucideMail,
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyButton,
     DsyFab,
     DsyFabTrigger,
@@ -50,7 +56,13 @@ import {
 })
 export class FabDemo {
   readonly playground = playground;
+  readonly starter = playground.inlinePreviews[0];
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'fab-overview', label: 'Overview' },
+    { id: 'fab-start', label: 'Get started' },
+    { id: 'fab-playground', label: 'Playground' },
+    { id: 'fab-examples', label: 'UI examples' },
+  ]);
   readonly action = signal('Choose an action');
 }

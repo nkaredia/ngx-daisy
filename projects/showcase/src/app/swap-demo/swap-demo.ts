@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -19,6 +20,7 @@ import { LucideLaugh, LucideSmile, LucideVolume2, LucideVolumeX } from '@lucide/
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsySwap,
     FormsModule,
     LucideLaugh,
@@ -33,8 +35,14 @@ import { LucideLaugh, LucideSmile, LucideVolume2, LucideVolumeX } from '@lucide/
 })
 export class SwapDemo {
   readonly playground = playground;
+  readonly starter = playground.inlinePreviews[0];
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'swap-overview', label: 'Overview' },
+    { id: 'swap-start', label: 'Get started' },
+    { id: 'swap-playground', label: 'Playground' },
+    { id: 'swap-examples', label: 'UI examples' },
+  ]);
   readonly sound = signal(false);
   readonly formValue = signal(true);
   readonly disabled = signal(false);

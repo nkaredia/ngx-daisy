@@ -14,77 +14,110 @@
         Give a focused decision its own space. Keep the purpose clear, explain what happens next,
         and provide an obvious way to leave.
       </demo-documentation-header>
-      <div id="modal-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Explore a project dialog. Change placement and dismissal behavior without losing the
-          surrounding page.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="modal-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>
-          Open a component with data or control the placement and dismissal of a projected modal.
-        </p>
-      </div>
 
-      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
+      <section
+        id="modal-start"
+        class="component-page-section"
+        aria-labelledby="modal-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="modal-start-heading">Confirm a draft archive</h2>
+          <p>
+            Project a title, explanation, and actions into <code translate="no">DsyModal</code>. Use
+            the close result to apply the change only after confirmation.
+          </p>
+        </div>
         <demo-inline-preview-shell
-          [component]="preview.component"
-          [title]="preview.title"
-          [showTypescript]="preview.showTypescript ?? false"
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="modal-playground"
+        class="component-page-section"
+        aria-labelledby="modal-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="modal-playground-heading">Try it with a project dialog</h2>
+          <p>
+            Explore a project dialog. Change placement and dismissal behavior without losing the
+            surrounding page.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="modal-examples"
+        class="component-page-section"
+        aria-labelledby="modal-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="modal-examples-heading">Open a component or a nested dialog</h2>
+          <p>
+            Use the dialog service to pass data into a component. A projected modal works when the
+            title, content, and actions live in the current template.
+          </p>
+        </div>
+
+        <demo-inline-preview-shell
+          [component]="componentDialog.component"
+          [title]="componentDialog.title"
+          [showTypescript]="componentDialog.showTypescript ?? false"
           description="The dialog starts with the current project name. Save to apply the returned name, or dismiss to keep the current one."
           presentation="split"
         />
-      }
 
-      <div class="demo-card">
-        <h3>Placement and dismissal</h3>
-        <div class="demo-row">
-          <label
-            >Placement
-            <select #p (change)="placement.set($any(p.value))">
-              @for (value of placements; track value) {
-                <option>{{ value }}</option>
-              }
-            </select></label
-          ><label
-            ><input type="checkbox" #lock (change)="locked.set(lock.checked)" /> Require an explicit
-            choice</label
-          ><button dsyButton color="primary" (click)="dialog.open()">Open dialog</button>
+        <div class="demo-card">
+          <h3>Placement and dismissal</h3>
+          <div class="demo-row">
+            <label
+              >Placement
+              <select #p (change)="placement.set($any(p.value))">
+                @for (value of placements; track value) {
+                  <option>{{ value }}</option>
+                }
+              </select></label
+            ><label
+              ><input type="checkbox" #lock (change)="locked.set(lock.checked)" /> Require an
+              explicit choice</label
+            ><button dsyButton color="primary" (click)="dialog.open()">Open dialog</button>
+          </div>
+          <p class="demo-status" aria-live="polite">{{ result() }}</p>
         </div>
-        <p class="demo-status" aria-live="polite">{{ result() }}</p>
-      </div>
-      <dsy-modal
-        #dialog
-        [placement]="placement()"
-        [disableClose]="locked()"
-        aria-labelledby="project-dialog-title"
-        (closed)="result.set($event ? 'Result: ' + $event : 'Dismissed')"
-        ><h3 dsyModalTitle id="project-dialog-title">Create a project</h3>
-        <div dsyModalContent>
-          <p class="mb-4">Choose a name for your next project.</p>
-          <label>Project name <input type="text" value="My project" cdkFocusInitial /></label>
-          <p class="mt-4">You can open another dialog without losing your place.</p>
-          <button dsyButton variant="outline" class="mt-4" (click)="nested.open()">
-            Open nested dialog
-          </button>
-        </div>
-        <div dsyModalActions>
-          <button dsyButton dsyModalClose="cancelled">Cancel</button
-          ><button dsyButton color="primary" dsyModalClose="created">Create project</button>
-        </div>
-        <dsy-modal #nested aria-labelledby="confirm-title" width="24rem"
-          ><h3 dsyModalTitle id="confirm-title">A second dialog</h3>
-          <p dsyModalContent>Escape closes only this dialog and returns focus to the first.</p>
+        <dsy-modal
+          #dialog
+          [placement]="placement()"
+          [disableClose]="locked()"
+          aria-labelledby="project-dialog-title"
+          (closed)="result.set($event ? 'Result: ' + $event : 'Dismissed')"
+          ><h3 dsyModalTitle id="project-dialog-title">Create a project</h3>
+          <div dsyModalContent>
+            <p class="mb-4">Choose a name for your next project.</p>
+            <label>Project name <input type="text" value="My project" cdkFocusInitial /></label>
+            <p class="mt-4">You can open another dialog without losing your place.</p>
+            <button dsyButton variant="outline" class="mt-4" (click)="nested.open()">
+              Open nested dialog
+            </button>
+          </div>
           <div dsyModalActions>
-            <button dsyButton color="primary" dsyModalClose>Back to project</button>
-          </div></dsy-modal
-        ></dsy-modal
-      >
+            <button dsyButton dsyModalClose="cancelled">Cancel</button
+            ><button dsyButton color="primary" dsyModalClose="created">Create project</button>
+          </div>
+          <dsy-modal #nested aria-labelledby="confirm-title" width="24rem"
+            ><h3 dsyModalTitle id="confirm-title">A second dialog</h3>
+            <p dsyModalContent>Escape closes only this dialog and returns focus to the first.</p>
+            <div dsyModalActions>
+              <button dsyButton color="primary" dsyModalClose>Back to project</button>
+            </div></dsy-modal
+          ></dsy-modal
+        >
+      </section>
     </section>
   </div>
   <demo-component-documentation [content]="documentation" [playground]="playground" />

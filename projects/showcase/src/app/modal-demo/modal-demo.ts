@@ -41,8 +41,15 @@ import {
 })
 export class ModalDemo {
   readonly playground = playground;
+  readonly starter = playground.inlinePreviews[0];
+  readonly componentDialog = playground.inlinePreviews[1];
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'modal-overview', label: 'Overview' },
+    { id: 'modal-start', label: 'Get started' },
+    { id: 'modal-playground', label: 'Playground' },
+    { id: 'modal-examples', label: 'UI examples' },
+  ]);
   readonly placement = signal<DsyModalPlacement>('middle');
   readonly locked = signal(false);
   readonly result = signal('No result yet');

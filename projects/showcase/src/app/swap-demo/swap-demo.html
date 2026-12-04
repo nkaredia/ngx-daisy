@@ -14,57 +14,90 @@
         Show two sides of the same control. Pair each visual state with a clear label and let your
         application own its value.
       </demo-documentation-header>
-      <div id="swap-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Compare state, animation and appearance. Use the complete example to connect the control
-          to local application state.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="swap-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the available patterns and choose the one that fits your interface.</p>
-      </div>
 
-      <div class="demo-grid">
-        <div class="demo-card">
-          <h3>Rotate</h3>
-          <dsy-swap animation="rotate" [(checked)]="sound" aria-label="Sound" size="lg"
-            ><svg dsySwapOff lucideVolumeX size="1em" aria-hidden="true"></svg
-            ><svg dsySwapOn lucideVolume2 size="1em" aria-hidden="true"></svg
-          ></dsy-swap>
-          <p class="demo-status">Sound {{ sound() ? 'on' : 'off' }}</p>
+      <section id="swap-start" class="component-page-section" aria-labelledby="swap-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="swap-start-heading">Mute and unmute playback</h2>
+          <p>
+            Bind <code translate="no">checked</code> to a signal and project one icon for each
+            state. A single accessible name identifies the toggle in both states.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="swap-playground"
+        class="component-page-section"
+        aria-labelledby="swap-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="swap-playground-heading">Try it with live playback controls</h2>
+          <p>
+            Compare state, animation and appearance. Use the complete example to connect the control
+            to local application state.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="swap-examples"
+        class="component-page-section"
+        aria-labelledby="swap-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="swap-examples-heading">Compare motion and form states</h2>
+          <p>
+            Try rotate and flip animations, show a mixed selection, or connect the swap to an
+            Angular form.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-card">
+            <h3>Rotate</h3>
+            <dsy-swap animation="rotate" [(checked)]="sound" aria-label="Sound" size="lg"
+              ><svg dsySwapOff lucideVolumeX size="1em" aria-hidden="true"></svg
+              ><svg dsySwapOn lucideVolume2 size="1em" aria-hidden="true"></svg
+            ></dsy-swap>
+            <p class="demo-status">Sound {{ sound() ? 'on' : 'off' }}</p>
+          </div>
+          <div class="demo-card">
+            <h3>Flip</h3>
+            <dsy-swap animation="flip" aria-label="Change expression" size="lg"
+              ><svg dsySwapOff lucideSmile size="1em" aria-hidden="true"></svg
+              ><svg dsySwapOn lucideLaugh size="1em" aria-hidden="true"></svg
+            ></dsy-swap>
+          </div>
+          <div class="demo-card">
+            <h3>Select all items</h3>
+            <dsy-swap [indeterminate]="true" color="primary" variant="outline"
+              ><span dsySwapOff>None</span><span dsySwapOn>All</span
+              ><span dsySwapIndeterminate>Some</span></dsy-swap
+            >
+          </div>
         </div>
         <div class="demo-card">
-          <h3>Flip</h3>
-          <dsy-swap animation="flip" aria-label="Change expression" size="lg"
-            ><svg dsySwapOff lucideSmile size="1em" aria-hidden="true"></svg
-            ><svg dsySwapOn lucideLaugh size="1em" aria-hidden="true"></svg
-          ></dsy-swap>
+          <h3>Angular forms</h3>
+          <div class="demo-row">
+            <dsy-swap
+              [ngModel]="formValue()"
+              (ngModelChange)="formValue.set($event)"
+              [disabled]="disabled()"
+              ><span dsySwapOff>Updates off</span><span dsySwapOn>Updates on</span></dsy-swap
+            ><label><input type="checkbox" #d (change)="disabled.set(d.checked)" /> Disabled</label>
+          </div>
+          <p class="demo-status">Form value: {{ formValue() }}</p>
         </div>
-        <div class="demo-card">
-          <h3>Select all items</h3>
-          <dsy-swap [indeterminate]="true" color="primary" variant="outline"
-            ><span dsySwapOff>None</span><span dsySwapOn>All</span
-            ><span dsySwapIndeterminate>Some</span></dsy-swap
-          >
-        </div>
-      </div>
-      <div class="demo-card">
-        <h3>Angular forms</h3>
-        <div class="demo-row">
-          <dsy-swap
-            [ngModel]="formValue()"
-            (ngModelChange)="formValue.set($event)"
-            [disabled]="disabled()"
-            ><span dsySwapOff>Updates off</span><span dsySwapOn>Updates on</span></dsy-swap
-          ><label><input type="checkbox" #d (change)="disabled.set(d.checked)" /> Disabled</label>
-        </div>
-        <p class="demo-status">Form value: {{ formValue() }}</p>
-      </div>
+      </section>
     </section>
   </div>
   <demo-component-documentation [content]="documentation" [playground]="playground" />
