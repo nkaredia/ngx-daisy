@@ -31,7 +31,8 @@ export class StepsDemo {
   readonly documentation = documentation;
   readonly documentationSections = componentDocumentationSections(documentation.id, [
     { id: 'steps-overview', label: 'Overview' },
-    { id: 'steps-playground', label: 'Progress display' },
-    { id: 'stepper-playground', label: 'Switch modes' },
+    { id: 'steps-playground', label: 'Progress list' },
+    { id: 'stepper-examples', label: 'Validated workflow' },
+    { id: 'stepper-playground', label: 'Playground' },
   ]);
 }

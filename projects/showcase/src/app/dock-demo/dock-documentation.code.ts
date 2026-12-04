@@ -5,14 +5,13 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/dock',
   summary: 'Keep a compact set of primary destinations available at the bottom of the viewport.',
   usage: [
-    'Limit the dock to frequently used destinations and include short labels. Reserve page space for its fixed position so content is not covered.',
+    'Limit the dock to frequently used destinations and keep labels visible alongside the icons. Reserve space above a fixed dock so the final content remains reachable.',
   ],
   angular: [
-    'Apply DsyDockItem to links or buttons and bind active from the router or application state. DsyDockLabel styles the destination label.',
+    'Apply DsyDockItem to anchors for navigation or to native buttons for view changes in place. Bind active to RouterLinkActive or application state, and project the label with DsyDockLabel.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'The dock follows the active daisyUI theme. Set size for the available room, and use a relative position to keep a dock inside an embedded preview.',
   ],
   accessibility: [
     'Keep native navigation semantics and meaningful names. Active items expose current-page state; disabled items leave keyboard navigation and block activation.',

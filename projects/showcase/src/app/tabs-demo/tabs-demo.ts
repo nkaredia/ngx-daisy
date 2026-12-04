@@ -7,14 +7,7 @@ import { documentation } from './tabs-documentation.code';
 import { playground } from './playground';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
 import { DsyTabs, DsyTab, DsyTabPanel } from '@ngx-daisy/cdk/tabs';
 
 @Component({
@@ -38,6 +31,13 @@ import { DsyTabs, DsyTab, DsyTabPanel } from '@ngx-daisy/cdk/tabs';
 export class TabsDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly orderServiceTabs = playground.inlinePreviews[0];
+  readonly namedTabs = playground.inlinePreviews[1];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'tabs-overview', label: 'Overview' },
+    { id: 'tabs-start', label: 'Get started' },
+    { id: 'tabs-playground', label: 'Playground' },
+    { id: 'tabs-examples', label: 'Selection and layout' },
+  ]);
   readonly selected = signal(0);
 }

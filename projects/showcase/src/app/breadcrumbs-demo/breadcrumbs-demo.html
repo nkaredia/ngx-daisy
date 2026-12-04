@@ -11,34 +11,49 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/breadcrumbs/"
       >
-        A labelled navigation landmark with native list and link semantics.
+        Show where the current page sits in a hierarchy and give people a way back to its ancestors.
       </demo-documentation-header>
+      <section id="breadcrumbs-start" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Link each ancestor</h2>
+          <p>
+            Give the trail a navigation label. Mark the last item as the current page and leave it
+            as text.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="showcaseTrail.component"
+          [title]="showcaseTrail.title"
+          [showTypescript]="showcaseTrail.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="breadcrumbs-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Try a trail in context</h2>
+        <p>Change the navigation label and inspect the native links and current page marker.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="breadcrumbs-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Fit the trail to the available space</h2>
+        <p>
+          Keep meaningful levels in the trail. When a path is wide, let it scroll within the
+          breadcrumb landmark.
+        </p>
       </div>
 
       <section class="demo-card">
-        <h3>Project location</h3>
+        <h3>Component location</h3>
         <dsy-breadcrumbs
           ><li><a href="/buttons">Components</a></li>
-          <li><a href="/cards">Data Display</a></li>
+          <li><a href="/cards">Cards</a></li>
           <li aria-current="page">Breadcrumbs</li></dsy-breadcrumbs
         >
       </section>
       <section class="demo-card">
         <h3>Long paths</h3>
-        <dsy-breadcrumbs class="max-w-full" aria-label="Long path" tabindex="0"
+        <dsy-breadcrumbs class="max-w-full" label="Long path" tabindex="0"
           ><li>Workspace</li>
           <li>Design system</li>
           <li>Documentation</li>

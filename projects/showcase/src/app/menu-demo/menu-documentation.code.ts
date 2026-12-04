@@ -5,17 +5,17 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/menu',
   summary: 'Arrange site navigation and related links with native lists and optional disclosures.',
   usage: [
-    'Group destinations under concise titles. Use details/summary for composed submenus; dropdown-part directives provide appearance only.',
+    'Give related destinations a short group title. Start with a flat list and use a disclosure when one group needs several links.',
   ],
   angular: [
-    'Use DsyMenuItem on real links/buttons and derive active state from routing. DsyMenuSubmenu exposes an opened model on native details. For ARIA command-menu behavior use Dropdown instead.',
+    'Use DsyMenuItem on links and bind active to the current route. DsyMenuSubmenu exposes an opened model on native details when the app needs to read or set its state.',
+    'Use Dropdown for action commands that need application menu keyboard behavior.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Use orientation to choose a row or column. Project your own text, decorative icons, and layout utilities inside the links.',
   ],
   accessibility: [
-    'Keep normal Tab order, native disclosure keyboard behavior and meaningful destinations. Active items expose aria-current; disabled items do not activate.',
+    'Put navigation links in a named nav element. Active items expose aria-current and native details retain their keyboard behavior.',
   ],
   apiNotes: [],
   files: [

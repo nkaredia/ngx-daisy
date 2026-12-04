@@ -11,49 +11,77 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/menu/"
       >
-        Native navigation lists retain normal Tab navigation and details/summary disclosure
-        behavior.
+        Group related destinations in a navigation list. Add a disclosure when a section has
+        additional links.
       </demo-documentation-header>
-      <div id="menu-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
+
+      <section id="menu-start" class="component-page-section" aria-labelledby="menu-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="menu-start-title">Mark the current destination</h2>
+          <p>
+            Add <code>dsyMenuItem</code> to each link. Bind its <code>active</code> state to the
+            current route so readers can see where they are.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="sectionMenu.component"
+          [title]="sectionMenu.title"
+          [showTypescript]="sectionMenu.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="menu-playground"
+        class="component-page-section"
+        aria-labelledby="menu-playground-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="menu-playground-title">Adjust a workspace menu</h2>
+          <p>Compare item states and use the property controls to change the menu layout.</p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
       <div id="menu-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Group links or show them in a row</h2>
+        <p>
+          Use <code>details</code> and <code>summary</code> for a section of related links. A
+          horizontal menu works well for a short set of peer destinations.
+        </p>
       </div>
 
       <section class="demo-card">
         <h3>Project navigation</h3>
-        <ul dsyMenu class="catalog-menu bg-base-200 rounded-box">
-          <li dsyMenuTitle>Workspace</li>
-          <li><a dsyMenuItem active href="/menus">Overview</a></li>
-          <li>
-            <details dsyMenuSubmenu [(opened)]="expanded">
-              <summary>Components</summary>
-              <ul>
-                <li><a dsyMenuItem href="/buttons">Buttons</a></li>
-                <li><a dsyMenuItem href="/cards">Cards</a></li>
-                <li><a dsyMenuItem href="/tables">Tables</a></li>
-              </ul>
-            </details>
-          </li>
-          <li><a dsyMenuItem disabled href="/menus">Administration</a></li>
-        </ul>
+        <nav aria-label="Project navigation">
+          <ul dsyMenu class="catalog-menu bg-base-200 rounded-box">
+            <li dsyMenuTitle>Workspace</li>
+            <li><a dsyMenuItem active href="/menus">Overview</a></li>
+            <li>
+              <details dsyMenuSubmenu [(opened)]="expanded">
+                <summary>Components</summary>
+                <ul>
+                  <li><a dsyMenuItem href="/buttons">Buttons</a></li>
+                  <li><a dsyMenuItem href="/cards">Cards</a></li>
+                  <li><a dsyMenuItem href="/tables">Tables</a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a dsyMenuItem disabled href="/menus">Administration</a></li>
+          </ul>
+        </nav>
         <p class="demo-status">Submenu: {{ expanded() ? 'open' : 'closed' }}</p>
       </section>
       <section class="demo-card">
         <h3>Horizontal menu</h3>
-        <ul dsyMenu orientation="horizontal">
-          <li><a dsyMenuItem href="/inputs">Inputs</a></li>
-          <li><a dsyMenuItem href="/carousels">Carousels</a></li>
-        </ul>
+        <nav aria-label="Example shortcuts">
+          <ul dsyMenu orientation="horizontal">
+            <li><a dsyMenuItem href="/inputs">Inputs</a></li>
+            <li><a dsyMenuItem href="/carousels">Carousels</a></li>
+          </ul>
+        </nav>
       </section>
     </section>
   </div>

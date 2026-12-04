@@ -6,10 +6,13 @@ import {
   DsyMenuDropdownToggle,
   DsyMenuTitle,
 } from '@ngx-daisy/cdk/menu';
-import type { Playground } from '../playground/playground.types';
+import type { Playground, PlaygroundInlinePreview } from '../playground/playground.types';
 import { MenuExample } from './example/menu-example';
+import { SectionMenu } from './example/section-menu';
 
-export const playground: Playground = {
+export const playground: Playground & {
+  readonly inlinePreviews: readonly [PlaygroundInlinePreview];
+} = {
   components: [
     { class: DsyMenu /** Generate props during build */ },
     { class: DsyMenuItem /** Generate props during build */ },
@@ -19,4 +22,5 @@ export const playground: Playground = {
     { class: DsyMenuTitle /** Generate props during build */ },
   ],
   previews: [MenuExample],
+  inlinePreviews: [{ title: 'Component sections', component: SectionMenu, showTypescript: true }],
 };

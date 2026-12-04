@@ -4,16 +4,10 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './breadcrumbs-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyBreadcrumbs } from '@ngx-daisy/cdk/breadcrumbs';
 
 @Component({
@@ -23,6 +17,7 @@ import { DsyBreadcrumbs } from '@ngx-daisy/cdk/breadcrumbs';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyBreadcrumbs,
   ],
@@ -34,5 +29,11 @@ import { DsyBreadcrumbs } from '@ngx-daisy/cdk/breadcrumbs';
 export class BreadcrumbsDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly showcaseTrail = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'breadcrumbs-overview', label: 'Overview' },
+    { id: 'breadcrumbs-start', label: 'Get started' },
+    { id: 'breadcrumbs-playground', label: 'Playground' },
+    { id: 'breadcrumbs-examples', label: 'Long trails' },
+  ]);
 }

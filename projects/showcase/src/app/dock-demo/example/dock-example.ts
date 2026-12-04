@@ -1,4 +1,4 @@
-import { LucideSparkles } from '@lucide/angular';
+import { LucideActivity, LucideHouse, LucideLayoutGrid, LucideSparkles } from '@lucide/angular';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -23,7 +23,15 @@ interface DockItemValues {
 @Component({
   selector: 'demo-dock-example',
   standalone: true,
-  imports: [LucideSparkles, DsyDock, DsyDockItem, DsyDockLabel],
+  imports: [
+    LucideActivity,
+    LucideHouse,
+    LucideLayoutGrid,
+    LucideSparkles,
+    DsyDock,
+    DsyDockItem,
+    DsyDockLabel,
+  ],
   templateUrl: './dock-example.html',
   styleUrl: './dock-example.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
