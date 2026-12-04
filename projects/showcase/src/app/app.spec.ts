@@ -59,7 +59,11 @@ describe('Showcase routes', () => {
     ]);
     const paths = showcaseGroups.flatMap((group) => group.pages.map((page) => page.path));
     expect(new Set(paths).size).toBe(showcasePages.length);
-    expect(paths).toHaveLength(71);
+    expect(paths).toHaveLength(72);
+    const dataInputPaths = showcaseGroups
+      .find((group) => group.id === 'data-input')!
+      .pages.map((page) => page.path);
+    expect(dataInputPaths[dataInputPaths.indexOf('inputs') + 1]).toBe('input-masking');
     expect(root.querySelector('.showcase-brand-name')?.textContent).toBe('ngx-daisy');
     expect(root.querySelector('.showcase-version')?.textContent).toMatch(/^v\d+\.\d+\.\d+/);
     expect(root.querySelectorAll('.showcase-navigation-group')).toHaveLength(7);
@@ -154,7 +158,7 @@ describe('Showcase routes', () => {
     expect(document.activeElement).toBe(main);
   });
 
-  it('renders each direct route in isolation with its active navigation link, title and focused main', async () => {
+  it('renders each component route in isolation with its active navigation link, title and focused main', async () => {
     const { fixture, router, root } = await renderShowcase('/buttons');
     const navigation = root.querySelector('nav[aria-label="Components"]');
     const main = root.querySelector<HTMLElement>('main#showcase-content');
@@ -279,6 +283,39 @@ describe('Showcase routes', () => {
       expect(links.filter((link) => link.getAttribute('aria-current') === 'page')).toHaveLength(1);
       expect(document.title).toBe(`${label} | ngx-daisy`);
       expect(document.activeElement).toBe(main);
+    }
+  });
+
+  it('links the native text controls to the input masking guide and its examples', async () => {
+    const { fixture, router, root } = await renderShowcase('/inputs');
+    const main = root.querySelector<HTMLElement>('main#showcase-content')!;
+    const maskingLink = 'a[href="/input-masking"]';
+    expect(main.querySelector(maskingLink)).not.toBeNull();
+
+    await router.navigateByUrl('/textareas');
+    await fixture.whenStable();
+    main.querySelector<HTMLAnchorElement>(maskingLink)!.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/input-masking');
+    expect(document.title).toBe('Input Masking | ngx-daisy');
+    expect(main.querySelector('h1')?.textContent?.trim()).toBe('Input Masking');
+    expect(main.querySelector('demo-input-masking-demo')).not.toBeNull();
+    expect(main.querySelectorAll('demo-inline-preview-shell')).toHaveLength(9);
+    expect(
+      root
+        .querySelector(`nav[aria-label="Components"] ${maskingLink}`)
+        ?.getAttribute('aria-current'),
+    ).toBe('page');
+    expect(document.activeElement).toBe(main);
+
+    const sectionLinks = main.querySelectorAll<HTMLAnchorElement>(
+      'demo-documentation-navigation a',
+    );
+    expect(sectionLinks.length).toBeGreaterThan(0);
+    const ids = new Set(Array.from(main.querySelectorAll('[id]'), (element) => element.id));
+    for (const link of sectionLinks) {
+      expect(ids.has(new URL(link.href).hash.slice(1))).toBe(true);
     }
   });
 

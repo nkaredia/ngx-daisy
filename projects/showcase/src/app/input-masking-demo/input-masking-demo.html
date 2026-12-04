@@ -1,0 +1,42 @@
+<demo-documentation-page
+  [sections]="documentationSections"
+  navigationLabel="Input Masking documentation sections"
+>
+  <div id="input-masking-overview" class="component-documentation-demo">
+    <article class="component-page" aria-labelledby="input-masking-title">
+      <demo-documentation-header
+        title="Input Masking"
+        headingId="input-masking-title"
+        category="Data Input"
+        [entryPoint]="documentation.entryPoint"
+      >
+        Format native input and textarea values as people type or paste, and choose what Angular
+        Forms stores.
+      </demo-documentation-header>
+
+      @for (section of sections; track section.id) {
+        <section
+          class="component-page-section"
+          [id]="section.id"
+          [attr.aria-labelledby]="section.id + '-heading'"
+        >
+          <div class="component-page-section-heading">
+            <h2 [id]="section.id + '-heading'">{{ section.label }}</h2>
+            <p>{{ section.description }}</p>
+          </div>
+          @for (example of section.examples; track example.component) {
+            <demo-inline-preview-shell
+              [component]="example.component"
+              [title]="example.title"
+              [description]="example.description ?? ''"
+              [showTypescript]="example.showTypescript ?? false"
+              [presentation]="section.id === 'input-masking-get-started' ? 'split' : 'framed'"
+            />
+          }
+        </section>
+      }
+    </article>
+  </div>
+
+  <demo-component-documentation [content]="documentation" [playground]="playground" />
+</demo-documentation-page>

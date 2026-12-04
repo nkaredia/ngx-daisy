@@ -9,6 +9,7 @@ import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
+import { RouterLink } from '@angular/router';
 import { DsyButton } from '@ngx-daisy/cdk/button';
 import { DsyFormField, DsyHint } from '@ngx-daisy/cdk/form-field';
 import { DsyTextarea } from '@ngx-daisy/cdk/textarea';
@@ -21,6 +22,7 @@ import { DsyTextarea } from '@ngx-daisy/cdk/textarea';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    RouterLink,
     FormField,
     ReactiveFormsModule,
     DsyFormField,
