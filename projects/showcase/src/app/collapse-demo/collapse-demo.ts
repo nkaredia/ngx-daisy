@@ -3,16 +3,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './collapse-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
 import { DsyCollapse } from '@ngx-daisy/cdk/collapse';
 
 @Component({
@@ -22,6 +17,7 @@ import { DsyCollapse } from '@ngx-daisy/cdk/collapse';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyCollapse,
   ],
@@ -33,6 +29,12 @@ import { DsyCollapse } from '@ngx-daisy/cdk/collapse';
 export class CollapseDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly pickupInstructions = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'collapse-overview', label: 'Overview' },
+    { id: 'collapse-start', label: 'Get started' },
+    { id: 'collapse-playground', label: 'Playground' },
+    { id: 'collapse-examples', label: 'Disclosure variants' },
+  ]);
   readonly opened = signal(true);
 }

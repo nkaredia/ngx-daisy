@@ -11,38 +11,69 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/hover-3d/"
       >
-        A subtle pointer tilt that preserves links and buttons. Reduced-motion preferences disable
-        the effect.
+        Add a decorative tilt to a featured card as the pointer moves over it.
       </demo-documentation-header>
-      <div id="hover-3d-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="hover-3d-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Interactive content</h3>
-        <dsy-hover-3d class="display-tilt-card"
-          ><div class="display-slide art-mountain">
-            <span>Featured collection</span>
-            <h3>Take a different angle</h3>
-            <button type="button" class="display-button" (click)="saved.update(toggle)">
-              {{ saved() ? 'Saved' : 'Save collection' }}
-            </button>
-          </div></dsy-hover-3d
-        >
-        <p class="demo-status" aria-live="polite">
-          {{ saved() ? 'Collection saved' : 'Ready to explore' }}
-        </p>
+      <section
+        id="hover-3d-start"
+        class="component-page-section"
+        aria-labelledby="hover-3d-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="hover-3d-start-heading">Tilt a featured card</h2>
+          <p>
+            Move the pointer over the trail guide. Its name and description stay visible with motion
+            disabled or on a touch device.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="coastalTrailGuide.component"
+          [title]="coastalTrailGuide.title"
+          [showTypescript]="coastalTrailGuide.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="hover-3d-playground"
+        class="component-page-section"
+        aria-labelledby="hover-3d-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="hover-3d-playground-heading">Try it with a collection card</h2>
+          <p>Set <code>disabled</code> to turn off the tilt. The save action remains available.</p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="hover-3d-examples"
+        class="component-page-section"
+        aria-labelledby="hover-3d-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="hover-3d-examples-heading">Keep card actions available</h2>
+          <p>
+            Use an ordinary button or link for the action inside the card. Keep the tilt decorative.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Interactive content</h3>
+          <dsy-hover-3d class="display-tilt-card">
+            <div class="display-slide art-mountain">
+              <span>Featured collection</span>
+              <h3>Take a different angle</h3>
+              <button type="button" class="display-button" (click)="saved.update(toggle)">
+                {{ saved() ? 'Saved' : 'Save collection' }}
+              </button>
+            </div>
+          </dsy-hover-3d>
+          <p class="demo-status" aria-live="polite">
+            {{ saved() ? 'Collection saved' : 'Ready to explore' }}
+          </p>
+        </section>
       </section>
     </section>
   </div>

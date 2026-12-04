@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/hover-3d',
   summary: 'Give a surface a subtle pointer-driven tilt effect.',
   usage: [
-    'Use decorative tilt on featured cards or media. Keep the underlying composition readable and usable when the effect is disabled.',
+    'Use tilt sparingly on a featured card or illustration. Keep key details visible on the resting card.',
   ],
   angular: [
-    'Project ordinary content and bind disabled if the application needs to suppress the effect. The wrapper retains working projected links and buttons.',
+    'Project your card content and bind disabled to turn off the effect. Use ordinary links for navigation and buttons for actions inside the card.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Style the projected card with theme surfaces and allow space around it for tilt. Keep focus indicators visible on projected controls.',
   ],
   accessibility: [
-    'Do not communicate essential state through tilt. Reduced-motion preferences suppress the effect; keyboard users still access projected controls normally.',
+    'Keep essential information in visible text. Reduced-motion preferences suppress the tilt, and projected controls remain available through their usual interactions.',
   ],
   apiNotes: [],
   files: [

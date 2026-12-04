@@ -5,14 +5,14 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/collapse',
   summary: 'Reveal or hide supporting content with an accessible disclosure.',
   usage: [
-    'Use a concise title that describes the content. The default disclosure can toggle from its title; choose button-only trigger mode when the header also contains other actions.',
+    'Use one disclosure for independent supporting information and keep essential details outside it. Group related disclosures with DsyAccordion when their expansion needs coordination.',
+    'Use a concise title that describes the content. Choose the button-only trigger when the header also contains information or actions that should stay separate from the disclosure.',
   ],
   angular: [
-    'Bind opened for application-controlled state. Project dsyCollapseTitle for rich heading content and use titleClass/contentClass for internal visual slots.',
+    'Bind opened when your application needs to read or set the expansion state. Project dsyCollapseTitle for richer title content or dsyCollapseHeader for the header in button mode.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'titleClass and contentClass reach the internal disclosure slots. Keep the expansion grid, hidden content and inert safeguards intact.',
+    'Set indicator to arrow, plus, or none to fit the surrounding interface. Use titleClass and contentClass to style the internal disclosure slots.',
   ],
   accessibility: [
     'Headings expose expanded state and reference the controlled region. Hidden content is inert; closing a panel containing focus restores focus to the heading.',

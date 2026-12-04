@@ -3,6 +3,7 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './countdown-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
@@ -11,10 +12,9 @@ import {
   ChangeDetectionStrategy,
   ViewEncapsulation,
   signal,
-  effect,
+  computed,
 } from '@angular/core';
 import { DsyCountdown } from '@ngx-daisy/cdk/countdown';
-import { computed } from '@angular/core';
 
 @Component({
   selector: 'demo-countdown-demo',
@@ -23,6 +23,7 @@ import { computed } from '@angular/core';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyCountdown,
   ],
@@ -34,7 +35,13 @@ import { computed } from '@angular/core';
 export class CountdownDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly workshopCountdown = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'countdown-overview', label: 'Overview' },
+    { id: 'countdown-start', label: 'Get started' },
+    { id: 'countdown-playground', label: 'Playground' },
+    { id: 'countdown-examples', label: 'Updating values' },
+  ]);
   readonly remaining = signal(3665);
   readonly hours = computed(() => Math.floor(this.remaining() / 3600));
   readonly minutes = computed(() => Math.floor(this.remaining() / 60) % 60);
