@@ -3,23 +3,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './chat-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
-import {
-  DsyChat,
-  DsyChatHeader,
-  DsyChatBubble,
-  DsyChatFooter,
-  DsyChatImage,
-} from '@ngx-daisy/cdk/chat';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'demo-chat-demo',
@@ -28,12 +16,8 @@ import {
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
-    DsyChat,
-    DsyChatHeader,
-    DsyChatBubble,
-    DsyChatFooter,
-    DsyChatImage,
   ],
   templateUrl: './chat-demo.html',
   styleUrl: './chat-demo.scss',
@@ -43,5 +27,12 @@ import {
 export class ChatDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly pickupConversation = playground.inlinePreviews[0];
+  readonly teamConversation = playground.inlinePreviews[1];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'chat-overview', label: 'Overview' },
+    { id: 'chat-start', label: 'Get started' },
+    { id: 'chat-playground', label: 'Playground' },
+    { id: 'chat-examples', label: 'Avatars and delivery' },
+  ]);
 }

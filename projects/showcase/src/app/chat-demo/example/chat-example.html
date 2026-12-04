@@ -1,15 +1,18 @@
 <section class="chat-example-thread" aria-label="Project conversation">
-  <p class="chat-example-date text-base-content/55">Today</p>
-  <dsy-chat [position]="props().position ?? 'start'">
-    <dsy-chat-header>Alex <time datetime="2026-10-25T09:15:00">09:15</time></dsy-chat-header>
-    <dsy-chat-bubble [color]="bubble().color"
-      >Ready to share the new component collection?</dsy-chat-bubble
-    >
-    <dsy-chat-footer>Delivered</dsy-chat-footer>
-  </dsy-chat>
-  <dsy-chat position="end">
-    <dsy-chat-header>You <time datetime="2026-10-25T09:16:00">09:16</time></dsy-chat-header>
-    <dsy-chat-bubble color="primary">Yes — the release notes are ready to review.</dsy-chat-bubble>
-    <dsy-chat-footer>Seen</dsy-chat-footer>
-  </dsy-chat>
+  <p class="chat-example-date text-base-content/55">
+    <time datetime="2026-10-25">October 25</time>
+  </p>
+  <ol class="m-0 list-none space-y-2 p-0" role="list">
+    <li dsyChat [position]="props().position ?? 'start'">
+      <div dsyChatHeader>Alex <time datetime="2026-10-25T09:15:00">09:15</time></div>
+      <div dsyChatBubble [color]="bubble().color" class="wrap-anywhere">
+        Ready to share the new component collection?
+      </div>
+    </li>
+    <li dsyChat position="end">
+      <div dsyChatHeader>You <time datetime="2026-10-25T09:16:00">09:16</time></div>
+      <div dsyChatBubble color="primary">Yes, the release notes are ready to review.</div>
+      <div dsyChatFooter>Seen</div>
+    </li>
+  </ol>
 </section>

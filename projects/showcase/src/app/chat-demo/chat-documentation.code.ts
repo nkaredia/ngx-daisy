@@ -3,21 +3,33 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'chat',
   entryPoint: '@ngx-daisy/cdk/chat',
-  summary: 'Arrange message bubbles with sender, time and delivery metadata.',
+  summary: 'Keep the sender, message, timestamp, and delivery state together.',
   usage: [
-    'Use start/end alignment to distinguish participants and keep chronological reading order. Project avatars and metadata only when they add context.',
+    'Use start for incoming messages and end for outgoing messages. Keep the messages in chronological order in the template so the reading order follows the conversation.',
+    'Show the sender’s name and add a timestamp when timing matters. Use the footer for a delivery state such as Delivered or Seen when the app has that information.',
   ],
   angular: [
-    'Chat is a content layout, not a messaging service or automatic live region. Render messages with Angular collections and own transport, ordering and announcement policy in the app.',
+    'Render the app’s ordered messages with @for and track each message by its ID. Bind position from the current participant and put the machine-readable timestamp in the time element’s datetime attribute. Format visible timestamps for the reader’s locale.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Bubble colors follow the active daisyUI theme. Use the default bubble for ordinary messages or set color when you need more emphasis.',
+    'Keep the surrounding conversation fluid and let long links or text wrap. Put app layout utilities on the conversation container and match the library prefix provider to the CSS prefix configuration.',
   ],
   accessibility: [
-    'Associate messages with readable sender names and timestamps. Announce new messages politely when appropriate; avoid re-announcing the entire conversation.',
+    'Keep sender names and delivery states in visible text. Treat an avatar as decorative when its information repeats the sender’s name.',
+    'For live chat, choose an app-owned announcement policy that reads newly appended messages instead of repeating the whole history.',
   ],
-  apiNotes: [],
+  apiNotes: [
+    {
+      name: 'DsyChatHeader and DsyChatFooter',
+      description:
+        'Project the sender and timestamp in the header. Project optional delivery text in the footer.',
+    },
+    {
+      name: 'DsyChatImage',
+      description: 'Projects a sender photo, initials, or another avatar beside the bubble.',
+    },
+  ],
   files: [
     {
       path: 'chat-example.ts',

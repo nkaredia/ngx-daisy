@@ -11,42 +11,62 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/chat/"
       >
-        Conversation layouts with headers, timestamps and semantic bubble colors.
+        Show who said what in a conversation. Add timestamps or delivery status when people need
+        that context.
       </demo-documentation-header>
-      <div id="chat-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="chat-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Team conversation</h3>
-        <dsy-chat
-          ><dsy-chat-image
-            ><div
-              class="display-avatar rounded-full bg-base-300 grid place-items-center"
-              aria-hidden="true"
-            >
-              AM
-            </div></dsy-chat-image
-          ><dsy-chat-header>Alex <time datetime="2026-10-20T09:15:00">09:15</time></dsy-chat-header
-          ><dsy-chat-bubble>Ready to share the new component collection?</dsy-chat-bubble
-          ><dsy-chat-footer>Delivered</dsy-chat-footer></dsy-chat
-        ><dsy-chat position="end"
-          ><dsy-chat-header>You <time datetime="2026-10-20T09:16:00">09:16</time></dsy-chat-header
-          ><dsy-chat-bubble color="primary"
-            >Yes! Keyboard and touch controls are ready.</dsy-chat-bubble
-          ><dsy-chat-footer>Seen</dsy-chat-footer></dsy-chat
-        >
+      <section id="chat-start" class="component-page-section" aria-labelledby="chat-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="chat-start-heading">Start with two messages</h2>
+          <p>
+            Give each message a <code>dsyChat</code> container. Align incoming messages at
+            <code>start</code> and replies at <code>end</code>, with the sender visible in each
+            header.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="pickupConversation.component"
+          [title]="pickupConversation.title"
+          [showTypescript]="pickupConversation.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="chat-playground"
+        class="component-page-section"
+        aria-labelledby="chat-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="chat-playground-heading">Try it with a project thread</h2>
+          <p>
+            Change the first message’s <code>position</code> and its bubble’s <code>color</code>.
+            Names and timestamps keep the thread readable as its appearance changes.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="chat-examples"
+        class="component-page-section"
+        aria-labelledby="chat-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="chat-examples-heading">Add an avatar and delivery status</h2>
+          <p>
+            Use the image slot for a photo or initials beside the sender’s name. Put visible
+            delivery states such as Seen or Delivered in the footer of an outgoing message.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="teamConversation.component"
+          [title]="teamConversation.title"
+          [showTypescript]="teamConversation.showTypescript ?? false"
+          presentation="framed"
+        />
       </section>
     </section>
   </div>
