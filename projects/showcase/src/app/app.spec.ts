@@ -424,6 +424,13 @@ describe('Showcase routes', () => {
       ['/window-mockups', 'Window Mockups', 'demo-mockup-window-demo'],
     ];
     const demoSelectors = routes.map(([, , selector]) => selector).join(', ');
+    const sectionLinkCounts = new Map([
+      ['/buttons', 8],
+      ['/accordions', 8],
+      ['/avatars', 8],
+      ['/auras', 8],
+      ['/badges', 9],
+    ]);
     for (const [path, label, selector] of routes) {
       await router.navigateByUrl(path);
       await fixture.whenStable();
@@ -439,7 +446,7 @@ describe('Showcase routes', () => {
       const sectionLinks = main!.querySelectorAll<HTMLAnchorElement>(
         'demo-documentation-navigation a',
       );
-      expect(sectionLinks).toHaveLength(path === '/buttons' || path === '/accordions' ? 8 : 7);
+      expect(sectionLinks).toHaveLength(sectionLinkCounts.get(path) ?? 7);
       for (const link of sectionLinks) {
         const id = new URL(link.href).hash.slice(1);
         expect(

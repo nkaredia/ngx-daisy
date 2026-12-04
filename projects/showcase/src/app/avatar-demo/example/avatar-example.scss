@@ -39,9 +39,12 @@ demo-avatar-example {
 .avatar-example-chip {
   border-radius: 999px;
   padding: 0.3rem 0.65rem;
-  background: color-mix(in oklab, var(--color-success) 15%, var(--color-base-100));
+  background: var(--color-base-200);
   font-size: 0.75rem;
   font-weight: 700;
+}
+.avatar-example-chip-online {
+  background: color-mix(in oklab, var(--color-success) 15%, var(--color-base-100));
 }
 @media (max-width: 30rem) {
   .avatar-example-profile {

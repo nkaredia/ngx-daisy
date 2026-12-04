@@ -3,27 +3,49 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'aura',
   entryPoint: '@ngx-daisy/cdk/aura',
-  summary: 'Add a decorative metallic, rainbow or holographic surface around content.',
+  summary: 'Emphasize one featured card or control with a decorative border.',
   usage: [
-    'Use the effect sparingly for emphasis such as featured plans, achievements or collectible cards. Keep important text readable over the selected treatment.',
+    'Choose one item to emphasize, such as a featured plan or an achievement. Keep its text on an opaque surface and describe the reason it stands out in visible text.',
   ],
   angular: [
-    'Set preset, dual and glow for the visual treatment. Project ordinary Angular content; the effect does not provide selection or card behavior.',
+    'Import DsyAura and use <dsy-aura> or the dsyAura attribute. Give the wrapper one direct child. Use native content and actions inside that child.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'For a still border, apply animate-none, before:animate-none and after:animate-none to the wrapper. For a glow, set a theme text color on the wrapper and keep the child’s text color explicit.',
   ],
   accessibility: [
-    'The aura is decorative. Keep semantic labels and controls on the projected content and respect reduced-motion preferences.',
+    'Aura stops its animations when prefers-reduced-motion is set to reduce. Start with a still border or give people a control to pause persistent motion. Express status and selection with visible text and meaningful markup.',
   ],
-  apiNotes: [],
+  apiNotes: [
+    {
+      name: 'preset',
+      description: 'Chooses gold, silver, rainbow or holographic. Defaults to gold.',
+    },
+    { name: 'size', description: 'Adjusts border thickness from xs to xl. Defaults to md.' },
+    { name: 'dual', description: 'Applies the dual-highlight treatment.' },
+    { name: 'glow', description: 'Applies a halo using the wrapper’s current text color.' },
+  ],
   files: [
     {
       path: 'aura-example.ts',
       language: 'typescript',
-      content:
-        "import { Component } from '@angular/core';\nimport { DsyAura } from '@ngx-daisy/cdk/aura';\n\n@Component({\n  selector: 'app-aura-example',\n  imports: [DsyAura],\n  template: `\n    <div dsyAura preset=\"gold\" class=\"p-6\">\n      <h3>Premium membership</h3>\n      <p>All tools included.</p>\n    </div>\n  `,\n})\nexport class AuraUsageExample {}\n",
+      content: `import { Component } from '@angular/core';
+import { DsyAura } from '@ngx-daisy/cdk/aura';
+
+@Component({
+  selector: 'app-member-perk',
+  imports: [DsyAura],
+  template: \`
+    <div dsyAura preset="silver" class="animate-none before:animate-none after:animate-none">
+      <article class="rounded-box bg-base-100 p-4 text-base-content">
+        <h3>Member benefit</h3>
+        <p>Free shipping on all orders.</p>
+      </article>
+    </div>
+  \`,
+})
+export class MemberPerk {}
+`,
     },
   ],
 } satisfies ComponentDocumentationContent;

@@ -1,17 +1,27 @@
+@let status = props().status ?? 'none';
+
 <article class="avatar-example-profile bg-base-100">
-  <dsy-avatar [status]="props().status ?? 'none'" [placeholder]="props().placeholder ?? false">
+  <dsy-avatar [status]="status" [placeholder]="props().placeholder ?? false" aria-hidden="true">
     <div class="avatar-example-image rounded-full bg-primary text-primary-content">
       @if (props().placeholder) {
-        <span aria-hidden="true">AM</span>
+        <span>AM</span>
       } @else {
-        <img src="/display/mountain.svg" alt="" />
+        <img src="/display/mountain.svg" alt="" width="72" height="72" loading="lazy" />
       }
     </div>
   </dsy-avatar>
   <div class="avatar-example-copy">
     <p>Design team</p>
     <h3>Alex Morgan</h3>
-    <span class="text-base-content/65">Product designer · Chicago</span>
+    <span class="text-base-content/65">Product designer</span>
   </div>
-  <span class="avatar-example-chip text-success">Available</span>
+  @if (status !== 'none') {
+    <span
+      class="avatar-example-chip"
+      [class.avatar-example-chip-online]="status === 'online'"
+      [class.text-success]="status === 'online'"
+    >
+      {{ status === 'online' ? 'Online' : 'Offline' }}
+    </span>
+  }
 </article>

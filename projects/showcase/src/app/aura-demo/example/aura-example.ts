@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   input,
+  signal,
   ViewEncapsulation,
 } from '@angular/core';
 import { DsyAura } from '@ngx-daisy/cdk/aura';
@@ -25,4 +26,5 @@ export interface AuraExampleValues {
 export class AuraExample {
   readonly values = input<readonly AuraExampleValues[]>([]);
   readonly props = computed<AuraExampleValues>(() => this.values()[0] ?? {});
+  protected readonly animate = signal(false);
 }

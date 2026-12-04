@@ -4,9 +4,9 @@ export const documentation = {
   id: 'badge',
   entryPoint: '@ngx-daisy/cdk/badge',
   summary:
-    'Display a status label or use the same badge appearance for editable and selectable chips.',
+    'Show concise labels beside related content. Use chips for labels people can edit or select.',
   usage: [
-    'Use a short label and semantic color. Prefer a descriptive status such as Approved over a colored dot when meaning matters.',
+    'Keep badges close to the item they describe, such as an approval state beside a release task. Spell out the state with a word such as Approved or Blocked.',
     'Use editable chips when people add or revise their own labels. Use selectable chips when they choose from a defined set of options.',
   ],
   angular: [
@@ -14,13 +14,13 @@ export const documentation = {
     'Bind DsyChips with [(value)] or a Signal Forms field. The value holds entered labels or selected option IDs. Use minLength in your schema to require a minimum number of tags.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Badge colors follow the active daisyUI theme. Use color to reinforce meaning, such as success for Approved and error for Blocked.',
+    'Set variant to change the emphasis and size to match the surrounding text. Use application utilities on the surrounding layout to let badges wrap at narrow widths.',
     'DsyChips renders each item with DsyBadge. Style the badges with chipClass and the entry input with inputClass.',
   ],
   accessibility: [
-    'Visible text should communicate the meaning without color. Announce changing counts through an appropriate application live region only when useful.',
-    'Provide a label with DsyFormField or aria-label. In entry mode, Enter adds or saves a chip and Escape cancels an edit. Selection mode uses checkboxes by default and radios for single selection.',
+    'Use passive text for a badge and keep it out of the tab order. When a status change needs an announcement, use an application-owned live region.',
+    'Give DsyChips a label with DsyFormField or aria-label. In entry mode, Enter adds or saves a chip and Escape cancels an edit. Selection mode uses checkboxes by default and radios for single selection.',
   ],
   apiNotes: [
     {
