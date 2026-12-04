@@ -3,13 +3,15 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'stepper',
   entryPoint: '@ngx-daisy/cdk/stepper',
-  summary: 'Coordinate step navigation and form validation in a multi-step workflow.',
+  summary: 'Run a workflow with one active panel and optional validation before advancing.',
   usage: [
-    'Give each step a short label and group related inputs into its panel. Use Stepper for a workflow with interactive panels and Steps for a progress indicator within a page.',
+    'Use Stepper for the workspace setup itself. People enter workspace and contact details in separate panels, then review them.',
+    'Use Steps for a progress display. It shows status from your app as a list of milestones.',
     'Place Back and Next buttons inside the panels that need them. Keep the final action under application control, such as creating a workspace after the review step.',
   ],
   angular: [
-    'Supply consecutive DsyStepperStep children. Enable linear mode and bind stepControl to the Signal Forms field or Angular Reactive Forms control that governs each step.',
+    'DsyStepper manages the selected panel and renders the step headers. Each DsyStepperStep provides the label and content for one panel. Import both from @ngx-daisy/cdk/stepper.',
+    'Enable linear mode and bind stepControl to the Signal Forms field or Angular Reactive Forms control that governs each step.',
     'Define validators in your form. Use the interacted event to mark fields as touched after someone tries to leave a step and show any relevant errors.',
   ],
   styling: [

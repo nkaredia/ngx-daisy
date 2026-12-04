@@ -1,27 +1,37 @@
-<section class="steps-example-card rounded-box bg-base-100">
+@let workspaceCurrent = step().current ?? false;
+
+<section class="steps-example-card rounded-box bg-base-100" aria-labelledby="steps-progress-title">
   <header>
-    <div>
-      <span>Workspace setup</span>
-      <h3>You’re almost ready to invite your team</h3>
-    </div>
-    <strong class="rounded-selector bg-base-200">2 of 3</strong>
+    <h3 id="steps-progress-title">Workspace setup progress</h3>
+    <strong class="rounded-selector bg-base-200">{{
+      workspaceCurrent ? '1 of 3' : '2 of 3'
+    }}</strong>
   </header>
-  <ol dsySteps [orientation]="props().orientation ?? 'horizontal'">
-    <li dsyStep [color]="step().color ?? 'inherit'" [current]="step().current ?? false">
-      <span dsyStepIcon aria-hidden="true"
-        ><svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg></span
-      >Account
+  <ol
+    dsySteps
+    [orientation]="props().orientation ?? 'horizontal'"
+    aria-label="Workspace setup milestones"
+  >
+    <li dsyStep [color]="step().color ?? 'inherit'" [current]="workspaceCurrent">
+      <span dsyStepIcon aria-hidden="true">
+        @if (workspaceCurrent) {
+          1
+        } @else {
+          <svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg>
+        }
+      </span>
+      Name
     </li>
-    <li dsyStep color="primary" current><span dsyStepIcon aria-hidden="true">2</span>Workspace</li>
-    <li dsyStep><span dsyStepIcon aria-hidden="true">3</span>Invite team</li>
+    <li dsyStep [color]="workspaceCurrent ? 'inherit' : 'primary'" [current]="!workspaceCurrent">
+      <span dsyStepIcon aria-hidden="true">2</span>Contact
+    </li>
+    <li dsyStep><span dsyStepIcon aria-hidden="true">3</span>Review</li>
   </ol>
-  <div class="steps-example-callout rounded-box">
-    <span class="bg-primary text-primary-content" aria-hidden="true"
-      ><svg lucideSparkles size="1em" class="inline-block" aria-hidden="true"></svg
-    ></span>
-    <div>
-      <strong>Choose how your team will work</strong>
-      <p>You can update roles and permissions at any time.</p>
-    </div>
-  </div>
+  <p class="text-sm">
+    @if (workspaceCurrent) {
+      Workspace details are in progress.
+    } @else {
+      Workspace details are saved. Contact details are in progress.
+    }
+  </p>
 </section>

@@ -1,4 +1,3 @@
-import { LucideSparkles } from '@lucide/angular';
 import { LucideCheck } from '@lucide/angular';
 import {
   ChangeDetectionStrategy,
@@ -21,7 +20,7 @@ interface StepValues {
 @Component({
   selector: 'demo-steps-example',
   standalone: true,
-  imports: [LucideSparkles, LucideCheck, DsySteps, DsyStep, DsyStepIcon],
+  imports: [LucideCheck, DsySteps, DsyStep, DsyStepIcon],
   templateUrl: './steps-example.html',
   styleUrl: './steps-example.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
