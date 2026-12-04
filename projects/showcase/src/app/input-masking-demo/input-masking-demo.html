@@ -24,14 +24,31 @@
             <h2 [id]="section.id + '-heading'">{{ section.label }}</h2>
             <p>{{ section.description }}</p>
           </div>
-          @for (example of section.examples; track example.component) {
-            <demo-inline-preview-shell
-              [component]="example.component"
-              [title]="example.title"
-              [description]="example.description ?? ''"
-              [showTypescript]="example.showTypescript ?? false"
-              [presentation]="section.id === 'input-masking-get-started' ? 'split' : 'framed'"
-            />
+          @if (
+            section.id === 'input-masking-presets' ||
+            section.id === 'input-masking-specialized-formats'
+          ) {
+            @if (advancedExamples(); as component) {
+              <ng-container *ngComponentOutlet="component; inputs: { section: section.id }" />
+            } @else {
+              <div #advancedPlaceholder class="min-h-32">
+                @if (advancedStatus() === 'loading') {
+                  <p role="status">Loading examples…</p>
+                } @else if (advancedStatus() === 'error') {
+                  <p role="alert">Unable to load the examples. Reload to try again.</p>
+                }
+              </div>
+            }
+          } @else {
+            @for (example of section.examples; track example.component) {
+              <demo-inline-preview-shell
+                [component]="example.component"
+                [title]="example.title"
+                [description]="example.description ?? ''"
+                [showTypescript]="example.showTypescript ?? false"
+                [presentation]="section.id === 'input-masking-get-started' ? 'split' : 'framed'"
+              />
+            }
           }
         </section>
       }

@@ -245,6 +245,16 @@ async function exerciseFormValues(browser, modifier) {
 export async function runMaskingCases(browser, url) {
   const load = async () => {
     await browser.navigate(url);
+    const sectionId = 'input-masking-specialized-formats';
+    const sectionReady = await waitFor(
+      () => browser.execute('return !!document.getElementById(arguments[0]);', sectionId),
+      Boolean,
+    );
+    assert.ok(sectionReady, 'The specialized formats section did not render.');
+    await browser.execute(
+      'document.getElementById(arguments[0]).scrollIntoView({ block: "start" });',
+      sectionId,
+    );
     await expectField(browser, ipv4, { value: '', model: '—' });
   };
 
