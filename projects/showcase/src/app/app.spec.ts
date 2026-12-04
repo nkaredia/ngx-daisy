@@ -530,7 +530,7 @@ describe('Showcase routes', () => {
       expect(main.querySelectorAll('demo-inline-preview-shell')).toHaveLength(9),
     );
     expect(disconnected).toHaveBeenCalled();
-    expect(main.querySelector('#input-masking-presets demo-example-code pre code')).not.toBeNull();
+    expect(main.querySelector('#input-masking-presets demo-input-mask-example')).not.toBeNull();
     expect(
       main.querySelector('#input-masking-specialized-formats demo-country-mask-example'),
     ).not.toBeNull();
