@@ -1,13 +1,16 @@
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
 import { CdkConnectedOverlay, type ConnectedPosition } from '@angular/cdk/overlay';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
+  contentChild,
   DestroyRef,
+  Directive,
   forwardRef,
   inject,
   input,
@@ -15,6 +18,7 @@ import {
   output,
   Renderer2,
   signal,
+  TemplateRef,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
@@ -28,6 +32,23 @@ export interface DsyAutocompleteOption {
   readonly disabled?: boolean;
 }
 
+export interface DsyAutocompleteOptionContext {
+  readonly $implicit: DsyAutocompleteOption;
+  readonly active: boolean;
+}
+
+@Directive({ selector: 'ng-template[dsyAutocompleteOption]', standalone: true })
+export class DsyAutocompleteOptionTemplate {
+  readonly template = inject(TemplateRef<DsyAutocompleteOptionContext>);
+
+  static ngTemplateContextGuard(
+    _directive: DsyAutocompleteOptionTemplate,
+    _context: unknown,
+  ): _context is DsyAutocompleteOptionContext {
+    return true;
+  }
+}
+
 @Component({
   selector: 'dsy-autocomplete',
   standalone: true,
@@ -37,6 +58,7 @@ export interface DsyAutocompleteOption {
     ComboboxWidget,
     Listbox,
     Option,
+    NgTemplateOutlet,
     CdkConnectedOverlay,
     DsyOverlayTheme,
   ],
@@ -64,6 +86,7 @@ export class DsyAutocomplete
   readonly emptyText = input('No suggestions found.');
   readonly optionSelected = output<string>();
 
+  protected readonly optionTemplate = contentChild(DsyAutocompleteOptionTemplate);
   private readonly combobox = viewChild.required(Combobox);
   private readonly listbox = viewChild<Listbox<string>>(Listbox);
   private readonly connectedOverlay = viewChild(CdkConnectedOverlay);

@@ -1,7 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormField, form, required } from '@angular/forms/signals';
-import { DsyAutocomplete, type DsyAutocompleteOption } from '@ngx-daisy/cdk/autocomplete';
+import {
+  DsyAutocomplete,
+  DsyAutocompleteOptionTemplate,
+  type DsyAutocompleteOption,
+} from '@ngx-daisy/cdk/autocomplete';
 import { DsyError, DsyFormField, DsyHint } from '@ngx-daisy/cdk/form-field';
 
 const workspaces: readonly DsyAutocompleteOption[] = [
@@ -44,6 +48,30 @@ class AutocompleteHost {
     this.changes.push(value);
     this.value.set(value);
   }
+}
+
+@Component({
+  imports: [DsyAutocomplete, DsyAutocompleteOptionTemplate],
+  template: `
+    <dsy-autocomplete
+      aria-label="Workspace"
+      [options]="options"
+      [(value)]="value"
+      (optionSelected)="selections.push($event)"
+    >
+      <ng-template dsyAutocompleteOption let-option let-active="active">
+        <span class="custom-option" [attr.data-active]="active">
+          <span class="custom-option-name">{{ option.value }}</span>
+          <small>{{ option.disabled ? 'Unavailable' : 'Available' }}</small>
+        </span>
+      </ng-template>
+    </dsy-autocomplete>
+  `,
+})
+class AutocompleteTemplateHost {
+  readonly options = workspaces;
+  readonly value = signal<string | null>(null);
+  readonly selections: string[] = [];
 }
 
 @Component({
@@ -141,6 +169,56 @@ describe('DsyAutocomplete', () => {
     expect(host.changes).toEqual(['studio', 'North studio']);
     expect(host.selections).toEqual(['North studio']);
     expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('renders an option template with live state and commits clicks on nested content', async () => {
+    const fixture = TestBed.createComponent(AutocompleteTemplateHost);
+    await fixture.whenStable();
+    const host = fixture.componentInstance;
+    const input = fixture.nativeElement.querySelector('input[role="combobox"]') as HTMLInputElement;
+    input.focus();
+    enterText(input, 'stu');
+    await fixture.whenStable();
+
+    const popup = listbox(input)!;
+    const options = Array.from(popup.querySelectorAll<HTMLElement>('[role="option"]'));
+    const templates = options.map((option) => option.querySelector<HTMLElement>('.custom-option')!);
+    const names = templates.map((template) =>
+      template.querySelector<HTMLElement>('.custom-option-name')!,
+    );
+    expect(names.map((name) => name.textContent.trim())).toEqual([
+      'North studio',
+      'East studio',
+      'South studio',
+    ]);
+    expect(templates[1].querySelector('small')?.textContent.trim()).toBe('Unavailable');
+    expect(options[1].getAttribute('aria-disabled')).toBe('true');
+    expect(templates.map((template) => template.getAttribute('data-active'))).toEqual([
+      'true',
+      'false',
+      'false',
+    ]);
+
+    names[1].click();
+    await fixture.whenStable();
+    expect(host.value()).toBe('stu');
+    expect(host.selections).toEqual([]);
+
+    press(input, 'ArrowDown');
+    await fixture.whenStable();
+    expect(templates.map((template) => template.getAttribute('data-active'))).toEqual([
+      'false',
+      'false',
+      'true',
+    ]);
+    expect(input.getAttribute('aria-activedescendant')).toBe(options[2].id);
+
+    names[2].click();
+    await fixture.whenStable();
+    expect(host.value()).toBe('South studio');
+    expect(host.selections).toEqual(['South studio']);
+    expect(popup.isConnected).toBe(false);
     expect(document.activeElement).toBe(input);
   });
 

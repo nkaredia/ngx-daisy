@@ -32,8 +32,25 @@ export class DestinationField {
 }
 ```
 
-Each option's unique `value` is its display text. The field filters suggestions by case-insensitive substring match. The default `minQueryLength` is `1`. Set it to `0` to show suggestions when the empty field receives focus. `emptyText` supplies the message when no options match. Typing writes a string, clearing writes `''`, and an external `null` value displays an empty field. Use an Angular Forms validator when the application requires a value from a fixed set.
+Each option's unique `value` provides its default display text, the text used for filtering, and the value written when selected. Filtering uses a case-insensitive substring match. The default `minQueryLength` is `1`. Set it to `0` to show suggestions when the empty field receives focus. `emptyText` supplies the message when no options match. Typing writes a string, clearing writes `''`, and an external `null` value displays an empty field. Use an Angular Forms validator when the application requires a value from a fixed set.
 
 The first available suggestion is highlighted when the list opens. Use Arrow Down or Arrow Up to navigate, Enter to accept the active suggestion, and Escape to close. Focus stays in the text field while navigating suggestions. Tab moves to the next control. A chosen suggestion writes its text to the form and emits `optionSelected`. Disabled options cannot be chosen. The component uses Angular Aria semantics and a CDK connected overlay. [Angular Aria Autocomplete](https://angular.dev/guide/aria/autocomplete)
 
 Use `DsyFormField` or supply `aria-label` or `aria-labelledby`. The field supports form hints, error descriptions, and disabled and read-only state. Use `inputClass` and `panelClass` for app-owned styles. The popup inherits its field’s daisyUI theme. Try the playground at `/autocompletes`.
+
+## Customize suggestions
+
+Add `DsyAutocompleteOptionTemplate` from `@ngx-daisy/cdk/autocomplete` to your component's imports. Place a `<ng-template dsyAutocompleteOption>` inside the Autocomplete. The template renders once for each matching suggestion and can use data from the surrounding component. [Angular template fragments](https://angular.dev/guide/templates/ng-template)
+
+```html
+<dsy-autocomplete aria-label="Destination" [options]="destinations">
+  <ng-template dsyAutocompleteOption let-city let-active="active">
+    <span class="block" [class.font-semibold]="active">{{ city.value }}</span>
+    <span class="block text-sm">{{ countryByCity[city.value] }}</span>
+  </ng-template>
+</dsy-autocomplete>
+```
+
+`let-city` receives the `DsyAutocompleteOption`, including its `disabled` flag. `let-active="active"` indicates the highlighted suggestion. Selecting a row writes `city.value` to the input and the form.
+
+Include a concise text label in each option and mark decorative icons `aria-hidden="true"`. Keep the template content noninteractive. The containing option handles focus, selection, and the disabled state. [WAI-ARIA listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/)

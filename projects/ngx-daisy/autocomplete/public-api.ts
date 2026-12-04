@@ -1,1 +1,6 @@
-export { DsyAutocomplete, type DsyAutocompleteOption } from './autocomplete';
+export {
+  DsyAutocomplete,
+  DsyAutocompleteOptionTemplate,
+  type DsyAutocompleteOption,
+  type DsyAutocompleteOptionContext,
+} from './autocomplete';
