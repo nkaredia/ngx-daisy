@@ -11,38 +11,73 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/mockup-browser/"
       >
-        A browser frame for previews, demos and documentation content.
+        Show an application screen inside a browser frame while keeping its controls interactive.
       </demo-documentation-header>
-      <div id="mockup-browser-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="mockup-browser-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Application preview</h3>
-        <dsy-mockup-browser class="border border-base-300 bg-base-200"
-          ><dsy-browser-toolbar
-            ><div class="catalog-address">localhost:4200</div></dsy-browser-toolbar
-          >
-          <div class="catalog-mockup-content bg-base-100">
-            <strong>Your application preview</strong>
-            <p>Project real markup into the frame.</p>
-            <button type="button" class="catalog-button" (click)="clicks.update(increment)">
-              Try interaction
-            </button>
-            <p aria-live="polite">Preview clicks: {{ clicks() }}</p>
-          </div></dsy-mockup-browser
-        >
+      <section
+        id="mockup-browser-start"
+        class="component-page-section"
+        aria-labelledby="mockup-browser-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-browser-start-heading">Frame a page preview</h2>
+          <p>
+            Put a sample address in <code>dsy-browser-toolbar</code> and project the page below it.
+            When the address is decorative, keep it out of the tab order and accessibility tree.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="mockup-browser-playground"
+        class="component-page-section"
+        aria-labelledby="mockup-browser-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-browser-playground-heading">Try a live dashboard</h2>
+          <p>
+            Select <strong>Add review</strong> to see the projected dashboard update. Open its code
+            to see how the action is wired.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="mockup-browser-examples"
+        class="component-page-section"
+        aria-labelledby="mockup-browser-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-browser-examples-heading">Project an interactive page</h2>
+          <p>
+            Place real controls in the content area and give updates an announcement when needed.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Application preview</h3>
+          <dsy-mockup-browser class="border border-base-300 bg-base-200">
+            <dsy-browser-toolbar aria-hidden="true">
+              <div class="catalog-address">localhost:4200</div>
+            </dsy-browser-toolbar>
+            <div class="catalog-mockup-content bg-base-100">
+              <strong>Your application preview</strong>
+              <p>Project real markup into the frame.</p>
+              <button type="button" class="catalog-button" (click)="clicks.update(increment)">
+                Try interaction
+              </button>
+              <p aria-live="polite">Preview clicks: {{ clicks() }}</p>
+            </div>
+          </dsy-mockup-browser>
+        </section>
       </section>
     </section>
   </div>

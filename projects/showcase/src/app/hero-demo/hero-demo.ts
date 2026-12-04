@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './hero-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import {
@@ -23,6 +24,7 @@ import { DsyHero, DsyHeroContent, DsyHeroOverlay } from '@ngx-daisy/cdk/hero';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyHero,
     DsyHeroContent,
@@ -36,5 +38,11 @@ import { DsyHero, DsyHeroContent, DsyHeroOverlay } from '@ngx-daisy/cdk/hero';
 export class HeroDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'hero-overview', label: 'Overview' },
+    { id: 'hero-start', label: 'Get started' },
+    { id: 'hero-playground', label: 'Playground' },
+    { id: 'hero-examples', label: 'Layouts' },
+  ]);
 }

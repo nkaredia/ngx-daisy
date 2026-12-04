@@ -1,3 +1,4 @@
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
 import { DocumentationPage } from '../documentation/documentation-page/documentation-page';
 import { ComponentDocumentation } from '../documentation/component-documentation';
@@ -18,6 +19,7 @@ import { DsyButton } from '@ngx-daisy/cdk/button';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyThemeController,
     DsyButton,
   ],
@@ -28,8 +30,14 @@ import { DsyButton } from '@ngx-daisy/cdk/button';
 })
 export class ThemeControllerDemo {
   readonly playground = playground;
+  readonly starter = playground.inlinePreviews[0];
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'theme-controller-overview', label: 'Overview' },
+    { id: 'theme-controller-start', label: 'Get started' },
+    { id: 'theme-controller-playground', label: 'Playground' },
+    { id: 'theme-controller-examples', label: 'UI examples' },
+  ]);
   readonly theme = signal('light');
   readonly themes = ['light', 'dark', 'cupcake', 'synthwave'];
 }

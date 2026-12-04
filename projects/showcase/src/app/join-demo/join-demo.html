@@ -11,32 +11,48 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/join/"
       >
-        Join adjacent buttons and fields while preserving each control’s behavior.
+        Give closely related buttons or inputs a shared outline while preserving their individual
+        controls.
       </demo-documentation-header>
+      <section id="join-start" class="component-page-section" aria-labelledby="join-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="join-start-title">Keep related filters together</h2>
+          <p>
+            Add the join item directive to each button inside the group. Track the current filter
+            with a signal and expose the selected state through aria-pressed.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="join-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Playground</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Switch the group orientation and compare the way neighboring controls share their edges.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="join-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Examples</h2>
+        <p>
+          Use a horizontal or vertical group for presentation. Add the opt-in Toolbar when an
+          editing command group needs arrow-key navigation.
+        </p>
       </div>
 
-      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
-        <demo-inline-preview-shell
-          [component]="preview.component"
-          [title]="preview.title"
-          [showTypescript]="preview.showTypescript ?? false"
-          presentation="split"
-          description="Use arrow keys to move between formatting actions. The unavailable Link command is skipped."
-        />
-      }
+      <demo-inline-preview-shell
+        [component]="commandToolbar.component"
+        [title]="commandToolbar.title"
+        [showTypescript]="commandToolbar.showTypescript ?? false"
+        presentation="split"
+        description="Use arrow keys to move between formatting actions. The unavailable Link command is skipped."
+      />
 
       <section class="demo-card">
         <h3>Grouped buttons</h3>

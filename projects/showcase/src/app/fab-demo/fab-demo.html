@@ -14,118 +14,152 @@
         Keep one frequent action within reach. Add a speed dial when a small set of related actions
         needs the same entry point.
       </demo-documentation-header>
-      <div id="fab-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Explore a workspace creation menu. Compare the vertical and flower layouts, then open the
-          complete Angular example.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="fab-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the available patterns and choose the one that fits your interface.</p>
-      </div>
 
-      <div class="demo-grid">
-        <div class="demo-card">
-          <h3>Vertical with close button</h3>
-          <div class="demo-stage">
-            <span>Actions stay inside this preview.</span
-            ><dsy-fab position="absolute" aria-label="Create content"
-              ><button
-                dsyButton
-                dsyFabTrigger
-                shape="circle"
-                color="primary"
-                aria-label="Create content"
+      <section id="fab-start" class="component-page-section" aria-labelledby="fab-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="fab-start-heading">Offer two ways to create an item</h2>
+          <p>
+            Open the plus button to create a document or folder. The speed dial closes after a
+            choice and reports what was created.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="fab-playground"
+        class="component-page-section"
+        aria-labelledby="fab-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="fab-playground-heading">Try it on an ideas board</h2>
+          <p>
+            Explore a workspace creation menu. Compare the vertical and flower layouts, then open
+            the complete Angular example.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="fab-examples"
+        class="component-page-section"
+        aria-labelledby="fab-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="fab-examples-heading">Choose how the actions open</h2>
+          <p>
+            Stack commands vertically, spread a few icon actions in a flower layout, or use a
+            standalone floating button for one action.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-card">
+            <h3>Vertical with close button</h3>
+            <div class="demo-stage">
+              <span>Actions stay inside this preview.</span
+              ><dsy-fab position="absolute" aria-label="Create content"
+                ><button
+                  dsyButton
+                  dsyFabTrigger
+                  shape="circle"
+                  color="primary"
+                  aria-label="Create content"
+                >
+                  <svg lucidePlus size="1em" class="inline-block" aria-hidden="true"></svg></button
+                ><button dsyButton dsyFabClose shape="circle" aria-label="Close actions">
+                  <svg lucideX size="1em" class="inline-block" aria-hidden="true"></svg></button
+                ><button dsyButton dsyFabAction (triggered)="action.set('New document')">
+                  Document</button
+                ><button dsyButton dsyFabAction (triggered)="action.set('New folder')">
+                  Folder</button
+                ><button dsyButton dsyFabAction disabled>Unavailable</button></dsy-fab
               >
-                <svg lucidePlus size="1em" class="inline-block" aria-hidden="true"></svg></button
-              ><button dsyButton dsyFabClose shape="circle" aria-label="Close actions">
-                <svg lucideX size="1em" class="inline-block" aria-hidden="true"></svg></button
-              ><button dsyButton dsyFabAction (triggered)="action.set('New document')">
-                Document</button
-              ><button dsyButton dsyFabAction (triggered)="action.set('New folder')">Folder</button
-              ><button dsyButton dsyFabAction disabled>Unavailable</button></dsy-fab
+            </div>
+          </div>
+          <div class="demo-card">
+            <h3>Flower with main action</h3>
+            <div class="demo-stage">
+              <dsy-fab layout="flower" position="absolute" aria-label="Share content"
+                ><button
+                  dsyButton
+                  dsyFabTrigger
+                  shape="circle"
+                  color="secondary"
+                  aria-label="Share content"
+                >
+                  <svg
+                    lucideArrowUpRight
+                    size="1em"
+                    class="inline-block"
+                    aria-hidden="true"
+                  ></svg></button
+                ><button
+                  dsyButton
+                  dsyFabMainAction
+                  shape="circle"
+                  color="secondary"
+                  aria-label="Share now"
+                  (triggered)="action.set('Shared')"
+                >
+                  <svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg></button
+                ><button
+                  dsyButton
+                  dsyFabAction
+                  shape="circle"
+                  aria-label="Email"
+                  (triggered)="action.set('Email')"
+                >
+                  <svg lucideMail size="1em" class="inline-block" aria-hidden="true"></svg></button
+                ><button
+                  dsyButton
+                  dsyFabAction
+                  shape="circle"
+                  aria-label="Copy link"
+                  (triggered)="action.set('Link copied')"
+                >
+                  <svg lucideCopy size="1em" class="inline-block" aria-hidden="true"></svg></button
+                ><button
+                  dsyButton
+                  dsyFabAction
+                  shape="circle"
+                  aria-label="Save"
+                  (triggered)="action.set('Saved')"
+                >
+                  <svg
+                    lucideDownload
+                    size="1em"
+                    class="inline-block"
+                    aria-hidden="true"
+                  ></svg></button
+              ></dsy-fab>
+            </div>
+          </div>
+        </div>
+        <div class="demo-card">
+          <h3>Single inline action</h3>
+          <dsy-fab position="inline"
+            ><button
+              dsyButton
+              dsyFabTrigger
+              color="accent"
+              shape="circle"
+              aria-label="Add item"
+              (click)="action.set('Item added')"
             >
-          </div>
+              <svg lucidePlus size="1em" class="inline-block" aria-hidden="true"></svg></button
+          ></dsy-fab>
+          <p class="demo-status" aria-live="polite">{{ action() }}</p>
         </div>
-        <div class="demo-card">
-          <h3>Flower with main action</h3>
-          <div class="demo-stage">
-            <dsy-fab layout="flower" position="absolute" aria-label="Share content"
-              ><button
-                dsyButton
-                dsyFabTrigger
-                shape="circle"
-                color="secondary"
-                aria-label="Share content"
-              >
-                <svg
-                  lucideArrowUpRight
-                  size="1em"
-                  class="inline-block"
-                  aria-hidden="true"
-                ></svg></button
-              ><button
-                dsyButton
-                dsyFabMainAction
-                shape="circle"
-                color="secondary"
-                aria-label="Share now"
-                (triggered)="action.set('Shared')"
-              >
-                <svg lucideCheck size="1em" class="inline-block" aria-hidden="true"></svg></button
-              ><button
-                dsyButton
-                dsyFabAction
-                shape="circle"
-                aria-label="Email"
-                (triggered)="action.set('Email')"
-              >
-                ＠</button
-              ><button
-                dsyButton
-                dsyFabAction
-                shape="circle"
-                aria-label="Copy link"
-                (triggered)="action.set('Link copied')"
-              >
-                ⧉</button
-              ><button
-                dsyButton
-                dsyFabAction
-                shape="circle"
-                aria-label="Save"
-                (triggered)="action.set('Saved')"
-              >
-                <svg
-                  lucideDownload
-                  size="1em"
-                  class="inline-block"
-                  aria-hidden="true"
-                ></svg></button
-            ></dsy-fab>
-          </div>
-        </div>
-      </div>
-      <div class="demo-card">
-        <h3>Single inline action</h3>
-        <dsy-fab position="inline"
-          ><button
-            dsyButton
-            dsyFabTrigger
-            color="accent"
-            shape="circle"
-            aria-label="Add item"
-            (click)="action.set('Item added')"
-          >
-            <svg lucidePlus size="1em" class="inline-block" aria-hidden="true"></svg></button
-        ></dsy-fab>
-        <p class="demo-status" aria-live="polite">{{ action() }}</p>
-      </div>
+      </section>
     </section>
   </div>
   <demo-component-documentation [content]="documentation" [playground]="playground" />

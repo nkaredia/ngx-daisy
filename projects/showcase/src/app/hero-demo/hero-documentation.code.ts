@@ -5,7 +5,7 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/hero',
   summary: 'Compose a prominent page introduction with content and optional visual overlay.',
   usage: [
-    'Use a concise heading and a clear primary destination. Keep copy readable against media and avoid making the hero dominate small screens.',
+    'Use a short heading that describes the page, a line of supporting copy, and one primary destination. Let the hero fit its content at narrow widths and check readability on the chosen image and theme.',
   ],
   angular: [
     'Project content through DsyHeroContent and an optional DsyHeroOverlay. Ordinary links, buttons and Angular bindings remain application-owned.',

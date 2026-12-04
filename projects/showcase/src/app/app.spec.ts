@@ -480,6 +480,23 @@ describe('Showcase routes', () => {
       ['/validators', 8],
       ['/otp', 8],
       ['/form-fields', 8],
+      ['/dropdowns', 8],
+      ['/fabs', 8],
+      ['/modals', 8],
+      ['/swaps', 8],
+      ['/theme-controllers', 8],
+      ['/dividers', 8],
+      ['/drawers', 8],
+      ['/footers', 8],
+      ['/heroes', 8],
+      ['/indicators', 8],
+      ['/joins', 8],
+      ['/masks', 8],
+      ['/stacks', 8],
+      ['/browser-mockups', 8],
+      ['/code-mockups', 8],
+      ['/phone-mockups', 8],
+      ['/window-mockups', 8],
     ]);
     for (const [path, label, selector] of routes) {
       await router.navigateByUrl(path);

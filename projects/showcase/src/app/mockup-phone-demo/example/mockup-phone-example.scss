@@ -23,7 +23,7 @@ demo-mockup-phone-example .mockup-phone-example-screen {
 }
 
 demo-mockup-phone-example header,
-demo-mockup-phone-example nav,
+demo-mockup-phone-example .mockup-phone-example-tabs,
 demo-mockup-phone-example .mockup-phone-example-stats,
 demo-mockup-phone-example .mockup-phone-example-people {
   display: flex;
@@ -33,7 +33,7 @@ demo-mockup-phone-example .mockup-phone-example-people {
 }
 
 demo-mockup-phone-example header,
-demo-mockup-phone-example nav {
+demo-mockup-phone-example .mockup-phone-example-tabs {
   font-size: 0.6rem;
   font-weight: 650;
 }
@@ -108,13 +108,20 @@ demo-mockup-phone-example .mockup-phone-example-stats strong {
   font-size: 1.1rem;
 }
 
-demo-mockup-phone-example nav {
+demo-mockup-phone-example .mockup-phone-example-tabs {
   margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-base-300);
 }
 
-demo-mockup-phone-example nav span:first-child {
+demo-mockup-phone-example .mockup-phone-example-tabs span:first-child {
   color: var(--dsy-color-primary-text, var(--color-primary));
   font-weight: 750;
+}
+
+@media (max-width: 20rem) {
+  demo-mockup-phone-example .mockup-phone-example-screen {
+    inline-size: 100%;
+    padding-inline: min(1.25rem, 6vw);
+  }
 }

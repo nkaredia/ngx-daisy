@@ -11,21 +11,36 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/stack/"
       >
-        Decorative stacks inherit their appearance from projected content.
+        Layer a few surfaces to show that one item represents a collection.
       </demo-documentation-header>
+      <section id="stack-start" class="component-page-section" aria-labelledby="stack-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="stack-start-title">Represent several documents with one card</h2>
+          <p>
+            Place the content in the first child. Use empty decorative layers behind it and include
+            the actual file count in the front card.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="stack-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Playground</h2>
+        <p>Change the stack direction to see how the cards fan out from the first layer.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="stack-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Examples</h2>
+        <p>
+          Compare top, bottom, start, and end positions. Leave room on the side where the layers fan
+          out.
+        </p>
       </div>
 
       <section class="demo-card">

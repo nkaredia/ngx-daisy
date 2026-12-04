@@ -4,16 +4,10 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './mockup-browser-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
 import { DsyMockupBrowser, DsyBrowserToolbar } from '@ngx-daisy/cdk/mockup-browser';
 
 @Component({
@@ -23,6 +17,7 @@ import { DsyMockupBrowser, DsyBrowserToolbar } from '@ngx-daisy/cdk/mockup-brows
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyMockupBrowser,
     DsyBrowserToolbar,
@@ -35,7 +30,13 @@ import { DsyMockupBrowser, DsyBrowserToolbar } from '@ngx-daisy/cdk/mockup-brows
 export class MockupBrowserDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'mockup-browser-overview', label: 'Overview' },
+    { id: 'mockup-browser-start', label: 'Get started' },
+    { id: 'mockup-browser-playground', label: 'Playground' },
+    { id: 'mockup-browser-examples', label: 'Application preview' },
+  ]);
   readonly clicks = signal(0);
   readonly increment = (n: number) => n + 1;
 }

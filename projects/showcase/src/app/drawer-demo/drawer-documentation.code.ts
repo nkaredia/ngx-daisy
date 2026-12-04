@@ -6,7 +6,7 @@ export const documentation = {
   summary:
     'Use a persistent sidebar or an overlay drawer for application navigation and secondary content.',
   usage: [
-    'Use side mode for a persistent panel and over mode when the drawer should cover the viewport. Place one drawer and one content region directly inside its container.',
+    'Use over mode for a task that briefly needs its own space, such as choosing project filters. Use side mode to keep navigation beside the page content. Place one drawer and one content region directly inside its container.',
   ],
   angular: [
     'Bind the opened model or call open(), close() and toggle(). Applications own responsive breakpoints. Close without focus restoration when routing deliberately moves focus to new page content.',
@@ -16,7 +16,7 @@ export const documentation = {
     'Use width for the panel width and panelClass/backdropClass for internal surfaces. Logical start/end positions support RTL. Keep the surrounding container structure intact.',
   ],
   accessibility: [
-    'Overlay mode traps focus, locks scrolling and inerts the background. Provide a named opener and explicit dismissal; side mode is nonmodal.',
+    'Overlay mode traps focus, locks scrolling, and makes the background inert. Give the panel a name, link the opener to it with aria-controls, and provide a visible way to close it.',
   ],
   apiNotes: [
     {

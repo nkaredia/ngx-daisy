@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/mockup-browser',
   summary: 'Frame a preview in a decorative browser window.',
   usage: [
-    'Use to show a site or application composition in context. Project toolbar text and a realistically sized content area.',
+    'Use a browser frame to show a web page in context. Put a sample URL in the toolbar and keep the live preview content in its own region below.',
   ],
   angular: [
-    'The mockup is a wrapper around real projected content. It is not an iframe, screenshot or sandbox and does not implement browser navigation.',
+    'Project ordinary Angular content into DsyMockupBrowser and place DsyBrowserToolbar first. The preview shares the surrounding page’s Angular context. Use an iframe when the content needs an isolated browsing context.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Use a theme surface token for the frame and a separate surface for the page body. Allow the sample URL to truncate when the toolbar narrows.',
   ],
   accessibility: [
-    'Keep functional controls inside the preview accessible. Toolbar text is decorative context unless it is deliberately implemented as a real labeled control.',
+    'Keep a decorative address unfocusable. Give any functional actions inside the content the same labels and keyboard behavior they use on a regular page.',
   ],
   apiNotes: [],
   files: [

@@ -11,31 +11,62 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/mockup-window/"
       >
-        An operating-system window frame for application content.
+        Show an application panel inside a desktop-style window frame with editable content.
       </demo-documentation-header>
-      <div id="mockup-window-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="mockup-window-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Desktop preview</h3>
-        <dsy-mockup-window class="border border-base-300 bg-base-200"
-          ><div class="catalog-mockup-content bg-base-100">
-            <h3>Welcome to your workspace</h3>
-            <p>The frame decorates content without changing its semantics.</p>
-            <label>Workspace name <input type="text" value="Design system" /></label></div
-        ></dsy-mockup-window>
+      <section
+        id="mockup-window-start"
+        class="component-page-section"
+        aria-labelledby="mockup-window-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-window-start-heading">Frame a settings panel</h2>
+          <p>
+            Wrap an application panel in <code>dsy-mockup-window</code>. The projected input is
+            editable and uses an ordinary label.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="framed"
+        />
+      </section>
+
+      <section
+        id="mockup-window-playground"
+        class="component-page-section"
+        aria-labelledby="mockup-window-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-window-playground-heading">Try a workspace editor</h2>
+          <p>Edit the workspace name or URL. Open the code to inspect the projected form layout.</p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="mockup-window-examples"
+        class="component-page-section"
+        aria-labelledby="mockup-window-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-window-examples-heading">Preview a smaller panel</h2>
+          <p>Use the same frame for a standalone field or a larger form.</p>
+        </div>
+        <section class="demo-card">
+          <h3>Desktop preview</h3>
+          <dsy-mockup-window class="border border-base-300 bg-base-200">
+            <div class="catalog-mockup-content bg-base-100">
+              <h4>Welcome to your workspace</h4>
+              <p>The frame decorates content without changing its semantics.</p>
+              <label>Workspace name <input type="text" value="Design system" /></label>
+            </div>
+          </dsy-mockup-window>
+        </section>
       </section>
     </section>
   </div>

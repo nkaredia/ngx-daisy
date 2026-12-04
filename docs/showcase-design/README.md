@@ -119,3 +119,13 @@ Chrome checked all 35 themes at 320px and 1440px across 630 page layouts and 630
 - Input Masking stays a dedicated guide. The pickup-code example shows what the user types and what Angular Forms stores. The preset and specialized format examples still load as readers reach those sections.
 
 Chrome checked all 35 themes at 320px and 1440px across 1,890 page layouts and 1,820 isolated playground frames. Checks included starter source copying, status feedback, form validation, Select model updates, and the formatted pickup-code value. The Calendar starter showed all seven day columns at 320px, and the open Autocomplete and Datepicker panels fit at both widths.
+
+## Actions, Layout, and Mockups completion
+
+- Actions starts with a native button, a document menu, a creation speed dial, a confirmation dialog, a mute toggle, and a theme switch that updates a reading preview.
+- Layout shows an order total, project filters, resource links, a coastal getaway, an unread count, task filters, a masked destination image, and stacked travel documents. Join still includes the opt-in command toolbar.
+- Mockups show a browser report, build output, a mobile transit pass, and an editable workspace setting. Decorative frame chrome leaves the projected content available to assistive technology.
+
+Each page puts the starter and its extracted Angular source before the interactive playground and the deeper examples.
+
+Chrome checked all 35 themes at 320px and 1440px across 1,260 page layouts and 1,260 isolated playground frames. Checks covered starter source copying, completing menu and dialog actions, changing a local theme, applying project and task filters, and interacting with controls inside Mockups. A catalog-wide check opened all 74 routes at 320px and found a copyable starter on every route, including the dedicated Input Masking guide.

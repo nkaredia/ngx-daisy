@@ -11,31 +11,61 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/mockup-code/"
       >
-        Native pre/code markup with line prefixes and application-owned syntax highlighting.
+        Show shell commands and their output in a terminal-style frame with selectable text.
       </demo-documentation-header>
-      <div id="mockup-code-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="mockup-code-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Getting started</h3>
-        <dsy-mockup-code>
-          <pre dsyCodeLine="$"><code>yarn install</code></pre>
-          <pre dsyCodeLine="$"><code>yarn build</code></pre>
-          <pre dsyCodeLine="$"><code>yarn start</code></pre>
-          <pre dsyCodeLine="✓" class="text-success"><code>Ready to explore.</code></pre>
-        </dsy-mockup-code>
+      <section
+        id="mockup-code-start"
+        class="component-page-section"
+        aria-labelledby="mockup-code-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-code-start-heading">Show a command and its result</h2>
+          <p>
+            Use <code>pre</code> and <code>code</code> for each line. Put the prompt in
+            <code>dsyCodeLine</code> so readers can select the command separately.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="mockup-code-playground"
+        class="component-page-section"
+        aria-labelledby="mockup-code-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-code-playground-heading">Try release pipeline output</h2>
+          <p>Change the prefix on the first line while keeping the command text the same.</p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="mockup-code-examples"
+        class="component-page-section"
+        aria-labelledby="mockup-code-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-code-examples-heading">Document a sequence of commands</h2>
+          <p>Keep the commands in order and include the expected result after the last command.</p>
+        </div>
+        <section class="demo-card">
+          <h3>Set up and build</h3>
+          <dsy-mockup-code tabindex="0" role="region" aria-label="Setup commands and output">
+            <pre dsyCodeLine="$"><code>yarn install</code></pre>
+            <pre dsyCodeLine="$"><code>yarn build</code></pre>
+            <pre dsyCodeLine="$"><code>yarn start</code></pre>
+            <pre dsyCodeLine="✓" class="text-success"><code>Ready to explore.</code></pre>
+          </dsy-mockup-code>
+        </section>
       </section>
     </section>
   </div>

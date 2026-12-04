@@ -3,7 +3,7 @@
   [cameraClass]="props().cameraClass ?? ''"
 >
   <div class="mockup-phone-example-screen text-base-content">
-    <header>
+    <header aria-hidden="true">
       <span>9:41</span
       ><span aria-hidden="true"
         ><svg lucideCircle size="1em" class="inline-block" aria-hidden="true"></svg>
@@ -30,8 +30,8 @@
     <button dsyButton type="button" (click)="saved.update(toggle)">
       {{ saved() ? 'Added to your day' : 'Add to my day' }}
     </button>
-    <nav class="text-base-content/55" aria-label="Mobile preview navigation">
+    <div class="mockup-phone-example-tabs text-base-content/55" aria-hidden="true">
       <span>Home</span><span>Projects</span><span>Profile</span>
-    </nav>
+    </div>
   </div>
 </dsy-mockup-phone>
