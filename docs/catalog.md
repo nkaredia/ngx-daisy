@@ -1,8 +1,8 @@
 # Component catalog
 
-Coverage of all 68 families in the [daisyUI 5.7.50 catalog](https://daisyui.com/components/), checked October 21, 2026. The catalog also includes Icon, Form Field, Datepicker, Autocomplete, and Searchable Select. Each family has a standalone secondary entry point and its own lazy showcase page. See the [parity audit](daisyui-parity-audit.md) for verified corrections and remaining visual/API gaps, and the [Angular Material review](angular-material-catalog-review.md) for additional component needs.
+Coverage of all 68 families in the [daisyUI 5.7.50 catalog](https://daisyui.com/components/), checked October 21, 2026. The catalog also includes Icon, Form Field, Datepicker, Autocomplete, Searchable Select, and Stepper. Each family has a standalone secondary entry point and its own lazy showcase page. See the [parity audit](daisyui-parity-audit.md) for verified corrections and remaining visual/API gaps, and the [Angular Material review](angular-material-catalog-review.md) for additional component needs.
 
-All **73 component routes** include a full playground with live examples and authored TS/HTML/SCSS source tabs. Controls are extracted from the library during builds. Lists, Heroes, Browser Mockups and Window Mockups have no declared configurable inputs, so their properties panel explains that rather than inventing controls. Complex values use authored sample data and retain the unsupported-editor explanation. See the [playground guide](../projects/showcase/src/app/playground/README.md).
+All **74 component routes** include a full playground with live examples and authored TS/HTML/SCSS source tabs. Controls are extracted from the library during builds. Lists, Heroes, Browser Mockups and Window Mockups have no declared configurable inputs, so their properties panel explains that rather than inventing controls. Complex values use authored sample data and retain the unsupported-editor explanation. See the [playground guide](../projects/showcase/src/app/playground/README.md).
 
 The showcase also includes the Input Masking guide at `/input-masking` under Data Input. Text Inputs and Textareas link to its interactive examples and source for presets, specialized formatters, and Angular form values.
 
@@ -61,6 +61,7 @@ Every component page includes description and composition guidance, Angular inte
 | Navbars            | `@ngx-daisy/cdk/navbar`           | `/navbars`           |
 | Pagination         | `@ngx-daisy/cdk/pagination`       | `/pagination`        |
 | Steps              | `@ngx-daisy/cdk/steps`            | `/steps`             |
+| Stepper            | `@ngx-daisy/cdk/stepper`          | `/steppers`          |
 | Tabs               | `@ngx-daisy/cdk/tabs`             | `/tabs`              |
 | Megamenus          | `@ngx-daisy/cdk/megamenu`         | `/megamenus`         |
 | Alerts             | `@ngx-daisy/cdk/alert`            | `/alerts`            |

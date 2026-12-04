@@ -1,0 +1,17 @@
+demo-workspace-setup {
+  display: grid;
+  justify-items: center;
+  min-inline-size: 0;
+}
+
+.workspace-setup-card {
+  inline-size: min(100%, 34rem);
+  min-inline-size: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+
+  @media (width >= 640px) {
+    padding: 1.25rem;
+  }
+}

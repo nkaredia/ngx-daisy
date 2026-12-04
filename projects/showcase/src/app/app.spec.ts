@@ -93,7 +93,7 @@ describe('Showcase routes', () => {
     ]);
     const paths = showcaseGroups.flatMap((group) => group.pages.map((page) => page.path));
     expect(new Set(paths).size).toBe(showcasePages.length);
-    expect(paths).toHaveLength(74);
+    expect(paths).toHaveLength(75);
     const dataInputPaths = showcaseGroups
       .find((group) => group.id === 'data-input')!
       .pages.map((page) => page.path);
@@ -397,6 +397,7 @@ describe('Showcase routes', () => {
       ['/navbars', 'Navbars', 'demo-navbar-demo'],
       ['/pagination', 'Pagination', 'demo-pagination-demo'],
       ['/steps', 'Steps', 'demo-steps-demo'],
+      ['/steppers', 'Stepper', 'demo-stepper-demo'],
       ['/tabs', 'Tabs', 'demo-tabs-demo'],
       ['/megamenus', 'Megamenus', 'demo-megamenu-demo'],
       ['/alerts', 'Alerts', 'demo-alert-demo'],

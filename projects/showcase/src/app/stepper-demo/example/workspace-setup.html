@@ -1,0 +1,128 @@
+<section class="workspace-setup-card grid gap-4" aria-labelledby="workspace-setup-heading">
+  <h3 id="workspace-setup-heading" class="text-lg font-semibold">Set up a workspace</h3>
+  <dsy-stepper
+    #stepper="dsyStepper"
+    [aria-label]="props().ariaLabel ?? 'Workspace setup'"
+    [aria-labelledby]="props().ariaLabelledBy ?? 'workspace-setup-heading'"
+    [linear]="true"
+    [color]="props().color ?? 'primary'"
+    [headerClass]="props().headerClass ?? ''"
+    [panelClass]="props().panelClass ?? ''"
+    (selectionChange)="created.set(false)"
+  >
+    <dsy-stepper-step
+      label="Workspace"
+      [stepControl]="fields.workspaceName"
+      (interacted)="fields.workspaceName().markAsTouched()"
+    >
+      <div class="grid gap-4">
+        <dsy-form-field label="Workspace name">
+          <input
+            id="workspace-setup-name"
+            dsyInput
+            type="text"
+            placeholder="Design Studio"
+            [formField]="fields.workspaceName"
+          />
+          @if (fields.workspaceName().getError('required')?.message; as message) {
+            <dsy-error>{{ message }}</dsy-error>
+          }
+        </dsy-form-field>
+        <button
+          id="workspace-setup-name-next"
+          dsyButton
+          type="button"
+          color="primary"
+          class="justify-self-end"
+          (click)="stepper.next()"
+        >
+          Next
+        </button>
+      </div>
+    </dsy-stepper-step>
+    <dsy-stepper-step
+      label="Contact"
+      [stepControl]="fields.contactEmail"
+      (interacted)="fields.contactEmail().markAsTouched()"
+    >
+      <div class="grid gap-4">
+        <dsy-form-field label="Contact email">
+          <input
+            id="workspace-setup-email"
+            dsyInput
+            type="email"
+            placeholder="team@example.com"
+            [formField]="fields.contactEmail"
+          />
+          @if (fields.contactEmail().errors()[0]?.message; as message) {
+            <dsy-error>{{ message }}</dsy-error>
+          }
+        </dsy-form-field>
+        <div class="flex flex-wrap justify-between gap-2">
+          <button
+            id="workspace-setup-email-back"
+            dsyButton
+            type="button"
+            variant="ghost"
+            (click)="stepper.previous()"
+          >
+            Back
+          </button>
+          <button
+            id="workspace-setup-email-next"
+            dsyButton
+            type="button"
+            color="primary"
+            (click)="stepper.next()"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </dsy-stepper-step>
+    <dsy-stepper-step label="Review">
+      <div class="grid gap-4">
+        <dl class="grid gap-3 rounded-field bg-base-200 p-3 text-sm">
+          <div>
+            <dt>Workspace</dt>
+            <dd id="workspace-setup-summary-name" class="font-semibold wrap-anywhere">
+              {{ model().workspaceName }}
+            </dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd id="workspace-setup-summary-email" class="font-semibold wrap-anywhere">
+              {{ model().contactEmail }}
+            </dd>
+          </div>
+        </dl>
+        @if (created()) {
+          <p id="workspace-setup-status" role="status" class="text-sm">
+            {{ model().workspaceName }} is ready.
+          </p>
+        }
+        <div class="flex flex-wrap justify-between gap-2">
+          <button
+            id="workspace-setup-review-back"
+            dsyButton
+            type="button"
+            variant="ghost"
+            (click)="stepper.previous()"
+          >
+            Back
+          </button>
+          <button
+            id="workspace-setup-create"
+            dsyButton
+            type="button"
+            color="primary"
+            [disabled]="!fields().valid() || created()"
+            (click)="createWorkspace()"
+          >
+            Create workspace
+          </button>
+        </div>
+      </div>
+    </dsy-stepper-step>
+  </dsy-stepper>
+</section>

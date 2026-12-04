@@ -37,6 +37,12 @@ On December 3, 2026, the production `/searchable-selects` playground passed in C
 
 In Chrome, the isolated popup matched the input width, stayed in the preview viewport, and used the inherited surface and text tokens for all 35 presets at 1440 and 320 CSS pixels. The Autocomplete playground and its Signal Forms example also passed after the popup code was shared, including the same 35-preset layout check.
 
+## Stepper
+
+On December 3, 2026, the production `/steppers` playground passed in Chrome 158.0.8127.108, Firefox 161.0, and Safari 26.5 on macOS. Arrow Right moved focus to the next step header. Enter and Next respected validation, Back retained entered values, and Create displayed the completion status. The example source opened in the playground.
+
+In Chrome, all 35 shipped presets passed at 1440 and 320 CSS pixels. The step indicators inherited the selected theme, and the headers and form fit within the preview at both widths.
+
 ## macOS Safari
 
 First pass on November 29, 2026 against `e493903`. Safari 26.5 (`21624.2.5.11.4`) on macOS 26.5.1. The narrow check used Safari Responsive Design Mode at 375 × 812 CSS pixels.
