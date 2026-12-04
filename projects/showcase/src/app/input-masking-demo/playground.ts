@@ -10,18 +10,19 @@ export const maskingSections = [
     id: 'input-masking-get-started',
     label: 'Get started',
     description:
-      'Bind a formatter to a native input with DsyInputMask and connect the field to Angular Forms.',
+      'Format a pickup code as people type. Connect the native input to Angular Forms to see the formatted string stored with the field.',
   },
   {
     id: 'input-masking-presets',
     label: 'Presets',
-    description: 'Pass a preset name to DsyInputMask from the Input or presets entry point.',
+    description:
+      'Choose a preset for a common format. Import DsyInputMask from the Input or presets entry point.',
   },
   {
     id: 'input-masking-specialized-formats',
     label: 'Specialized formats',
     description:
-      'Import the formatter each field needs. These examples cover locale, country and identifier formats.',
+      'Import the formatter for the field’s region, number system, or identifier. Each specialized formatter has its own entry point.',
   },
   {
     id: 'input-masking-custom-masks',

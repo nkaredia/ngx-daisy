@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './input-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -21,6 +22,7 @@ import { DsyInput, DsyInputWrapper } from '@ngx-daisy/cdk/input';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     RouterLink,
     FormField,
@@ -40,7 +42,13 @@ import { DsyInput, DsyInputWrapper } from '@ngx-daisy/cdk/input';
 export class InputDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'input-overview', label: 'Overview' },
+    { id: 'input-start', label: 'Get started' },
+    { id: 'input-playground', label: 'Playground' },
+    { id: 'input-examples', label: 'Form variants' },
+  ]);
   readonly model = signal({ value: '' });
   readonly fields = form(this.model);
   readonly reactive = new FormControl('', { nonNullable: true });

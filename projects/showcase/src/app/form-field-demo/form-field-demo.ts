@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './form-field-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -21,6 +22,7 @@ import { DsyValidator } from '@ngx-daisy/cdk/validator';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     FormField,
     FormRoot,
@@ -42,7 +44,13 @@ import { DsyValidator } from '@ngx-daisy/cdk/validator';
 export class FormFieldDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'form-field-overview', label: 'Overview' },
+    { id: 'form-field-start', label: 'Get started' },
+    { id: 'form-field-playground', label: 'Playground' },
+    { id: 'form-field-examples', label: 'Form variants' },
+  ]);
   readonly submitted = signal(false);
   readonly model = signal({ email: '' });
   readonly fields = form(

@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './textarea-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -21,6 +22,7 @@ import { DsyTextarea } from '@ngx-daisy/cdk/textarea';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     RouterLink,
     FormField,
@@ -38,7 +40,13 @@ import { DsyTextarea } from '@ngx-daisy/cdk/textarea';
 export class TextareaDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'textarea-overview', label: 'Overview' },
+    { id: 'textarea-start', label: 'Get started' },
+    { id: 'textarea-playground', label: 'Playground' },
+    { id: 'textarea-examples', label: 'Form variants' },
+  ]);
   readonly model = signal({ value: '' });
   readonly fields = form(this.model);
   readonly reactive = new FormControl('', { nonNullable: true });

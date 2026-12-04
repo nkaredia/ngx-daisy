@@ -111,3 +111,11 @@ Chrome checked the category’s 35 presets at 320px and 1440px across 1,400 page
 - Pagination, Steps, and Tabs show paged release notes, a status list and a validated workflow, and order-support panels. Steps retains the workspace playground and the redirect from `/steppers`. Tabs retains its named-value example.
 
 Chrome checked all 35 themes at 320px and 1440px across 630 page layouts and 630 isolated playground frames. The open Megamenu panel fit within the viewport and inherited the chosen theme. Checks also covered source copying, the active destination, page changes, workflow validation and mode switching, and tab selection.
+
+## Feedback and Data Input completion
+
+- The seven Feedback pages lead with examples for a payment reminder, inventory refresh, import progress, a radial metric, loading placeholders, a draft notification, and a tooltip on an action.
+- The Data Input pages use examples from forms people might build, including request categories, travel dates, delivery instructions, notification preferences, and workspace validation. Each component page pairs its starter with its existing isolated playground and variants.
+- Input Masking stays a dedicated guide. The pickup-code example shows what the user types and what Angular Forms stores. The preset and specialized format examples still load as readers reach those sections.
+
+Chrome checked all 35 themes at 320px and 1440px across 1,890 page layouts and 1,820 isolated playground frames. Checks included starter source copying, status feedback, form validation, Select model updates, and the formatted pickup-code value. The Calendar starter showed all seven day columns at 320px, and the open Autocomplete and Datepicker panels fit at both widths.

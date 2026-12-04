@@ -14,19 +14,36 @@
         Angular validation is the source of truth. Errors appear after touch or submission; pending,
         disabled and programmatic changes stay reactive.
       </demo-documentation-header>
+
+      <section
+        id="form-field-start"
+        class="component-page-section"
+        aria-labelledby="form-field-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="form-field-start-title">Pair a label and hint with validation</h2>
+          <p>
+            Project one control and give it a label and hint. Focus the empty field and then leave
+            it to see the error supplied by the Angular form schema.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="form-field-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Try a field with adornments</h2>
+        <p>Change the label, hint, and appearance without changing the validation rules.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="form-field-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Show errors on touch or submission</h2>
+        <p>Compare Angular Signal Forms submission with a typed Reactive Forms control.</p>
       </div>
 
       <div class="demo-grid">
