@@ -17,6 +17,8 @@ yarn start
 
 Use `yarn watch:lib` in a separate terminal while working on components. The showcase imports the built package, including its secondary entry points, so build before testing. `yarn build` builds both the library and showcase; `yarn build:showcase` builds only the showcase against the existing library build.
 
+Use `yarn test:masking-browser` for real typing, paste, Undo, and form value checks in Chrome, Firefox, and Safari. See the [browser masking suite](docs/browser-smoke-tests.md#input-masking-regression-suite) for driver setup and single-browser runs.
+
 After `yarn start`, open a component's dedicated demo page:
 
 | Component         | Development URL                                              |

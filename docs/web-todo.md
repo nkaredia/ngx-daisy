@@ -11,4 +11,5 @@
 - [x] Add a single-date popup datepicker using the existing Calendar and date adapter. See [Datepicker](../projects/ngx-daisy/datepicker/README.md).
 - [x] Extend Modal with on-demand component creation, input data, and typed close results. See [Component dialogs](../projects/ngx-daisy/modal/README.md#open-a-component-from-code).
 - [x] Improve Table sorting with a combined change event, consistent mixed-value ordering, and clearer sort descriptions and announcements. See [Table sorting](../projects/ngx-daisy/table/README.md#sorting).
+- [x] Add recurring Chrome, Firefox, and Safari checks for native input masking edits and Angular Forms values. See the [input masking regression suite](browser-smoke-tests.md#input-masking-regression-suite).
 - [ ] Pilot ngx-daisy in hexaVU's browser and Electron frontend. See the [delivery order](angular-material-catalog-review.md#delivery-order).
