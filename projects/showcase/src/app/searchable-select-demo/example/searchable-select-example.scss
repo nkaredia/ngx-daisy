@@ -1,0 +1,8 @@
+demo-searchable-select-example {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-inline-size: 0;
+  // Leave room below the field for suggestions in the preview iframe.
+  min-block-size: 24rem;
+}

@@ -1,0 +1,42 @@
+<section
+  class="grid w-full max-w-sm gap-4 rounded-box border border-base-300 bg-base-100 p-4 sm:p-5"
+  aria-labelledby="workspace-picker-heading"
+>
+  <h3 id="workspace-picker-heading" class="text-lg font-semibold">Move this project</h3>
+  <dsy-form-field label="Destination workspace">
+    <dsy-searchable-select
+      [(value)]="workspaceId"
+      [options]="workspaces"
+      [hidden]="props().hidden ?? false"
+      [disabled]="props().disabled ?? false"
+      [readonly]="props().readonly ?? false"
+      [required]="props().required ?? false"
+      [invalid]="props().invalid ?? false"
+      [touched]="props().touched ?? false"
+      [dirty]="props().dirty ?? false"
+      [pending]="props().pending ?? false"
+      [name]="props().name ?? 'workspaceId'"
+      [id]="props().id ?? 'playground-workspace'"
+      [aria-label]="props().ariaLabel"
+      [aria-labelledby]="props().ariaLabelledBy"
+      [aria-describedby]="props().ariaDescribedBy ?? ''"
+      [placeholder]="props().placeholder ?? 'Search workspaces'"
+      [inputClass]="props().inputClass ?? ''"
+      [panelClass]="props().panelClass ?? ''"
+      [emptyText]="props().emptyText ?? 'No matching options.'"
+    />
+    <dsy-hint>Studio Design is unavailable for project moves.</dsy-hint>
+  </dsy-form-field>
+  <dl
+    class="grid gap-1 rounded-field bg-base-200 p-3 text-sm sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-4"
+  >
+    <dt>Selected workspace</dt>
+    <dd id="playground-workspace-label" class="min-w-0 font-semibold wrap-anywhere">
+      {{ workspaceLabel() }}
+    </dd>
+    <dt>Stored ID</dt>
+    <dd id="playground-workspace-value" class="min-w-0 wrap-anywhere">
+      <code>{{ workspaceId() ?? 'null' }}</code>
+    </dd>
+  </dl>
+</section>

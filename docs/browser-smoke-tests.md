@@ -31,6 +31,12 @@ In Chrome, all 35 shipped presets passed at 1440 and 320 CSS pixels. The open po
 
 The projected option template passed the same browser and theme checks. In the destination playground, each suggestion displayed its city and region, the highlight followed the active option, and clicking the nested region text committed the city. The Signal Forms example continued to render plain suggestions and clear on reset.
 
+## Searchable Select
+
+On December 3, 2026, the production `/searchable-selects` playground passed in Chrome 158.0.8127.108, Firefox 161.0, and Safari 26.5 on macOS. Typing a workspace label kept the stored ID intact. Arrow Down skipped the disabled workspace, Enter and pointer selection wrote the new ID, and reselecting the current option kept its ID. Escape cleared an unmatched draft, and Tab restored the committed label. The inline Signal Forms example showed its HTML source and cleared the selection on reset.
+
+In Chrome, the isolated popup matched the input width, stayed in the preview viewport, and used the inherited surface and text tokens for all 35 presets at 1440 and 320 CSS pixels. The Autocomplete playground and its Signal Forms example also passed after the popup code was shared, including the same 35-preset layout check.
+
 ## macOS Safari
 
 First pass on November 29, 2026 against `e493903`. Safari 26.5 (`21624.2.5.11.4`) on macOS 26.5.1. The narrow check used Safari Responsive Design Mode at 375 × 812 CSS pixels.
