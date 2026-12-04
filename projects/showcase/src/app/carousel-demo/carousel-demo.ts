@@ -3,17 +3,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './carousel-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
-import { DsyCarousel, DsyCarouselItem } from '@ngx-daisy/cdk/carousel';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'demo-carousel-demo',
@@ -22,9 +16,8 @@ import { DsyCarousel, DsyCarouselItem } from '@ngx-daisy/cdk/carousel';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
-    DsyCarousel,
-    DsyCarouselItem,
   ],
   templateUrl: './carousel-demo.html',
   styleUrl: './carousel-demo.scss',
@@ -34,7 +27,12 @@ import { DsyCarousel, DsyCarouselItem } from '@ngx-daisy/cdk/carousel';
 export class CarouselDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
-  readonly slide = signal(0);
-  readonly loop = signal(false);
+  readonly featuredDestinations = playground.inlinePreviews[0];
+  readonly dayTripRail = playground.inlinePreviews[1];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'carousel-overview', label: 'Overview' },
+    { id: 'carousel-start', label: 'Get started' },
+    { id: 'carousel-playground', label: 'Playground' },
+    { id: 'carousel-examples', label: 'Scrolling cards' },
+  ]);
 }

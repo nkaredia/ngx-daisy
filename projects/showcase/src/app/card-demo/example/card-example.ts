@@ -28,5 +28,4 @@ export class CardExample {
   readonly values = input<readonly CardExampleValues[]>([]);
   readonly props = computed<CardExampleValues>(() => this.values()[0] ?? {});
   readonly saved = signal(false);
-  readonly toggle = (value: boolean) => !value;
 }

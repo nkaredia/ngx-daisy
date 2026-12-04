@@ -85,3 +85,11 @@ Chrome layout checks covered all 35 showcase themes at 320px and 1440px, includi
 - Badges starts with release approval states. Its playground and variant samples show how to choose a treatment. A separate section demonstrates when to use editable or selectable chips.
 
 Chrome checked all 35 showcase presets at 320px and 1440px. The 210 page cases and 280 isolated playground frames fit horizontally and used the selected theme. Browser checks also covered copying starter HTML, switching source tabs, updating avatar presence, controlling aura motion, and adding a chip before switching to selection mode.
+
+## Cards, Carousels, and Chat Bubbles
+
+- Cards opens with a booking summary. The playground shows a save action and media layouts, and the destination cards show how to match actions to individual items.
+- Carousels opens with an illustrated, full-width destination example with Previous, Next, and optional looping. A separate strip shows intrinsic-width cards that leave the next item partly visible.
+- Chat Bubbles opens with a short pickup conversation. The project playground lets readers change alignment and color, and the team example pairs visible sender names with timestamps and delivery states.
+
+Chrome checked all 35 presets at 320px and 1440px across 210 page layouts and 210 isolated playground frames. The browser checks also covered starter source copying, card selection and saved-state retention, carousel navigation and looping, and chat alignment and color changes.

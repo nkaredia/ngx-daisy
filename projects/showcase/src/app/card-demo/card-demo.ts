@@ -3,17 +3,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './card-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
-import { DsyCard, DsyCardBody, DsyCardTitle, DsyCardActions } from '@ngx-daisy/cdk/card';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'demo-card-demo',
@@ -22,11 +16,8 @@ import { DsyCard, DsyCardBody, DsyCardTitle, DsyCardActions } from '@ngx-daisy/c
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
-    DsyCard,
-    DsyCardBody,
-    DsyCardTitle,
-    DsyCardActions,
   ],
   templateUrl: './card-demo.html',
   styleUrl: './card-demo.scss',
@@ -36,6 +27,12 @@ import { DsyCard, DsyCardBody, DsyCardTitle, DsyCardActions } from '@ngx-daisy/c
 export class CardDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
-  readonly selected = signal('None');
+  readonly tripSummary = playground.inlinePreviews[0];
+  readonly tripChoices = playground.inlinePreviews[1];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'card-overview', label: 'Overview' },
+    { id: 'card-start', label: 'Get started' },
+    { id: 'card-playground', label: 'Playground' },
+    { id: 'card-examples', label: 'Card layouts' },
+  ]);
 }

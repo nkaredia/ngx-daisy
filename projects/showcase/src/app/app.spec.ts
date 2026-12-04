@@ -430,6 +430,9 @@ describe('Showcase routes', () => {
       ['/avatars', 8],
       ['/auras', 8],
       ['/badges', 9],
+      ['/cards', 8],
+      ['/carousels', 8],
+      ['/chat', 8],
     ]);
     for (const [path, label, selector] of routes) {
       await router.navigateByUrl(path);
@@ -446,7 +449,9 @@ describe('Showcase routes', () => {
       const sectionLinks = main!.querySelectorAll<HTMLAnchorElement>(
         'demo-documentation-navigation a',
       );
-      expect(sectionLinks).toHaveLength(sectionLinkCounts.get(path) ?? 7);
+      expect(sectionLinks, `${path} documentation links`).toHaveLength(
+        sectionLinkCounts.get(path) ?? 7,
+      );
       for (const link of sectionLinks) {
         const id = new URL(link.href).hash.slice(1);
         expect(

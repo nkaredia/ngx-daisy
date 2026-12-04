@@ -1,5 +1,5 @@
 <dsy-carousel
-  [label]="props().label ?? 'Slides'"
+  [label]="props().label || 'Travel stays'"
   [viewportClass]="props().viewportClass ?? ''"
   [slideSize]="props().slideSize ?? 'auto'"
   [controlsClass]="props().controlsClass ?? ''"
@@ -14,28 +14,31 @@
 >
   <div dsyCarouselItem [label]="item().label || 'Alpine retreat'" class="w-64">
     <article class="carousel-example-card bg-base-100">
-      <img src="/display/mountain.svg" alt="Alpine landscape" />
+      <img src="/display/mountain.svg" alt="" width="960" height="540" />
       <div>
         <p>Switzerland</p>
-        <strong>Alpine retreat</strong><span class="text-base-content/65">4.9 · 3 nights</span>
+        <strong>Alpine retreat</strong>
+        <span>3 nights near the trailhead</span>
       </div>
     </article>
   </div>
-  <div dsyCarouselItem label="Coastal landscape" class="w-64">
+  <div dsyCarouselItem label="Coastal hideaway" class="w-64">
     <article class="carousel-example-card bg-base-100">
-      <img src="/display/coast.svg" alt="Coastal landscape" />
+      <img src="/display/coast.svg" alt="" width="960" height="540" loading="lazy" />
       <div>
         <p>Portugal</p>
-        <strong>Coastal hideaway</strong><span class="text-base-content/65">4.8 · 5 nights</span>
+        <strong>Coastal hideaway</strong>
+        <span>5 nights near the cliff path</span>
       </div>
     </article>
   </div>
-  <div dsyCarouselItem label="Desert landscape" class="w-64">
+  <div dsyCarouselItem label="Desert camp" class="w-64">
     <article class="carousel-example-card bg-base-100">
-      <img src="/display/desert.svg" alt="Desert landscape" />
+      <img src="/display/desert.svg" alt="" width="960" height="540" loading="lazy" />
       <div>
         <p>Morocco</p>
-        <strong>Desert camp</strong><span class="text-base-content/65">4.7 · 2 nights</span>
+        <strong>Desert camp</strong>
+        <span>2 nights among the dunes</span>
       </div>
     </article>
   </div>

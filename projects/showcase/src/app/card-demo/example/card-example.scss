@@ -8,6 +8,10 @@ demo-card-example {
   width: min(100%, 36rem);
   box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--color-base-content) 10%, transparent);
 }
+.card-example-side > figure {
+  flex: 0 0 35%;
+  min-inline-size: 0;
+}
 .card-example-eyebrow {
   color: var(--dsy-color-primary-text, var(--color-primary));
   font-size: 0.75rem;
@@ -17,6 +21,7 @@ demo-card-example {
 }
 .card-example-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
