@@ -13,9 +13,10 @@ import { DsyInput } from '@ngx-daisy/cdk/input';
 import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/steps';
 
 type WorkspaceSetupValues = Partial<{
-  [Key in 'color' | 'headerClass' | 'panelClass' | 'ariaLabel' | 'ariaLabelledBy']: ReturnType<
-    DsyStepper[Key]
-  >;
+  [
+    Key in
+      'mode' | 'color' | 'listClass' | 'headerClass' | 'panelClass' | 'ariaLabel' | 'ariaLabelledBy'
+  ]: ReturnType<DsyStepper[Key]>;
 }>;
 
 @Component({
@@ -37,6 +38,11 @@ export class WorkspaceSetup {
     email(path.contactEmail, { message: 'Enter a valid email address.' });
   });
   protected readonly created = signal(false);
+  protected readonly progressIndex = computed(() => {
+    if (this.created()) return 3;
+    if (this.fields.workspaceName().invalid()) return 0;
+    return this.fields.contactEmail().invalid() ? 1 : 2;
+  });
 
   protected createWorkspace(): void {
     if (this.fields().valid()) this.created.set(true);

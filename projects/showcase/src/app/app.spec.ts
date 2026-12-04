@@ -463,7 +463,7 @@ describe('Showcase routes', () => {
   it('shows both Steps compositions and redirects the former Stepper route to the workflow', async () => {
     const { router, root } = await renderShowcase('/steppers');
     expect(router.url).toBe('/steps#stepper-playground');
-    expect(root.querySelector('#steps-playground demo-playground')).not.toBeNull();
+    expect(root.querySelector('#steps-playground demo-inline-preview-shell')).not.toBeNull();
     expect(root.querySelector('#stepper-playground demo-playground')).not.toBeNull();
     expect(root.querySelector('nav[aria-label="Components"] a[href="/steppers"]')).toBeNull();
   });
