@@ -11,50 +11,65 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/accordion/"
       >
-        CDK coordinates exclusive expansion. Enable multi to allow several open panels.
+        Group related details under headings people can scan and open as needed.
       </demo-documentation-header>
-      <div id="accordion-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="accordion-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Frequently asked questions</h3>
-        <dsy-accordion
-          ><dsy-collapse title="How does expansion work?" [opened]="true" class="bg-base-200"
-            ><p>Opening another item closes the previous item in this group.</p></dsy-collapse
-          ><dsy-collapse title="Does it work with a keyboard?" class="bg-base-200 mt-4"
-            ><p>Tab to a heading and press Enter or Space.</p></dsy-collapse
-          ><dsy-collapse title="Can the appearance change?" class="bg-base-200 mt-4"
-            ><p>Use theme tokens and application utility classes.</p></dsy-collapse
-          ></dsy-accordion
-        >
-      </section>
-      <section class="demo-card">
-        <h3>Multiple open panels</h3>
-        <dsy-accordion multi #group
-          ><dsy-collapse title="First detail" indicator="plus"
-            >A panel in a multi-open group.</dsy-collapse
-          ><dsy-collapse title="Second detail" indicator="plus"
-            >Another independently open panel.</dsy-collapse
-          ></dsy-accordion
-        >
-        <div class="demo-row">
-          <button type="button" class="display-button" (click)="group.openAll()">Open all</button
-          ><button type="button" class="display-button" (click)="group.closeAll()">
-            Close all
-          </button>
+      <section
+        id="accordion-start"
+        class="component-page-section"
+        aria-labelledby="accordion-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="accordion-start-heading">Get started with one open panel</h2>
+          <p>
+            Put related <code>&lt;dsy-collapse&gt;</code> items inside
+            <code>&lt;dsy-accordion&gt;</code>. Open Returns to see Shipping close. For one
+            independent panel, use <a routerLink="/collapses" class="link">Collapse</a> on its own.
+          </p>
         </div>
+        <demo-inline-preview-shell
+          [component]="orderHelp.component"
+          [title]="orderHelp.title"
+          [showTypescript]="orderHelp.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="accordion-playground"
+        class="component-page-section"
+        aria-labelledby="accordion-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="accordion-playground-heading">Try it with account questions</h2>
+          <p>
+            Allow multiple open panels in the preview or use the properties to change the first
+            panel’s trigger, indicator, and state.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="accordion-examples"
+        class="component-page-section"
+        aria-labelledby="accordion-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="accordion-examples-heading">Keep several panels open</h2>
+          <p>
+            Add <code>multi</code> when people need to compare details or follow several
+            instructions at once.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="releaseChecklist.component"
+          [title]="releaseChecklist.title"
+          [showTypescript]="releaseChecklist.showTypescript ?? false"
+          presentation="split"
+        />
       </section>
     </section>
   </div>

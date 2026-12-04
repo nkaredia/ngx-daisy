@@ -1,13 +1,10 @@
 <section class="accordion-example-faq bg-base-100">
   <div class="accordion-example-heading">
-    <div>
-      <p>Help center</p>
-      <h3>Common account questions</h3>
-    </div>
-    <label
-      ><input type="checkbox" [checked]="multi()" (change)="multi.set(!multi())" />Allow
-      multiple</label
-    >
+    <h3>Common account questions</h3>
+    <label>
+      <input type="checkbox" [checked]="multi()" (change)="multi.set(!multi())" />
+      Allow multiple open panels
+    </label>
   </div>
   <dsy-accordion [multi]="multi()"
     ><dsy-collapse

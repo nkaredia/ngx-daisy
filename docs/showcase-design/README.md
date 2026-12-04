@@ -71,3 +71,9 @@ The development showcase is running at `http://127.0.0.1:4401/`. An older offlin
 ## Second pass: example presentation
 
 The user authorized richer page/example design. [The inline-example follow-up](inline-examples/README.md) adds optional preview framing, a responsive preview/source composition and a contextual action example. Other component pages retain their current presentation. Component palettes and sizes remain frozen.
+
+## Accordions
+
+The Accordions page starts with an order-help example that opens one answer at a time, with copyable HTML and TypeScript. The full playground keeps its account questions and expansion control. A release checklist demonstrates `multi`, `openAll()`, and `closeAll()`. The guide also shows how to bind an individual panel's `opened` model and links to Collapse for an independent panel.
+
+Chrome layout checks covered all 35 showcase themes at 320px and 1440px, including the playground frame, with no horizontal overflow in the checked containers. The browser checks exercised both expansion modes, the section links, and copying the authored HTML and TypeScript for both starter examples.

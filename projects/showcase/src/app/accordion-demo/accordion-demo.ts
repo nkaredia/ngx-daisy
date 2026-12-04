@@ -3,18 +3,12 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './accordion-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
-import { DsyAccordion } from '@ngx-daisy/cdk/accordion';
-import { DsyCollapse } from '@ngx-daisy/cdk/collapse';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'demo-accordion-demo',
@@ -23,9 +17,9 @@ import { DsyCollapse } from '@ngx-daisy/cdk/collapse';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
-    DsyAccordion,
-    DsyCollapse,
+    RouterLink,
   ],
   templateUrl: './accordion-demo.html',
   styleUrl: './accordion-demo.scss',
@@ -35,5 +29,12 @@ import { DsyCollapse } from '@ngx-daisy/cdk/collapse';
 export class AccordionDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly orderHelp = playground.inlinePreviews[0];
+  readonly releaseChecklist = playground.inlinePreviews[1];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'accordion-overview', label: 'Overview' },
+    { id: 'accordion-start', label: 'Get started' },
+    { id: 'accordion-playground', label: 'Playground' },
+    { id: 'accordion-examples', label: 'Multiple panels' },
+  ]);
 }
