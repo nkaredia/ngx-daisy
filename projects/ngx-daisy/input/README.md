@@ -38,6 +38,8 @@ Browser undo may skip edits that inserted or removed mask separators.
 
 The directive also accepts [opt-in formatters](../input-mask/README.md), including locale-aware numbers, phone numbers, postal codes, IBANs, card numbers, dynamic masks, and predicates. Use the `@ngx-daisy/cdk/input-mask` directive when a component only uses formatter objects and needs the smallest mask bundle.
 
+To store raw text or typed numbers and dates in Angular Forms, use the optional [mask value adapter](../input-mask/README.md#raw-and-typed-angular-form-values) from `@ngx-daisy/cdk/input-mask/forms`. The native formatted string is the default model value.
+
 ## daisyUI alignment
 
 `DsyInputWrapper` is exported for native input compositions: `<label dsyInputWrapper color="primary"><span>Search</span><input dsyInput [formControl]="search" /><kbd>⌘ K</kbd></label>`. The wrapper owns size/color/ghost/error appearance; nested DsyInput keeps native Angular value/disabled/ARIA behavior and does not add a second input surface. Wrapper colors/sizes/variant use the same API as DsyInput.

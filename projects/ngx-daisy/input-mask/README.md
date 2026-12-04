@@ -27,6 +27,49 @@ Use the selected locale's decimal separator while typing or pasting. Forms recei
 
 The directive and each formatter have separate package entry points. You can apply the directive to an input or textarea. The consumer build checks which mask modules contribute bytes when an app imports one formatter and the `DsyInput` styling directive. To use both string presets and formatter objects in one component, import the [compatibility directive](../input/README.md#input-masking) from `@ngx-daisy/cdk/input-mask/presets` or `@ngx-daisy/cdk/input`.
 
+## Raw and typed Angular form values
+
+`DsyInputMask` alone sends the displayed string to Angular Forms. Import `DsyInputMaskValue` from `@ngx-daisy/cdk/input-mask/forms` and add `dsyInputMaskValue="raw"` or `dsyInputMaskValue="typed"` to opt into a different model value. The adapter works with Signal Forms, Reactive Forms, and `ngModel`. Angular form writes and resets pass through the same formatter used during editing.
+
+```ts
+import { DsyInputMask } from '@ngx-daisy/cdk/input-mask';
+import { DsyInputMaskValue } from '@ngx-daisy/cdk/input-mask/forms';
+import { currencyMask } from '@ngx-daisy/cdk/input-mask/currency';
+import { patternMask } from '@ngx-daisy/cdk/input-mask/pattern';
+
+// Include DsyInputMask and DsyInputMaskValue in the standalone component's imports.
+protected readonly reference = patternMask({ pattern: 'AA-####' });
+protected readonly amount = currencyMask({ locale: 'de-DE', currency: 'EUR' });
+```
+
+```html
+<dsy-form-field label="Reference">
+  <input
+    dsyInput
+    [dsyInputMask]="reference"
+    dsyInputMaskValue="raw"
+    [formField]="fields.reference"
+  />
+</dsy-form-field>
+<dsy-form-field label="Amount in euros">
+  <input
+    dsyInput
+    inputmode="decimal"
+    [dsyInputMask]="amount"
+    dsyInputMaskValue="typed"
+    [formField]="fields.amount"
+  />
+</dsy-form-field>
+```
+
+Bind the reference to a `string` and the amount to a `number | null`. Typing `AB-1234` stores `AB1234`. The amount `1.234,5 €` stores the number `1234.5`.
+
+Raw mode uses the formatter's editable characters unless it defines a `rawValue` codec. Numeric raw values use ASCII digits and a decimal point even when the displayed digits and separators are localized. Typed mode uses the formatter's `typedValue` codec. Number and currency masks return `number | null`. Currency uses major units, and percentage masks return percentage points (`12.5%` is `12.5`). Programmatic numbers use the configured fractional precision.
+
+Import `dateMask()` from `@ngx-daisy/cdk/input-mask/date` for `YYYY-MM-DD` editing. Typed mode reads a valid calendar day as a `Date` at UTC midnight and uses the UTC calendar day for model writes. Incomplete or invalid date drafts remain visible and produce `null`. Empty numeric fields also produce `null`.
+
+To support a custom model type, add a `typedValue` codec to your formatter. A `DsyInputMaskValueCodec<T>` reads displayed text with `parse(display)` and returns draft text for a model write with `format(value)`. Forms still own validation and availability. Treat a return value such as `null` as part of your form model and validate it accordingly.
+
 ## Dynamic masks and custom rules
 
 Import `dynamicMask` from `@ngx-daisy/cdk/input-mask/dynamic` to choose a formatter from the draft being edited. The selector receives the draft and optional edit context and should return the same formatter for equivalent input.
@@ -42,7 +85,7 @@ const shipmentCode = dynamicMask((draft) => (/^\d/.test(draft) ? numericCode : l
 const relatedCodes = predicateMask(/[A-Z0-9\n-]{0,40}/);
 ```
 
-Bind `shipmentCode` to an input and `relatedCodes` to a textarea. The pattern follows the draft's prefix. A predicate mask accepts a regular expression that matches the entire draft or a callback that accepts or rejects the draft. Include empty and incomplete values in the rule when they should be editable. Angular Forms continues to own validation and receive the displayed text.
+Bind `shipmentCode` to an input and `relatedCodes` to a textarea. The pattern follows the draft's prefix. A predicate mask accepts a regular expression that matches the entire draft or a callback that accepts or rejects the draft. Include empty and incomplete values in the rule when they should be editable. Angular Forms continues to own validation and receives the displayed text by default.
 
 `getDsyInputMaskEditableValue(value, formatter)` returns the characters the formatter marks as editable. With the shipment code it returns `AB1234` for `AB-1234`. Editable punctuation such as an IPv4 dot or localized decimal separator can remain in the result. Apps can use their own parsing rules for typed or canonical data. For custom editors, `applyDsyInputMaskEdit` applies a proposed value and UTF-16 selection without a DOM target. Pass prior value, selection and input type as edit context to restore the selection on rejection.
 
