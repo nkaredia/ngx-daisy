@@ -87,4 +87,10 @@ On December 4, the `/input-masking` entry chunk dropped from 441.01 kB to 51.28 
 
 Chrome verified the starter mask, deferred examples, and source tabs at 320px and 1440px across all 35 themes. The deferred examples also worked on a first visit to `/input-masking` after the PWA had finished installing on `/buttons` and the origin was taken offline.
 
+After the documentation updates, the initial showcase build measured **603.66 kB**. Scoping Tailwind source detection to the web showcase and the compiled CDK modules reduced the initial build to **598.21 kB**, 1.79 kB below the warning threshold. Initial CSS fell from 395.73 kB to 390.28 kB, and the estimated initial transfer size fell from 100.17 kB to 99.55 kB. All 283 JavaScript files and all 35 preset theme rules matched the baseline. The two component stylesheet warnings remain.
+
+Chrome compared settled styles on all 76 showcase routes in the light theme and on seven representative routes across all 35 themes. Sampled styles and viewport widths matched in the showcase and its playground frames at 320px and 1440px.
+
+Both production builds passed an offline Chrome check. After the service worker took control on Buttons and the origin was stopped, Chrome opened the previously unvisited Modals route, loaded its themed playground, and created a project before and after a full page reload.
+
 See [Web follow-ups](web-todo.md) for the remaining coverage.
