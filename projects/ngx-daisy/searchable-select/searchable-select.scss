@@ -1,0 +1,28 @@
+@use '../overlay/editable-combobox';
+
+@layer utilities {
+  @layer dsy-searchable-select {
+    @include editable-combobox.editable-combobox('searchable-select');
+
+    :where(.dsy-searchable-select-control) {
+      position: relative;
+    }
+
+    :where(.dsy-searchable-select-input) {
+      padding-inline-end: 2.5em;
+    }
+
+    :where(.dsy-searchable-select-chevron) {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 0.75em;
+      translate: 0 -50%;
+      pointer-events: none;
+    }
+
+    :where(.dsy-searchable-select-option[aria-selected='true']) {
+      background: var(--color-base-200);
+      font-weight: 600;
+    }
+  }
+}
