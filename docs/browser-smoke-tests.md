@@ -29,6 +29,8 @@ On December 3, 2026, the production `/autocompletes` page passed in Chrome 158.0
 
 In Chrome, all 35 shipped presets passed at 1440 and 320 CSS pixels. The open popup matched the input width after resizing, stayed within the preview, and used each theme's base surface and text tokens.
 
+The projected option template passed the same browser and theme checks. In the destination playground, each suggestion displayed its city and region, the highlight followed the active option, and clicking the nested region text committed the city. The Signal Forms example continued to render plain suggestions and clear on reset.
+
 ## macOS Safari
 
 First pass on November 29, 2026 against `e493903`. Safari 26.5 (`21624.2.5.11.4`) on macOS 26.5.1. The narrow check used Safari Responsive Design Mode at 375 × 812 CSS pixels.

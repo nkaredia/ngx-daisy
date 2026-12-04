@@ -6,7 +6,12 @@ import {
   linkedSignal,
   ViewEncapsulation,
 } from '@angular/core';
-import { DsyAutocomplete, type DsyAutocompleteOption } from '@ngx-daisy/cdk/autocomplete';
+import { LucideMapPin } from '@lucide/angular';
+import {
+  DsyAutocomplete,
+  DsyAutocompleteOptionTemplate,
+  type DsyAutocompleteOption,
+} from '@ngx-daisy/cdk/autocomplete';
 import { DsyFormField, DsyHint } from '@ngx-daisy/cdk/form-field';
 
 type AutocompleteExampleValues = Partial<{
@@ -37,7 +42,7 @@ type AutocompleteExampleValues = Partial<{
 @Component({
   selector: 'demo-autocomplete-example',
   standalone: true,
-  imports: [DsyAutocomplete, DsyFormField, DsyHint],
+  imports: [DsyAutocomplete, DsyAutocompleteOptionTemplate, DsyFormField, DsyHint, LucideMapPin],
   styleUrl: './autocomplete-example.scss',
   templateUrl: './autocomplete-example.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,13 +54,16 @@ export class AutocompleteExample {
   private readonly requestedDestination = computed(() => this.props().value ?? null);
   protected readonly destination = linkedSignal(this.requestedDestination);
 
-  protected readonly destinations: readonly DsyAutocompleteOption[] = [
-    { value: 'Lisbon' },
-    { value: 'Portland', disabled: true },
-    { value: 'Porto' },
-    { value: 'Portsmouth' },
-    { value: 'Stockholm' },
-    { value: 'Vancouver' },
-    { value: 'Wellington' },
+  protected readonly destinations: readonly (DsyAutocompleteOption & { region: string })[] = [
+    { value: 'Lisbon', region: 'Portugal' },
+    { value: 'Portland', region: 'Oregon, United States', disabled: true },
+    { value: 'Porto', region: 'Portugal' },
+    { value: 'Portsmouth', region: 'United Kingdom' },
+    { value: 'Stockholm', region: 'Sweden' },
+    { value: 'Vancouver', region: 'British Columbia, Canada' },
+    { value: 'Wellington', region: 'New Zealand' },
   ];
+  protected readonly destinationRegions = Object.fromEntries(
+    this.destinations.map(({ value, region }) => [value, region]),
+  );
 }

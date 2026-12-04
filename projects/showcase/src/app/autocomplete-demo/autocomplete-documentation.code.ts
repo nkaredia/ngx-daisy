@@ -14,9 +14,11 @@ export const documentation = {
   ],
   styling: [
     'The input and suggestion panel inherit daisyUI theme tokens. Pass utility classes through inputClass or panelClass to customize each part.',
+    'Import DsyAutocompleteOptionTemplate and project an ng-template with dsyAutocompleteOption to render each suggestion. Use let-option for the option and let-active="active" for its highlighted state. Filtering and selection use the option value.',
   ],
   accessibility: [
     'Give the input a visible label. Arrow keys navigate suggestions, Enter chooses the highlighted suggestion, and Escape dismisses the panel without discarding the typed text. Focus remains on the input while navigating suggestions.',
+    'Include a readable label in each custom suggestion. Use text, images, and decorative icons inside the template. Keep buttons and other interactive controls outside the listbox options.',
   ],
   apiNotes: [
     {
@@ -33,21 +35,31 @@ export const documentation = {
       path: 'office-city-example.ts',
       language: 'typescript',
       content: `import { Component, signal } from '@angular/core';
-import { DsyAutocomplete } from '@ngx-daisy/cdk/autocomplete';
+import { DsyAutocomplete, DsyAutocompleteOptionTemplate } from '@ngx-daisy/cdk/autocomplete';
 import { DsyFormField } from '@ngx-daisy/cdk/form-field';
 
 @Component({
   selector: 'app-office-city-example',
-  imports: [DsyAutocomplete, DsyFormField],
+  imports: [DsyAutocomplete, DsyAutocompleteOptionTemplate, DsyFormField],
   template: \`
     <dsy-form-field label="Office city">
-      <dsy-autocomplete [options]="cities" [(value)]="city" />
+      <dsy-autocomplete [options]="cities" [(value)]="city">
+        <ng-template dsyAutocompleteOption let-option>
+          <strong class="block">{{ option.value }}</strong>
+          <small class="block">{{ regions[option.value] }}</small>
+        </ng-template>
+      </dsy-autocomplete>
     </dsy-form-field>
   \`,
 })
 export class OfficeCityExample {
   readonly city = signal<string | null>('');
   readonly cities = [{ value: 'Lisbon' }, { value: 'Porto' }, { value: 'Stockholm' }];
+  readonly regions: Record<string, string> = {
+    Lisbon: 'Portugal',
+    Porto: 'Portugal',
+    Stockholm: 'Sweden',
+  };
 }
 `,
     },

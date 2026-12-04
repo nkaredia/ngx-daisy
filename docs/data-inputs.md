@@ -185,7 +185,7 @@ DaisyUI supplies calendar styles for Cally, React DayPicker, and Vanilla Calenda
 
 ### Autocomplete
 
-`<dsy-autocomplete>` edits a string and shows matching suggestions in an anchored listbox. Use `DsyAutocompleteOption` values to suggest text while keeping the field editable. Arrow keys move the active suggestion and Enter accepts it. Angular Forms owns validation and receives the typed or selected value. See [Autocomplete usage](../projects/ngx-daisy/autocomplete/README.md) for filters, events, and styling hooks.
+`<dsy-autocomplete>` edits a string and shows matching suggestions in an anchored listbox. Use `DsyAutocompleteOption` values to suggest text while keeping the field editable. Project a `<ng-template dsyAutocompleteOption>` for custom suggestion content. Arrow keys move the active suggestion and Enter accepts it. Angular Forms owns validation and receives the typed or selected value. See [Autocomplete usage](../projects/ngx-daisy/autocomplete/README.md) for filters, events, templates, and styling hooks.
 
 ## Styling and verification
 
