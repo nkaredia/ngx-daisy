@@ -182,7 +182,7 @@ async function extractPlaygrounds(
   const previewApps = new Map();
   const watchFiles = new Set([
     configPath,
-    ...program.getSourceFiles().map((file) => file.fileName),
+    ...program.getSourceFiles().map((file) => resolve(file.fileName)),
   ]);
   for (const path of paths) {
     const source = program.getSourceFile(path);
