@@ -38,6 +38,7 @@ export class DsyCarouselItem {
   imports: [],
   template: `<div
       class="dsy-carousel-viewport"
+      tabindex="0"
       [attr.data-slide-size]="slideSize()"
       [attr.data-vertical]="vertical()"
       [style.--dsy-carousel-snap]="snap()"
@@ -82,7 +83,7 @@ export class DsyCarouselItem {
     role: 'region',
     'aria-roledescription': 'carousel',
     '[attr.aria-label]': 'label()',
-    tabindex: '0',
+    tabindex: '-1',
     '(keydown)': 'key($event)',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
