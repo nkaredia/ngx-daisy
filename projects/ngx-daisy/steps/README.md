@@ -1,31 +1,28 @@
 # @ngx-daisy/cdk/steps
 
-Steps uses the same indicators for progress displays and interactive workflows. The `/steps` showcase demonstrates both with the same workspace setup.
+Use `<dsy-steps>` with `<dsy-step>` children for a progress list or an interactive workflow. Import `DsyStepper` and `DsyStepperStep` from `@ngx-daisy/cdk/steps` for both. Change `mode` on the `/steps` playground to see the same workspace setup in either form.
 
-| What you want to build                                           | Use                                                        |
-| ---------------------------------------------------------------- | ---------------------------------------------------------- |
-| Show the status of Name, Contact, and Review                     | `DsySteps` on the list and `DsyStep` on each item          |
-| Let people complete Name, Contact, and Review in separate panels | [`DsyStepper` and `DsyStepperStep`](#interactive-workflow) |
+| What you want to build                                           | Use                                        |
+| ---------------------------------------------------------------- | ------------------------------------------ |
+| Show the status of Name, Contact, and Review                     | [`mode="progress"`](#progress-display)     |
+| Let people complete Name, Contact, and Review in separate panels | [`mode="workflow"`](#interactive-workflow) |
 
 ## Progress display
 
-Import `DsySteps` and `DsyStep` from `@ngx-daisy/cdk/steps`. A **step** is one list item. The `current` input marks that item as the current milestone, and `color` styles its indicator. Use `DsyStepIcon` to project a custom marker.
+In progress mode, each step renders its `label` as a native ordered list item. Bind `current` and `color` to your app's progress state. Use `marker` to supply a decorative `ng-template` for an indicator. The workflow panel content stays out of the progress list.
 
 ```html
-<ol dsySteps aria-label="Workspace setup progress">
-  <li dsyStep color="primary">Name</li>
-  <li dsyStep color="primary" current>Contact</li>
-  <li dsyStep>Review</li>
-</ol>
+<dsy-steps mode="progress" aria-label="Workspace setup progress">
+  <dsy-step label="Name" color="primary" />
+  <dsy-step label="Contact" color="primary" current />
+  <dsy-step label="Review" />
+</dsy-steps>
 <p>Workspace details are saved. Contact details are in progress.</p>
 ```
 
 ## Interactive workflow
 
-- `DsyStepper` manages the selected panel and the step headers. Use `next()` and `previous()` for navigation. Add `linear` to require valid earlier steps before moving forward.
-- `DsyStepperStep` defines the label and content of one panel. It can use a form field or control to determine whether the step is complete.
-
-Import both from `@ngx-daisy/cdk/steps`. The headers use the same visual indicators as the progress list. [Angular CDK Stepper](https://github.com/angular/components/blob/main/src/cdk/stepper/stepper.md)
+`workflow` is the default mode. `DsyStepper` manages the selected panel and the step headers. Use `next()` and `previous()` for navigation. Add `linear` to require valid earlier steps before moving forward.
 
 ```ts
 import { Component, signal } from '@angular/core';
@@ -39,7 +36,7 @@ import { DsyStepper, DsyStepperStep } from '@ngx-daisy/cdk/steps';
   selector: 'app-workspace-setup',
   imports: [DsyStepper, DsyStepperStep, DsyButton, DsyFormField, DsyInput, FormField],
   template: `
-    <dsy-steps #setup="dsyStepper" linear aria-label="Workspace setup">
+    <dsy-steps #setup="dsyStepper" mode="workflow" linear aria-label="Workspace setup">
       <dsy-step label="Name" [stepControl]="fields.name">
         <dsy-form-field label="Workspace name">
           <input dsyInput [formField]="fields.name" />
@@ -76,8 +73,10 @@ Switch steps programmatically with `selectedIndex`, or use `[(selectedIndex)]` t
 
 The header is a labelled tablist. Arrow keys move focus between step headers, and Enter or Space selects the focused step. Provide an `aria-label` or `aria-labelledby` for the stepper and a label for each step.
 
-Set `orientation` to `horizontal` or `vertical`. Use `color`, `headerClass`, and `panelClass` to style the daisyUI step indicators and content. [daisyUI Steps appearance](https://daisyui.com/components/steps/)
+Set `orientation` to `horizontal` or `vertical` and use `listClass` for the internal list in either mode. In a workflow, set `color` on `<dsy-steps>` and use `headerClass` and `panelClass` to style the headers and panels. [daisyUI Steps appearance](https://daisyui.com/components/steps/)
 
-## Existing Stepper usage
+## Existing templates
 
 The `@ngx-daisy/cdk/stepper` import, `<dsy-stepper>` and `<dsy-stepper-step>` are still supported. The old `/steppers` showcase route opens the interactive example on `/steps`.
+
+The `DsySteps`, `DsyStep`, and `DsyStepIcon` declarations remain available for existing `<ol dsySteps>` or `<ul dsySteps>` lists with `<li dsyStep>` items.

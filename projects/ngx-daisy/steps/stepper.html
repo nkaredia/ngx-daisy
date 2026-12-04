@@ -2,10 +2,28 @@
   <ng-content />
 }
 
-@if (steps.length) {
+@if (mode() === 'progress') {
+  <ol
+    dsySteps
+    [class]="listClass()"
+    [orientation]="orientation"
+    [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledBy()"
+  >
+    @for (step of progressSteps; track step; let index = $index) {
+      <li dsyStep [color]="step.color()" [current]="step.current()">
+        @if (step.marker(); as marker) {
+          <span dsyStepIcon aria-hidden="true"><ng-container [ngTemplateOutlet]="marker" /></span>
+        }
+        {{ step.label || 'Step ' + (index + 1) }}
+      </li>
+    }
+  </ol>
+} @else if (steps.length) {
   <ol
     dsySteps
     class="dsy-stepper-headers"
+    [class]="listClass()"
     role="tablist"
     [orientation]="orientation"
     [attr.aria-orientation]="orientation"
@@ -41,19 +59,19 @@
       </li>
     }
   </ol>
-}
 
-@for (step of steps; track step; let index = $index) {
-  <div
-    class="dsy-stepper-panel"
-    [class]="panelClass()"
-    role="tabpanel"
-    tabindex="0"
-    [id]="_getStepContentId(index)"
-    [attr.aria-labelledby]="_getStepLabelId(index)"
-    [attr.hidden]="step.isSelected() ? null : ''"
-    [attr.inert]="step.isSelected() ? null : ''"
-  >
-    <ng-container [ngTemplateOutlet]="step.content" />
-  </div>
+  @for (step of steps; track step; let index = $index) {
+    <div
+      class="dsy-stepper-panel"
+      [class]="panelClass()"
+      role="tabpanel"
+      tabindex="0"
+      [id]="_getStepContentId(index)"
+      [attr.aria-labelledby]="_getStepLabelId(index)"
+      [attr.hidden]="step.isSelected() ? null : ''"
+      [attr.inert]="step.isSelected() ? null : ''"
+    >
+      <ng-container [ngTemplateOutlet]="step.content" />
+    </div>
+  }
 }

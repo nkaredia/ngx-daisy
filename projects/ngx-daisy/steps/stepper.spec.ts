@@ -3,6 +3,7 @@ import { Component, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl } from '@angular/forms';
 import { email, form, FormField, required } from '@angular/forms/signals';
+import { provideDaisyUI } from '@ngx-daisy/cdk/config';
 import {
   DsyStepper as LegacyStepper,
   DsyStepperStep as LegacyStepperStep,
@@ -79,6 +80,33 @@ class EmptyStepperHost {
 })
 class LegacyStepperHost {}
 
+@Component({
+  imports: [DsyStepper, DsyStepperStep],
+  providers: [provideDaisyUI({ prefix: 'd-', tailwindPrefix: 'tw' })],
+  template: `
+    <h2 id="setup-heading">Setup status</h2>
+    <ng-template #marker>Saved</ng-template>
+    <dsy-steps
+      [mode]="mode()"
+      aria-labelledby="setup-heading"
+      orientation="vertical"
+      listClass="setup-list"
+      (selectionChange)="selections.push($event)"
+    >
+      <dsy-step label="Name" color="primary" [marker]="marker" [current]="current() === 0">
+        <button type="button">Edit name</button>
+      </dsy-step>
+      <dsy-step label="Review" [current]="current() === 1">Review details</dsy-step>
+    </dsy-steps>
+  `,
+})
+class ModeHost {
+  readonly mode = signal<'progress' | 'workflow'>('progress');
+  readonly current = signal(0);
+  readonly stepper = viewChild.required(DsyStepper);
+  readonly selections: StepperSelectionEvent[] = [];
+}
+
 async function renderStepper() {
   const fixture = TestBed.createComponent(StepperHost);
   await fixture.whenStable();
@@ -115,6 +143,58 @@ function press(target: HTMLElement, key: string, keyCode: number): boolean {
 }
 
 describe('DsyStepper', () => {
+  it('renders the same steps as a passive list or an interactive workflow', async () => {
+    const fixture = TestBed.createComponent(ModeHost);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const host = fixture.componentInstance;
+    const list = root.querySelector('ol')!;
+    const [name, review] = Array.from(list.querySelectorAll('li'));
+
+    expect(list.getAttribute('role')).toBeNull();
+    expect(list.getAttribute('aria-labelledby')).toBe('setup-heading');
+    expect(list.classList.contains('setup-list')).toBe(true);
+    expect(list.classList.contains('tw:d-steps-vertical')).toBe(true);
+    expect(name.classList.contains('tw:d-step-primary')).toBe(true);
+    expect(name.querySelector('[aria-hidden="true"]')?.textContent?.trim()).toBe('Saved');
+    expect(name.getAttribute('aria-current')).toBe('step');
+    expect(root.querySelector('button, [role="tabpanel"]')).toBeNull();
+
+    host.stepper().next();
+    host.stepper().previous();
+    host.stepper().reset();
+    host.current.set(1);
+    await fixture.whenStable();
+    expect(host.selections).toEqual([]);
+    expect(host.stepper().selectedIndex).toBe(0);
+    expect(name.getAttribute('aria-current')).toBeNull();
+    expect(review.getAttribute('aria-current')).toBe('step');
+
+    host.mode.set('workflow');
+    await fixture.whenStable();
+    expect(root.querySelector('ol.setup-list[role="tablist"]')).not.toBeNull();
+    expect(root.querySelector('[role="tabpanel"]:not([hidden]) button')?.textContent?.trim()).toBe(
+      'Edit name',
+    );
+    host.stepper().next();
+    await fixture.whenStable();
+    expect(root.querySelector('[role="tabpanel"]:not([hidden])')?.textContent?.trim()).toBe(
+      'Review details',
+    );
+    expect(host.selections).toHaveLength(1);
+
+    host.mode.set('progress');
+    await fixture.whenStable();
+    expect(root.querySelector('li[aria-current="step"]')?.textContent?.trim()).toBe('Review');
+    expect(root.querySelector('button, [role="tabpanel"]')).toBeNull();
+    host.mode.set('workflow');
+    await fixture.whenStable();
+    expect(root.querySelector('[role="tab"][tabindex="0"]')?.textContent?.trim()).toBe('Review');
+    expect(root.querySelector('[role="tabpanel"]:not([hidden])')?.textContent?.trim()).toBe(
+      'Review details',
+    );
+  });
+
   it('supports the existing selectors and import as the same interactive components', async () => {
     expect(LegacyStepper).toBe(DsyStepper);
     expect(LegacyStepperStep).toBe(DsyStepperStep);

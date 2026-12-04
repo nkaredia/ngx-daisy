@@ -11,6 +11,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { DsyStep, DsyStepIcon, DsySteps } from './steps';
+import { DsyStepperStep } from './stepper-step';
 
 @Component({
   selector: 'dsy-steps, dsy-stepper',
@@ -30,23 +31,30 @@ import { DsyStep, DsyStepIcon, DsySteps } from './steps';
 export class DsyStepper extends CdkStepper {
   @ViewChildren(CdkStepHeader) override _stepHeader: QueryList<CdkStepHeader> = undefined!;
 
+  /** Progress displays app-owned milestone state. Workflow shows the selected panel. */
+  readonly mode = input<'progress' | 'workflow'>('workflow');
   readonly color = input<ReturnType<DsyStep['color']>>('primary');
+  readonly listClass = input('');
   readonly headerClass = input('');
   readonly panelClass = input('');
   readonly ariaLabel = input('Steps', { alias: 'aria-label' });
   readonly ariaLabelledBy = input<string | null>(null, { alias: 'aria-labelledby' });
   protected readonly isServer = isPlatformServer(inject(PLATFORM_ID));
 
+  protected get progressSteps(): readonly DsyStepperStep[] {
+    return this.steps.filter((step): step is DsyStepperStep => step instanceof DsyStepperStep);
+  }
+
   override next(): void {
-    if (this.steps.length) super.next();
+    if (this.mode() === 'workflow' && this.steps.length) super.next();
   }
 
   override previous(): void {
-    if (this.steps.length) super.previous();
+    if (this.mode() === 'workflow' && this.steps.length) super.previous();
   }
 
   override reset(): void {
-    if (this.steps.length) super.reset();
+    if (this.mode() === 'workflow' && this.steps.length) super.reset();
   }
 
   protected onHeaderKeydown(event: KeyboardEvent): void {
