@@ -446,6 +446,9 @@ describe('Showcase routes', () => {
       ['/text-rotate', 8],
       ['/timelines', 8],
       ['/icons', 8],
+      ['/breadcrumbs', 8],
+      ['/docks', 8],
+      ['/links', 8],
     ]);
     for (const [path, label, selector] of routes) {
       await router.navigateByUrl(path);

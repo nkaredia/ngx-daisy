@@ -4,16 +4,11 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './dock-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
+import { LucideActivity, LucideHouse, LucideLayoutGrid, LucideSettings } from '@lucide/angular';
 import { DsyDock, DsyDockItem, DsyDockLabel } from '@ngx-daisy/cdk/dock';
 
 @Component({
@@ -23,10 +18,15 @@ import { DsyDock, DsyDockItem, DsyDockLabel } from '@ngx-daisy/cdk/dock';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyDock,
     DsyDockItem,
     DsyDockLabel,
+    LucideActivity,
+    LucideHouse,
+    LucideLayoutGrid,
+    LucideSettings,
   ],
   templateUrl: './dock-demo.html',
   styleUrl: './dock-demo.scss',
@@ -36,6 +36,12 @@ import { DsyDock, DsyDockItem, DsyDockLabel } from '@ngx-daisy/cdk/dock';
 export class DockDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly destinationDock = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'dock-overview', label: 'Overview' },
+    { id: 'dock-start', label: 'Get started' },
+    { id: 'dock-playground', label: 'Playground' },
+    { id: 'dock-examples', label: 'Workspace views' },
+  ]);
   readonly selected = signal('Home');
 }

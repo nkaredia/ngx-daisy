@@ -11,22 +11,36 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/dock/"
       >
-        Bottom navigation with native buttons or application links. The preview is positioned inside
-        this page.
+        Keep a small set of frequently used destinations within reach at the bottom of an app.
       </demo-documentation-header>
+      <section id="dock-start" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Keep primary destinations together</h2>
+          <p>
+            Use links for page navigation, with a visible label on each item. The router marks the
+            active destination.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="destinationDock.component"
+          [title]="destinationDock.title"
+          [showTypescript]="destinationDock.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="dock-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Try a project workspace</h2>
+        <p>Switch between Home, Projects, and Activity, then try the available dock sizes.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="dock-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Switch views within a page</h2>
+        <p>
+          Use buttons when the view changes in place. The app owns the selected view and any
+          unavailable destination.
+        </p>
       </div>
 
       <section class="demo-card">
@@ -38,23 +52,27 @@
             [active]="selected() === 'Home'"
             (click)="selected.set('Home')"
           >
-            <span aria-hidden="true">⌂</span><span dsyDockLabel>Home</span></button
+            <svg lucideHouse size="1em" aria-hidden="true"></svg
+            ><span dsyDockLabel>Home</span></button
           ><button
             dsyDockItem
             type="button"
             [active]="selected() === 'Projects'"
             (click)="selected.set('Projects')"
           >
-            <span aria-hidden="true">▦</span><span dsyDockLabel>Projects</span></button
+            <svg lucideLayoutGrid size="1em" aria-hidden="true"></svg
+            ><span dsyDockLabel>Projects</span></button
           ><button
             dsyDockItem
             type="button"
             [active]="selected() === 'Activity'"
             (click)="selected.set('Activity')"
           >
-            <span aria-hidden="true">◷</span><span dsyDockLabel>Activity</span></button
+            <svg lucideActivity size="1em" aria-hidden="true"></svg
+            ><span dsyDockLabel>Activity</span></button
           ><button dsyDockItem type="button" disabled>
-            <span aria-hidden="true">⚙</span><span dsyDockLabel>Settings</span>
+            <svg lucideSettings size="1em" aria-hidden="true"></svg
+            ><span dsyDockLabel>Settings</span>
           </button></dsy-dock
         >
         <p class="demo-status" aria-live="polite">Selected: {{ selected() }}</p>

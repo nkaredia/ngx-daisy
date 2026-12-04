@@ -11,21 +11,36 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/link/"
       >
-        Underlined links with semantic colors and optional hover-only decoration.
+        Take readers to a related page or resource with a link they can recognize in context.
       </demo-documentation-header>
+      <section id="link-start" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Name the destination</h2>
+          <p>
+            Put the link in the sentence that explains why to follow it. Keep the underline so
+            nearby words and links are easy to tell apart.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="linkInContext.component"
+          [title]="linkInContext.title"
+          [showTypescript]="linkInContext.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="link-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Compare a link in context</h2>
+        <p>Try semantic colors and underline behavior in the same content.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="link-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare colors and underline behavior</h2>
+        <p>
+          Keep an underline in running text. Try the hover variant where the layout already
+          identifies the links.
+        </p>
       </div>
 
       <section class="demo-card">

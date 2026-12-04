@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/breadcrumbs',
   summary: 'Show the current page’s position in a navigation hierarchy.',
   usage: [
-    'Keep the trail concise and use meaningful ancestor names. Mark the current page separately from navigable ancestors.',
+    'Show the page’s actual hierarchy from its broadest ancestor to the current page. Give ancestors descriptive link text and keep the final item as text.',
   ],
   angular: [
     'DsyBreadcrumbs projects li elements into its internal native list. Use href or RouterLink on ancestor links and keep routing in the app.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Give the trail a fluid width. A wide trail can scroll horizontally within the component, so keep its container within the viewport.',
   ],
   accessibility: [
-    'The wrapper supplies a navigation label. Use aria-current="page" for the last item and avoid making decorative separators part of the accessible name.',
+    'Set label to identify the breadcrumb landmark. Use aria-current="page" on the last item. When a noninteractive path needs horizontal scrolling, make the named container focusable with tabindex="0".',
   ],
   apiNotes: [],
   files: [
