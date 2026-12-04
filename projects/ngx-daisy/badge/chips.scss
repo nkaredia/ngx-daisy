@@ -1,0 +1,72 @@
+@layer utilities {
+  @layer dsy-chips {
+    :where(.dsy-chips) {
+      display: grid;
+      min-inline-size: 0;
+      gap: 0.5rem;
+    }
+
+    :where(.dsy-chips-items, .dsy-chips-editor) {
+      display: flex;
+      min-inline-size: 0;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    :where(.dsy-chips-items) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      list-style: none;
+    }
+
+    :where(.dsy-chips-choice, .dsy-chips-token) {
+      max-inline-size: 100%;
+      block-size: auto;
+      min-block-size: var(--size, 1.5rem);
+    }
+
+    :where(.dsy-chips-choice) {
+      position: relative;
+      cursor: pointer;
+
+      &:focus-within {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
+      &[data-disabled] {
+        opacity: 0.6;
+        cursor: default;
+      }
+    }
+
+    :where(.dsy-chips-choice-input) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      clip-path: inset(50%);
+    }
+
+    :where(.dsy-chips-action) {
+      color: inherit;
+      box-shadow: none;
+    }
+
+    :where(.dsy-chips-label) {
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+
+    :where(.dsy-chips-editor > input) {
+      flex: 1 1 10rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    :where(.dsy-chips-message) {
+      color: var(--color-error);
+    }
+  }
+}

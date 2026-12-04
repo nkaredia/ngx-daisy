@@ -1,0 +1,118 @@
+@if (mode() === 'selection') {
+  <fieldset
+    class="dsy-chips-items"
+    [id]="id()"
+    [attr.aria-label]="labelledBy() ? null : ariaLabel() || 'Chips'"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-describedby]="describedBy()"
+    [attr.aria-invalid]="errorState() || null"
+  >
+    @for (choice of choices(); track choice.key) {
+      @let option = choice.option;
+      @let selected = isSelected(option.value);
+      @let disabled = unavailable() || !!option.disabled;
+      <label
+        dsyBadge
+        class="dsy-chips-choice"
+        [class]="chipClass()"
+        [color]="selected ? color() : undefined"
+        [size]="size()"
+        [variant]="selected ? 'solid' : 'outline'"
+        [attr.data-disabled]="disabled ? '' : null"
+      >
+        <input
+          #choiceInput
+          class="dsy-chips-choice-input"
+          [type]="choice.type"
+          [name]="groupName()"
+          [value]="option.value"
+          [checked]="selected"
+          [disabled]="disabled"
+          (change)="selectOption(option, choiceInput.checked)"
+        />
+        <svg
+          lucideCheck
+          size="1em"
+          aria-hidden="true"
+          [style.visibility]="selected ? null : 'hidden'"
+        ></svg>
+        <span class="dsy-chips-label">{{ option.label }}</span>
+      </label>
+    }
+  </fieldset>
+} @else {
+  @if (values().length) {
+    <ul class="dsy-chips-items" role="list" aria-label="Current chips">
+      @for (value of values(); track $index) {
+        <li
+          dsyBadge
+          class="dsy-chips-token"
+          [class]="chipClass()"
+          [color]="color()"
+          [size]="size()"
+          variant="soft"
+        >
+          <span class="dsy-chips-label">{{ value }}</span>
+          <button
+            dsyButton
+            class="dsy-chips-action"
+            variant="ghost"
+            size="xs"
+            shape="square"
+            [attr.aria-label]="'Edit ' + value"
+            [disabled]="unavailable()"
+            (click)="edit($index)"
+          >
+            <svg lucidePencil size="1em" aria-hidden="true"></svg>
+          </button>
+          <button
+            dsyButton
+            class="dsy-chips-action"
+            variant="ghost"
+            size="xs"
+            shape="square"
+            [attr.aria-label]="'Remove ' + value"
+            [disabled]="unavailable()"
+            (click)="remove($index)"
+          >
+            <svg lucideX size="1em" aria-hidden="true"></svg>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <div class="dsy-chips-editor">
+    <input
+      #draftInput
+      dsyInput
+      [class]="inputClass()"
+      [color]="errorState() ? 'error' : undefined"
+      [id]="id()"
+      [value]="draft()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled()"
+      [readOnly]="readonly()"
+      [attr.aria-label]="labelledBy() ? null : ariaLabel() || 'Chip text'"
+      [attr.aria-labelledby]="labelledBy()"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-invalid]="errorState() || null"
+      (input)="updateDraft(draftInput.value)"
+      (keydown)="handleDraftKey($event)"
+    />
+    <button
+      dsyButton
+      [disabled]="unavailable() || !draft().trim() || duplicate()"
+      (click)="saveDraft()"
+    >
+      {{ editing() === null ? 'Add' : 'Save' }}
+    </button>
+    @if (editing() !== null) {
+      <button dsyButton variant="ghost" [disabled]="unavailable()" (click)="cancelEdit()">
+        Cancel
+      </button>
+    }
+  </div>
+  @if (duplicate()) {
+    <span class="dsy-chips-message" role="status">This chip already exists.</span>
+  }
+}

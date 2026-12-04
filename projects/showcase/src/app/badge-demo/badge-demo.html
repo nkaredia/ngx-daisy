@@ -11,7 +11,8 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/badge/"
       >
-        Labels with semantic colors, sizes and border styles.
+        Display a status with a badge, or use the same visual style for tags people can edit or
+        select.
       </demo-documentation-header>
       <div id="badge-playground" class="component-page-section-heading">
         <h2>Try it in context</h2>
@@ -25,8 +26,20 @@
       }
       <div id="badge-examples" class="component-page-section-heading">
         <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
       </div>
+
+      <section class="component-page-section" aria-labelledby="badge-chips-title">
+        <div class="component-page-section-heading">
+          <h3 id="badge-chips-title">Editable and selectable chips</h3>
+          <p>
+            Type a project tag and press Enter to add it. Change <code>mode</code> to
+            <code>selection</code> to choose from a group of options.
+          </p>
+        </div>
+        @for (preview of chipPlayground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
 
       <section class="demo-card">
         <h3>Semantic colors</h3>
@@ -56,5 +69,5 @@
       </section>
     </section>
   </div>
-  <demo-component-documentation [content]="documentation" [playground]="playground" />
+  <demo-component-documentation [content]="documentation" [playground]="apiPlayground" />
 </demo-documentation-page>

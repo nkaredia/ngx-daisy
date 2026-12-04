@@ -6,18 +6,13 @@ import { documentation } from './badge-documentation.code';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
+import { playground as chipPlayground } from './chips/playground';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyBadge } from '@ngx-daisy/cdk/badge';
 
 @Component({
   selector: 'demo-badge-demo',
-  providers: providePlayground(playground),
+  providers: providePlayground(playground, chipPlayground),
   imports: [DocumentationHeader, DocumentationPage, ComponentDocumentation, Playground, DsyBadge],
   templateUrl: './badge-demo.html',
   styleUrl: './badge-demo.scss',
@@ -26,6 +21,11 @@ import { DsyBadge } from '@ngx-daisy/cdk/badge';
 })
 export class BadgeDemo {
   readonly playground = playground;
+  readonly chipPlayground = chipPlayground;
+  readonly apiPlayground = {
+    ...playground,
+    components: [...playground.components, ...chipPlayground.components],
+  };
   readonly documentation = documentation;
   readonly documentationSections = componentDocumentationSections(documentation.id);
 }

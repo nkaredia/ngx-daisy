@@ -1,0 +1,41 @@
+@let config = props();
+@let selection = config.mode === 'selection';
+
+<section class="chips-example rounded-box border border-base-300 bg-base-100 p-5 sm:p-6">
+  <div>
+    <h3 class="text-lg font-semibold">{{ selection ? 'Review teams' : 'Project tags' }}</h3>
+    <p class="mt-1 text-sm opacity-80" id="chips-example-help">
+      @if (selection) {
+        Choose who should review the launch plan.
+      } @else {
+        Add labels to help your team find work for the launch.
+      }
+    </p>
+  </div>
+
+  <dsy-chips
+    [mode]="config.mode ?? 'entry'"
+    [multiple]="config.multiple ?? true"
+    [options]="options"
+    [color]="config.color"
+    [size]="config.size ?? 'lg'"
+    [placeholder]="config.placeholder ?? 'Add a chip'"
+    [chipClass]="config.chipClass ?? ''"
+    [inputClass]="config.inputClass ?? ''"
+    [hidden]="config.hidden ?? false"
+    [disabled]="config.disabled ?? false"
+    [readonly]="config.readonly ?? false"
+    [required]="config.required ?? false"
+    [invalid]="config.invalid ?? false"
+    [touched]="config.touched ?? false"
+    [dirty]="config.dirty ?? false"
+    [pending]="config.pending ?? false"
+    [name]="config.name ?? ''"
+    [id]="config.id || 'chips-example-control'"
+    [aria-label]="config.ariaLabel || (selection ? 'Review teams' : 'Project tags')"
+    [aria-labelledby]="config.ariaLabelledBy"
+    [aria-describedby]="config.ariaDescribedBy || 'chips-example-help'"
+    [value]="selection ? departments() : tags()"
+    (valueChange)="selection ? departments.set($event) : tags.set($event)"
+  />
+</section>
