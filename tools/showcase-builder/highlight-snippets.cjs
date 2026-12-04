@@ -1,5 +1,5 @@
 const ts = require('typescript');
-const { compactHighlight, highlightSource } = require('./highlight-source.cjs');
+const { compactHighlight, highlightLanguages, highlightSource } = require('./highlight-source.cjs');
 
 /** Highlights static source-file objects without executing the authored module. */
 async function highlightSnippets(source, path) {
@@ -24,7 +24,7 @@ async function highlightSnippets(source, path) {
         literal(content) &&
         literal(language) &&
         literal(name) &&
-        ['typescript', 'html', 'scss', 'css'].includes(language.text)
+        highlightLanguages.includes(language.text)
       ) {
         snippets.push({ node, content: content.text, language: language.text });
       }

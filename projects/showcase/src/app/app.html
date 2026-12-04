@@ -10,8 +10,8 @@
         [routerLink]="[]"
         fragment="showcase-content"
         queryParamsHandling="preserve"
-        (click)="skipToExamples($event)"
-        >Skip to examples</a
+        (click)="skipToContent($event)"
+        >Skip to content</a
       >
       @if (!desktop() && !themeBuilderPage()) {
         <header class="showcase-mobile-titlebar bg-base-100">
@@ -57,7 +57,7 @@
         id="showcase-content"
         class="showcase-content"
         tabindex="-1"
-        aria-label="Component examples"
+        aria-label="Showcase content"
       >
         <router-outlet />
       </main>
@@ -141,6 +141,21 @@
             </div>
           }
         </div>
+        <nav
+          class="showcase-guide-navigation shrink-0 border-b border-base-300 px-3 py-2"
+          aria-label="Documentation"
+        >
+          <a
+            routerLink="/getting-started"
+            routerLinkActive="showcase-navigation-active"
+            ariaCurrentWhenActive="page"
+          >
+            <span class="flex items-center gap-2.5 font-semibold">
+              <dsy-icon size="1em"><svg lucideBookOpen aria-hidden="true"></svg></dsy-icon>
+              Getting Started
+            </span>
+          </a>
+        </nav>
         <nav class="showcase-navigation" aria-label="Components">
           @for (group of groups; track group.id) {
             <section

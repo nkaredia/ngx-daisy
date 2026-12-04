@@ -51,7 +51,7 @@ See [Web follow-ups](web-todo.md) for the outstanding implementation and verific
 
 ## Recreated starter
 
-The workspace includes all six daisyUI Actions families: Button (including links/loading/layouts), Dropdown, FAB/Speed Dial, Modal, Swap and Theme Controller. CDK focus navigation supports menus and speed dials. Modals and drawers share focus trapping, inertness and scroll locking. Swaps support Angular forms; theme controllers retain native form semantics. See [Actions](actions.md) for API contracts and scope. Icon, loader and drawer components remain available. The daisyUI catalog is now represented; the complete documentation site remains future work.
+The workspace includes all six daisyUI Actions families: Button (including links/loading/layouts), Dropdown, FAB/Speed Dial, Modal, Swap and Theme Controller. CDK focus navigation supports menus and speed dials. Modals and drawers share focus trapping, inertness and scroll locking. Swaps support Angular forms; theme controllers retain native form semantics. See [Actions](actions.md) for API contracts and scope. Icon, loader and drawer components remain available.
 
 ## Data Input delivery
 
@@ -67,7 +67,7 @@ All 19 families from the installed daisyUI 5.7 catalog are implemented with stan
 
 ## Remaining daisyUI families
 
-The remaining 26 navigation, feedback, layout and mockup families are implemented. All 68 families in the installed daisyUI 5.7.50 catalog now have secondary entry points and lazy showcase pages; Icon and Form Field bring the route total to 70. See [catalog](catalog.md) and [remaining components](remaining-components.md) for the coverage audit, APIs and interaction boundaries. Existing issues will be addressed separately. The broader Angular Material catalog and full documentation website remain future scope.
+The remaining 26 navigation, feedback, layout and mockup families are implemented. All 68 families in the installed daisyUI 5.7.50 catalog have secondary entry points and showcase pages. The web catalog now has 73 component pages and a dedicated Input Masking guide. Component pages include Angular examples, API references, styling and accessibility guidance. The [Getting Started guide](getting-started.md) covers a standalone installation. See [catalog](catalog.md) and [remaining components](remaining-components.md) for APIs and interaction boundaries.
 
 ## Showcase sidebar
 

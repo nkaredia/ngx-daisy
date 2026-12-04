@@ -1,5 +1,6 @@
 // A single build-side instance; no Shiki runtime or grammars enter the browser bundle.
 let highlighter;
+const highlightLanguages = ['typescript', 'html', 'scss', 'css', 'shellscript', 'json', 'yaml'];
 /**
  *
  * @param {*} content
@@ -10,7 +11,7 @@ async function highlightSource(content, language) {
   highlighter ??= import('shiki').then(({ createHighlighter }) =>
     createHighlighter({
       themes: ['github-light', 'light-plus', 'github-dark', 'dark-plus'],
-      langs: ['typescript', 'html', 'scss', 'css'],
+      langs: highlightLanguages,
     }),
   );
   const engine = await highlighter;
@@ -63,4 +64,4 @@ function compactHighlight(tokens) {
   return { styles, runs };
 }
 
-module.exports = { compactHighlight, highlightSource };
+module.exports = { compactHighlight, highlightLanguages, highlightSource };
