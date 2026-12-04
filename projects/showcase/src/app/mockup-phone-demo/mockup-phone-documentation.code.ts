@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/mockup-phone',
   summary: 'Place application content inside a decorative phone frame.',
   usage: [
-    'Use for a mobile product preview and choose content dimensions that fit the internal display. Avoid implying the frame is a functioning device emulator.',
+    'Frame a mobile screen with a clear task. Give the projected content room around the camera and allow its layout to adapt when the display narrows.',
   ],
   angular: [
-    'The component generates camera and display slots around projected content. displayClass and cameraClass customize internal surfaces; application interactions remain ordinary Angular behavior.',
+    'DsyMockupPhone generates the camera and display around projected content. Keep app state and event handlers in your Angular component.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'displayClass and cameraClass reach the generated phone surfaces. Set preview dimensions in the projected application content.',
+    'Pass utility classes through displayClass or cameraClass to style those surfaces. Set the frame width in the surrounding layout and use a fluid width for the projected screen.',
   ],
   accessibility: [
-    'Retain accessible content semantics and a useful description of the preview. The decorative camera does not need a separate name.',
+    'Name the projected screen for the task it shows. Hide decorative status bars and keep real controls accessible with their own labels.',
   ],
   apiNotes: [],
   files: [

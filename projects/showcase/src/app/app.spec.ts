@@ -493,6 +493,10 @@ describe('Showcase routes', () => {
       ['/joins', 8],
       ['/masks', 8],
       ['/stacks', 8],
+      ['/browser-mockups', 8],
+      ['/code-mockups', 8],
+      ['/phone-mockups', 8],
+      ['/window-mockups', 8],
     ]);
     for (const [path, label, selector] of routes) {
       await router.navigateByUrl(path);

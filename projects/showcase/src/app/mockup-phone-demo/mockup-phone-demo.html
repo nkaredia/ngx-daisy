@@ -11,35 +11,68 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/mockup-phone/"
       >
-        A phone-shaped frame that preserves interactive projected content.
+        Place a mobile app screen inside a phone frame with working controls and real content.
       </demo-documentation-header>
-      <div id="mockup-phone-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="mockup-phone-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Mobile preview</h3>
-        <dsy-mockup-phone
-          ><div class="catalog-phone-screen">
-            <span class="text-sm opacity-70">9:41</span>
-            <h3>Your workspace</h3>
-            <p>Everything you need, wherever you go.</p>
-            <button type="button" class="catalog-button" (click)="saved.update(toggle)">
-              {{ saved() ? 'Saved' : 'Save for later' }}
-            </button>
-          </div></dsy-mockup-phone
-        >
+      <section
+        id="mockup-phone-start"
+        class="component-page-section"
+        aria-labelledby="mockup-phone-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-phone-start-heading">Frame a single screen</h2>
+          <p>
+            Project the screen into <code>dsy-mockup-phone</code>. Give it a fluid width and leave
+            room for the camera and rounded edges.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="framed"
+        />
+      </section>
+
+      <section
+        id="mockup-phone-playground"
+        class="component-page-section"
+        aria-labelledby="mockup-phone-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-phone-playground-heading">Try a mobile agenda</h2>
+          <p>
+            Select <strong>Add to my day</strong> to update the example. Use
+            <code>displayClass</code> and <code>cameraClass</code> to style the two frame parts.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="mockup-phone-examples"
+        class="component-page-section"
+        aria-labelledby="mockup-phone-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="mockup-phone-examples-heading">Include a live action on the screen</h2>
+          <p>Use an ordinary Angular button for an action inside the frame.</p>
+        </div>
+        <section class="demo-card">
+          <h3>Mobile workspace</h3>
+          <dsy-mockup-phone>
+            <div class="catalog-phone-screen">
+              <span class="text-sm opacity-70" aria-hidden="true">9:41</span>
+              <h4>Your workspace</h4>
+              <p>Everything you need, wherever you go.</p>
+              <button type="button" class="catalog-button" (click)="saved.update(toggle)">
+                {{ saved() ? 'Saved' : 'Save for later' }}
+              </button>
+            </div>
+          </dsy-mockup-phone>
+        </section>
       </section>
     </section>
   </div>

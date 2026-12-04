@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/mockup-window',
   summary: 'Frame application content in a decorative desktop window.',
   usage: [
-    'Use for product screenshots or live interface demonstrations. Set explicit content backgrounds and dimensions with application classes.',
+    'Place a settings screen, screenshot or application form in the frame. Give live content its own headings and group related fields together.',
   ],
   angular: [
-    'The wrapper preserves projected Angular content. It does not implement window controls, resizing or an isolated browsing context.',
+    'Project the panel into DsyMockupWindow. Inputs and forms continue using the bindings and validation of their owning Angular component.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Use theme tokens to distinguish the window frame and panel surfaces. Let the panel’s columns stack at narrow widths so its fields stay visible.',
   ],
   accessibility: [
-    'Keep content headings and links semantic. Treat decorative window chrome as supporting context, not interactive controls.',
+    'Keep the frame’s chrome decorative and preserve labels, headings and focus on projected content. Use a dialog for a panel that needs modal behavior.',
   ],
   apiNotes: [],
   files: [

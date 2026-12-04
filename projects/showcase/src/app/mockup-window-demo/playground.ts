@@ -1,8 +1,13 @@
 import { DsyMockupWindow } from '@ngx-daisy/cdk/mockup-window';
-import type { Playground } from '../playground/playground.types';
+import type { Playground, PlaygroundInlinePreview } from '../playground/playground.types';
 import { MockupWindowExample } from './example/mockup-window-example';
 
-export const playground: Playground = {
+import { WorkspaceName } from './example/workspace-name';
+
+export const playground: Playground & {
+  readonly inlinePreviews: readonly [PlaygroundInlinePreview];
+} = {
   components: [{ class: DsyMockupWindow /** Generate props during build */ }],
   previews: [MockupWindowExample],
+  inlinePreviews: [{ title: 'Workspace settings', component: WorkspaceName, showTypescript: true }],
 };

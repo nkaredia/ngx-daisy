@@ -4,16 +4,10 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './mockup-window-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyMockupWindow } from '@ngx-daisy/cdk/mockup-window';
 
 @Component({
@@ -23,6 +17,7 @@ import { DsyMockupWindow } from '@ngx-daisy/cdk/mockup-window';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyMockupWindow,
   ],
@@ -34,5 +29,11 @@ import { DsyMockupWindow } from '@ngx-daisy/cdk/mockup-window';
 export class MockupWindowDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'mockup-window-overview', label: 'Overview' },
+    { id: 'mockup-window-start', label: 'Get started' },
+    { id: 'mockup-window-playground', label: 'Playground' },
+    { id: 'mockup-window-examples', label: 'Desktop preview' },
+  ]);
 }

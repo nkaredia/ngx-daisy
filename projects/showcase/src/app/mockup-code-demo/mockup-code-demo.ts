@@ -4,16 +4,10 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './mockup-code-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyMockupCode, DsyCodeLine } from '@ngx-daisy/cdk/mockup-code';
 
 @Component({
@@ -23,6 +17,7 @@ import { DsyMockupCode, DsyCodeLine } from '@ngx-daisy/cdk/mockup-code';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyMockupCode,
     DsyCodeLine,
@@ -35,5 +30,11 @@ import { DsyMockupCode, DsyCodeLine } from '@ngx-daisy/cdk/mockup-code';
 export class MockupCodeDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'mockup-code-overview', label: 'Overview' },
+    { id: 'mockup-code-start', label: 'Get started' },
+    { id: 'mockup-code-playground', label: 'Playground' },
+    { id: 'mockup-code-examples', label: 'Command sequence' },
+  ]);
 }

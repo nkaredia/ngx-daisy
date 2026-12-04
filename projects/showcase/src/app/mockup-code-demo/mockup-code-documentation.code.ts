@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/mockup-code',
   summary: 'Present terminal-style output with optional line prefixes.',
   usage: [
-    'Use native pre/code markup so spacing and copyable text remain predictable. Choose prefixes to distinguish a command from output.',
+    'Put each command or output line in native pre and code elements. Use a shell prompt before a command and use explicit result text for output.',
   ],
   angular: [
-    'DsyMockupCode and DsyCodeLine provide presentation only. Syntax highlighting belongs to the application; no command is executed.',
+    'DsyCodeLine applies the prefix to its pre element. Bind it when the prompt varies and keep the actual command in the nested code element. Applications supply their own syntax highlighting.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Let long lines scroll within the terminal frame. Constrain the surrounding layout so command width cannot expand the page.',
   ],
   accessibility: [
-    'Keep code as text rather than injecting HTML. Provide surrounding context for commands and keep long output scrollable.',
+    'Render command and result text as text nodes. Give a scrollable frame a descriptive name and make it focusable so keyboard users can scroll it.',
   ],
   apiNotes: [],
   files: [

@@ -159,3 +159,14 @@ demo-mockup-browser-example .mockup-browser-example-chart i:nth-child(3n) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (max-width: 20rem) {
+  demo-mockup-browser-example section {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  demo-mockup-browser-example .mockup-browser-example-chart {
+    justify-self: stretch;
+  }
+}

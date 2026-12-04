@@ -127,3 +127,14 @@ demo-mockup-window-example footer {
     display: none;
   }
 }
+
+@media (max-width: 20rem) {
+  demo-mockup-window-example footer,
+  demo-mockup-window-example .mockup-window-example-profile {
+    flex-wrap: wrap;
+  }
+
+  demo-mockup-window-example label {
+    min-inline-size: 0;
+  }
+}

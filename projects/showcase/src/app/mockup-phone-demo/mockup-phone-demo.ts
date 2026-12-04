@@ -4,16 +4,10 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './mockup-phone-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
 import { DsyMockupPhone } from '@ngx-daisy/cdk/mockup-phone';
 
 @Component({
@@ -23,6 +17,7 @@ import { DsyMockupPhone } from '@ngx-daisy/cdk/mockup-phone';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyMockupPhone,
   ],
@@ -34,7 +29,13 @@ import { DsyMockupPhone } from '@ngx-daisy/cdk/mockup-phone';
 export class MockupPhoneDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'mockup-phone-overview', label: 'Overview' },
+    { id: 'mockup-phone-start', label: 'Get started' },
+    { id: 'mockup-phone-playground', label: 'Playground' },
+    { id: 'mockup-phone-examples', label: 'Mobile preview' },
+  ]);
   readonly saved = signal(false);
   readonly toggle = (v: boolean) => !v;
 }
