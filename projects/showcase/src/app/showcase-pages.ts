@@ -269,6 +269,13 @@ export const showcasePages = [
     loadComponent: () => import('./steps-demo/steps-demo').then((page) => page.StepsDemo),
   },
   {
+    path: 'steppers',
+    category: 'navigation',
+    label: 'Stepper',
+    title: 'Stepper | ngx-daisy',
+    loadComponent: () => import('./stepper-demo/stepper-demo').then((page) => page.StepperDemo),
+  },
+  {
     path: 'tabs',
     category: 'navigation',
     label: 'Tabs',

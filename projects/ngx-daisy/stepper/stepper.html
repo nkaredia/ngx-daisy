@@ -1,0 +1,59 @@
+@if (isServer) {
+  <ng-content />
+}
+
+@if (steps.length) {
+  <ol
+    dsySteps
+    class="dsy-stepper-headers"
+    role="tablist"
+    [orientation]="orientation"
+    [attr.aria-orientation]="orientation"
+    [attr.aria-label]="ariaLabelledBy() ? null : ariaLabel()"
+    [attr.aria-labelledby]="ariaLabelledBy()"
+    (keydown)="onHeaderKeydown($event)"
+  >
+    @for (step of steps; track step; let index = $index) {
+      @let locked = index < selectedIndex && !step.editable;
+      <li
+        dsyStep
+        class="dsy-stepper-item"
+        role="presentation"
+        [color]="step.completed || step.isSelected() ? color() : 'inherit'"
+      >
+        <span dsyStepIcon aria-hidden="true">{{ index + 1 }}</span>
+        <button
+          cdkStepHeader
+          type="button"
+          class="dsy-stepper-header"
+          [class]="headerClass()"
+          [id]="_getStepLabelId(index)"
+          [tabIndex]="_getFocusIndex() === index ? 0 : -1"
+          [attr.aria-label]="step.ariaLabel || null"
+          [attr.aria-labelledby]="step.ariaLabel ? null : step.ariaLabelledby || null"
+          [attr.aria-controls]="_getStepContentId(index)"
+          [attr.aria-selected]="step.isSelected()"
+          [attr.aria-disabled]="locked ? 'true' : null"
+          (click)="!locked && step.select()"
+        >
+          <span class="dsy-stepper-label">{{ step.label || 'Step ' + (index + 1) }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+}
+
+@for (step of steps; track step; let index = $index) {
+  <div
+    class="dsy-stepper-panel"
+    [class]="panelClass()"
+    role="tabpanel"
+    tabindex="0"
+    [id]="_getStepContentId(index)"
+    [attr.aria-labelledby]="_getStepLabelId(index)"
+    [attr.hidden]="step.isSelected() ? null : ''"
+    [attr.inert]="step.isSelected() ? null : ''"
+  >
+    <ng-container [ngTemplateOutlet]="step.content" />
+  </div>
+}
