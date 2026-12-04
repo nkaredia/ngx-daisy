@@ -4,16 +4,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './stat-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import {
   DsyStats,
   DsyStat,
@@ -32,6 +27,7 @@ import {
     LucideArrowUpRight,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyStats,
     DsyStat,
@@ -49,5 +45,11 @@ import {
 export class StatDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly responseTime = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'stat-overview', label: 'Overview' },
+    { id: 'stat-start', label: 'Get started' },
+    { id: 'stat-playground', label: 'Playground' },
+    { id: 'stat-examples', label: 'Grouped metrics' },
+  ]);
 }

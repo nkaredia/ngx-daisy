@@ -11,37 +11,64 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/kbd/"
       >
-        Native keyboard markup for shortcuts and key combinations.
+        Style native key names so shortcut instructions are quick to scan.
       </demo-documentation-header>
-      <div id="kbd-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="kbd-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Search</h3>
-        <p>
-          Press <kbd dsyKbd>⌘</kbd
-          ><svg lucidePlus size="1em" class="inline-block" aria-hidden="true"></svg
-          ><kbd dsyKbd>K</kbd> to open search.
-        </p>
-      </section>
-      <section class="demo-card">
-        <h3>Sizes</h3>
-        <div class="demo-row">
-          <kbd dsyKbd size="xs">XS</kbd><kbd dsyKbd size="sm">SM</kbd><kbd dsyKbd size="md">MD</kbd
-          ><kbd dsyKbd size="lg">LG</kbd><kbd dsyKbd size="xl">XL</kbd>
+      <section id="kbd-start" class="component-page-section" aria-labelledby="kbd-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="kbd-start-heading">Show editing keys</h2>
+          <p>
+            Apply <code>dsyKbd</code> to <code>&lt;kbd&gt;</code> and put each key beside the action
+            it performs.
+          </p>
         </div>
+        <demo-inline-preview-shell
+          [component]="editingKeys.component"
+          [title]="editingKeys.title"
+          [showTypescript]="editingKeys.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="kbd-playground"
+        class="component-page-section"
+        aria-labelledby="kbd-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="kbd-playground-heading">Try it with a shortcut hint</h2>
+          <p>Change the keycap size in a shortcut reference.</p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="kbd-examples"
+        class="component-page-section"
+        aria-labelledby="kbd-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="kbd-examples-heading">Show key combinations and sizes</h2>
+          <p>Give each key its own keycap, and write shortcuts for the platform people use.</p>
+        </div>
+        <section class="demo-card">
+          <h3>Search on macOS</h3>
+          <p>
+            Press <kbd dsyKbd>Command</kbd><span class="sr-only"> plus </span
+            ><svg lucidePlus size="1em" class="inline-block" aria-hidden="true"></svg
+            ><kbd dsyKbd>K</kbd> to open search.
+          </p>
+        </section>
+        <section class="demo-card">
+          <h3>Sizes</h3>
+          <div class="demo-row">
+            <kbd dsyKbd size="xs">XS</kbd><kbd dsyKbd size="sm">SM</kbd
+            ><kbd dsyKbd size="md">MD</kbd><kbd dsyKbd size="lg">LG</kbd
+            ><kbd dsyKbd size="xl">XL</kbd>
+          </div>
+        </section>
       </section>
     </section>
   </div>

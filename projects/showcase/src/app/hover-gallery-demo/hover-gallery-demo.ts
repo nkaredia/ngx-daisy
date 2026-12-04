@@ -3,16 +3,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './hover-gallery-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
 import { DsyHoverGallery } from '@ngx-daisy/cdk/hover-gallery';
 
 @Component({
@@ -22,6 +17,7 @@ import { DsyHoverGallery } from '@ngx-daisy/cdk/hover-gallery';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyHoverGallery,
   ],
@@ -33,7 +29,13 @@ import { DsyHoverGallery } from '@ngx-daisy/cdk/hover-gallery';
 export class HoverGalleryDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly trailViews = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'hover-gallery-overview', label: 'Overview' },
+    { id: 'hover-gallery-start', label: 'Get started' },
+    { id: 'hover-gallery-playground', label: 'Playground' },
+    { id: 'hover-gallery-examples', label: 'Gallery captions' },
+  ]);
   readonly selected = signal(0);
   readonly images = [
     { src: '/display/mountain.svg', alt: 'Alpine landscape' },

@@ -11,51 +11,71 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/list/"
       >
-        Present collections in rows or add tree navigation for hierarchical content.
+        Present related items in scannable rows. Use a tree when people need to browse nested items.
       </demo-documentation-header>
-      <div id="list-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="list-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Recent updates</h3>
-        <ul dsyList>
-          <li dsyListRow>
-            <span class="display-number">01</span>
-            <div dsyListGrow>
-              <strong>Design review</strong>
+      <section id="list-start" class="component-page-section" aria-labelledby="list-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="list-start-heading">Compose rows with details</h2>
+          <p>
+            Use native list elements for the collection. Give the main label room to grow and put
+            supporting text on its own row with <code>dsyListWrap</code>.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="releaseQueue.component"
+          [title]="releaseQueue.title"
+          [showTypescript]="releaseQueue.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="list-playground"
+        class="component-page-section"
+        aria-labelledby="list-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="list-playground-heading">Try it with project activity</h2>
+          <p>
+            Use these project rows to see where to place the main text, supporting detail, and
+            trailing metadata.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="list-examples"
+        class="component-page-section"
+        aria-labelledby="list-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="list-examples-heading">Keep activity metadata easy to scan</h2>
+          <p>Use the same text order in each row and include a machine-readable time.</p>
+        </div>
+        <section class="demo-card">
+          <h3>Recent updates</h3>
+          <ul dsyList role="list">
+            <li dsyListRow>
+              <strong dsyListGrow>Design review</strong>
+              <time datetime="10:30">10:30</time>
               <p dsyListWrap>Component tokens and theme decisions</p>
-            </div>
-            <time>10:30</time>
-          </li>
-          <li dsyListRow>
-            <span class="display-number">02</span>
-            <div dsyListGrow>
-              <strong>Accessibility pass</strong>
+            </li>
+            <li dsyListRow>
+              <strong dsyListGrow>Accessibility pass</strong>
+              <time datetime="11:15">11:15</time>
               <p dsyListWrap>Keyboard controls and meaningful labels</p>
-            </div>
-            <time>11:15</time>
-          </li>
-          <li dsyListRow>
-            <span class="display-number">03</span>
-            <div dsyListGrow>
-              <strong>Release notes</strong>
+            </li>
+            <li dsyListRow>
+              <strong dsyListGrow>Release notes</strong>
+              <time datetime="12:00">12:00</time>
               <p dsyListWrap>Everything new in the collection</p>
-            </div>
-            <time>12:00</time>
-          </li>
-        </ul>
+            </li>
+          </ul>
+        </section>
       </section>
 
       <section id="list-tree" class="component-page-section" aria-labelledby="list-tree-title">

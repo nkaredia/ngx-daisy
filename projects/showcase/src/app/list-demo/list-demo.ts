@@ -3,6 +3,7 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './list-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
@@ -17,6 +18,7 @@ import { DsyList, DsyListRow, DsyListGrow, DsyListWrap } from '@ngx-daisy/cdk/li
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyList,
     DsyListRow,
@@ -36,5 +38,12 @@ export class ListDemo {
     components: [...playground.components, ...treePlayground.components],
   };
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly releaseQueue = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'list-overview', label: 'Overview' },
+    { id: 'list-start', label: 'Get started' },
+    { id: 'list-playground', label: 'Playground' },
+    { id: 'list-examples', label: 'Activity rows' },
+    { id: 'list-tree', label: 'Tree playground' },
+  ]);
 }
