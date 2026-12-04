@@ -11,54 +11,84 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/collapse/"
       >
-        Disclosure panels use native buttons, labelled regions and explicit signal state.
+        Reveal supporting details inside a single, independent panel.
       </demo-documentation-header>
-      <div id="collapse-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="collapse-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Independent panels</h3>
-        <dsy-collapse title="What is included?" class="bg-base-200" [(opened)]="opened"
-          ><p>Content wrappers and accessible interactive data displays.</p>
-          <a href="https://daisyui.com/components/">Read the daisyUI catalog</a></dsy-collapse
-        ><dsy-collapse title="Can I customize the theme?" indicator="plus" class="bg-base-200 mt-4"
-          ><p>
-            Yes. Theme tokens, utility classes and daisyUI prefixes are supported.
-          </p></dsy-collapse
-        ><dsy-collapse title="Unavailable details" [disabled]="true" class="bg-base-200 mt-4"
-          >This panel is disabled.</dsy-collapse
-        >
-        <p class="demo-status" aria-live="polite">
-          First panel: {{ opened() ? 'open' : 'closed' }}
-        </p>
-      </section>
-      <section class="demo-card">
-        <h3>Button-only disclosure</h3>
-        <dsy-collapse
-          title="Details"
-          trigger="button"
-          indicator="none"
-          class="bg-base-200"
-          openLabel="Show details"
-          closeLabel="Hide details"
-        >
+      <section
+        id="collapse-start"
+        class="component-page-section"
+        aria-labelledby="collapse-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="collapse-start-heading">Start with one panel</h2>
           <p>
-            Only the disclosure button opens or closes this panel. Clicking its titlebar leaves it
-            unchanged.
+            Keep important information visible. Use a disclosure for details people can open when
+            they need them.
           </p>
-        </dsy-collapse>
+        </div>
+        <demo-inline-preview-shell
+          [component]="pickupInstructions.component"
+          [title]="pickupInstructions.title"
+          [showTypescript]="pickupInstructions.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="collapse-playground"
+        class="component-page-section"
+        aria-labelledby="collapse-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="collapse-playground-heading">Try it with workspace help</h2>
+          <p>Change the title or indicator, or switch to a separate button to open the panel.</p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="collapse-examples"
+        class="component-page-section"
+        aria-labelledby="collapse-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="collapse-examples-heading">Choose how the panel opens</h2>
+          <p>
+            Use the title for a simple disclosure. Use a separate button when the header also
+            contains other information or actions.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Independent panels</h3>
+          <dsy-collapse title="What is included?" class="bg-base-200" [(opened)]="opened">
+            <p>The booking includes a guided walk and equipment rental.</p>
+            <a href="/cards" class="link">Compare trip options</a>
+          </dsy-collapse>
+          <dsy-collapse title="Can I change my date?" indicator="plus" class="bg-base-200 mt-4">
+            <p>Choose an available date from your booking up to 48 hours before departure.</p>
+          </dsy-collapse>
+          <dsy-collapse title="Unavailable details" [disabled]="true" class="bg-base-200 mt-4">
+            The meeting point is shared when the booking is confirmed.
+          </dsy-collapse>
+          <p class="demo-status" aria-live="polite">
+            First panel: {{ opened() ? 'open' : 'closed' }}
+          </p>
+        </section>
+        <section class="demo-card">
+          <h3>Button-only disclosure</h3>
+          <dsy-collapse
+            title="Details"
+            trigger="button"
+            indicator="none"
+            class="bg-base-200"
+            openLabel="Show details"
+            closeLabel="Hide details"
+          >
+            <p>Use the disclosure button to open and close the panel.</p>
+          </dsy-collapse>
+        </section>
       </section>
     </section>
   </div>

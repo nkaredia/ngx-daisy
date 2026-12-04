@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/countdown',
   summary: 'Display a changing numeric value with a countdown-style presentation.',
   usage: [
-    'Use for short time segments or counters. Compose separate labeled hour, minute and second values when displaying a duration.',
+    'Show short time segments or counters. Give each number a visible unit when displaying a duration.',
   ],
   angular: [
-    'The component only displays the supplied value; it does not start a timer. Own interval creation, completion and destruction cleanup in the application. Values clamp to the supported digit range.',
+    'Bind value to a number from your application. Own the clock and completion behavior in the application, including cleanup if you start an interval. The display clamps numbers to 0–999.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Use digits to set the displayed width and pad shorter values. Style the number with text utilities and let grouped values wrap on narrow screens.',
   ],
   accessibility: [
-    'Provide understandable units and avoid a live announcement every second unless it is necessary for the task. Reduced motion disables decorative transitions.',
+    'Keep the units next to their numbers. Announce meaningful milestones when needed. Reduced-motion preferences suppress the number transition.',
   ],
   apiNotes: [],
   files: [

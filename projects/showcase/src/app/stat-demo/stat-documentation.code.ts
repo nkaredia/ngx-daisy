@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/stat',
   summary: 'Summarize a metric with its title, value, description and optional figure or action.',
   usage: [
-    'Use clear units, a relevant comparison period and enough context to interpret a trend. Choose horizontal or vertical groups to suit the available width.',
+    'Use a clear label and unit for each value. Name the current period and the comparison period when describing a trend.',
   ],
   angular: [
-    'Bind values from application data. Stats do not calculate changes, fetch metrics or periodically refresh their content.',
+    'Bind the metric and its comparison from application data. Keep the label, value, and comparison together in one stat.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Choose horizontal groups to compare metrics side by side and vertical groups to fit a narrow column. Give long descriptions room to wrap.',
   ],
   accessibility: [
-    'Expose the metric title and units as text. Explain positive or negative changes beyond using color or an arrow alone.',
+    'State the trend in text, such as 8 minutes faster than last week. Give any horizontal scroll area a name and make it focusable so people can reach all the metrics.',
   ],
   apiNotes: [],
   files: [

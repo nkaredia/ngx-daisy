@@ -11,36 +11,73 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/diff/"
       >
-        Drag the slider or use its arrow keys to compare two layers.
+        Compare two versions by sliding a divider across aligned content.
       </demo-documentation-header>
-      <div id="diff-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="diff-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Theme comparison</h3>
-        <dsy-diff [(position)]="position" label="Reveal original design"
-          ><div dsyDiffBefore class="display-comparison" data-theme="light">
-            <strong>Original</strong>
-            <p>A light surface with familiar details.</p>
-          </div>
-          <div dsyDiffAfter class="display-comparison" data-theme="dark">
-            <strong>Refreshed</strong>
-            <p>A different mood, the same content.</p>
-          </div></dsy-diff
-        >
-        <p class="demo-status">Original revealed: {{ position() }}%</p>
+      <section id="diff-start" class="component-page-section" aria-labelledby="diff-start-heading">
+        <div class="component-page-section-heading">
+          <h2 id="diff-start-heading">Compare two treatments</h2>
+          <p>
+            Use two views of the same subject with matching dimensions. Drag the divider or focus
+            the slider and use the arrow keys.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="illustrationTreatment.component"
+          [title]="illustrationTreatment.title"
+          [showTypescript]="illustrationTreatment.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="diff-playground"
+        class="component-page-section"
+        aria-labelledby="diff-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="diff-playground-heading">Try it with dashboard designs</h2>
+          <p>
+            Adjust the opening position or disable movement. Use the range control inside the
+            preview to compare the layers.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="diff-examples"
+        class="component-page-section"
+        aria-labelledby="diff-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="diff-examples-heading">Compare two theme surfaces</h2>
+          <p>
+            Keep the same content in both layers when the goal is to compare color and surface
+            treatments.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Theme comparison</h3>
+          <dsy-diff
+            [(position)]="position"
+            label="Compare light and dark themes"
+            beforeLabel="Light theme"
+            afterLabel="Dark theme"
+          >
+            <div dsyDiffBefore class="display-comparison" data-theme="light">
+              <strong>Order summary</strong>
+              <p>Your order ships on Tuesday.</p>
+            </div>
+            <div dsyDiffAfter class="display-comparison" data-theme="dark">
+              <strong>Order summary</strong>
+              <p>Your order ships on Tuesday.</p>
+            </div>
+          </dsy-diff>
+          <p class="demo-status">Light theme revealed: {{ position() }}%</p>
+        </section>
       </section>
     </section>
   </div>

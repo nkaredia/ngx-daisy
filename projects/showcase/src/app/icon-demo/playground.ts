@@ -1,7 +1,11 @@
 import { DsyIcon } from '@ngx-daisy/cdk/icon';
-import type { Playground } from '../playground/playground.types';
+import type { Playground, PlaygroundInlinePreview } from '../playground/playground.types';
 import { IconExample } from './example/icon-example';
-export const playground: Playground = {
+import { SyncStatus } from './example/sync-status';
+export const playground: Playground & {
+  readonly inlinePreviews: readonly [PlaygroundInlinePreview];
+} = {
   components: [{ class: DsyIcon /** Generate props during build */ }],
   previews: [IconExample],
+  inlinePreviews: [{ title: 'Sync status', component: SyncStatus, showTypescript: true }],
 };

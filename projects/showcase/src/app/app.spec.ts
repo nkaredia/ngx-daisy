@@ -433,6 +433,19 @@ describe('Showcase routes', () => {
       ['/cards', 8],
       ['/carousels', 8],
       ['/chat', 8],
+      ['/collapses', 8],
+      ['/countdowns', 8],
+      ['/diffs', 8],
+      ['/hover-3d', 8],
+      ['/hover-galleries', 8],
+      ['/keyboard', 8],
+      ['/lists', 9],
+      ['/stats', 8],
+      ['/statuses', 8],
+      ['/tables', 8],
+      ['/text-rotate', 8],
+      ['/timelines', 8],
+      ['/icons', 8],
     ]);
     for (const [path, label, selector] of routes) {
       await router.navigateByUrl(path);

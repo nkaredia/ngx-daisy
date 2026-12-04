@@ -6,6 +6,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { DsyCollapse } from '@ngx-daisy/cdk/collapse';
+import { LucideCircleHelp } from '@lucide/angular';
 export interface CollapseExampleValues {
   readonly title?: ReturnType<DsyCollapse['title']>;
   readonly opened?: ReturnType<DsyCollapse['opened']>;
@@ -20,7 +21,7 @@ export interface CollapseExampleValues {
 @Component({
   selector: 'demo-collapse-example',
   standalone: true,
-  imports: [DsyCollapse],
+  imports: [DsyCollapse, LucideCircleHelp],
   templateUrl: './collapse-example.html',
   styleUrl: './collapse-example.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

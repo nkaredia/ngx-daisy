@@ -93,3 +93,13 @@ Chrome checked all 35 showcase presets at 320px and 1440px. The 210 page cases a
 - Chat Bubbles opens with a short pickup conversation. The project playground lets readers change alignment and color, and the team example pairs visible sender names with timestamps and delivery states.
 
 Chrome checked all 35 presets at 320px and 1440px across 210 page layouts and 210 isolated playground frames. The browser checks also covered starter source copying, card selection and saved-state retention, carousel navigation and looping, and chat alignment and color changes.
+
+## Data Display completion
+
+All 20 Data Display pages now open with copyable Angular examples. The final 13 pages add the following starters.
+
+- Collapse, Countdown, Diff, and Hover 3D Cards show pickup instructions, a workshop duration, an illustration comparison, and a decorative trail guide.
+- Hover Galleries, Keyboard Shortcuts, Lists, and Stats show trail photos, editing keys, a release queue, and a response-time metric. Lists links directly to its Tree playground.
+- Status Indicators, Tables, Text Rotate, Timelines, and Icons show service availability, a native table, reader-controlled motion, delivery history, and a decorative icon next to visible status text.
+
+Chrome checked the category’s 35 presets at 320px and 1440px across 1,400 page layouts and 1,540 isolated playground frames. Checks also covered copyable starter source, the disclosure trigger, the comparison slider, gallery selection, table filtering and sorting, and reduced-motion behavior in the rotating text starter.

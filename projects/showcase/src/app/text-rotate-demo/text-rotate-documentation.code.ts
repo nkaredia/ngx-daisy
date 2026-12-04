@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/text-rotate',
   summary: 'Animate a short set of decorative phrases while retaining a stable accessible label.',
   usage: [
-    'Keep between two and six phrases for the native daisyUI animation. Use similar lengths so the surrounding layout remains stable.',
+    'Use two to six decorative phrases of similar length so the surrounding layout stays steady. Keep instructions and essential information in static text.',
   ],
   angular: [
-    'Pass items, duration in milliseconds and running state. This is decorative animation, not a feed or a timer that drives application logic.',
+    'Bind items and duration in milliseconds. Bind running to app state and provide a play and pause control for an ongoing animation.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Apply typography to the surrounding sentence and leave enough room for the longest item at narrow widths.',
   ],
   accessibility: [
-    'Set a stable label summarizing the message. Avoid announcing every animation frame; reduced motion shows the first phrase.',
+    'Set a stable label that fits in the surrounding sentence. Reduced motion keeps the first phrase visible and preserves the stable label.',
   ],
   apiNotes: [],
   files: [
@@ -23,7 +22,7 @@ export const documentation = {
       path: 'text-rotate-example.ts',
       language: 'typescript',
       content:
-        "import { Component } from '@angular/core';\nimport { DsyTextRotate } from '@ngx-daisy/cdk/text-rotate';\n\n@Component({\n  selector: 'app-text-rotate-example',\n  imports: [DsyTextRotate],\n  template: `\n    <dsy-text-rotate\n      [items]=\"['Plan together', 'Build together', 'Ship together']\"\n      label=\"Plan, build and ship together\"\n    />\n  `,\n})\nexport class TextRotateUsageExample {}\n",
+        "import { Component } from '@angular/core';\nimport { DsyTextRotate } from '@ngx-daisy/cdk/text-rotate';\n\n@Component({\n  selector: 'app-text-rotate-example',\n  imports: [DsyTextRotate],\n  template: `\n    <dsy-text-rotate\n      [items]=\"['Plan together', 'Build together', 'Ship together']\"\n      [running]=\"false\"\n      label=\"Plan, build and ship together\"\n    />\n  `,\n})\nexport class TextRotateUsageExample {}\n",
     },
   ],
 } satisfies ComponentDocumentationContent;

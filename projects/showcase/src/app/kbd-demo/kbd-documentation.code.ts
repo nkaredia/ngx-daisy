@@ -3,19 +3,18 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'kbd',
   entryPoint: '@ngx-daisy/cdk/kbd',
-  summary: 'Display the key or key combination used for a shortcut.',
+  summary: 'Show the keys used to perform an action.',
   usage: [
-    'Use native kbd markup for keyboard keys and show separators between combined keys. Keep shortcuts consistent with the platform.',
+    'Use a separate kbd element for each key. Include the action name and distinguish platform-specific shortcuts when the keys differ.',
   ],
   angular: [
-    'The directive styles keycap markup. It does not register key handlers; implement shortcuts in the owning component or application service.',
+    'Apply dsyKbd to native kbd elements. Implement any shortcut handler in the component or service that owns the action.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Choose a keycap size that matches the surrounding text. Keep keycaps in a combination at the same size and allow longer labels to wrap with the instruction.',
   ],
   accessibility: [
-    'Keep shortcut instructions understandable as text. Avoid overriding browser or assistive-technology shortcuts.',
+    'Use recognizable key names and make combined keys understandable in reading order. Preserve browser and assistive-technology shortcuts when adding app shortcuts.',
   ],
   apiNotes: [],
   files: [

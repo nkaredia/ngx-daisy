@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/diff',
   summary: 'Compare two noninteractive visual layers with a draggable reveal divider.',
   usage: [
-    'Use for before/after images or artwork with matching dimensions. Keep content aligned to make differences meaningful.',
+    'Compare versions of the same subject with matching dimensions. Align the layers so readers can focus on the change.',
   ],
   angular: [
-    'position is a two-way 0–100 percentage model. The component uses a native range control rather than relying on browser-specific CSS resize behavior.',
+    'Project the layers with dsyDiffBefore and dsyDiffAfter. Bind position to read or update the 0–100 percentage revealed from the first layer.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'stageClass and sliderClass reach the comparison stage and native range input. Keep both content layers noninteractive.',
+    'Use a shared aspect ratio or equal dimensions on the layers. Apply stageClass to the comparison surface and sliderClass to the native range control.',
   ],
   accessibility: [
-    'Provide a label that describes the comparison. The native slider supports keyboard and touch; keep both visual layers free of interactive descendants.',
+    'Name the comparison and each layer. Use valueText to describe the revealed amount when a plain percentage needs context. Keep both layers free of interactive descendants.',
   ],
   apiNotes: [],
   files: [

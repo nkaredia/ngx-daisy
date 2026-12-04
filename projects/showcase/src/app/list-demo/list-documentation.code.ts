@@ -5,15 +5,15 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/list',
   summary: 'Present repeated content and navigable hierarchies in native list rows.',
   usage: [
-    'Use ordered lists for sequences and unordered lists for collections. Grow and wrap slots help align titles, metadata and trailing content.',
+    'Use an ordered list when the sequence matters. Keep the main label, metadata, and description in a consistent order across rows.',
     'Add dsyTree to a dsyList when people need to open nested branches and choose items. Mark navigation-only folders as nonselectable.',
   ],
   angular: [
-    'Render collections with Angular @for and stable item identities. Plain lists provide layout for app-owned row actions.',
+    'Render collections with Angular @for and stable item identities. Place any row action on a native button or link inside the list item.',
     'DsyTree adds selection and expansion to the same list. Give each DsyTreeItem a unique value and label. Give it the tree or its enclosing DsyTreeGroup as parent.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities to customize rows and match the library prefix provider to the CSS prefix configuration.',
+    'Apply dsyListGrow to the direct child that needs the remaining row width. Put dsyListWrap on a separate direct child to move supporting content to a new line.',
     'A tree item uses an inner div with dsyListRow for its label and decorations. Set indent to change the indentation of each nested group.',
   ],
   accessibility: [

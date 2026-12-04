@@ -11,33 +11,68 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/hover-gallery/"
       >
-        Move across the image to preview the gallery. Focus it and use arrow keys, Home or End with
-        a keyboard.
+        Let people preview alternate images of the same item in one space.
       </demo-documentation-header>
-      <div id="hover-gallery-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="hover-gallery-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Places to explore</h3>
-        <dsy-hover-gallery
-          label="Landscape collection"
-          [images]="images"
-          [controls]="true"
-          [(activeIndex)]="selected"
+      <section
+        id="hover-gallery-start"
+        class="component-page-section"
+        aria-labelledby="hover-gallery-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="hover-gallery-start-heading">Show alternate image views</h2>
+          <p>
+            Pass related images with descriptions, and keep the numbered buttons visible so people
+            can choose a view by touch or keyboard.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="trailViews.component"
+          [title]="trailViews.title"
+          [showTypescript]="trailViews.showTypescript ?? false"
+          presentation="split"
         />
-        <p class="demo-status">{{ images[selected()].alt }}</p>
+      </section>
+
+      <section
+        id="hover-gallery-playground"
+        class="component-page-section"
+        aria-labelledby="hover-gallery-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="hover-gallery-playground-heading">Try it with a landscape gallery</h2>
+          <p>
+            Change the selected image or whether the numbered buttons appear. Focus the image and
+            use the arrow keys to move between views.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="hover-gallery-examples"
+        class="component-page-section"
+        aria-labelledby="hover-gallery-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="hover-gallery-examples-heading">Pair the selected image with a caption</h2>
+          <p>
+            Bind the active image index when the surrounding page needs to show a caption or other
+            details.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Places to explore</h3>
+          <dsy-hover-gallery
+            label="Landscape collection"
+            [images]="images"
+            [controls]="true"
+            [(activeIndex)]="selected"
+          />
+          <p class="demo-status">{{ images[selected()].alt }}</p>
+        </section>
       </section>
     </section>
   </div>

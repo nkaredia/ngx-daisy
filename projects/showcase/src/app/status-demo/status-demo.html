@@ -11,41 +11,92 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/status/"
       >
-        Decorative status dots paired with text, so meaning does not rely on color.
+        Put a small status dot beside a readable state in a service list or dashboard.
       </demo-documentation-header>
-      <div id="status-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="status-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Service health</h3>
-        <div class="demo-row">
-          <span><dsy-status color="success" aria-hidden="true" /> Operational</span
-          ><span><dsy-status color="warning" aria-hidden="true" /> Degraded</span
-          ><span><dsy-status color="error" aria-hidden="true" /> Unavailable</span
-          ><span><dsy-status color="info" aria-hidden="true" /> Maintenance</span>
+      <section
+        id="status-start"
+        class="component-page-section"
+        aria-labelledby="status-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="status-start-heading">Show which services are available</h2>
+          <p>
+            Write the state beside each dot. Hide the dot from assistive technology when the text
+            already supplies the meaning.
+          </p>
         </div>
+        <demo-inline-preview-shell
+          [component]="serviceStatusList.component"
+          [title]="serviceStatusList.title"
+          [showTypescript]="serviceStatusList.showTypescript ?? false"
+          presentation="split"
+        />
       </section>
-      <section class="demo-card">
-        <h3>Sizes</h3>
-        <div class="demo-row">
-          <span><dsy-status size="xs" color="primary" aria-hidden="true" /> XS</span
-          ><span><dsy-status size="sm" color="primary" aria-hidden="true" /> SM</span
-          ><span><dsy-status size="md" color="primary" aria-hidden="true" /> MD</span
-          ><span><dsy-status size="lg" color="primary" aria-hidden="true" /> LG</span
-          ><span><dsy-status size="xl" color="primary" aria-hidden="true" /> XL</span>
+
+      <section
+        id="status-playground"
+        class="component-page-section"
+        aria-labelledby="status-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="status-playground-heading">Try it on a service card</h2>
+          <p>Change the marker size and color alongside service details and the visible state.</p>
         </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="status-examples"
+        class="component-page-section"
+        aria-labelledby="status-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="status-examples-heading">Choose a color and size</h2>
+          <p>
+            Reuse the same color for a given state across the app. Pick a size that fits adjacent
+            text.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Service health</h3>
+          <div class="demo-row">
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status color="success" aria-hidden="true" /> Operational</span
+            >
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status color="warning" aria-hidden="true" /> Degraded</span
+            >
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status color="error" aria-hidden="true" /> Unavailable</span
+            >
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status color="info" aria-hidden="true" /> Maintenance</span
+            >
+          </div>
+        </section>
+        <section class="demo-card">
+          <h3>Sizes</h3>
+          <div class="demo-row">
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status size="xs" color="primary" aria-hidden="true" /> XS</span
+            >
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status size="sm" color="primary" aria-hidden="true" /> SM</span
+            >
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status size="md" color="primary" aria-hidden="true" /> MD</span
+            >
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status size="lg" color="primary" aria-hidden="true" /> LG</span
+            >
+            <span class="inline-flex items-center gap-2"
+              ><dsy-status size="xl" color="primary" aria-hidden="true" /> XL</span
+            >
+          </div>
+        </section>
       </section>
     </section>
   </div>

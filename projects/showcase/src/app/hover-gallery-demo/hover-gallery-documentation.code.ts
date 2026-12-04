@@ -3,19 +3,18 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'hover-gallery',
   entryPoint: '@ngx-daisy/cdk/hover-gallery',
-  summary: 'Preview a collection of images through hover zones or explicit selection controls.',
+  summary: 'Browse alternate images by moving across the stage or choosing a numbered button.',
   usage: [
-    'Use for alternate product views rather than arbitrary interactive slide content. Enable controls for clear touch navigation and supply useful image alternatives.',
+    'Group related images, such as product angles or scenes from one location. Keep the number of views small so the numbered buttons remain easy to scan.',
   ],
   angular: [
-    'Pass an images array of src/alt objects and bind activeIndex if selection belongs to application state. Pointer leave restores the first image.',
+    'Pass images as src and alt pairs. Bind activeIndex when captions or other details need to follow the current image. Leaving the image stage with the pointer restores the first view.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Use images with a matching aspect ratio to keep the stage the same size across views. Constrain the gallery width to match its containing card or page.',
   ],
   accessibility: [
-    'The stage supports keyboard arrows. Give the collection a label, include meaningful alt text and show controls when hover alone would obscure discoverability.',
+    'Give the collection a label and describe what distinguishes each view in its alt text. Keep the numbered buttons available for touch. The focused stage supports arrow keys, Home, and End.',
   ],
   apiNotes: [],
   files: [

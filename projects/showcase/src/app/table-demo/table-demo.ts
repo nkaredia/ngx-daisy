@@ -3,6 +3,7 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './table-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
@@ -31,6 +32,7 @@ import {
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyDataTable,
     DsyColumnDef,
@@ -54,7 +56,13 @@ import {
 export class TableDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly releaseReview = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'table-overview', label: 'Overview' },
+    { id: 'table-start', label: 'Get started' },
+    { id: 'table-playground', label: 'Playground' },
+    { id: 'table-examples', label: 'Search and sort' },
+  ]);
   readonly columns = ['name', 'role', 'tasks'];
   readonly source = new DsyTableDataSource([
     { name: 'Alex Morgan', role: 'Designer', tasks: 14 },

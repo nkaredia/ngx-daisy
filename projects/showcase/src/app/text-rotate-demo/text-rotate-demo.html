@@ -11,45 +11,82 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/text-rotate/"
       >
-        Rotate short decorative phrases with a stable accessible label. Reduced motion shows the
-        first phrase.
+        Rotate short phrases inside a heading or sentence while keeping the surrounding copy steady.
       </demo-documentation-header>
-      <div id="text-rotate-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="text-rotate-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>One collection, many possibilities</h3>
-        <p class="text-3xl font-bold">
-          Build
-          <dsy-text-rotate
-            class="text-primary"
-            [items]="words"
-            [duration]="6000"
-            [running]="playing()"
-            label="Build accessible, flexible, beautiful interfaces"
-          />
-          interfaces.
-        </p>
-        <button
-          type="button"
-          class="display-button mt-4"
-          [attr.aria-pressed]="!playing()"
-          (click)="playing.update(toggle)"
-        >
-          {{ playing() ? 'Pause animation' : 'Resume animation' }}
-        </button>
+      <section
+        id="text-rotate-start"
+        class="component-page-section"
+        aria-labelledby="text-rotate-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="text-rotate-start-heading">Let readers choose when motion starts</h2>
+          <p>
+            Use a few short words and give the rotating text a stable accessible label. Play and
+            pause the animation when your system allows motion.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="weeklyFocus.component"
+          [title]="weeklyFocus.title"
+          [showTypescript]="weeklyFocus.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="text-rotate-playground"
+        class="component-page-section"
+        aria-labelledby="text-rotate-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="text-rotate-playground-heading">Try it in a product headline</h2>
+          <p>
+            Change the duration in milliseconds, write a stable label, or use the running control to
+            pause the animation.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="text-rotate-examples"
+        class="component-page-section"
+        aria-labelledby="text-rotate-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="text-rotate-examples-heading">Keep the rest of the headline steady</h2>
+          <p>
+            Keep the words around the animation visible. The first phrase stays in place when
+            reduced motion is enabled.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>One collection, many possibilities</h3>
+          <p class="text-3xl font-bold">
+            Build
+            <dsy-text-rotate
+              class="text-primary"
+              [items]="words"
+              [duration]="6000"
+              [running]="playing()"
+              label="accessible, flexible and beautiful"
+            />
+            interfaces.
+          </p>
+          <button
+            dsyButton
+            type="button"
+            size="sm"
+            variant="outline"
+            class="mt-4 motion-reduce:hidden"
+            (click)="playing.set(!playing())"
+          >
+            {{ playing() ? 'Pause animation' : 'Play animation' }}
+          </button>
+        </section>
       </section>
     </section>
   </div>

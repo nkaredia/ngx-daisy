@@ -4,16 +4,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './kbd-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyKbd } from '@ngx-daisy/cdk/kbd';
 
 @Component({
@@ -24,6 +19,7 @@ import { DsyKbd } from '@ngx-daisy/cdk/kbd';
     LucidePlus,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyKbd,
   ],
@@ -35,5 +31,11 @@ import { DsyKbd } from '@ngx-daisy/cdk/kbd';
 export class KbdDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly editingKeys = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'kbd-overview', label: 'Overview' },
+    { id: 'kbd-start', label: 'Get started' },
+    { id: 'kbd-playground', label: 'Playground' },
+    { id: 'kbd-examples', label: 'Platform and size options' },
+  ]);
 }

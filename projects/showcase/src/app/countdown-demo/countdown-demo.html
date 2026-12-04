@@ -11,46 +11,82 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/countdown/"
       >
-        Animated numeric displays. Your application owns the clock, duration and completion
-        behavior.
+        Display the time remaining for an event using numbers supplied by your application.
       </demo-documentation-header>
-      <div id="countdown-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="countdown-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Time remaining</h3>
-        <div class="demo-row">
-          <div>
-            <dsy-countdown [value]="hours()" class="text-5xl" />
-            <p>hours</p>
-          </div>
-          <span aria-hidden="true">:</span>
-          <div>
-            <dsy-countdown [value]="minutes()" class="text-5xl" />
-            <p>minutes</p>
-          </div>
-          <span aria-hidden="true">:</span>
-          <div>
-            <dsy-countdown [value]="seconds()" class="text-5xl" />
-            <p>seconds</p>
-          </div>
+      <section
+        id="countdown-start"
+        class="component-page-section"
+        aria-labelledby="countdown-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="countdown-start-heading">Show a duration with units</h2>
+          <p>
+            Use one countdown per unit and label each number. This example uses fixed values for
+            minutes and seconds.
+          </p>
         </div>
-        <div class="demo-row mt-4">
-          <button type="button" class="display-button" (click)="tick()">Advance one second</button
-          ><button type="button" class="display-button" (click)="remaining.set(3665)">Reset</button>
+        <demo-inline-preview-shell
+          [component]="workshopCountdown.component"
+          [title]="workshopCountdown.title"
+          [showTypescript]="workshopCountdown.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="countdown-playground"
+        class="component-page-section"
+        aria-labelledby="countdown-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="countdown-playground-heading">Try it with a release countdown</h2>
+          <p>Change the number and digit count to see how the display handles a new value.</p>
         </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="countdown-examples"
+        class="component-page-section"
+        aria-labelledby="countdown-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="countdown-examples-heading">Update a duration</h2>
+          <p>
+            Advance this example one second at a time to see the transition. The application
+            supplies the value and controls when it changes.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Time remaining</h3>
+          <div class="demo-row">
+            <div>
+              <dsy-countdown [value]="hours()" class="text-5xl" />
+              <p>hours</p>
+            </div>
+            <span aria-hidden="true">:</span>
+            <div>
+              <dsy-countdown [value]="minutes()" class="text-5xl" />
+              <p>minutes</p>
+            </div>
+            <span aria-hidden="true">:</span>
+            <div>
+              <dsy-countdown [value]="seconds()" class="text-5xl" />
+              <p>seconds</p>
+            </div>
+          </div>
+          <div class="demo-row mt-4">
+            <button type="button" class="display-button" (click)="tick()">
+              Advance one second
+            </button>
+            <button type="button" class="display-button" (click)="remaining.set(3665)">
+              Reset
+            </button>
+          </div>
+        </section>
       </section>
     </section>
   </div>
