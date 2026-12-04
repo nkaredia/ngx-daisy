@@ -1,0 +1,59 @@
+<section class="list-tree-example rounded-box border border-base-300 bg-base-100">
+  <header class="px-4 pb-2 pt-4">
+    <h3 class="font-semibold" id="list-tree-example-title">Project files</h3>
+    <p class="text-sm text-base-content/75">Expand a folder and choose a file.</p>
+  </header>
+
+  <ul
+    dsyList
+    dsyTree
+    #tree="dsyTree"
+    aria-labelledby="list-tree-example-title"
+    [indent]="indent()"
+    [(value)]="selected"
+  >
+    <ng-container *ngTemplateOutlet="nodes; context: { files, parent: tree }" />
+  </ul>
+</section>
+
+<ng-template #nodes let-files="files" let-parent="parent">
+  @for (file of files; track file.id) {
+    <li
+      dsyTreeItem
+      #item="dsyTreeItem"
+      [parent]="parent"
+      [value]="file.id"
+      [label]="file.name"
+      [selectable]="!file.children"
+      [expanded]="file.expanded ?? false"
+    >
+      <div dsyListRow>
+        @if (file.children) {
+          <span class="list-tree-example-icon" aria-hidden="true">
+            @if (item.expanded()) {
+              <svg lucideChevronDown class="size-4"></svg>
+            } @else {
+              <svg lucideChevronRight class="size-4 rtl:-scale-x-100"></svg>
+            }
+            <svg lucideFolder class="size-4"></svg>
+          </span>
+        } @else {
+          <span class="list-tree-example-icon justify-end" aria-hidden="true">
+            <svg lucideFileText class="size-4"></svg>
+          </span>
+        }
+        <span>{{ file.name }}</span>
+      </div>
+
+      @if (file.children) {
+        <ul dsyList role="group">
+          <ng-template dsyTreeGroup #group="dsyTreeGroup" [ownedBy]="item">
+            <ng-container
+              *ngTemplateOutlet="nodes; context: { files: file.children, parent: group }"
+            />
+          </ng-template>
+        </ul>
+      }
+    </li>
+  }
+</ng-template>

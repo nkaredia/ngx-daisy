@@ -7,7 +7,7 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { DsyCalendar } from '@ngx-daisy/cdk/calendar';
+import { DsyCalendar, type DsyDateRange } from '@ngx-daisy/cdk/calendar';
 
 interface ExampleValues {
   readonly hidden?: ReturnType<DsyCalendar['hidden']>;
@@ -27,6 +27,8 @@ interface ExampleValues {
   readonly min?: ReturnType<DsyCalendar['min']>;
   readonly max?: ReturnType<DsyCalendar['max']>;
   readonly startAt?: ReturnType<DsyCalendar['startAt']>;
+  readonly startView?: ReturnType<DsyCalendar['startView']>;
+  readonly selection?: ReturnType<DsyCalendar['selection']>;
   readonly locale?: ReturnType<DsyCalendar['locale']>;
   readonly firstDayOfWeek?: ReturnType<DsyCalendar['firstDayOfWeek']>;
   readonly value?: ReturnType<DsyCalendar['value']>;
@@ -54,6 +56,7 @@ export class CalendarExample {
   });
   readonly externalValue = computed(() => this.props().value);
   readonly selected = signal<string | null>(null);
+  readonly selectedRange = signal<DsyDateRange | null>(null);
   constructor() {
     effect(() => {
       const value = this.externalValue();

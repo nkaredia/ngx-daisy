@@ -31,6 +31,11 @@ type AutocompleteExampleValues = Partial<{
       | 'ariaLabel'
       | 'ariaLabelledBy'
       | 'ariaDescribedBy'
+      | 'mode'
+      | 'interval'
+      | 'minTime'
+      | 'maxTime'
+      | 'locale'
       | 'minQueryLength'
       | 'placeholder'
       | 'inputClass'
@@ -51,8 +56,14 @@ type AutocompleteExampleValues = Partial<{
 export class AutocompleteExample {
   readonly values = input<readonly AutocompleteExampleValues[]>([]);
   protected readonly props = computed(() => this.values()[0] ?? {});
-  private readonly requestedDestination = computed(() => this.props().value ?? null);
-  protected readonly destination = linkedSignal(this.requestedDestination);
+  private readonly requestedValue = computed(() => this.props().value ?? null);
+  protected readonly destination = linkedSignal(this.requestedValue);
+  protected readonly visitTime = linkedSignal(this.requestedValue);
+  protected readonly timeMode = computed(() => this.props().mode === 'time');
+
+  protected setValue(value: string | null): void {
+    (this.timeMode() ? this.visitTime : this.destination).set(value);
+  }
 
   protected readonly destinations: readonly (DsyAutocompleteOption & { region: string })[] = [
     { value: 'Lisbon', region: 'Portugal' },

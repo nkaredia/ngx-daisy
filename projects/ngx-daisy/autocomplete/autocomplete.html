@@ -16,7 +16,7 @@
   [softDisabled]="false"
   [attr.aria-label]="ariaLabel() || null"
   [attr.aria-labelledby]="labelledBy()"
-  [attr.aria-describedby]="describedBy()"
+  [attr.aria-describedby]="inputDescription() || null"
   [attr.aria-invalid]="errorState() || null"
   [attr.aria-required]="isRequired() || null"
   (valueChange)="updateText($event)"
@@ -26,6 +26,9 @@
   (compositionstart)="startComposition()"
   (compositionend)="finishComposition($event)"
 />
+@if (timeMessage(); as message) {
+  <small class="dsy-autocomplete-time-error" [id]="timeErrorId()">{{ message }}</small>
+}
 <span class="dsy-autocomplete-status" role="status">{{ status() }}</span>
 <ng-template ngComboboxPopup [combobox]="combobox">
   <ng-template
@@ -38,6 +41,7 @@
     [cdkConnectedOverlayOpen]="expanded()"
     [cdkConnectedOverlayPositions]="positions"
     [cdkConnectedOverlayViewportMargin]="8"
+    (attach)="alignTimeSuggestions()"
     (overlayOutsideClick)="closeSuggestions()"
   >
     <div class="dsy-autocomplete-theme" [dsyOverlayTheme]="host">
@@ -65,7 +69,7 @@
             ngOption
             class="dsy-autocomplete-option"
             [value]="option.value"
-            [label]="option.value"
+            [label]="option.label ?? option.value"
             [disabled]="option.disabled"
           >
             @if (template) {
@@ -74,7 +78,7 @@
                 [ngTemplateOutletContext]="{ $implicit: option, active: optionItem.active() }"
               />
             } @else {
-              {{ option.value }}
+              {{ option.label ?? option.value }}
             }
           </div>
         }

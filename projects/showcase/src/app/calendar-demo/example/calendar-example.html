@@ -9,7 +9,13 @@
     </div>
     <span class="calendar-example-duration rounded-field bg-base-200">30 min</span>
   </header>
-  <p class="calendar-example-intro text-base-content/65">Pick a day that works for your team.</p>
+  <p class="calendar-example-intro text-base-content/65">
+    {{
+      props().selection === 'range'
+        ? 'Choose a start and an end date for your team.'
+        : 'Pick a day that works for your team.'
+    }}
+  </p>
   <dsy-calendar
     [hidden]="props().hidden ?? false"
     [disabled]="props().disabled ?? false"
@@ -28,12 +34,22 @@
     [min]="props().min"
     [max]="props().max"
     [startAt]="props().startAt ?? '2026-10-01'"
+    [startView]="props().startView ?? 'month'"
+    [selection]="props().selection ?? 'single'"
     [locale]="locale()"
     [firstDayOfWeek]="props().firstDayOfWeek ?? 0"
     [value]="selected()"
     (valueChange)="selected.set($event)"
+    [(range)]="selectedRange"
   ></dsy-calendar>
   <p class="calendar-example-selection rounded-field bg-base-200" aria-live="polite">
-    <span>Selected date</span><strong>{{ selected() ?? 'Choose a day' }}</strong>
+    @if (props().selection === 'range') {
+      <span>Selected range</span>
+      @if (selectedRange(); as dates) {
+        <strong>{{ dates.start }} to {{ dates.end }}</strong>
+      }
+    } @else {
+      <span>Selected date</span><strong>{{ selected() ?? 'Choose a day' }}</strong>
+    }
   </p>
 </section>

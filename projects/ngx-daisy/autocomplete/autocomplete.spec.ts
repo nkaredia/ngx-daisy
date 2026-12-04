@@ -91,6 +91,31 @@ class SignalFormHost {
   readonly fields = form(this.model, (path) => required(path.workspace));
 }
 
+@Component({
+  imports: [DsyAutocomplete, FormField, DsyFormField],
+  template: `
+    <dsy-form-field label="Visit time">
+      <dsy-autocomplete
+        [formField]="fields.start"
+        [mode]="mode()"
+        [locale]="locale()"
+        minTime="08:30"
+        maxTime="10:00"
+        [interval]="45"
+        (optionSelected)="selections.push($event)"
+      />
+    </dsy-form-field>
+    <button type="button">Next</button>
+  `,
+})
+class TimeHost {
+  readonly mode = signal<'time' | 'text'>('time');
+  readonly locale = signal('en-US');
+  readonly model = signal<{ start: string | null }>({ start: null });
+  readonly fields = form(this.model);
+  readonly selections: string[] = [];
+}
+
 async function renderAutocomplete() {
   const fixture = TestBed.createComponent(AutocompleteHost);
   await fixture.whenStable();
@@ -116,6 +141,74 @@ function press(input: HTMLInputElement, key: string): void {
 }
 
 describe('DsyAutocomplete', () => {
+  it('picks localized time suggestions using the same autocomplete popup', async () => {
+    const fixture = TestBed.createComponent(TimeHost);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const host = fixture.componentInstance;
+    const input = root.querySelector<HTMLInputElement>('input[role="combobox"]')!;
+    host.model.set({ start: '09:15' });
+    await fixture.whenStable();
+    input.focus();
+    await fixture.whenStable();
+    const suggestionText = () =>
+      Array.from(listbox(input)?.querySelectorAll('[role="option"]') ?? [], (option) =>
+        option.textContent.trim().replace(/\s+/g, ' '),
+      );
+    expect(suggestionText()).toEqual(['8:30 AM', '9:15 AM', '10:00 AM']);
+    expect(input.getAttribute('aria-activedescendant')).toBe(
+      listbox(input)?.querySelectorAll('[role="option"]')[1]?.id,
+    );
+
+    press(input, 'ArrowDown');
+    await fixture.whenStable();
+    press(input, 'Enter');
+    await fixture.whenStable();
+    expect(host.model().start).toBe('10:00');
+    expect(host.selections).toEqual(['10:00']);
+    expect(listbox(input)).toBeNull();
+
+    host.locale.set('en-GB');
+    await fixture.whenStable();
+    expect(input.value).toBe('10:00');
+    expect(host.model().start).toBe('10:00');
+  });
+
+  it('keeps the committed time when typing fails and clears time errors in text mode', async () => {
+    const fixture = TestBed.createComponent(TimeHost);
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const host = fixture.componentInstance;
+    const input = root.querySelector<HTMLInputElement>('input[role="combobox"]')!;
+    input.focus();
+    enterText(input, '9:07 AM');
+    await fixture.whenStable();
+    expect(host.model().start).toBe('09:07');
+
+    enterText(input, '11:15 AM');
+    root.querySelector('button')!.focus();
+    await fixture.whenStable();
+    expect(host.model().start).toBe('09:07');
+    expect(
+      host.fields
+        .start()
+        .errors()
+        .map((error) => error.kind),
+    ).toContain('timeMax');
+    expect(root.querySelector('.dsy-autocomplete-time-error')?.textContent).toContain(
+      'Enter a time',
+    );
+
+    host.mode.set('text');
+    await fixture.whenStable();
+    expect(host.fields.start().errors()).toEqual([]);
+    expect(root.querySelector('.dsy-autocomplete-time-error')).toBeNull();
+    input.focus();
+    enterText(input, 'Flexible');
+    await fixture.whenStable();
+    expect(host.model().start).toBe('Flexible');
+  });
+
   it('filters by text, skips disabled suggestions, and commits once with Enter', async () => {
     const { fixture, host, input } = await renderAutocomplete();
     expect(input.getAttribute('aria-expanded')).toBe('false');

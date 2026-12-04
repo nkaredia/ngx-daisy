@@ -1,0 +1,42 @@
+@layer utilities {
+  @layer ngx-daisy-catalog {
+    :where(.dsy-tree-item > [role='group']) {
+      padding-inline-start: var(--dsy-tree-indent, 1rem);
+    }
+
+    :where(.dsy-tree-item > [dsyListRow]) {
+      min-inline-size: 0;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+    }
+
+    :where(
+        .dsy-tree-item[aria-selected='true'],
+        .dsy-tree-item[aria-current]:not([aria-current='false'])
+      )
+      > :where([dsyListRow]),
+    :where(.dsy-tree-item:not([aria-disabled='true']) > [dsyListRow]:hover) {
+      background-color: var(--color-base-200);
+    }
+
+    :where(.dsy-tree-item[aria-disabled='true'] > [dsyListRow]) {
+      cursor: default;
+    }
+
+    :where(.dsy-tree-item:focus-visible:has(> [dsyListRow])) {
+      outline: none;
+    }
+
+    :where(.dsy-tree-item:focus-visible > [dsyListRow]),
+    :where(.dsy-tree:focus-visible .dsy-tree-item[data-active='true'] > [dsyListRow]) {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+  }
+}
+
+:where(.dsy-tree-item[aria-expanded='false'] > [role='group']) {
+  display: none !important;
+}

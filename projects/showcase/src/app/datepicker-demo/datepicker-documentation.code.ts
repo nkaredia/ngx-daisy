@@ -3,10 +3,11 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'datepicker',
   entryPoint: '@ngx-daisy/cdk/datepicker',
-  summary: 'Edit one date using a text field and a popup calendar.',
+  summary: 'Edit a date or date range using text fields and a shared popup calendar.',
   usage: [
     'Type a date in YYYY-MM-DD format or choose a day in the popup. Both paths provide the same ISO date string. Clearing the input sets the value to null.',
     'Set minDate and maxDate to ISO date strings to limit typed and calendar selections. Use dateFilter to exclude other unavailable dates, such as weekends. startAt controls the initial month when the field is empty.',
+    'Use DsyDateRangePicker for two endpoints. Choose the start and end or type both dates to commit one typed range. Set startView to year or multi-year to begin with month or year choices.',
   ],
   angular: [
     'Bind the datepicker with [formField] for Angular Signal Forms or [(value)] for standalone state. Invalid draft text is reported to Signal Forms while the model retains the last accepted date. Add required and business rules to your form schema.',
@@ -19,7 +20,15 @@ export const documentation = {
     'Give the input a visible label and keep the date-format hint available. The calendar button opens a named dialog and moves focus into the calendar. Choosing a day or pressing Escape returns focus to the opener.',
   ],
   apiNotes: [
-    { name: 'value', description: 'An ISO date-only string (YYYY-MM-DD) or null.' },
+    {
+      name: 'value',
+      description:
+        'An ISO date string or null on DsyDatepicker, or a DsyDateRange or null on DsyDateRangePicker.',
+    },
+    {
+      name: 'startView',
+      description: 'Open on days (month), months (year), or years (multi-year).',
+    },
     {
       name: 'open() and close()',
       description: 'Open or dismiss the popup programmatically.',

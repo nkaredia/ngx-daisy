@@ -11,6 +11,29 @@
   .dsy-calendar-view table {
     border-collapse: collapse;
   }
+  :where(.dsy-calendar-caption, .dsy-calendar-period) {
+    color: inherit;
+    border: 0;
+    background: transparent;
+    border-radius: var(--radius-field);
+  }
+  :where(.dsy-calendar-caption, .dsy-calendar-period):enabled {
+    cursor: pointer;
+  }
+  :where(.dsy-calendar-caption, .dsy-calendar-period):enabled:hover {
+    background: var(--color-base-200);
+  }
+  :where(.dsy-calendar-periods) {
+    inline-size: 15.75rem;
+    table-layout: fixed;
+  }
+  :where(.dsy-calendar-period) {
+    inline-size: 100%;
+    min-block-size: 2.25rem;
+  }
+  :where(.dsy-calendar-period):disabled {
+    opacity: 0.5;
+  }
   .dsy-calendar button:focus-visible {
     outline: 2px solid var(--color-base-content);
     outline-offset: 2px;

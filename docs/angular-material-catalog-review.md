@@ -23,15 +23,15 @@ The current consumer installs Material and CDK at `22.2.0`. `@ngx-daisy/cdk` req
 
 | Material entry point | ngx-daisy fit and remaining work                                                                                                               |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `autocomplete`       | `DsyAutocomplete` offers editable text with suggestions through Angular Aria Combobox, Listbox, and CDK Overlay.                               |
+| `autocomplete`       | `DsyAutocomplete` offers editable text and time suggestions through Angular Aria Combobox, Listbox, and CDK Overlay.                           |
 | `badge`              | Compose `DsyIndicator` and `DsyBadge` for attached status text or counts.                                                                      |
 | `bottom-sheet`       | Start with `DsyModal` at `placement="bottom"`. A dedicated sheet API has no current consumer use.                                              |
 | `button`             | `DsyButton` covers native buttons and links.                                                                                                   |
 | `button-toggle`      | Use `DsyButton` with `aria-pressed` for independent toggles, `DsyRadioButton` for exclusive form choices, and `DsyJoin` for shared edges.      |
 | `card`               | Use `DsyCard`, `DsyCardBody`, `DsyCardTitle`, `DsyCardActions`, and projected media.                                                           |
 | `checkbox`           | `DsyCheckbox` on a native input with Angular form binding.                                                                                     |
-| `chips`              | Group `DsyBadge` for status display. Editable tokens and chip selection are separate interactions to evaluate when needed.                     |
-| `datepicker`         | `DsyDatepicker` reuses `DsyCalendar` for one date. Range selection and month/year views are future extensions.                                 |
+| `chips`              | `DsyChips` reuses `DsyBadge` in collections that support adding, removing, and selecting chips.                                                |
+| `datepicker`         | `DsyDatepicker` and `DsyDateRangePicker` share their popup and `DsyCalendar`. The calendar includes month and year navigation.                 |
 | `dialog`             | `DsyModal` covers declarative dialogs. `DsyDialog` mounts components using the same modal lifecycle.                                           |
 | `divider`            | `DsyDivider` covers horizontal and vertical separators.                                                                                        |
 | `expansion`          | `DsyAccordion` coordinates multiple panels. `DsyCollapse` covers a single disclosure.                                                          |
@@ -39,7 +39,7 @@ The current consumer installs Material and CDK at `22.2.0`. `@ngx-daisy/cdk` req
 | `grid-list`          | Use CSS Grid or Tailwind grid utilities for fixed or responsive tile layouts.                                                                  |
 | `icon`               | `DsyIcon` wraps projected icons supplied by the consumer.                                                                                      |
 | `input`              | `DsyInput` and `DsyTextarea` preserve native bindings.                                                                                         |
-| `list`               | `DsyList` covers semantic display lists. Use `DsyMenu` with links for navigation. Review selection-list behavior alongside a future listbox.   |
+| `list`               | `DsyList` covers semantic display lists and provides the visual foundation for `DsyTree`. Use `DsyMenu` with links for site navigation.        |
 | `menu`               | `DsyDropdown` handles floating action menus. `DsyMenu` covers site navigation. Cascading action submenus need a dedicated interaction example. |
 | `paginator`          | `DsyPagination` supplies page navigation and change events. Compose a page-size selector and range summary where needed.                       |
 | `progress-bar`       | `DsyProgress` supplies determinate and indeterminate native progress.                                                                          |
@@ -54,10 +54,10 @@ The current consumer installs Material and CDK at `22.2.0`. `@ngx-daisy/cdk` req
 | `stepper`            | `DsyStepper` uses CDK Stepper for interactive, form-gated workflows and `DsySteps` for the visual indicators.                                  |
 | `table`              | `DsyDataTable` extends CDK Table with standalone declarations. See the [implementation review](#table-implementation).                         |
 | `tabs`               | `DsyTabs` covers positional and named panels. Use native router links for navigation between separate pages.                                   |
-| `timepicker`         | Native `type="time"` or `type="datetime-local"` with `DsyInput` covers simple entry. A locale-aware time popup is a future control.            |
+| `timepicker`         | `DsyAutocomplete` in time mode provides locale-aware suggestions, typed entry, bounds, and configurable intervals with `HH:mm` form values.    |
 | `toolbar`            | Compose `DsyNavbar` or a semantic header for layout. Use `DsyJoin` with opt-in Angular Aria Toolbar for grouped commands.                      |
 | `tooltip`            | `DsyTooltip` supplies a themed CDK overlay and description.                                                                                    |
-| `tree`               | Evaluate Angular Aria Tree if a consumer needs keyboard navigation and selection in hierarchical data.                                         |
+| `tree`               | `DsyTree`, `DsyTreeItem`, and `DsyTreeGroup` compose Angular Aria Tree interaction with the same visual primitives as `DsyList`.               |
 
 ## Table implementation
 
@@ -77,4 +77,4 @@ hexaVU currently displays server-paged transaction cards. `DsyPagination` can us
 2. Add **on-demand component dialogs** to the Modal entry point. Verify typed data and results, result delivery on explicit close and dismissal, theme inheritance, focus restoration, nested drawer and dialog behavior, and disposal on destruction. Reuse the shared overlay lifecycle. [Material dialog behavior](https://github.com/angular/components/blob/main/src/material/dialog/dialog.md) · [ngx-daisy Modal](actions.md#modal)
 3. Run the **hexaVU integration pilot** with the existing equivalents and the two new capabilities. Use local packages, test both renderer targets, and migrate one form and one programmatically opened dialog before working through the remaining screens.
 
-`DsyAutocomplete` covers suggestions for free-form string fields. `DsySearchableSelect` covers a single selected ID with a searchable list of labels. `DsyStepper` covers interactive, form-gated workflows. Editable chips and trees remain future catalog work. [Autocomplete guide](../projects/ngx-daisy/autocomplete/README.md) · [Searchable Select guide](../projects/ngx-daisy/searchable-select/README.md) · [Stepper guide](../projects/ngx-daisy/stepper/README.md)
+The web follow-up added editable and selectable chips to Badges, Tree navigation to Lists, calendar range and month/year views to Datepicker, and a time mode to Autocomplete. Each uses the existing family's showcase page. [Badge guide](../projects/ngx-daisy/badge/README.md) · [List guide](../projects/ngx-daisy/list/README.md) · [Datepicker guide](../projects/ngx-daisy/datepicker/README.md) · [Autocomplete guide](../projects/ngx-daisy/autocomplete/README.md)

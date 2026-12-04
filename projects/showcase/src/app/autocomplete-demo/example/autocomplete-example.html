@@ -3,10 +3,16 @@
   aria-labelledby="autocomplete-example-title"
 >
   <h3 id="autocomplete-example-title" class="text-lg font-semibold">Plan a site visit</h3>
-  <dsy-form-field label="Destination city">
+  <dsy-form-field [label]="timeMode() ? 'Visit time' : 'Destination city'">
     <dsy-autocomplete
-      [(value)]="destination"
-      [options]="destinations"
+      [value]="timeMode() ? visitTime() : destination()"
+      (valueChange)="setValue($event)"
+      [mode]="props().mode ?? 'text'"
+      [options]="timeMode() ? [] : destinations"
+      [interval]="props().interval ?? 30"
+      [minTime]="props().minTime ?? ''"
+      [maxTime]="props().maxTime ?? ''"
+      [locale]="props().locale ?? 'en-US'"
       [hidden]="props().hidden ?? false"
       [disabled]="props().disabled ?? false"
       [readonly]="props().readonly ?? false"
@@ -21,27 +27,39 @@
       [aria-labelledby]="props().ariaLabelledBy"
       [aria-describedby]="props().ariaDescribedBy ?? ''"
       [minQueryLength]="props().minQueryLength ?? 1"
-      [placeholder]="props().placeholder ?? 'Search city names'"
+      [placeholder]="props().placeholder ?? (timeMode() ? 'Enter a time' : 'Search city names')"
       [inputClass]="props().inputClass ?? ''"
       [panelClass]="props().panelClass ?? ''"
       [emptyText]="props().emptyText ?? 'No suggestions found.'"
     >
       <ng-template dsyAutocompleteOption let-option let-active="active">
-        <span class="flex items-center gap-2">
-          <span class="shrink-0 rounded-field p-1" [class.bg-base-200]="active">
-            <svg lucideMapPin size="1em" aria-hidden="true"></svg>
+        @if (timeMode()) {
+          {{ option.label ?? option.value }}
+        } @else {
+          <span class="flex items-center gap-2">
+            <span class="shrink-0 rounded-field p-1" [class.bg-base-200]="active">
+              <svg lucideMapPin size="1em" aria-hidden="true"></svg>
+            </span>
+            <span class="min-w-0">
+              <strong class="block text-sm font-semibold">{{ option.value }}</strong>
+              <small class="block text-xs">{{ destinationRegions[option.value] }}</small>
+            </span>
           </span>
-          <span class="min-w-0">
-            <strong class="block text-sm font-semibold">{{ option.value }}</strong>
-            <small class="block text-xs">{{ destinationRegions[option.value] }}</small>
-          </span>
-        </span>
+        }
       </ng-template>
     </dsy-autocomplete>
-    <dsy-hint>Choose a suggested city or enter a different destination.</dsy-hint>
+    <dsy-hint>
+      @if (timeMode()) {
+        Choose a time or enter it directly.
+      } @else {
+        Choose a suggested city or enter a different destination.
+      }
+    </dsy-hint>
   </dsy-form-field>
   <dl class="grid gap-1 rounded-field bg-base-200 p-3 text-sm sm:flex sm:justify-between sm:gap-4">
-    <dt>Destination</dt>
-    <dd class="min-w-0 font-semibold wrap-anywhere">{{ destination() || 'Enter a city' }}</dd>
+    <dt>{{ timeMode() ? 'Saved time' : 'Destination' }}</dt>
+    <dd class="min-w-0 font-semibold wrap-anywhere">
+      {{ timeMode() ? visitTime() || 'Choose a time' : destination() || 'Enter a city' }}
+    </dd>
   </dl>
 </section>

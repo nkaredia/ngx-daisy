@@ -3,18 +3,20 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'autocomplete',
   entryPoint: '@ngx-daisy/cdk/autocomplete',
-  summary: 'Offer suggestions for an editable text field.',
+  summary: 'Offer editable text suggestions or localized times through the same combobox.',
   usage: [
     'Use Autocomplete when people can enter their own text or choose a suggestion. Use a native Select when the form must choose from a fixed list.',
     'Supply unique option values. The text matches any part of an option without regard to case. A disabled option remains visible when it matches. Set minQueryLength to 0 to show suggestions when an empty field receives focus.',
+    'Set mode to time to offer clock times. Choose a suggestion or type a time within the configured bounds.',
   ],
   angular: [
     'Use [(value)] for standalone state or [formField] with Angular Signal Forms. The field value contains the typed text or the chosen suggestion. Add field validation in your form schema.',
     'DsyFormField connects the visible label, hints, and validation messages to the input. Use (optionSelected) when your app needs to respond specifically to a suggestion being chosen.',
+    'Time mode accepts HH:mm and the locale’s displayed format. It stores HH:mm values or null for an empty field.',
   ],
   styling: [
     'The input and suggestion panel inherit daisyUI theme tokens. Pass utility classes through inputClass or panelClass to customize each part.',
-    'Import DsyAutocompleteOptionTemplate and project an ng-template with dsyAutocompleteOption to render each suggestion. Use let-option for the option and let-active="active" for its highlighted state. Filtering and selection use the option value.',
+    'Import DsyAutocompleteOptionTemplate and project an ng-template with dsyAutocompleteOption to render each suggestion. Use let-option for the option and let-active="active" for its highlighted state. Selection writes the option value.',
   ],
   accessibility: [
     'Give the input a visible label. Arrow keys navigate suggestions, Enter chooses the highlighted suggestion, and Escape dismisses the panel without discarding the typed text. Focus remains on the input while navigating suggestions.',
@@ -23,7 +25,7 @@ export const documentation = {
   apiNotes: [
     {
       name: 'options',
-      description: 'Suggestions with a unique string value and an optional disabled flag.',
+      description: 'Suggestions with a unique string value and optional label and disabled flag.',
     },
     {
       name: 'optionSelected',

@@ -3,5 +3,9 @@
 @layer utilities {
   @layer dsy-autocomplete {
     @include editable-combobox.editable-combobox('autocomplete');
+
+    :where(.dsy-autocomplete-time-error) {
+      color: var(--color-error);
+    }
   }
 }

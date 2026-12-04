@@ -9,7 +9,7 @@ The functional approach follows Angular Material's [native input](https://raw.gi
 | Family            | Import                             | Public control                                                  | Showcase              |
 | ----------------- | ---------------------------------- | --------------------------------------------------------------- | --------------------- |
 | Calendar          | `@ngx-daisy/cdk/calendar`          | `DsyCalendar`, `DsyDateAdapter`                                 | `/calendars`          |
-| Datepicker        | `@ngx-daisy/cdk/datepicker`        | `DsyDatepicker`                                                 | `/datepickers`        |
+| Datepicker        | `@ngx-daisy/cdk/datepicker`        | `DsyDatepicker`, `DsyDateRangePicker`                           | `/datepickers`        |
 | Checkbox          | `@ngx-daisy/cdk/checkbox`          | `DsyCheckbox`                                                   | `/checkboxes`         |
 | Fieldset          | `@ngx-daisy/cdk/fieldset`          | `DsyFieldset`, `DsyLegend`                                      | `/fieldsets`          |
 | File Input        | `@ngx-daisy/cdk/file-input`        | `DsyFileInput`                                                  | `/file-inputs`        |
@@ -188,9 +188,13 @@ DaisyUI supplies calendar styles for Cally, React DayPicker, and Vanilla Calenda
 
 `<dsy-datepicker>` connects a text field to an anchored `DsyCalendar` popup. Type `YYYY-MM-DD` or pick a day. Both paths write the same date-only model, and an empty field writes `null`. Angular Forms tracks invalid drafts as parse errors. See [Datepicker usage](../projects/ngx-daisy/datepicker/README.md) for date limits, focus behavior, and styling hooks.
 
+`<dsy-date-range-picker>` uses the same popup with start and end fields and a `{ start, end }` form value. Both pickers support the calendar's `startView` for day, month, or year navigation.
+
 ### Autocomplete
 
 `<dsy-autocomplete>` edits a string and shows matching suggestions in an anchored listbox. Use `DsyAutocompleteOption` values to suggest text while keeping the field editable. Project a `<ng-template dsyAutocompleteOption>` for custom suggestion content. Arrow keys move the active suggestion and Enter accepts it. Angular Forms owns validation and receives the typed or selected value. See [Autocomplete usage](../projects/ngx-daisy/autocomplete/README.md) for filters, events, templates, and styling hooks.
+
+Set `mode="time"` to reuse the same combobox for typing a time or choosing a localized suggestion. The form receives a 24-hour `HH:mm` string or `null` when the field is cleared.
 
 ## Styling and verification
 

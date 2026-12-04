@@ -29,6 +29,7 @@ type DatepickerExampleValues = Partial<{
       | 'minDate'
       | 'maxDate'
       | 'startAt'
+      | 'startView'
       | 'locale'
       | 'firstDayOfWeek'
       | 'inputClass'
