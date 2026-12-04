@@ -1,0 +1,75 @@
+<input
+  #origin
+  #combobox="ngCombobox"
+  ngCombobox
+  class="dsy-autocomplete-input"
+  type="text"
+  autocomplete="off"
+  [class]="inputClasses() + ' ' + inputClass()"
+  [id]="id()"
+  [attr.name]="name() || null"
+  [placeholder]="placeholder()"
+  [value]="text()"
+  [expanded]="expanded()"
+  [disabled]="isDisabled() || hidden()"
+  [readonly]="readonly()"
+  [softDisabled]="false"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-labelledby]="labelledBy()"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-invalid]="errorState() || null"
+  [attr.aria-required]="isRequired() || null"
+  (valueChange)="updateText($event)"
+  (expandedChange)="onExpandedChange($event)"
+  (focus)="openSuggestions()"
+  (click)="openSuggestions()"
+  (compositionstart)="startComposition()"
+  (compositionend)="finishComposition($event)"
+/>
+<span class="dsy-autocomplete-status" role="status">{{ status() }}</span>
+<ng-template ngComboboxPopup [combobox]="combobox">
+  <ng-template
+    cdkConnectedOverlay
+    cdkConnectedOverlayUsePopover="inline"
+    cdkConnectedOverlayMatchWidth
+    cdkConnectedOverlayPush
+    [cdkConnectedOverlayDisableClose]="true"
+    [cdkConnectedOverlayOrigin]="origin"
+    [cdkConnectedOverlayOpen]="expanded()"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayViewportMargin]="8"
+    (overlayOutsideClick)="closeSuggestions()"
+  >
+    <div class="dsy-autocomplete-theme" [dsyOverlayTheme]="host">
+      <div
+        #listbox="ngListbox"
+        ngListbox
+        ngComboboxWidget
+        class="dsy-autocomplete-panel"
+        focusMode="activedescendant"
+        selectionMode="explicit"
+        [class]="panelClass()"
+        [id]="listboxId()"
+        [softDisabled]="false"
+        [tabindex]="-1"
+        [activeDescendant]="listbox.activeDescendant()"
+        [attr.aria-label]="ariaLabel() || (labelledBy() ? null : 'Suggestions')"
+        [attr.aria-labelledby]="labelledBy()"
+        (mousedown)="$event.preventDefault()"
+        (valueChange)="select($event)"
+      >
+        @for (option of matches(); track option.value) {
+          <div
+            ngOption
+            class="dsy-autocomplete-option"
+            [value]="option.value"
+            [label]="option.value"
+            [disabled]="option.disabled"
+          >
+            {{ option.value }}
+          </div>
+        }
+      </div>
+    </div>
+  </ng-template>
+</ng-template>
