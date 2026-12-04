@@ -9,16 +9,29 @@
         headingId="stepper-title"
         category="Navigation"
         [entryPoint]="documentation.entryPoint"
-        reference="https://daisyui.com/components/steps/"
       >
-        Guide people through a short workflow. Use linear validation when a step needs to be
-        completed before they can continue.
+        Guide people through a workflow one panel at a time. The <code>dsy-stepper</code> handles
+        navigation, and each <code>dsy-stepper-step</code> holds a panel’s content. Use
+        <a routerLink="/steps" class="underline">Steps</a> for a progress display.
       </demo-documentation-header>
+
+      <section id="stepper-playground" class="component-page-section">
+        <div class="component-page-section-heading">
+          <h2>Complete the workspace setup</h2>
+          <p>
+            Try Next with the workspace name blank. The first panel stays open until you enter a
+            name. Then add contact details and continue to Review.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
 
       <section id="stepper-examples" class="component-page-section">
         <div class="component-page-section-heading">
-          <h2>Examples</h2>
-          <p>Try Next with the name empty, then enter a name and continue to Review.</p>
+          <h2>Use a Stepper with one required field</h2>
+          <p>This shorter workflow opens Review once the project has a name.</p>
         </div>
         @for (preview of playground.inlinePreviews ?? []; track preview.component) {
           <demo-inline-preview-shell
@@ -27,18 +40,6 @@
             [showTypescript]="preview.showTypescript ?? false"
             presentation="split"
           />
-        }
-      </section>
-
-      <section id="stepper-playground" class="component-page-section">
-        <div class="component-page-section-heading">
-          <h2>Try it in context</h2>
-          <p>
-            Enter workspace and contact details, then review them before creating the workspace.
-          </p>
-        </div>
-        @for (preview of playground.previews; track preview) {
-          <demo-playground [component]="preview" />
         }
       </section>
     </section>

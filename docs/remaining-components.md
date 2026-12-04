@@ -56,9 +56,11 @@ Tab panels are projected after the tab list instead of relying on native daisyUI
 
 Menu, Dock, Navbar and Breadcrumbs preserve normal link/list/navigation semantics. They are site navigation rather than ARIA application menus. Native Tab and details/summary keyboard behavior remain available. For an action menu with roving focus and menuitem semantics, use the existing [Dropdown](actions.md) family.
 
-Use native links, Angular RouterLink and application state as appropriate. Active navigation items expose `aria-current="page"`. Disabled link directives remove keyboard participation and intercept clicks before application handlers. Disabled button items also receive the native disabled attribute. The menu dropdown part directives supply styling only; native `<details>` is the composed disclosure API. Steps present workflow state; applications own validation and transitions between steps. Mark the current step with `current`, which emits `aria-current="step"`.
+Use native links, Angular RouterLink and application state as appropriate. Active navigation items expose `aria-current="page"`. Disabled link directives remove keyboard participation and intercept clicks before application handlers. Disabled button items also receive the native disabled attribute. The menu dropdown part directives supply styling only; native `<details>` is the composed disclosure API.
 
-For an interactive workflow, use `DsyStepper` from `@ngx-daisy/cdk/stepper`. It combines the daisyUI Steps appearance with Angular CDK step selection and validation. See the [Stepper guide](../projects/ngx-daisy/stepper/README.md) and the `/steppers` showcase.
+Use [Steps](../projects/ngx-daisy/steps/README.md) to display progress that the app supplies. `DsySteps` styles the list, and each `DsyStep` is one milestone. The `current` input marks a list item with `aria-current="step"`. See `/steps` for the workspace setup status.
+
+Use [Stepper](../projects/ngx-daisy/stepper/README.md) to run an interactive workflow. `DsyStepper` manages panel selection and can gate navigation with validation, and each `DsyStepperStep` supplies one panel. See `/steppers` to complete the same workspace setup.
 
 Dock is fixed to the viewport bottom by daisyUI. Applications should reserve space for it and account for their own page layout. The showcase deliberately positions the dock within its preview card.
 

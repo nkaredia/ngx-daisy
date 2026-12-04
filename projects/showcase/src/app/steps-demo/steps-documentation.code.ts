@@ -3,12 +3,14 @@ import type { ComponentDocumentationContent } from '../documentation/component-d
 export const documentation = {
   id: 'steps',
   entryPoint: '@ngx-daisy/cdk/steps',
-  summary: 'Present progress through a sequence of application-defined steps.',
+  summary: 'Display progress through a sequence whose state comes from your app.',
   usage: [
-    'Use brief step labels and a clear current step. Color completed or important milestones consistently; the component does not validate completion.',
+    'Use Steps for a progress display, such as showing which workspace setup details are already saved. The list displays status supplied by your app.',
+    'Use Stepper for the setup itself, where people move between panels and may need to fill in required fields before continuing.',
   ],
   angular: [
-    'Render a native ol/ul with DsyStep children and optional DsyStepIcon content. Drive current and color from the application workflow state.',
+    'DsySteps styles an ordered or unordered list. DsyStep styles one list item, and DsyStepIcon can add a custom marker.',
+    'Set current and color from application state. The current flag labels one list item as the current milestone.',
   ],
   styling: [
     'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
@@ -20,10 +22,10 @@ export const documentation = {
   apiNotes: [],
   files: [
     {
-      path: 'steps-example.ts',
+      path: 'workspace-progress.ts',
       language: 'typescript',
       content:
-        "import { Component } from '@angular/core';\nimport { DsySteps, DsyStep } from '@ngx-daisy/cdk/steps';\n\n@Component({\n  selector: 'app-steps-example',\n  imports: [DsySteps, DsyStep],\n  template: `\n    <ol dsySteps>\n      <li dsyStep color=\"primary\">Account</li>\n      <li dsyStep current>Profile</li>\n      <li dsyStep>Confirm</li>\n    </ol>\n  `,\n})\nexport class StepsUsageExample {}\n",
+        'import { Component } from \'@angular/core\';\nimport { DsySteps, DsyStep } from \'@ngx-daisy/cdk/steps\';\n\n@Component({\n  selector: \'app-workspace-progress\',\n  imports: [DsySteps, DsyStep],\n  template: `\n    <ol dsySteps aria-label="Workspace setup progress">\n      <li dsyStep color="primary">Name</li>\n      <li dsyStep color="primary" current>Contact</li>\n      <li dsyStep>Review</li>\n    </ol>\n    <p>Workspace details are saved. Contact details are in progress.</p>\n  `,\n})\nexport class WorkspaceProgress {}\n',
     },
   ],
 } satisfies ComponentDocumentationContent;

@@ -11,54 +11,33 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/steps/"
       >
-        Show workflow progress without imposing form or navigation behavior.
+        Show where a process stands. Use <code>dsySteps</code> for the list and <code>dsyStep</code>
+        for each milestone. Your app supplies the current status. Use
+        <a routerLink="/steppers" class="underline">Stepper</a> when people need to work through
+        form panels.
       </demo-documentation-header>
       <div id="steps-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Show workspace setup progress</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Name, Contact, and Review appear as milestones. Toggle <code>current</code> in the
+          playground to change the sample status.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="steps-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Show progress in a narrow column</h2>
       </div>
 
       <section class="demo-card">
-        <h3>Setup progress</h3>
-        <ol dsySteps class="w-full">
-          <li dsyStep [color]="step() >= 0 ? 'primary' : 'inherit'" [current]="step() === 0">
-            <span dsyStepIcon aria-hidden="true">1</span>Account
-          </li>
-          <li dsyStep [color]="step() >= 1 ? 'primary' : 'inherit'" [current]="step() === 1">
-            <span dsyStepIcon aria-hidden="true">2</span>Workspace
-          </li>
-          <li dsyStep [color]="step() >= 2 ? 'primary' : 'inherit'" [current]="step() === 2">
-            <span dsyStepIcon aria-hidden="true">3</span>Review
-          </li>
+        <h3>Workspace setup status</h3>
+        <p>Workspace and contact details are saved. Review is in progress.</p>
+        <ol dsySteps orientation="vertical" class="mt-4" aria-label="Workspace setup status">
+          <li dsyStep color="primary">Name</li>
+          <li dsyStep color="primary">Contact</li>
+          <li dsyStep color="primary" current>Review</li>
         </ol>
-        <div class="demo-row mt-4">
-          <button
-            type="button"
-            class="catalog-button"
-            [disabled]="step() === 0"
-            (click)="step.update(previous)"
-          >
-            Previous step</button
-          ><button
-            type="button"
-            class="catalog-button"
-            [disabled]="step() === 2"
-            (click)="step.update(next)"
-          >
-            Next step
-          </button>
-        </div>
-        <p class="demo-status" aria-live="polite">Current step: {{ step() + 1 }}</p>
       </section>
     </section>
   </div>

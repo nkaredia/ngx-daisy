@@ -17,19 +17,6 @@ demo-steps-example {
     justify-content: space-between;
     gap: 1rem;
 
-    > div {
-      display: grid;
-      gap: 0.3rem;
-    }
-
-    span {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--dsy-color-primary-text, var(--color-primary));
-    }
-
     h3 {
       max-width: 30rem;
       font-size: 1.3rem;
@@ -41,33 +28,6 @@ demo-steps-example {
       padding: 0.35rem 0.65rem;
       font-size: 0.75rem;
     }
-  }
-}
-
-.steps-example-callout {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 1rem;
-  background: color-mix(in oklab, var(--color-primary) 10%, var(--color-base-100));
-
-  > span {
-    display: grid;
-    width: 2.5rem;
-    aspect-ratio: 1;
-    flex: none;
-    place-items: center;
-    border-radius: 0.7rem;
-  }
-
-  > div {
-    display: grid;
-    gap: 0.15rem;
-  }
-
-  p {
-    font-size: 0.8rem;
-    opacity: 0.65;
   }
 }
 

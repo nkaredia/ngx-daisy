@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { DocumentationHeader } from '../documentation/documentation-header/documentation-header';
@@ -18,6 +19,7 @@ import { documentation } from './stepper-documentation.code';
     DocumentationPage,
     InlinePreviewShell,
     Playground,
+    RouterLink,
   ],
   templateUrl: './stepper-demo.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,7 +30,7 @@ export class StepperDemo {
   protected readonly documentation = documentation;
   protected readonly documentationSections = componentDocumentationSections(documentation.id, [
     { id: 'stepper-overview', label: 'Overview' },
-    { id: 'stepper-examples', label: 'Examples' },
     { id: 'stepper-playground', label: 'Playground' },
+    { id: 'stepper-examples', label: 'Examples' },
   ]);
 }

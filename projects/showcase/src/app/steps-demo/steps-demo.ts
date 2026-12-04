@@ -6,15 +6,9 @@ import { documentation } from './steps-documentation.code';
 import { playground } from './playground';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
-import { DsySteps, DsyStep, DsyStepIcon } from '@ngx-daisy/cdk/steps';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { DsySteps, DsyStep } from '@ngx-daisy/cdk/steps';
 
 @Component({
   selector: 'demo-steps-demo',
@@ -26,7 +20,7 @@ import { DsySteps, DsyStep, DsyStepIcon } from '@ngx-daisy/cdk/steps';
     Playground,
     DsySteps,
     DsyStep,
-    DsyStepIcon,
+    RouterLink,
   ],
   templateUrl: './steps-demo.html',
   styleUrl: './steps-demo.scss',
@@ -37,7 +31,4 @@ export class StepsDemo {
   readonly playground = playground;
   readonly documentation = documentation;
   readonly documentationSections = componentDocumentationSections(documentation.id);
-  readonly step = signal(0);
-  readonly next = (n: number) => Math.min(2, n + 1);
-  readonly previous = (n: number) => Math.max(0, n - 1);
 }
