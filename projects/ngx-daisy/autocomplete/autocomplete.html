@@ -58,15 +58,24 @@
         (mousedown)="$event.preventDefault()"
         (valueChange)="select($event)"
       >
+        @let template = optionTemplate()?.template;
         @for (option of matches(); track option.value) {
           <div
+            #optionItem="ngOption"
             ngOption
             class="dsy-autocomplete-option"
             [value]="option.value"
             [label]="option.value"
             [disabled]="option.disabled"
           >
-            {{ option.value }}
+            @if (template) {
+              <ng-container
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="{ $implicit: option, active: optionItem.active() }"
+              />
+            } @else {
+              {{ option.value }}
+            }
           </div>
         }
       </div>

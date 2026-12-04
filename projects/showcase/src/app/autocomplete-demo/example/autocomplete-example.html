@@ -25,7 +25,19 @@
       [inputClass]="props().inputClass ?? ''"
       [panelClass]="props().panelClass ?? ''"
       [emptyText]="props().emptyText ?? 'No suggestions found.'"
-    />
+    >
+      <ng-template dsyAutocompleteOption let-option let-active="active">
+        <span class="flex items-center gap-2">
+          <span class="shrink-0 rounded-field p-1" [class.bg-base-200]="active">
+            <svg lucideMapPin size="1em" aria-hidden="true"></svg>
+          </span>
+          <span class="min-w-0">
+            <strong class="block text-sm font-semibold">{{ option.value }}</strong>
+            <small class="block text-xs">{{ destinationRegions[option.value] }}</small>
+          </span>
+        </span>
+      </ng-template>
+    </dsy-autocomplete>
     <dsy-hint>Choose a suggested city or enter a different destination.</dsy-hint>
   </dsy-form-field>
   <dl class="grid gap-1 rounded-field bg-base-200 p-3 text-sm sm:flex sm:justify-between sm:gap-4">
