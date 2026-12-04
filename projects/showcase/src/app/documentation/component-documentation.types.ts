@@ -16,11 +16,16 @@ export interface ComponentDocumentationContent {
   readonly apiNotes: readonly DocumentationApiNote[];
   readonly files: readonly PlaygroundSourceFile[];
 }
-export function componentDocumentationSections(id: string): readonly DocumentationSection[] {
-  return [
+export function componentDocumentationSections(
+  id: string,
+  introduction: readonly DocumentationSection[] = [
     { id: `${id}-overview`, label: 'Overview' },
     { id: `${id}-playground`, label: 'Playground' },
     { id: `${id}-examples`, label: 'UI examples' },
+  ],
+): readonly DocumentationSection[] {
+  return [
+    ...introduction,
     { id: `${id}-angular`, label: 'Angular usage' },
     { id: `${id}-styling`, label: 'Styling' },
     { id: `${id}-api`, label: 'API' },

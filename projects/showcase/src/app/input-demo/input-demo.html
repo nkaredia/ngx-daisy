@@ -12,7 +12,8 @@
         reference="https://daisyui.com/components/input/"
       >
         Native text, number and date inputs with Material-style field composition and app-owned
-        validation.
+        validation. See <a class="link" routerLink="/input-masking">Input Masking</a> for formatting
+        as users type or paste.
       </demo-documentation-header>
       <div id="input-playground" class="component-page-section-heading">
         <h2>Try it in context</h2>
@@ -28,16 +29,6 @@
         <h2>Explore variations</h2>
         <p>Compare the patterns below and choose the composition that fits your interface.</p>
       </div>
-
-      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
-        <demo-inline-preview-shell
-          [component]="preview.component"
-          [title]="preview.title"
-          [showTypescript]="preview.showTypescript ?? false"
-          [description]="maskDescriptions[preview.title] ?? ''"
-          presentation="framed"
-        />
-      }
 
       <div class="demo-grid">
         <div class="demo-card">

@@ -59,7 +59,7 @@ All 15 current daisyUI Data Input families are implemented with their own entry 
 
 Use stable Angular 22 Signal Forms contracts for composed controls, retaining typed Reactive Forms and ngModel support through Angular's integration. Native control directives preserve built-in Angular bindings and accessors. Validation and availability belong to the form schema/validators. See [Data Inputs](data-inputs.md) for the implemented contracts, routes and scope, including the inline Calendar and single-date popup Datepicker.
 
-Build input masking into ngx-daisy without external mask runtime packages. Keep editor logic reusable outside the Angular directive, retain native Forms bindings, and keep each formatter and its data opt-in through secondary entry points. Bundle published numbering data for the phone formatter with source attribution and a reproducible update path. See [Opt-in input masks](../projects/ngx-daisy/input-mask/README.md).
+Build input masking into ngx-daisy without external mask runtime packages. Keep editor logic reusable outside the Angular directive, retain native Forms bindings, and keep each formatter and its data opt-in through secondary entry points. Bundle published numbering data for the phone formatter with source attribution and a reproducible update path. The dedicated showcase guide at `/input-masking` covers masks and Angular form values, with links from the Text Inputs and Textareas pages. See [Opt-in input masks](../projects/ngx-daisy/input-mask/README.md).
 
 ## Data Display implementation
 

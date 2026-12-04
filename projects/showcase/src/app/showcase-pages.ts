@@ -412,6 +412,14 @@ export const showcasePages = [
     loadComponent: () => import('./input-demo/input-demo').then((page) => page.InputDemo),
   },
   {
+    path: 'input-masking',
+    category: 'data-input',
+    label: 'Input Masking',
+    title: 'Input Masking | ngx-daisy',
+    loadComponent: () =>
+      import('./input-masking-demo/input-masking-demo').then((page) => page.InputMaskingDemo),
+  },
+  {
     path: 'textareas',
     category: 'data-input',
     label: 'Textareas',
