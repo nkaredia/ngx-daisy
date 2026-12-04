@@ -485,6 +485,14 @@ describe('Showcase routes', () => {
       ['/modals', 8],
       ['/swaps', 8],
       ['/theme-controllers', 8],
+      ['/dividers', 8],
+      ['/drawers', 8],
+      ['/footers', 8],
+      ['/heroes', 8],
+      ['/indicators', 8],
+      ['/joins', 8],
+      ['/masks', 8],
+      ['/stacks', 8],
     ]);
     for (const [path, label, selector] of routes) {
       await router.navigateByUrl(path);

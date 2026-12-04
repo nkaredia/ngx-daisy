@@ -5,16 +5,10 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './indicator-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyIndicator, DsyIndicatorItem } from '@ngx-daisy/cdk/indicator';
 
 @Component({
@@ -26,6 +20,7 @@ import { DsyIndicator, DsyIndicatorItem } from '@ngx-daisy/cdk/indicator';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyIndicator,
     DsyIndicatorItem,
   ],
@@ -37,5 +32,11 @@ import { DsyIndicator, DsyIndicatorItem } from '@ngx-daisy/cdk/indicator';
 export class IndicatorDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'indicator-overview', label: 'Overview' },
+    { id: 'indicator-start', label: 'Get started' },
+    { id: 'indicator-playground', label: 'Playground' },
+    { id: 'indicator-examples', label: 'Examples' },
+  ]);
 }

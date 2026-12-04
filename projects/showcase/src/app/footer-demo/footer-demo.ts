@@ -4,16 +4,10 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './footer-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyFooter, DsyFooterTitle } from '@ngx-daisy/cdk/footer';
 
 @Component({
@@ -24,6 +18,7 @@ import { DsyFooter, DsyFooterTitle } from '@ngx-daisy/cdk/footer';
     DocumentationPage,
     ComponentDocumentation,
     Playground,
+    InlinePreviewShell,
     DsyFooter,
     DsyFooterTitle,
   ],
@@ -35,5 +30,11 @@ import { DsyFooter, DsyFooterTitle } from '@ngx-daisy/cdk/footer';
 export class FooterDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'footer-overview', label: 'Overview' },
+    { id: 'footer-start', label: 'Get started' },
+    { id: 'footer-playground', label: 'Playground' },
+    { id: 'footer-examples', label: 'Examples' },
+  ]);
 }

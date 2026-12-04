@@ -11,21 +11,36 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/mask/"
       >
-        Shape clipping for images and decorative content. Keep meaningful image alternatives.
+        Clip an image to a shape while keeping the image and its text alternative in the markup.
       </demo-documentation-header>
+      <section id="mask-start" class="component-page-section" aria-labelledby="mask-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="mask-start-title">Give a thumbnail a consistent silhouette</h2>
+          <p>
+            Apply the mask to the image and set equal dimensions to keep the shape in proportion.
+            Use object-fit to crop the image and describe it in its alternative text.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="mask-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Playground</h2>
+        <p>Choose a shape or crop half of the mask to see how the same source image changes.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="mask-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Examples</h2>
+        <p>
+          Compare the full mask shapes below. Check that the subject still fits inside the clipped
+          area before choosing a tighter shape.
+        </p>
       </div>
 
       <section class="demo-card">

@@ -4,22 +4,23 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './stack-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyStack } from '@ngx-daisy/cdk/stack';
 
 @Component({
   selector: 'demo-stack-demo',
   providers: providePlayground(playground),
-  imports: [DocumentationHeader, DocumentationPage, ComponentDocumentation, Playground, DsyStack],
+  imports: [
+    DocumentationHeader,
+    DocumentationPage,
+    ComponentDocumentation,
+    Playground,
+    InlinePreviewShell,
+    DsyStack,
+  ],
   templateUrl: './stack-demo.html',
   styleUrl: './stack-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,5 +29,11 @@ import { DsyStack } from '@ngx-daisy/cdk/stack';
 export class StackDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'stack-overview', label: 'Overview' },
+    { id: 'stack-start', label: 'Get started' },
+    { id: 'stack-playground', label: 'Playground' },
+    { id: 'stack-examples', label: 'Examples' },
+  ]);
 }

@@ -13,19 +13,39 @@
       >
         Keep navigation alongside your work, or bring it forward when you need it.
       </demo-documentation-header>
+
+      <section
+        id="drawer-start"
+        class="component-page-section"
+        aria-labelledby="drawer-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="drawer-start-title">Open a temporary panel</h2>
+          <p>
+            Use <code>over</code> when people need a panel briefly. Open the project filters,
+            include archived projects, then close the panel to see the updated view.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="drawer-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Try a workspace drawer</h2>
+        <p>Change the placement and panel width in the interactive preview.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="drawer-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare temporary and persistent navigation</h2>
+        <p>
+          Open the panel in over mode, then switch to side mode to keep navigation alongside the
+          content.
+        </p>
       </div>
 
       <dsy-drawer-container class="drawer-demo-example">

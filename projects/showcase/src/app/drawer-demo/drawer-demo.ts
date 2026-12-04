@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './drawer-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -18,6 +19,7 @@ import { DsyDrawer, DsyDrawerContainer, DsyDrawerContent } from '@ngx-daisy/cdk/
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyButton,
     DsyDrawerContainer,
@@ -32,7 +34,13 @@ import { DsyDrawer, DsyDrawerContainer, DsyDrawerContent } from '@ngx-daisy/cdk/
 export class DrawerDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'drawer-overview', label: 'Overview' },
+    { id: 'drawer-start', label: 'Get started' },
+    { id: 'drawer-playground', label: 'Playground' },
+    { id: 'drawer-examples', label: 'Layouts' },
+  ]);
   readonly mode = signal<'over' | 'side'>('side');
   readonly position = signal<'start' | 'end'>('start');
   readonly opened = signal(true);

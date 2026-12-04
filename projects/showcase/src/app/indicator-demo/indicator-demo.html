@@ -11,21 +11,42 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/indicator/"
       >
-        Position badges or supplementary content around any projected element.
+        Attach a count or status to a target without taking up space inside it.
       </demo-documentation-header>
+      <section
+        id="indicator-start"
+        class="component-page-section"
+        aria-labelledby="indicator-start-title"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="indicator-start-title">Place an unread count on an inbox</h2>
+          <p>
+            Apply the indicator item directive to the badge and leave room for it to extend past the
+            target. Give the count a text equivalent such as "3 unread messages".
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="indicator-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Playground</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Move the badge along either axis and see where each placement sits relative to the target.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="indicator-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Examples</h2>
+        <p>
+          Compare the usual count at the corner with a status marker on the start edge, centered
+          over the target, or at the bottom.
+        </p>
       </div>
 
       <section class="demo-card">

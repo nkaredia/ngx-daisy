@@ -4,22 +4,23 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './mask-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  inject,
-  DestroyRef,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyMask } from '@ngx-daisy/cdk/mask';
 
 @Component({
   selector: 'demo-mask-demo',
   providers: providePlayground(playground),
-  imports: [DocumentationHeader, DocumentationPage, ComponentDocumentation, Playground, DsyMask],
+  imports: [
+    DocumentationHeader,
+    DocumentationPage,
+    ComponentDocumentation,
+    Playground,
+    InlinePreviewShell,
+    DsyMask,
+  ],
   templateUrl: './mask-demo.html',
   styleUrl: './mask-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,5 +29,11 @@ import { DsyMask } from '@ngx-daisy/cdk/mask';
 export class MaskDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'mask-overview', label: 'Overview' },
+    { id: 'mask-start', label: 'Get started' },
+    { id: 'mask-playground', label: 'Playground' },
+    { id: 'mask-examples', label: 'Examples' },
+  ]);
 }
