@@ -1,42 +1,44 @@
-<div class="theme-generator">
-  <aside class="theme-generator-library" aria-label="Themes">
-    <h1>Themes</h1>
+<div class="theme-generator grid">
+  <aside class="theme-generator-library sticky" aria-label="Themes">
+    <h1 class="font-bold">Themes</h1>
     <button dsyButton variant="outline" size="sm" layout="block" (click)="newTheme()">
       <svg lucidePlus aria-hidden="true"></svg> Add theme
     </button>
-    <ul class="menu theme-generator-theme-list">
-      <li class="menu-title">My themes</li>
+    <ul class="menu theme-generator-theme-list mt-4 w-full p-0">
+      <li class="menu-title mt-4 text-[0.75rem]">My themes</li>
       @for (theme of store.saved(); track theme.name) {
         <li>
           <button
+            class="gap-2.5 text-[0.75rem]"
             [class.menu-active]="selectedTheme() === 'custom:' + theme.name"
             (click)="load(theme)"
           >
             <span
-              class="theme-generator-mini bg-base-100"
+              class="theme-generator-mini grid gap-0.5 bg-base-100 p-1"
               [ngStyle]="theme.tokens"
               aria-hidden="true"
-              ><i class="bg-base-content"></i><i class="bg-primary"></i><i class="bg-secondary"></i
-              ><i class="bg-accent"></i></span
+              ><i class="size-1 bg-base-content"></i><i class="size-1 bg-primary"></i
+              ><i class="size-1 bg-secondary"></i><i class="size-1 bg-accent"></i></span
             ><span class="truncate">{{ theme.name }}</span>
           </button>
         </li>
       } @empty {
-        <li class="theme-generator-empty">Save a theme to keep it here.</li>
+        <li class="theme-generator-empty p-2 opacity-50">Save a theme to keep it here.</li>
       }
-      <li class="menu-title">daisyUI themes</li>
+      <li class="menu-title mt-4 text-[0.75rem]">daisyUI themes</li>
       @for (name of presets; track name) {
         <li>
           <button
+            class="gap-2.5 text-[0.75rem]"
             [class.menu-active]="selectedTheme() === 'daisy:' + name"
             (click)="startFrom(name)"
           >
             <span
-              class="theme-generator-mini bg-base-100"
+              class="theme-generator-mini grid gap-0.5 bg-base-100 p-1"
               [attr.data-theme]="name"
               aria-hidden="true"
-              ><i class="bg-base-content"></i><i class="bg-primary"></i><i class="bg-secondary"></i
-              ><i class="bg-accent"></i></span
+              ><i class="size-1 bg-base-content"></i><i class="size-1 bg-primary"></i
+              ><i class="size-1 bg-secondary"></i><i class="size-1 bg-accent"></i></span
             >{{ name }}
           </button>
         </li>
@@ -44,34 +46,35 @@
     </ul>
   </aside>
 
-  <section class="theme-generator-editor" aria-label="Theme settings">
-    <label class="theme-generator-name"
+  <section class="theme-generator-editor grid gap-4" aria-label="Theme settings">
+    <label class="theme-generator-name flex items-center gap-2 text-[0.75rem]"
       >Name
       <input
         dsyInput
         size="sm"
+        class="min-w-0 w-full"
         [value]="draft().name"
         (input)="update({ name: $any($event.target).value })"
         aria-describedby="theme-validation"
     /></label>
-    <div class="theme-generator-actions">
+    <div class="theme-generator-actions grid gap-2">
       <button dsyButton size="sm" variant="outline" (click)="randomize()">
-        <svg lucideShuffle aria-hidden="true"></svg>Random</button
+        <svg lucideShuffle class="size-4" aria-hidden="true"></svg>Random</button
       ><button dsyButton size="sm" color="neutral" (click)="exportOpened.set(true)">
-        <svg lucideCode aria-hidden="true"></svg>CSS
+        <svg lucideCode class="size-4" aria-hidden="true"></svg>CSS
       </button>
     </div>
-    <h2>Change Colors</h2>
-    <div class="theme-generator-color-groups">
+    <h2 class="flex items-center gap-3 text-[0.75rem] font-medium">Change Colors</h2>
+    <div class="theme-generator-color-groups grid grid-cols-2 gap-4">
       @for (group of colorGroups(); track group.name) {
         <div
-          class="theme-generator-color-group"
+          class="theme-generator-color-group min-w-0"
           [class.theme-generator-base]="group.name === 'base'"
         >
-          <div class="theme-generator-colors">
+          <div class="theme-generator-colors flex justify-between gap-2">
             @for (key of group.tokens; track key) {
               <label
-                class="theme-generator-color"
+                class="theme-generator-color relative grid flex-1 cursor-pointer place-items-center overflow-hidden rounded-lg"
                 [style.background]="
                   key.endsWith('-content')
                     ? preview().tokens[group.name === 'base' ? '--color-base-300' : group.tokens[0]]
@@ -85,6 +88,7 @@
               >
                 <input
                   type="color"
+                  class="absolute h-full w-full cursor-pointer opacity-0"
                   [attr.aria-label]="'Pick ' + label(key)"
                   [title]="key + ': ' + draft().tokens[key]"
                   [value]="pickerColors()[key]"
@@ -96,19 +100,20 @@
               </label>
             }
           </div>
-          <span>{{ group.name }}</span>
+          <span class="block opacity-60">{{ group.name }}</span>
         </div>
       }
     </div>
     <details class="theme-generator-values">
-      <summary>Edit color values</summary>
-      <div class="theme-generator-text-colors">
+      <summary class="cursor-pointer opacity-60">Edit color values</summary>
+      <div class="theme-generator-text-colors mt-3 grid gap-2">
         @for (key of colors; track key) {
-          <label
+          <label class="grid gap-1"
             >{{ label(key)
             }}<input
               dsyInput
               size="xs"
+              class="w-full"
               [value]="draft().tokens[key]"
               (input)="token(key, $any($event.target).value)"
               spellcheck="false"
@@ -116,19 +121,21 @@
         }
       </div>
     </details>
-    <h2>Radius</h2>
+    <h2 class="flex items-center gap-3 text-[0.75rem] font-medium">Radius</h2>
     @for (radius of radii; track radius.key) {
-      <fieldset class="theme-generator-radius">
-        <legend>
-          {{ radius.title }} <small>{{ radius.description }}</small>
+      <fieldset class="theme-generator-radius grid min-w-0 gap-2">
+        <legend class="mb-2 text-[0.75rem]">
+          {{ radius.title }} <small class="block">{{ radius.description }}</small>
         </legend>
-        <div class="theme-generator-radius-options">
+        <div class="theme-generator-radius-options flex justify-between gap-1.5">
           @for (value of radiusValues; track value) {
             <label
+              class="relative grid cursor-pointer place-items-center"
               [style.border-radius]="value"
               [class.theme-generator-radius-selected]="draft().tokens[radius.key] === value"
               ><input
                 type="radio"
+                class="absolute h-full w-full cursor-pointer opacity-0"
                 [name]="radius.key"
                 [attr.aria-label]="radius.title + ' radius ' + value"
                 [checked]="draft().tokens[radius.key] === value"
@@ -139,15 +146,16 @@
         <input
           dsyInput
           size="xs"
+          class="w-full"
           [attr.aria-label]="radius.title + ' radius value'"
           [value]="draft().tokens[radius.key]"
           (input)="token(radius.key, $any($event.target).value)"
         />
       </fieldset>
     }
-    <h2>Effects</h2>
-    <label class="theme-generator-setting"
-      ><span>Depth Effect<small>3D depth on fields &amp; selectors</small></span
+    <h2 class="flex items-center gap-3 text-[0.75rem] font-medium">Effects</h2>
+    <label class="theme-generator-setting flex items-center justify-between gap-3 text-[0.75rem]"
+      ><span>Depth Effect<small class="block">3D depth on fields &amp; selectors</small></span
       ><input
         dsyToggle
         size="sm"
@@ -155,8 +163,8 @@
         [checked]="draft().tokens['--depth'] === '1'"
         (change)="token('--depth', $any($event.target).checked ? '1' : '0')"
     /></label>
-    <label class="theme-generator-setting"
-      ><span>Noise Effect<small>Noise pattern on fields &amp; selectors</small></span
+    <label class="theme-generator-setting flex items-center justify-between gap-3 text-[0.75rem]"
+      ><span>Noise Effect<small class="block">Noise pattern on fields &amp; selectors</small></span
       ><input
         dsyToggle
         size="sm"
@@ -164,16 +172,18 @@
         [checked]="draft().tokens['--noise'] === '1'"
         (change)="token('--noise', $any($event.target).checked ? '1' : '0')"
     /></label>
-    <h2>Sizes</h2>
+    <h2 class="flex items-center gap-3 text-[0.75rem] font-medium">Sizes</h2>
     @for (size of sizes; track size.key) {
-      <label class="theme-generator-size"
+      <label class="theme-generator-size grid gap-3 text-[0.75rem]"
         ><span
-          >{{ size.title }}<small>{{ size.description }}</small></span
+          >{{ size.title }}<small class="block">{{ size.description }}</small></span
         >
-        <div class="theme-generator-size-scale bg-base-200">
+        <div
+          class="theme-generator-size-scale flex justify-between rounded-lg bg-base-200 p-2 text-center"
+        >
           @for (factor of size.factors; track factor; let i = $index) {
             <span
-              ><small>{{ ['xs', 'sm', 'md', 'lg', 'xl'][i] }}</small
+              ><small class="block uppercase">{{ ['xs', 'sm', 'md', 'lg', 'xl'][i] }}</small
               >{{ (pixels(size.key) * factor).toFixed(0) }}</span
             >
           }
@@ -193,8 +203,8 @@
           (input)="token(size.key, $any($event.target).value + 'px')"
       /></label>
     }
-    <label class="theme-generator-size"
-      >Border Width <small>All components</small
+    <label class="theme-generator-size grid gap-3 text-[0.75rem]"
+      >Border Width <small class="block">All components</small
       ><span class="theme-generator-size-value">{{ draft().tokens['--border'] }}</span
       ><input
         dsyRange
@@ -207,8 +217,8 @@
         aria-label="Border width"
         (input)="token('--border', $any($event.target).value + 'px')"
     /></label>
-    <h2>Options</h2>
-    <label class="theme-generator-setting"
+    <h2 class="flex items-center gap-3 text-[0.75rem] font-medium">Options</h2>
+    <label class="theme-generator-setting flex items-center justify-between gap-3 text-[0.75rem]"
       >Default theme<input
         dsyToggle
         size="sm"
@@ -216,7 +226,7 @@
         [checked]="draft().default"
         (change)="update({ default: $any($event.target).checked })"
     /></label>
-    <label class="theme-generator-setting"
+    <label class="theme-generator-setting flex items-center justify-between gap-3 text-[0.75rem]"
       >Default dark theme<input
         dsyToggle
         size="sm"
@@ -224,7 +234,7 @@
         [checked]="draft().prefersDark"
         (change)="update({ prefersDark: $any($event.target).checked })"
     /></label>
-    <label class="theme-generator-setting"
+    <label class="theme-generator-setting flex items-center justify-between gap-3 text-[0.75rem]"
       >Dark color scheme<input
         dsyToggle
         size="sm"
@@ -233,7 +243,7 @@
         (change)="update({ colorScheme: $any($event.target).checked ? 'dark' : 'light' })"
     /></label>
     <p id="theme-validation" role="status" class="text-error text-xs">{{ error() }}</p>
-    <div class="theme-generator-save">
+    <div class="theme-generator-save flex flex-wrap gap-2">
       <button
         dsyButton
         size="sm"
@@ -268,14 +278,14 @@
   </section>
 
   <section
-    class="theme-generator-canvas bg-base-200 text-base-content"
+    class="theme-generator-canvas min-w-0 bg-base-200 p-6 text-base-content"
     [dsyTheme]="preview()"
     aria-label="Themed components"
   >
-    <header>
+    <header class="flex items-center justify-between gap-2">
       <h2>{{ views[view() === 'demo' ? 0 : view() === 'variants' ? 1 : 2].label }}</h2>
       <div
-        class="theme-generator-view-buttons bg-base-300 rounded-field"
+        class="theme-generator-view-buttons rounded-field flex bg-base-300"
         role="group"
         aria-label="Preview mode"
       >
@@ -290,7 +300,7 @@
             [attr.aria-pressed]="view() === option.id"
             (click)="view.set(option.id)"
           >
-            <svg [lucideIcon]="option.icon" aria-hidden="true"></svg>
+            <svg [lucideIcon]="option.icon" class="size-4" aria-hidden="true"></svg>
           </button>
         }
       </div>
@@ -299,11 +309,11 @@
   </section>
 </div>
 <dsy-modal [(opened)]="exportOpened" width="56rem" aria-label="Theme export">
-  <section class="theme-generator-export" aria-label="Theme export">
-    <div class="theme-generator-export-heading">
+  <section class="theme-generator-export p-6" aria-label="Theme export">
+    <div class="theme-generator-export-heading mb-4 flex items-center justify-between">
       <div>
         <h2>Add theme to your SCSS file</h2>
-        <p>Add it after &#64;plugin "daisyui";</p>
+        <p class="text-[0.75rem] opacity-60">Add it after &#64;plugin "daisyui";</p>
       </div>
       <button
         dsyButton
@@ -317,6 +327,6 @@
       </button>
     </div>
     <demo-example-code [files]="files()" [expanded]="true" [showToggle]="false" />
-    <pre><code>{{ usage() }}</code></pre>
+    <pre class="overflow-auto bg-base-200 p-4 text-[0.75rem]"><code>{{ usage() }}</code></pre>
   </section>
 </dsy-modal>

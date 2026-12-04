@@ -93,4 +93,8 @@ Chrome compared settled styles on all 76 showcase routes in the light theme and 
 
 Both production builds passed an offline Chrome check. After the service worker took control on Buttons and the origin was stopped, Chrome opened the previously unvisited Modals route, loaded its themed playground, and created a project before and after a full page reload.
 
+The next stylesheet pass cleared both component warnings. The shared documentation styles now load with the documentation layout. The common demo rules appear in one output chunk instead of 69, and the complete build prefetches 90.78 kB less before compression. Theme Builder's emitted component stylesheet fell from 6.74 kB to 3.77 kB. The initial showcase bundle measured 598.37 kB.
+
+Chrome matched the prior Theme Builder layout across all 35 presets at 320px and 1440px and checked both sides of four responsive breakpoints. Preset selection, color editing, preview modes, CSS export, and saved theme application passed. At 320px, the existing export dialog is wider than the viewport. Copying via keyboard focus and dismissing with Escape passed. The offline navigation check also passed with the consolidated documentation styles.
+
 See [Web follow-ups](web-todo.md) for the remaining coverage.
