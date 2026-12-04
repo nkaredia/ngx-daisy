@@ -1,22 +1,18 @@
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
-import { CdkConnectedOverlay, type ConnectedPosition } from '@angular/cdk/overlay';
+import { CdkConnectedOverlay } from '@angular/cdk/overlay';
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  afterNextRender,
-  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
-  DestroyRef,
   Directive,
   forwardRef,
   inject,
   input,
   numberAttribute,
   output,
-  Renderer2,
   signal,
   TemplateRef,
   viewChild,
@@ -25,7 +21,11 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { injectDaisyUIClasses } from '@ngx-daisy/cdk/config';
 import { DSY_FIELD_CONTROL, DsyValueControl } from '@ngx-daisy/cdk/form-field';
-import { DsyOverlayTheme } from '@ngx-daisy/cdk/overlay';
+import {
+  DSY_EDITABLE_COMBOBOX_POSITIONS,
+  DsyOverlayTheme,
+  injectDsyEditableCombobox,
+} from '@ngx-daisy/cdk/overlay';
 
 export interface DsyAutocompleteOption {
   readonly value: string;
@@ -123,62 +123,18 @@ export class DsyAutocomplete
     this.daisy('input', this.errorState() ? 'input-error' : ''),
   );
   protected readonly listboxId = computed(() => `${this.id()}-suggestions`);
-  protected readonly positions: ConnectedPosition[] = [
-    { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 4 },
-    { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -4 },
-  ];
+  protected readonly positions = DSY_EDITABLE_COMBOBOX_POSITIONS;
 
   constructor() {
     super();
-    const renderer = inject(Renderer2);
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const element = this.combobox().element;
-      // Angular Aria handles input and keydown at the target. Leave these events to the IME.
-      const preserveComposition = (event: InputEvent | KeyboardEvent) => {
-        if (event.isComposing || this.composing()) event.stopImmediatePropagation();
-      };
-      const unlistenInput = renderer.listen(element, 'input', preserveComposition, {
-        capture: true,
-      });
-      const unlistenKey = renderer.listen(element, 'keydown', preserveComposition, {
-        capture: true,
-      });
-      // The CDK matches the width on attachment. Keep it matched while the field resizes.
-      const resizeObserver =
-        typeof ResizeObserver === 'undefined'
-          ? undefined
-          : new ResizeObserver(() => {
-              const overlay = this.connectedOverlay()?.overlayRef;
-              if (!overlay?.hasAttached()) return;
-              overlay.updateSize({ width: element.getBoundingClientRect().width });
-              overlay.updatePosition();
-            });
-      resizeObserver?.observe(element, { box: 'border-box' });
-      destroyRef.onDestroy(() => {
-        unlistenInput();
-        unlistenKey();
-        resizeObserver?.disconnect();
-      });
-    });
-    afterRenderEffect({
-      write: () => {
-        if (this.unavailable()) this.closeSuggestions();
-
-        // Aria expands before updating the query. A fast edit can leave the bound value
-        // unchanged while Aria's model changed, so reconcile with actual popup visibility.
-        const ariaExpanded = this.combobox().expanded;
-        const expanded = this.expanded();
-        if (ariaExpanded() !== expanded) ariaExpanded.set(expanded);
-      },
-    });
-    afterRenderEffect({
-      write: () => {
-        const listbox = this.listbox();
-        if (listbox?.activeDescendant()) {
-          listbox.scrollActiveItemIntoView({ block: 'nearest', inline: 'nearest' });
-        }
-      },
+    injectDsyEditableCombobox({
+      combobox: this.combobox,
+      listbox: this.listbox,
+      overlay: this.connectedOverlay,
+      composing: this.composing,
+      unavailable: this.unavailable,
+      expanded: this.expanded,
+      close: () => this.closeSuggestions(),
     });
   }
 
