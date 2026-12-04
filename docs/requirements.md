@@ -7,7 +7,7 @@ Recovered from the complete “Plan Angular Design System” execution history a
 See [Web follow-ups](web-todo.md) for the outstanding implementation and verification work.
 
 - Build a reusable Angular component library for any kind of app. hexaVU is the first consumer; monitoring-specific features belong in the consumer.
-- Target the complete Angular Material component catalog plus additional daisyUI components. Combine overlapping components into one consistent API. Deliver this catalog in phases.
+- Target the complete Angular Material component catalog plus additional daisyUI components. Review existing library APIs first, extend or compose them when they fit, and preserve their existing contracts. Add a separate component family when the behavior or data model needs its own public contract. Deliver this catalog in phases.
 - Follow familiar Angular Material composition and behavior patterns, including form fields, input directives, dialogs, validation and Angular forms integration. Expose daisyUI semantic colors, variants and sizes naturally.
 - Provide our own documentation, examples and API references. Material documentation is a familiarity reference, not a substitute.
 

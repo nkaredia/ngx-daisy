@@ -16,6 +16,8 @@ Use Angular CLI generators where possible. Components must be standalone, OnPush
 
 Each component family belongs in a secondary entry point with its own ng-package.json and public-api.ts. Keep the root entry point free of component exports. The npm package name is provisional and private.
 
+Before adding a component, compare the requested behavior with existing ngx-daisy components, directives, form contracts and interaction foundations. Extend the existing API or compose its primitives when they can support the behavior, preserving existing consumers. Add a separate family only when the interaction or data model needs a distinct public contract. Share the underlying implementation where the contracts overlap, as Steps does for progress and workflows.
+
 Run yarn build before yarn test when validating changes: the showcase imports the built library. Use yarn start for the showcase and yarn watch:lib in another terminal for library development.
 
 Give every component family a dedicated lazy-loaded showcase demo route and a descriptive page title. Add new pages to the shared component catalog that drives both routing and navigation; keep the app shell focused on shared responsive navigation and theme state. Preserve theme selection across routes. The showcase catalog lists all current component routes; the root and unknown paths redirect to /buttons. Reuse the drawer family for shell navigation: side mode from 1024px, closed over mode below it. Close mobile navigation after a route change without restoring the opener's focus, then focus the new page content.
