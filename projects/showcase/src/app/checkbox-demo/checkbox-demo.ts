@@ -4,6 +4,7 @@ import { ComponentDocumentation } from '../documentation/component-documentation
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './checkbox-documentation.code';
 import { playground } from './playground';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { ChangeDetectionStrategy, Component, signal, ViewEncapsulation } from '@angular/core';
@@ -19,6 +20,7 @@ import { DsyCheckbox } from '@ngx-daisy/cdk/checkbox';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     FormField,
     ReactiveFormsModule,
@@ -33,7 +35,13 @@ import { DsyCheckbox } from '@ngx-daisy/cdk/checkbox';
 export class CheckboxDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly starter = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'checkbox-overview', label: 'Overview' },
+    { id: 'checkbox-start', label: 'Get started' },
+    { id: 'checkbox-playground', label: 'Playground' },
+    { id: 'checkbox-examples', label: 'UI examples' },
+  ]);
   readonly model = signal({ value: false });
   readonly fields = form(this.model);
   readonly reactive = new FormControl(false, { nonNullable: true });

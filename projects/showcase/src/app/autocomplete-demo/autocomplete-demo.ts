@@ -27,9 +27,12 @@ import { playground } from './playground';
 export class AutocompleteDemo {
   protected readonly playground = playground;
   protected readonly documentation = documentation;
+  protected readonly starter = playground.inlinePreviews[0];
+  protected readonly examples = playground.inlinePreviews.slice(1);
   protected readonly documentationSections = componentDocumentationSections(documentation.id, [
     { id: 'autocomplete-overview', label: 'Overview' },
-    { id: 'autocomplete-examples', label: 'Examples' },
+    { id: 'autocomplete-start', label: 'Get started' },
     { id: 'autocomplete-playground', label: 'Playground' },
+    { id: 'autocomplete-examples', label: 'Times and templates' },
   ]);
 }

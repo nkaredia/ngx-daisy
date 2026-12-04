@@ -11,22 +11,43 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/fieldset/"
       >
-        Native fieldset and legend semantics group related controls and disable their descendants
-        together.
+        Use a fieldset and legend to give related controls a shared purpose. Each control keeps its
+        own label and form state.
       </demo-documentation-header>
+      <section
+        id="fieldset-start"
+        class="component-page-section"
+        aria-labelledby="fieldset-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="fieldset-start-heading">Group related fields with a legend</h2>
+          <p>
+            Add dsyFieldset to a native fieldset and dsyLegend to its legend. Keep a separate label
+            on each field.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="fieldset-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Try a group of workspace fields</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Edit the project name and compare how the fieldset and input properties affect the group.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="fieldset-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Disable a group together</h2>
+        <p>
+          Lock the workspace preferences to see the fieldset disable its native descendants while
+          keeping their values.
+        </p>
       </div>
 
       <div class="demo-card">

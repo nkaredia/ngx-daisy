@@ -14,8 +14,28 @@
         Enter a date or range directly, or choose it from the popup calendar. Both paths use
         date-only values.
       </demo-documentation-header>
+
+      <section
+        id="datepicker-start"
+        class="component-page-section"
+        aria-labelledby="datepicker-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="datepicker-start-heading">Choose the dates for a trip</h2>
+          <p>
+            Use a range picker for a start and end date. Open the calendar and choose a month, then
+            pick departure and return dates.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="datepicker-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Try a delivery date</h2>
         <p>Type a delivery date or pick an available weekday from the calendar.</p>
       </div>
       @for (preview of playground.previews; track preview) {
@@ -23,8 +43,8 @@
       }
 
       <div id="datepicker-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Book a one-day appointment or choose two endpoints for a trip.</p>
+        <h2>Validate a single date</h2>
+        <p>Book a one-day appointment. Submit the empty form to see the required-field error.</p>
       </div>
       <section class="demo-card max-w-md" aria-labelledby="datepicker-form-title">
         <h3 id="datepicker-form-title">Book an appointment</h3>
@@ -44,13 +64,6 @@
           }
         </form>
       </section>
-      @for (preview of playground.inlinePreviews ?? []; track preview.component) {
-        <demo-inline-preview-shell
-          [component]="preview.component"
-          [title]="preview.title"
-          [showTypescript]="preview.showTypescript ?? false"
-        />
-      }
     </section>
   </div>
   <demo-component-documentation [content]="documentation" [playground]="playground" />

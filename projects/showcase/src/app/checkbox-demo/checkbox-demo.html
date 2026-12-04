@@ -11,22 +11,43 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/checkbox/"
       >
-        Choose independent options, confirm a preference, or represent partial selection with an
-        indeterminate state.
+        Use a checkbox for a setting that can be selected independently of the other choices.
       </demo-documentation-header>
+      <section
+        id="checkbox-start"
+        class="component-page-section"
+        aria-labelledby="checkbox-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="checkbox-start-heading">Choose independent settings</h2>
+          <p>
+            Give every checkbox a visible label and its own boolean field. Selecting one
+            notification leaves the other setting alone.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="checkbox-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
+        <h2>Try a notification preference</h2>
         <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
+          Change the checked state or set an indeterminate state to represent a partial group
+          selection.
         </p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="checkbox-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare bindings and states</h2>
+        <p>
+          Connect the same native checkbox to Signal Forms or Reactive Forms. Explore the sizes,
+          colors, and mixed state below.
+        </p>
       </div>
 
       <div class="demo-grid">

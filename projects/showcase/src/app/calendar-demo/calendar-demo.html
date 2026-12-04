@@ -11,22 +11,41 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/calendar/"
       >
-        An Angular calendar with date-only values, localized labels, range limits and Material-style
-        date keyboard navigation. Theme tokens provide daisyUI appearance.
+        Use an inline calendar to browse available days or a popup when the date control needs to
+        fit into a compact form.
       </demo-documentation-header>
+      <section
+        id="calendar-start"
+        class="component-page-section"
+        aria-labelledby="calendar-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="calendar-start-heading">Choose a day from an available window</h2>
+          <p>
+            An inline calendar keeps available dates visible. Set min and max to limit the workshop
+            dates and bind the selected day to the app.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="starter.component"
+          [title]="starter.title"
+          [showTypescript]="starter.showTypescript ?? false"
+          presentation="framed"
+        />
+      </section>
       <div id="calendar-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Explore a workshop calendar</h2>
+        <p>Try changing the selected date, locale, and starting view.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="calendar-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Compare Angular form bindings</h2>
+        <p>
+          Bind the same date to an inline calendar and native date input, or set a permitted window
+          with Reactive Forms.
+        </p>
       </div>
 
       <div class="demo-grid">
