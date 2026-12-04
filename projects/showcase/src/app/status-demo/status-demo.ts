@@ -3,22 +3,24 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './status-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import { DsyStatus } from '@ngx-daisy/cdk/status';
 
 @Component({
   selector: 'demo-status-demo',
   providers: providePlayground(playground),
-  imports: [DocumentationHeader, DocumentationPage, ComponentDocumentation, Playground, DsyStatus],
+  imports: [
+    DocumentationHeader,
+    DocumentationPage,
+    ComponentDocumentation,
+    InlinePreviewShell,
+    Playground,
+    DsyStatus,
+  ],
   templateUrl: './status-demo.html',
   styleUrl: './status-demo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,5 +29,11 @@ import { DsyStatus } from '@ngx-daisy/cdk/status';
 export class StatusDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly serviceStatusList = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'status-overview', label: 'Overview' },
+    { id: 'status-start', label: 'Get started' },
+    { id: 'status-playground', label: 'Playground' },
+    { id: 'status-examples', label: 'Colors and sizes' },
+  ]);
 }

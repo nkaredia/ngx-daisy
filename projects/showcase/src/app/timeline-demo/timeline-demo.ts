@@ -4,16 +4,11 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './timeline-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 import {
   DsyTimeline,
   DsyTimelineStart,
@@ -30,6 +25,7 @@ import {
     LucideCircle,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
     DsyTimeline,
     DsyTimelineStart,
@@ -45,5 +41,11 @@ import {
 export class TimelineDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly deliveryHistory = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'timeline-overview', label: 'Overview' },
+    { id: 'timeline-start', label: 'Get started' },
+    { id: 'timeline-playground', label: 'Playground' },
+    { id: 'timeline-examples', label: 'Milestone layouts' },
+  ]);
 }

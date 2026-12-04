@@ -5,17 +5,16 @@ export const documentation = {
   entryPoint: '@ngx-daisy/cdk/status',
   summary: 'Show a compact visual status marker beside a readable label.',
   usage: [
-    'Use a status dot as supporting information for online, completed or warning states. Pair it with visible text rather than making color the only indicator.',
+    'Use a status dot to help readers scan a list of service or presence states. Keep the state visible in text, such as Operational or Maintenance.',
   ],
   angular: [
-    'Set semantic color and size from application state. The component does not announce state changes automatically.',
+    'Bind the dot color and visible label from the same app state. For meaningful updates, place the changing text in an app-owned live region.',
   ],
   styling: [
-    'Appearance follows the active daisyUI theme. Use application utilities for spacing, layout and responsive sizing; keep disabled, hidden and inert safeguards. Match the library prefix provider to the CSS prefix configuration.',
-    'Projected content accepts application classes and native semantics. Use the component inputs for supported variants and theme tokens for consistent colors, radii and density.',
+    'Use the same semantic color for a state wherever it appears. Set size to fit the accompanying label and keep spacing on the surrounding layout.',
   ],
   accessibility: [
-    'A standalone meaningful dot needs an accessible name; a dot beside an equivalent label can be aria-hidden.',
+    'Use aria-hidden on a decorative dot next to equivalent visible text. Keep the state legible with the theme’s usual text treatment.',
   ],
   apiNotes: [],
   files: [

@@ -11,30 +11,48 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/table/"
       >
-        Native table semantics and CDK rendering, with signal-driven filtering, sorting and
-        pagination.
+        Compare information in rows and columns. Use a CDK-backed table when the rows come from a
+        collection or change as people search, sort, and page through the data.
       </demo-documentation-header>
+      <section id="table-start" class="component-page-section" aria-labelledby="table-start-title">
+        <div class="component-page-section-heading">
+          <h2 id="table-start-title">Start with a native table</h2>
+          <p>
+            Add <code>dsyTable</code> to a native table for authored rows. Use a caption and scoped
+            headers so readers can identify the table and its columns.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="releaseReview.component"
+          [title]="releaseReview.title"
+          [showTypescript]="releaseReview.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
       <div id="table-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
+        <h2>Explore table density and layout</h2>
+        <p>Change the size, stripes, and pinned rows or columns in the preview.</p>
       </div>
       @for (preview of playground.previews; track preview) {
         <demo-playground [component]="preview" />
       }
       <div id="table-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
+        <h2>Search and sort a directory</h2>
+        <p>Search by name or role, select a column heading to sort, or move to the next page.</p>
       </div>
 
       <section class="demo-card">
         <h3>Team directory</h3>
-        <label
-          >Search team
-          <input type="text" [value]="source.filter()" (input)="search($any($event.target).value)"
-        /></label>
+        <label class="grid gap-2">
+          Search team
+          <input
+            #query
+            class="input input-sm max-w-full"
+            type="search"
+            [value]="source.filter()"
+            (input)="search(query.value)"
+          />
+        </label>
         <div
           class="display-table-scroll"
           role="region"

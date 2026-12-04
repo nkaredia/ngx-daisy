@@ -11,61 +11,97 @@
         [entryPoint]="documentation.entryPoint"
         reference="https://daisyui.com/components/timeline/"
       >
-        Native list semantics for milestones and activity histories.
+        Show what happened and when in a delivery history, release plan, or activity log.
       </demo-documentation-header>
-      <div id="timeline-playground" class="component-page-section-heading">
-        <h2>Try it in context</h2>
-        <p>
-          Adjust the properties to explore this example. Open the code panel for its complete
-          Angular implementation.
-        </p>
-      </div>
-      @for (preview of playground.previews; track preview) {
-        <demo-playground [component]="preview" />
-      }
-      <div id="timeline-examples" class="component-page-section-heading">
-        <h2>Explore variations</h2>
-        <p>Compare the patterns below and choose the composition that fits your interface.</p>
-      </div>
 
-      <section class="demo-card">
-        <h3>Release journey</h3>
-        <ol dsyTimeline orientation="vertical" [snapIcon]="true">
-          <li>
-            <div dsyTimelineStart><time>October 12</time></div>
-            <div dsyTimelineMiddle aria-hidden="true">
-              <svg lucideCircle size="1em" class="inline-block" aria-hidden="true"></svg>
-            </div>
-            <div dsyTimelineEnd dsyTimelineBox>
-              <strong>Foundations</strong>
-              <p>Themes, tokens and shared behavior</p>
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div dsyTimelineStart><time>October 16</time></div>
-            <div dsyTimelineMiddle aria-hidden="true">
-              <svg lucideCircle size="1em" class="inline-block" aria-hidden="true"></svg>
-            </div>
-            <div dsyTimelineEnd dsyTimelineBox>
-              <strong>Inputs and actions</strong>
-              <p>Forms, menus and accessible overlays</p>
-            </div>
-            <hr />
-          </li>
-          <li>
-            <hr />
-            <div dsyTimelineStart><time>October 20</time></div>
-            <div dsyTimelineMiddle aria-hidden="true">
-              <svg lucideCircle size="1em" class="inline-block" aria-hidden="true"></svg>
-            </div>
-            <div dsyTimelineEnd dsyTimelineBox>
-              <strong>Data display</strong>
-              <p>Content, galleries and tables</p>
-            </div>
-          </li>
-        </ol>
+      <section
+        id="timeline-start"
+        class="component-page-section"
+        aria-labelledby="timeline-start-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="timeline-start-heading">List events in chronological order</h2>
+          <p>
+            Apply <code>dsyTimeline</code> to an ordered list. Give each event a readable date and
+            label. A compact vertical layout keeps both beside the marker.
+          </p>
+        </div>
+        <demo-inline-preview-shell
+          [component]="deliveryHistory.component"
+          [title]="deliveryHistory.title"
+          [showTypescript]="deliveryHistory.showTypescript ?? false"
+          presentation="split"
+        />
+      </section>
+
+      <section
+        id="timeline-playground"
+        class="component-page-section"
+        aria-labelledby="timeline-playground-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="timeline-playground-heading">Try it on a release plan</h2>
+          <p>
+            Switch orientations, compare the compact layout, or align markers to the start of each
+            event.
+          </p>
+        </div>
+        @for (preview of playground.previews; track preview) {
+          <demo-playground [component]="preview" />
+        }
+      </section>
+
+      <section
+        id="timeline-examples"
+        class="component-page-section"
+        aria-labelledby="timeline-examples-heading"
+      >
+        <div class="component-page-section-heading">
+          <h2 id="timeline-examples-heading">Give detailed milestones room</h2>
+          <p>
+            Use the start slot for the date, the middle slot for the marker, and the end slot for
+            the title and details.
+          </p>
+        </div>
+        <section class="demo-card">
+          <h3>Release journey</h3>
+          <ol dsyTimeline orientation="vertical" [snapIcon]="true" role="list">
+            <li>
+              <div dsyTimelineStart><time datetime="2026-10-12">October 12</time></div>
+              <div dsyTimelineMiddle aria-hidden="true">
+                <svg lucideCircle size="1em" class="inline-block" aria-hidden="true"></svg>
+              </div>
+              <div dsyTimelineEnd dsyTimelineBox class="wrap-anywhere">
+                <strong>Foundations</strong>
+                <p>Themes, tokens and shared behavior</p>
+              </div>
+              <hr aria-hidden="true" />
+            </li>
+            <li>
+              <hr aria-hidden="true" />
+              <div dsyTimelineStart><time datetime="2026-10-16">October 16</time></div>
+              <div dsyTimelineMiddle aria-hidden="true">
+                <svg lucideCircle size="1em" class="inline-block" aria-hidden="true"></svg>
+              </div>
+              <div dsyTimelineEnd dsyTimelineBox class="wrap-anywhere">
+                <strong>Inputs and actions</strong>
+                <p>Forms, menus and accessible overlays</p>
+              </div>
+              <hr aria-hidden="true" />
+            </li>
+            <li>
+              <hr aria-hidden="true" />
+              <div dsyTimelineStart><time datetime="2026-10-20">October 20</time></div>
+              <div dsyTimelineMiddle aria-hidden="true">
+                <svg lucideCircle size="1em" class="inline-block" aria-hidden="true"></svg>
+              </div>
+              <div dsyTimelineEnd dsyTimelineBox class="wrap-anywhere">
+                <strong>Data display</strong>
+                <p>Content, galleries and tables</p>
+              </div>
+            </li>
+          </ol>
+        </section>
       </section>
     </section>
   </div>

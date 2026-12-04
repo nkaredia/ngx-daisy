@@ -3,16 +3,12 @@ import { DocumentationPage } from '../documentation/documentation-page/documenta
 import { ComponentDocumentation } from '../documentation/component-documentation';
 import { componentDocumentationSections } from '../documentation/component-documentation.types';
 import { documentation } from './text-rotate-documentation.code';
+import { InlinePreviewShell } from '../playground/inline-preview-shell';
 import { Playground } from '../playground/playground.component';
 import { providePlayground } from '../playground/provide-playground';
 import { playground } from './playground';
-import {
-  Component,
-  ChangeDetectionStrategy,
-  ViewEncapsulation,
-  signal,
-  effect,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
+import { DsyButton } from '@ngx-daisy/cdk/button';
 import { DsyTextRotate } from '@ngx-daisy/cdk/text-rotate';
 
 @Component({
@@ -22,7 +18,9 @@ import { DsyTextRotate } from '@ngx-daisy/cdk/text-rotate';
     DocumentationHeader,
     DocumentationPage,
     ComponentDocumentation,
+    InlinePreviewShell,
     Playground,
+    DsyButton,
     DsyTextRotate,
   ],
   templateUrl: './text-rotate-demo.html',
@@ -33,8 +31,13 @@ import { DsyTextRotate } from '@ngx-daisy/cdk/text-rotate';
 export class TextRotateDemo {
   readonly playground = playground;
   readonly documentation = documentation;
-  readonly documentationSections = componentDocumentationSections(documentation.id);
+  readonly weeklyFocus = playground.inlinePreviews[0];
+  readonly documentationSections = componentDocumentationSections(documentation.id, [
+    { id: 'text-rotate-overview', label: 'Overview' },
+    { id: 'text-rotate-start', label: 'Get started' },
+    { id: 'text-rotate-playground', label: 'Playground' },
+    { id: 'text-rotate-examples', label: 'Headlines' },
+  ]);
   readonly words = ['accessible', 'flexible', 'beautiful'];
-  readonly playing = signal(true);
-  readonly toggle = (v: boolean) => !v;
+  readonly playing = signal(false);
 }
