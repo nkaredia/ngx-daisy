@@ -35,6 +35,17 @@ yarn workspace @ngx-daisy/native-showcase exec ns doctor android
 
 The Android launcher discovers the standard macOS SDK at `~/Library/Android/sdk` when no SDK environment variable is supplied. Explicit `ANDROID_HOME` or `ANDROID_SDK_ROOT` values take precedence. It adds SDK tools only to the launched process's path and provides a local core-package link for native plugins that assume app-local `node_modules`; Yarn remains the dependency manager. The Android runtime is recorded alongside the iOS runtime in this workspace.
 
+The Android run and build scripts put the generated NativeScript Android project and APKs in the user's cache directory. On macOS the launcher uses `~/Library/Caches/ngx-daisy/native-showcase/<checkout>/platforms/android`. The checkout identifier keeps parallel checkouts from sharing build state. The launcher prints the resolved location for each run. Set `NGX_DAISY_ANDROID_BUILD_ROOT` to a dedicated writable directory to use a different disk or cache location. NativeScript creates an `android` directory under it.
+
+Build an Android APK without starting an emulator or installing the app.
+
+```sh
+yarn build:native
+yarn workspace @ngx-daisy/native-showcase build:android --env.aot
+```
+
+Android app resources and source stay in the workspace. The SDK, emulator and generated Android project have separate locations. NativeScript's `clean` command skips external build directories. The dedicated Android cache can be removed when no build is running, and the next build will regenerate it.
+
 For a physical phone, enable USB debugging, connect it, approve the phone's debugging prompt, and select its ID explicitly when an emulator is also running:
 
 ```sh
