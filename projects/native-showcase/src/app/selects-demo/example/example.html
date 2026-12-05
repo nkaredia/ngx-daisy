@@ -1,21 +1,51 @@
-<Label text="Delivery destination" class="text-[20px] font-bold mb-3"></Label
-><GridLayout
-  dsySelect
-  [value]="value('value', 'us')"
-  [placeholder]="value('placeholder', 'Choose a country')"
-  [label]="value('label', 'Country')"
-  [description]="value('description', '')"
-  [disabled]="value('disabled', false)"
-  [readonly]="value('readonly', false)"
-  [hidden]="value('hidden', false)"
-  [invalid]="value('invalid', false)"
-  [touched]="value('touched', false)"
-  [dsyColor]="value('color', undefined)"
-  [size]="value('size', 'md')"
-  [triggerClass]="value('triggerClass', '')"
-  [panelClass]="value('panelClass', '')"
-  [optionClass]="value('optionClass', '')"
-  [maxHeight]="value('maxHeight', 360)"
-  [indicatorClass]="value('indicatorClass', '')"
-  [options]="options"
-/>
+<StackLayout>
+  <Label text="Delivery destination" class="text-[20px] font-bold mb-3"></Label>
+  <GridLayout
+    dsySelect
+    [value]="selection()"
+    (valueChange)="selection.set($event)"
+    [placeholder]="value('placeholder', 'Choose a country')"
+    [label]="value('label', 'Country')"
+    [description]="value('description', '')"
+    [disabled]="value('disabled', false)"
+    [readonly]="value('readonly', false)"
+    [hidden]="value('hidden', false)"
+    [invalid]="value('invalid', false)"
+    [touched]="value('touched', false)"
+    [dsyColor]="value('color', undefined)"
+    [size]="value('size', 'md')"
+    [triggerClass]="value('triggerClass', '')"
+    [panelClass]="value('panelClass', '')"
+    [optionClass]="value('optionClass', '')"
+    [maxHeight]="value('maxHeight', 360)"
+    [indicatorClass]="value('indicatorClass', '')"
+    [options]="options"
+  >
+    <ng-template dsySelectOption let-option let-selected="selected">
+      <GridLayout columns="24, *, auto">
+        <GridLayout dsyIcon [size]="16" verticalAlignment="middle">
+          <AppSvgIcon [artwork]="destinationIcon" accessible="false"></AppSvgIcon>
+        </GridLayout>
+        <StackLayout col="1">
+          <Label
+            [text]="option.label"
+            [fontWeight]="selected ? '600' : '400'"
+            textWrap="true"
+          ></Label>
+          <Label
+            [text]="option.description"
+            textWrap="true"
+            class="text-xs opacity-75 mt-1"
+          ></Label>
+        </StackLayout>
+        <Label
+          col="2"
+          [text]="option.value.toUpperCase()"
+          verticalAlignment="middle"
+          class="bg-base-200 rounded-field text-xs px-2 py-1 ml-2"
+        ></Label>
+      </GridLayout>
+    </ng-template>
+  </GridLayout>
+  <Label [text]="summary()" textWrap="true" accessibilityLiveRegion="polite" class="mt-3"></Label>
+</StackLayout>
