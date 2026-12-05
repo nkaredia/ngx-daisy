@@ -80,6 +80,10 @@ export class NativePlayground {
       [index]: { ...current[index], [prop.property]: value },
     }));
   }
+  setToggle(index: number, prop: PlaygroundProperty, value: unknown): void {
+    // NativeScript also emits a property-change event with this name.
+    if (typeof value === 'boolean') this.set(index, prop, value);
+  }
   options(prop: PlaygroundProperty) {
     return playgroundOptions(prop);
   }

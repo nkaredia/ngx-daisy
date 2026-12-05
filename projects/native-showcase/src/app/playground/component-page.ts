@@ -101,7 +101,7 @@ import type { NativePlaygroundConfig } from './types';
         class="opacity-75 mb-3"
       ></Label>
       <Label
-        text="Place native overlays beneath a RootLayout host. Theme scopes inherit from dsyTheme; apps can override host styles and exposed internal slots with native properties and utility classes."
+        text="Dropdown and Select use a platform popover anchored to the trigger. Use a RootLayout to host layered overlays. Components inherit dsyTheme and expose styling hooks for native properties and utility classes."
         textWrap="true"
         class="opacity-75"
       ></Label>

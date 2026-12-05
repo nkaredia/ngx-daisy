@@ -6,7 +6,8 @@ Native components share `@ngx-daisy/native/motion`, using NativeScript's cancell
 | ------------------------------------------ | -------------------------------------------------------------------------------------------- |
 | Button, including dropdown/select triggers | Brief press compression and release                                                          |
 | Checkbox, radio and swap                   | Press feedback plus a short settling animation when the model changes                        |
-| Dropdown and select popovers               | Panel fades/scales in over 180 ms, out over 120 ms; backdrop stays clear                     |
+| Dropdown and Select                        | UIKit or Android handles the anchored popover's entrance and exit                            |
+| RootLayout popover                         | Panel fades and scales in over 180 ms and out over 120 ms. Backdrop stays clear by default.  |
 | FAB actions                                | Fade/slide in and out, retaining closing views until the exit finishes                       |
 | Compact dialog                             | Overlay fades; panel fades and grows from 94% to full size, shrinking on exit                |
 | Showcase temporary navigation              | Panel slides at full opacity; separate backdrop fades; persistent sidebar remains stationary |
@@ -25,7 +26,7 @@ import { DSY_MOTION_CONFIG } from '@ngx-daisy/native/motion';
 { provide: DSY_MOTION_CONFIG, useValue: { enabled: true, durationScale: 0.75 } }
 ```
 
-The default duration scale is 1. `enabled: false` or `durationScale: 0` disables library motion. Custom animation durations scale between 0 and 4; Native dialog fades keep OS timing. iOS uses cross dissolve; Android uses the platform alpha-only window animation style. Dialog callers can still request `nativeOptions: { animated: false }`.
+The default duration scale is 1. `enabled: false` or `durationScale: 0` disables library motion. Custom animation durations scale between 0 and 4. Platform popovers and native dialog fades use platform timing when enabled. Native dialog fades use cross dissolve on iOS and an alpha-only window animation on Android. Dialog callers can still request `nativeOptions: { animated: false }`.
 
 The current iOS Reduce Motion preference and Android animator enablement/duration-scale setting are checked when each interaction starts. System accessibility preferences take precedence over application configuration. Disabling motion applies final visual states immediately and preserves dismissal and model updates. Changing a system setting during an already-running transition takes effect on the next interaction.
 
@@ -43,11 +44,13 @@ Replacement animations cancel earlier work; stale exit completions cannot hide r
 
 ## Verification
 
-Native strict templates, both platform JavaScript bundles and regression tests cover preference handling, final states without motion, cancellation, replacement and retained exits. iPhone 17 simulator checks cover navigation, popover opening/dismissal, FAB actions and compact dialog opening/dismissal. Bundle and unit checks do not establish Android rendering; Android device validation remains pending toolchain setup.
+Native strict templates, both platform JavaScript bundles and regression tests cover preference handling, final states without motion, cancellation, replacement and retained exits. Earlier iPhone 17 simulator checks covered navigation, RootLayout popover opening and dismissal, FAB actions and compact dialog opening and dismissal. See [Native anchored popovers](native-popover.md) for platform popover verification.
 
 ## Overlay transition ownership
 
-Popover panels start with static zero opacity and become visible only through their entrance animation after initial placement. Layout and content measurements update geometry without rebinding opacity. This avoids displaying the final state before resetting to the animation's initial state.
+Platform popovers present the authored views through a single native transition. UIKit receives the animation preference when presenting the popover. Android disables both window animations and enter/exit transitions when motion is off. Selection and action handlers update Angular state immediately. The shared service destroys the detached content after native dismissal finishes.
+
+RootLayout popovers start at zero opacity and become visible through their entrance animation after initial placement. Later measurements update geometry independently of opacity so that the panel does not flash during opening.
 
 Native dialogs retain native Back, outside-dismissal and completion handling. The dialog panel fades/grows in over 180 ms and fades/shrinks out over 120 ms. A retained native root lets the panel finish its exit before native dismissal fades out the remaining overlay; repeated dismissal requests cannot restart the exit or overwrite its result. The narrow platform bridge configures iOS's controller during `showingModally` and Android's dialog window during `loaded`, before presentation draws. Android's [Animation.Toast resource](https://android.googlesource.com/platform/frameworks/base/+/HEAD/core/res/res/values/styles.xml) references [alpha-only entrance animation](https://android.googlesource.com/platform/frameworks/base/+/HEAD/core/res/res/anim/toast_enter.xml); no toast is presented. The native options still control whether animation is enabled.
 

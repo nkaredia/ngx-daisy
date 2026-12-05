@@ -59,7 +59,7 @@
                   dsyToggle
                   [checked]="value(index, prop) === true"
                   [label]="prop.name"
-                  (checkedChange)="set(index, prop, $event)"
+                  (checkedChange)="setToggle(index, prop, $event)"
                 />
               }
             </GridLayout>

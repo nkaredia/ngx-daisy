@@ -1,6 +1,8 @@
 # Native anchored popovers
 
-`@ngx-daisy/native/popover` supplies a reusable, themed view layer for custom Angular/NativeScript content. Dropdown and Select use this layer. They no longer convert content to iOS UIMenu or Android PopupMenu items, and they do not open modal sheets.
+Native Dropdown and Select host live Angular views in a platform popover. iOS uses an anchored UIKit popover that remains a popover on iPhone. Android uses a focusable `PopupWindow` anchored to the trigger. The platform draws the outer surface and owns the transition. Angular still renders the original option and action templates, including bindings, icons and native controls. See [UIKit popover presentation](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller) and [Android PopupWindow](https://developer.android.com/reference/android/widget/PopupWindow).
+
+`@ngx-daisy/native/popover` also supports an in-app RootLayout layer for consumers that need to style the entire panel or dismissal backdrop.
 
 ## App setup
 
@@ -17,35 +19,37 @@ Provide a NativeScript RootLayout around the app's navigation host. For example:
 </RootLayout>
 ```
 
-Native Modal also uses a RootLayout inside its presented window. The popover stays inside that window's available bounds. The service requires a loaded anchor and an initialized RootLayout; it reports a configuration error instead of changing the application's root view automatically.
+Native Modal also uses a RootLayout inside its presented window. Keep these hosts for layered overlays. Both presentations require a loaded anchor. The native presentation uses the anchor's platform window, while the layered presentation also requires an initialized RootLayout.
 
 ## Generic service
 
-Inject `DsyPopoverService` and call `open(anchorView, templateOrComponent, config)`. Content can be an Angular TemplateRef with multiple native views, or a standalone component type. A template keeps its declaring Angular context and injector; it remains reactive while open. Opening a popover creates fresh content, and closing destroys it.
+Inject `DsyPopoverService` and call `open(anchorView, templateOrComponent, config)`. Content can be an Angular `TemplateRef` with multiple native views or a standalone component type. A template keeps its declaring Angular context and injector and remains reactive while open. Opening a popover creates fresh content, and closing destroys it.
 
-Config supports:
+The service defaults to `presentation: 'layer'`. Pass `presentation: 'native'` to get the same platform presentation used by Dropdown and Select. A nonempty `backdropClass` uses the layer so that the app can style its dismissal backdrop.
 
-| Property                      | Behavior                                                                           |
-| ----------------------------- | ---------------------------------------------------------------------------------- |
-| `label`                       | Visible panel heading and accessible close control                                 |
-| `width`                       | A DIP number or `'anchor'` (the default); always bounded to the viewport           |
-| `maxHeight`                   | Maximum panel height, 360 DIP by default; long content scrolls                     |
-| `placement`                   | Preferred `'auto'`, `'bottom'` or `'top'`; flips when the other side has more room |
-| `align`                       | Physical start/left or end/right alignment with the trigger                        |
-| `gap`                         | Trigger-to-panel spacing, 6 DIP by default                                         |
-| `panelClass`, `backdropClass` | Classes on the panel and full-screen dismissal target                              |
-| `theme`                       | Shared theme definition or reactive getter                                         |
-| `injector`                    | Parent injector for component content                                              |
-| `initialFocus`                | Callback returning the preferred native focus target                               |
-| `restoreFocus`                | Restores the loaded trigger on ordinary dismissal by default                       |
+| Property        | Behavior                                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------------------- |
+| `presentation`  | `'layer'` by default or `'native'` for the iOS or Android popover                                        |
+| `label`         | Visible panel heading alongside an accessible close control                                              |
+| `width`         | A DIP number or `'anchor'` (the default), bounded to the available width                                 |
+| `maxHeight`     | Maximum panel height, 360 DIP by default. Long content scrolls.                                          |
+| `placement`     | Preferred `'auto'`, `'bottom'` or `'top'`. The panel can flip to fit.                                    |
+| `align`         | Preferred start/left or end/right alignment with the trigger. UIKit positions its body around the arrow. |
+| `gap`           | Trigger-to-panel spacing, 6 DIP by default                                                               |
+| `panelClass`    | Class on the content host for native presentation or on the full panel for layered presentation          |
+| `backdropClass` | Class on the full-screen dismissal target, using layered presentation                                    |
+| `theme`         | Shared theme definition or reactive getter                                                               |
+| `injector`      | Parent injector for component content                                                                    |
+| `initialFocus`  | Callback returning the preferred native focus target                                                     |
+| `restoreFocus`  | Restores the loaded trigger on ordinary dismissal by default                                             |
 
-The returned reference has an `opened` promise, a replayed/completing `closed` observable and idempotent `close(reason?)`. Close reasons distinguish dismissal, selection, owner disposal, replacement and presentation failure. The service serializes replacement so an outgoing layer finishes cleanup before the next is mounted.
+The returned reference has an `opened` promise, a replayed/completing `closed` observable and idempotent `close(reason?)`. Close reasons distinguish dismissal, selection, owner disposal, replacement and presentation failure. The service completes cleanup before mounting a replacement.
 
 ## Interaction and lifecycle
 
-The panel prefers the requested side of its trigger, flips when needed, clamps its width and horizontal position, and limits height to available space with a 12 DIP margin. Coordinates use the native overlay's safe-area coordinate space. Layout changes reposition it; ancestor scrolling, page navigation, anchor unloading or app suspension close it. Content can scroll independently. There is no default animation, so no motion needs to be suppressed for reduced-motion settings.
+Both presentations bound width and height to the available area and scroll long content inside the panel. UIKit anchors its arrow to the trigger and places the body within the window's safe area. Android measures against the visible window area to fit above or below the trigger. The RootLayout layer computes its own position within the safe area. Native presenters use platform transitions and honor the shared [motion preference](native-motion.md).
 
-Outside taps and the visible close button dismiss the layer. Escape is handled by a native iOS responder ancestor and Android key listener; Android Back also dismisses it. If an app already has its own Android `activityBackPressed` handler, give the popover priority before changing routes:
+When the trigger or content changes size, the popover updates its position. Ancestor scrolling, page navigation, anchor unloading and app suspension close it. The visible close button and outside taps dismiss both presentations. Escape is handled by a native responder on iOS and a native key handler on Android. The focusable Android window can handle Android Back. In an app-level `activityBackPressed` handler, give an active popover priority before navigating.
 
 ```ts
 if (popovers.closeActive()) {
@@ -55,21 +59,21 @@ if (popovers.closeActive()) {
 // Continue app navigation handling.
 ```
 
-Background root views are hidden from accessibility while a layer is open and restored to their prior state during cleanup. The native iOS layer also supplies modal accessibility scope and the accessibility escape action. Explicit close controls remain available. Focus restoration is skipped when the owner goes away or another popover supersedes it. Custom interactive content still needs meaningful native labels and controls; this layer does not turn arbitrary visual layouts into accessible widgets or add browser CDK keyboard semantics.
+During presentation, the service hides the underlying page from accessibility for a platform popover or hides the RootLayout's background views for a layered popover. It restores their previous state during cleanup. iOS exposes modal accessibility scope and the accessibility escape action. On ordinary dismissal, focus returns to the loaded trigger unless disabled by configuration. Owner disposal and replacement skip focus restoration. Give custom interactive controls meaningful native labels and keep decorative views out of accessibility traversal.
 
-## Popover material and accessibility preferences
+## Panel appearance
 
-On iOS, the popover surface uses a native [UIVisualEffectView](https://developer.apple.com/documentation/uikit/uivisualeffectview) with System Thin Material. It samples content directly underneath the menu, producing a frosted surface inside the panel's rounded bounds. Menu text and controls stay sharp above it. The full-screen dismissal backdrop stays clear and does not blur the surrounding app. The material's light/dark variant and subtle base-100 tint follow the declaring theme, even when it differs from device appearance. Android retains an opaque themed panel without UIKit blur.
+With native presentation, UIKit controls the popover's material, corners, arrow and shadow. Its light or dark appearance follows the declaring theme. Android uses a themed popup background and native elevation. `panelClass` applies to the inner NativeScript content host, so apps can style the content without taking over the system shell.
 
-When [Reduce Transparency](https://developer.apple.com/documentation/uikit/uiaccessibility/isreducetransparencyenabled) or [Increase Contrast](https://developer.apple.com/documentation/uikit/uiaccessibility/isdarkersystemcolorsenabled) is enabled, the material becomes an opaque base-100 theme surface. Preference changes take effect while the popover is open. The native decorative view ignores touches and accessibility traversal; observers and the view are removed when the panel unloads or is disposed. Layout updates resize the effect and match the panel's corner radius. No blur animation is introduced.
+### Layered material and shadows
 
-`backdropClass` customizes the dismissal target; `panelClass` and theme tokens customize the panel. Explicit panel background colors or images suppress the material, preserving app styling overrides. Keep the panel and its ancestors at full opacity, as UIKit visual effects do not support ancestor opacity fading. Choose accessible foreground/background combinations when overriding defaults. A frosted surface does not replace focus handling, meaningful labels, contrast checks or a screen-reader audit.
+The iOS layer uses System Thin Material inside the rounded panel and keeps the surrounding page sharp. Its light or dark material and base-100 tint follow the declaring theme. Android uses an opaque theme surface. [UIVisualEffectView](https://developer.apple.com/documentation/uikit/uivisualeffectview)
 
-## Overlay shadows
+The layered iOS material switches to an opaque base-100 surface when Reduce Transparency or Increase Contrast is enabled. Preference changes take effect while the panel is open. An explicit background color or image on the panel also takes precedence over the material. [Reduce Transparency](https://developer.apple.com/documentation/uikit/uiaccessibility/isreducetransparencyenabled), [Increase Contrast](https://developer.apple.com/documentation/uikit/uiaccessibility/isdarkersystemcolorsenabled)
 
-Dropdown and Select panels share a two-layer native [`box-shadow`](https://docs.nativescript.org/guide/styling) with Modal on iOS and Android. The native theme adapter derives `--dsy-native-overlay-shadow` from the theme's light/dark color scheme, using stronger black shadows for dark themes. Rounded corners remain controlled by `--radius-box`; the iOS material continues clipping inside the panel while the shadow draws outside it. The clear dismissal backdrop has no shadow.
+Layered popovers, compact Modal and the showcase's temporary navigation drawer use `--dsy-native-overlay-shadow`. The native theme adapter derives the shadow from the theme's light or dark color scheme. The layered popover's `--radius-box` rounds the panel and clips the material while its shadow draws outside. [NativeScript styling](https://docs.nativescript.org/guide/styling)
 
-Use `panelClass` for an application-owned class that overrides `box-shadow`, or set `--dsy-native-overlay-shadow` on that panel class. For example:
+For a layered popover, pass a `panelClass` that overrides `box-shadow` or sets `--dsy-native-overlay-shadow`.
 
 ```scss
 .quiet-overlay {
@@ -80,21 +84,19 @@ Use `panelClass` for an application-owned class that overrides `box-shadow`, or 
 }
 ```
 
-Panel defaults use native type selectors so application classes retain styling priority. Android dialogs reserve padding around their panel for shadows. Shadow rendering adds no animation and does not change focus, accessibility scope or dismissal behavior.
-
-The native showcase's temporary navigation drawer uses the same shadow token; its persistent sidebar stays flat.
-
 ## Dropdown content
 
-`ng-template[dsyDropdownContent]` is rendered as authored. Use ordinary Labels, layouts, provider-owned icons and other native views for headers, descriptions, badges or custom items. `DsyDropdownItem` works on Button, GridLayout and StackLayout. It owns guarded activation, closes the dropdown and emits `triggered`; layout items need an explicit `label` and may supply `description` for accessibility. Keep nested independent controls outside an actionable item so touch and accessibility targets do not conflict. Use native Buttons for ordinary actions.
+`ng-template[dsyDropdownContent]` accepts native layouts, labels, provider-owned icons, badges and interactive controls. Apply `DsyDropdownItem` to a Button for a standard action or a GridLayout or StackLayout for a custom row. An enabled action emits `triggered` and closes the dropdown. Give layout actions an explicit `label` and add a `description` when it helps explain the action. Use a separate sibling view for an independent control such as a toggle so it can update its own state and keep the popover open.
 
-`panelClass`, `panelWidth` (280 DIP default or `'anchor'`) and `maxHeight` customize the panel. Style the trigger through DsyButton. The declaring DsyTheme is reapplied reactively to the detached layer. Item appearance remains overridable through app classes and native properties; `.dsy-native-dropdown-item`, its disabled/destructive modifiers, and `.dsy-native-popover-*` classes supply defaults. Section headings and descriptions are ordinary authored views; the earlier OS-menu `section` metadata does not insert visual content automatically.
+The Dropdown showcase binds its notification switch with Angular Signal Forms. This keeps the control's boolean model separate from NativeScript's `checkedChange` property events.
+
+`panelWidth` (280 DIP by default or `'anchor'`) and `maxHeight` control sizing. Use `panelClass` for the inner host, app classes and native properties for individual rows, and DsyButton for the trigger. The detached content inherits the declaring DsyTheme reactively. Add section headings as ordinary native views in the template.
 
 ## Select options
 
 Select keeps its left-aligned value and decorative trailing chevron. Its panel matches the trigger width, uses shared theme tokens, and applies a choice immediately. Outside dismissal preserves the value. Signal Forms labels, touch/error state, disabled/read-only/hidden guards and native focus forwarding remain intact.
 
-Use `panelClass`, `optionClass`, `maxHeight`, `triggerClass` and `indicatorClass` for visual slots. Import `DsySelectOptionTemplate` to supply a render-only option template:
+Use `panelClass`, `optionClass`, `maxHeight`, `triggerClass` and `indicatorClass` for visual slots. Import `DsySelectOptionTemplate` to render a custom option layout.
 
 <!-- prettier-ignore -->
 ```html
@@ -104,21 +106,23 @@ Use `panelClass`, `optionClass`, `maxHeight`, `triggerClass` and `indicatorClass
       <Label [text]="option.label" [fontWeight]="selected ? '600' : '400'"></Label>
       <Label col="1" [text]="option.value.toUpperCase()" class="text-xs text-primary"></Label>
     </GridLayout>
-    <Label [text]="option.description" textWrap="true" class="text-xs opacity-60"></Label>
+    <Label [text]="option.description ?? ''" textWrap="true" class="text-xs opacity-60"></Label>
   </ng-template>
 </GridLayout>
 ```
 
-`$implicit` is the original DsySelectOption and `selected` is a boolean. The option's native Button owns activation, disabled/checked state and accessibility; template contents are decorative and must not contain separate interactive controls. Provider icons remain app-owned. Generic `@ngx-daisy/native/menu` offers the same item renderer for other short action lists, with an optional item template and class.
+`$implicit` is the original DsySelectOption and `selected` is a boolean. The native row Button owns activation, disabled state, checked indication and accessibility. Use the template for visuals, including labels, badges and app-owned provider icons. For independently interactive content, use a Dropdown template. The generic `@ngx-daisy/native/menu` offers the same item renderer for other short action lists, with an optional item template and class.
 
 ## Verification
 
-Run `yarn check:native` before `yarn test:native`. Positioning and lifecycle tests cover flipping, clamping, scrolling bounds, cancellation, owner unloading, cleanup, focus restoration and stale selections. Native rendering, touch, Escape, screen-reader behavior and Android Back require simulator/device checks; a JavaScript bundle alone does not verify them.
+Run `yarn check:native` before `yarn test:native`. Positioning and lifecycle tests cover flipping, clamping, scrolling bounds, cancellation, owner unloading, cleanup, focus restoration and stale selections. Verify the platform presentations separately on iOS and Android, including rich content, outside dismissal, Escape and Android Back, focus restoration, rotation, large text and assistive technology.
 
-On iPhone 17 / iOS 26.5, verified rich Dropdown rows with provider icons, descriptions, a badge and a disabled destructive action; a custom row selection updating page feedback; above-trigger positioning; Select's custom option template with region codes and checked/disabled state; below-trigger positioning within safe bounds; immediate selection updating the Angular form; Escape dismissal preserving the value; and restoration of background accessibility-tree entries. This is simulator interaction and tree inspection, not a VoiceOver audit. The native responder regression also checks returning an actual NSArray to UIKit and avoiding a second safe-area offset during child layout.
+On iPhone 17 / iOS 26.5, simulator touch tests opened Dropdown with one tap, toggled notifications while the panel stayed open, dismissed it with an outside tap, and reopened it to pin the collection. Select displayed custom delivery rows and updated the trigger and delivery estimate when Canada was selected.
 
-On the same simulator, verified the corrected frosted material inside both Dropdown and Select panels, rounded clipping, sharp foreground text and surrounding page, a dark material matching the app theme despite the device's light appearance, Escape dismissal and selection updating the form/restoring the background accessibility entries. Material unit checks cover placement on the panel rather than the full-screen layer, rounded bounds and resize handling, theme changes, explicit app background overrides, exclusion from hit testing and accessibility, both opaque accessibility fallbacks, live preference changes, and observer/view cleanup. Mocked preferences verify the fallback logic; native accessibility preferences still require device validation.
+On the Android API 36 emulator, both showcase examples ran in a focused NativeScript test app. The notification switch changed while Dropdown stayed open. The disabled action stayed inactive, the enabled action closed the popup and updated the example, and Back and outside taps dismissed it. Select rendered the custom options and committed Canada on tap. The full Android showcase still has its existing startup issue. See [native showcase verification](native-showcase.md).
 
-Android execution remains unverified because Android SDK platform/build-tools packages are missing. JavaScript bundles and mocked Android lifecycle paths do not establish rendering, hardware keyboard behavior or Back handling on device. Outside taps, rotation, large font scales and screen-reader operation also need direct device interaction checks.
+### Previous RootLayout checks
 
-Overlay shadow verification: on iPhone 17 / iOS 26.5, checked the temporary navigation drawer, rounded frosted Dropdown and compact Modal, plus close-button dismissal removing the popover/dialog shadow and restoring the page. Both platform JavaScript bundles, 73 native unit tests and native style checks pass. A local JDK is now available, but Android SDK platform/build-tools packages remain missing, so Android shadow rendering is not device-verified.
+Before the platform presenters were added, iPhone 17 / iOS 26.5 simulator checks covered rich Dropdown rows, disabled destructive actions, custom Select options, immediate form updates, above- and below-trigger anchoring, Escape dismissal and restoration of background accessibility entries. These checks included accessibility-tree inspection. VoiceOver operation still requires direct verification.
+
+The same simulator checks confirmed panel-only frosted material, theme-specific light/dark appearance, rounded clipping and shadows for the layered Dropdown, compact Modal and temporary drawer. Material unit checks covered explicit background overrides, mocked accessibility preferences and cleanup. These results apply to the layered presentation.

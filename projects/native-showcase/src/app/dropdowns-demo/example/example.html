@@ -1,25 +1,73 @@
-<Label text="Summer collection" class="text-[20px] font-bold mb-3"></Label
-><StackLayout
-  dsyDropdown
-  [opened]="value('opened', false)"
-  [disabled]="value('disabled', false)"
-  [label]="value('label', 'Actions')"
-  [panelClass]="value('panelClass', '')"
-  [maxHeight]="value('maxHeight', 360)"
-  ><Button dsyButton dsyDropdownTrigger text="Workspace actions" dsyColor="primary"></Button
-  ><ng-template dsyDropdownContent
-    ><Button
-      dsyButton
-      dsyDropdownItem
-      text="Invite teammate"
-      variant="ghost"
-      (pressed)="notice.set('Invitation ready')"
-    ></Button
-    ><Button
-      dsyButton
-      dsyDropdownItem
-      text="Copy project link"
-      variant="ghost"
-      (pressed)="notice.set('Link ready to share')"
-    ></Button></ng-template></StackLayout
-><Label [text]="notice()" textWrap="true" class="mt-3"></Label>
+<StackLayout>
+  <Label text="Summer collection" class="text-[20px] font-bold mb-3"></Label>
+  <StackLayout
+    dsyDropdown
+    [opened]="menuOpen()"
+    (openedChange)="menuOpen.set($event)"
+    [disabled]="value('disabled', false)"
+    [label]="value('label', 'Collection actions')"
+    [panelClass]="value('panelClass', '')"
+    [maxHeight]="value('maxHeight', 360)"
+  >
+    <Button dsyButton dsyDropdownTrigger text="Workspace actions" dsyColor="primary"></Button>
+    <ng-template dsyDropdownContent>
+      <GridLayout
+        dsyDropdownItem
+        columns="28, *"
+        [label]="pinned() ? 'Unpin collection' : 'Pin collection'"
+        description="Change quick access for Summer collection"
+        (triggered)="togglePin()"
+      >
+        <GridLayout dsyIcon [size]="20" dsyColor="primary" verticalAlignment="middle">
+          <AppSvgIcon [artwork]="pinIcon" accessible="false"></AppSvgIcon>
+        </GridLayout>
+        <StackLayout col="1">
+          <Label
+            [text]="pinned() ? 'Unpin collection' : 'Pin collection'"
+            class="font-semibold"
+          ></Label>
+          <Label
+            text="Keep it handy in your workspace"
+            textWrap="true"
+            class="text-xs opacity-75 mt-1"
+          ></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <GridLayout columns="*, auto" class="bg-base-200 rounded-box p-3 my-2">
+        <StackLayout verticalAlignment="middle" class="mr-3">
+          <Label text="Notifications" class="font-semibold"></Label>
+          <Label
+            text="Get updates from this collection"
+            textWrap="true"
+            class="text-xs opacity-75 mt-1"
+          ></Label>
+        </StackLayout>
+        <Switch
+          col="1"
+          dsyToggle
+          [formField]="fields.notifications"
+          label="Collection notifications"
+          verticalAlignment="middle"
+        ></Switch>
+      </GridLayout>
+
+      <GridLayout
+        dsyDropdownItem
+        disabled
+        columns="28, *"
+        label="Archive collection"
+        description="Available to the workspace owner"
+      >
+        <GridLayout dsyIcon [size]="20" verticalAlignment="middle">
+          <AppSvgIcon [artwork]="archiveIcon" accessible="false"></AppSvgIcon>
+        </GridLayout>
+        <StackLayout col="1">
+          <Label text="Archive collection"></Label>
+          <Label text="Workspace owner only" class="text-xs mt-1"></Label>
+        </StackLayout>
+      </GridLayout>
+    </ng-template>
+  </StackLayout>
+  <Label [text]="summary()" textWrap="true" accessibilityLiveRegion="polite" class="mt-3"></Label>
+</StackLayout>

@@ -193,7 +193,7 @@ describe('Native Actions', () => {
     const element = fixture.debugElement.query(By.directive(DsyDropdown));
     const dropdown = element.injector.get(DsyDropdown);
     const trigger = fixture.debugElement.query(By.directive(DsyDropdownTrigger));
-    trigger.triggerEventHandler('tap', {});
+    trigger.nativeElement.dispatchEvent(new Event('tap'));
     fixture.detectChanges();
     expect(dropdown.opened()).toBe(true);
     expect(open).toHaveBeenCalledTimes(1);
@@ -203,6 +203,25 @@ describe('Native Actions', () => {
     expect(ref.close).toHaveBeenCalled();
     fixture.detectChanges();
     expect(dropdown.opened()).toBe(false);
+  });
+  it('keeps a dropdown open when the platform delivers the trigger press twice', () => {
+    TestBed.overrideComponent(DropdownHost, {
+      set: {
+        template:
+          '<StackLayout dsyDropdown><Button dsyButton dsyDropdownTrigger></Button></StackLayout>',
+      },
+    });
+    const fixture = TestBed.createComponent(DropdownHost);
+    fixture.detectChanges();
+    const trigger = fixture.debugElement.query(By.directive(DsyDropdownTrigger));
+    const dropdown = trigger.injector.get(DsyDropdown);
+    const opened = vi.fn();
+    dropdown.opened.subscribe(opened);
+
+    trigger.nativeElement.dispatchEvent(new Event('tap'));
+    trigger.nativeElement.dispatchEvent(new Event('tap'));
+    expect(dropdown.opened()).toBe(true);
+    expect(opened).toHaveBeenCalledExactlyOnceWith(true);
   });
   it('keeps closed FAB actions hidden and guards synthetic activation', () => {
     const fixture = TestBed.createComponent(FabHost);

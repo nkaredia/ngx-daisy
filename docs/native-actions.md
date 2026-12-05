@@ -7,7 +7,7 @@ The six Actions families have native entry points under `@ngx-daisy/native`: But
 | Entry point         | Public building blocks                                                       | Native behavior                                                                        |
 | ------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `/button`           | `DsyButton`                                                                  | Real native Button; see the package guide                                              |
-| `/dropdown`         | `DsyDropdown`, `DsyDropdownTrigger`, `DsyDropdownContent`, `DsyDropdownItem` | A themed custom anchored NativeScript popover                                          |
+| `/dropdown`         | `DsyDropdown`, `DsyDropdownTrigger`, `DsyDropdownContent`, `DsyDropdownItem` | Platform-anchored popover with custom Angular content                                  |
 | `/fab`              | `DsyFab`, `DsyFabTrigger`, `DsyFabAction`, `DsyFabClose`                     | Expandable projected actions within a native StackLayout; the app positions the layout |
 | `/modal`            | `DsyModal`, `DsyModalService`, `DsyModalConfig`, `DsyModalContext`           | Template-backed, compact centered NativeScript dialog                                  |
 | `/swap`             | `DsySwap`                                                                    | A native Button swaps text/glyph labels and checked state                              |
@@ -33,7 +33,7 @@ Use exactly one trigger and content template. `opened` is a boolean model; `open
 
 `DsyDropdownItem` accepts Button, GridLayout or StackLayout hosts. It guards disabled/stale activation, closes the panel and emits `triggered`. Give layout items an explicit `label`; `description` supplies accessible help. Section headings and visible secondary text are ordinary authored views. `destructive` provides the theme's error foreground. Keep independent interactive controls outside actionable rows.
 
-`panelClass`, `panelWidth` (280 DIP or `anchor`) and `maxHeight` customize the panel. The trigger remains an ordinary DsyButton. RootLayout setup, positioning, theme inheritance, Escape/Back/outside dismissal and custom Select option templates are documented in [native anchored popovers](native-popover.md).
+`panelWidth` (280 DIP or `'anchor'`) and `maxHeight` size the panel. Use `panelClass` to style the inner content host and DsyButton to style the trigger. iOS presents an anchored UIKit popover. Android presents a focusable `PopupWindow`. See [native anchored popovers](native-popover.md) for placement, theme inheritance, dismissal and custom Select option templates.
 
 ## Modal
 
@@ -134,8 +134,8 @@ The native package build, strict showcase templates, iOS/Android AOT JavaScript 
 
 On iPhone 17 / iOS 26.5, verified Dropdown presentation, disabled item appearance, selection/result dismissal; Modal presentation and a returned creation result; speed-dial expansion, selection and collapse; Swap updating its Signal Forms value and visible feedback; Theme Controller switching a scoped card; and Icon sizes, semantic colors and decorative/labeled accessibility-tree entries. This was simulator interaction and accessibility-tree inspection, not a VoiceOver audit. Android device rendering, screen-reader operation, larger font scales and nested modal dismissal remain unverified.
 
-## Custom popover migration
+## Popover presentation
 
-`@ngx-daisy/native/popover` is the reusable RootLayout-backed presentation foundation. `@ngx-daisy/native/menu` uses it for standard, optionally templated menu rows. The earlier UIMenu/PopupMenu bridge and `DSY_NATIVE_MENU_PRESENTER` token have been removed. Dropdown now renders its authored template directly instead of extracting item metadata. Select permits custom `dsySelectOption` templates.
+`@ngx-daisy/native/popover` hosts Dropdown's authored template and Select's `dsySelectOption` content inside each platform's popover. `@ngx-daisy/native/menu` supplies standard, optionally templated menu rows. The generic popover service defaults to the RootLayout layer and accepts `presentation: 'native'` for platform presentation.
 
-Use app classes/native properties and theme tokens for custom surfaces. Add RootLayout around the app's Frame, give popovers priority in app-owned Android Back handling, and follow the [popover guide](native-popover.md) for focus and cleanup boundaries. The historical October 26 checks above predate this presentation change.
+Provide a RootLayout around the app's Frame when using layered overlays. Give active popovers priority in app-owned Android Back handling. The October 26 checks above predate the platform presenters. See the [popover guide](native-popover.md) for focus, cleanup and verification.

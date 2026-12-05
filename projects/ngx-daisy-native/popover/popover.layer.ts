@@ -26,6 +26,55 @@ declare const android: {
 const owners = new WeakMap<object, () => void>();
 let factory: LayerFactory | undefined;
 let registered = false;
+
+function createPopoverResponder(dismiss: () => void): NativeLayer {
+  factory ??= UIView.extend(
+    {
+      get canBecomeFirstResponder() {
+        return true;
+      },
+      get keyCommands() {
+        return NSArray.arrayWithArray([
+          UIKeyCommand.keyCommandWithInputModifierFlagsAction('\u001b', 0, 'dsyClosePopover'),
+        ]);
+      },
+      dsyClosePopover(this: object) {
+        owners.get(this)?.();
+      },
+      accessibilityPerformEscape(this: object) {
+        owners.get(this)?.();
+        return true;
+      },
+    },
+    {
+      name: 'DsyPopoverResponder',
+      exposedMethods: { dsyClosePopover: { returns: interop.types.void, params: [] } },
+    },
+  );
+  const view = factory.new();
+  owners.set(view, dismiss);
+  return view;
+}
+
+function bindAndroidEscape(
+  nativeView: {
+    setFocusableInTouchMode(value: boolean): void;
+    setOnKeyListener(listener: unknown): void;
+  },
+  dismiss: () => void,
+): void {
+  nativeView.setFocusableInTouchMode(true);
+  nativeView.setOnKeyListener(
+    new android.view.View.OnKeyListener({
+      onKey: (_view, code, event) => {
+        if (code !== 111) return false;
+        if (event.getAction() === 1) dismiss();
+        return true;
+      },
+    }),
+  );
+}
+
 /** A native responder ancestor lets Escape reach the popover even from a text field. */
 export function ensurePopoverLayer(): void {
   if (registered) return;
@@ -76,8 +125,27 @@ export function ensurePopoverLayer(): void {
   }
   CSSType(isIOS ? 'DsyPopoverMaterialPanel' : 'DsyPopoverPanel')(DsyPopoverPanel);
   registerElement('DsyPopoverPanel', () => DsyPopoverPanel);
+
+  class DsyPlatformPopoverHost extends GridLayout {
+    private readonly dismiss = () => this.notify({ eventName: 'dismissRequest', object: this });
+    override createNativeView(): ReturnType<GridLayout['createNativeView']> {
+      return isIOS ? createPopoverResponder(this.dismiss) : super.createNativeView();
+    }
+    override initNativeView(): void {
+      super.initNativeView();
+      if (!isIOS) bindAndroidEscape(this.nativeViewProtected, this.dismiss);
+    }
+    override disposeNativeView(): void {
+      if (isIOS) owners.delete(this.nativeViewProtected);
+      else this.nativeViewProtected.setOnKeyListener(null);
+      super.disposeNativeView();
+    }
+  }
+  registerElement('DsyPlatformPopoverHost', () => DsyPlatformPopoverHost);
+
   class DsyPopoverLayer extends AbsoluteLayout {
     private positioningChildren = false;
+    private readonly dismiss = () => this.notify({ eventName: 'dismissRequest', object: this });
     override getSafeAreaInsets(): ReturnType<AbsoluteLayout['getSafeAreaInsets']> {
       // Anchors already use this view's local coordinates. Keep safe-area handling
       // for the layer's frame, without AbsoluteLayout offsetting its children again.
@@ -94,49 +162,11 @@ export function ensurePopoverLayer(): void {
       }
     }
     override createNativeView(): ReturnType<AbsoluteLayout['createNativeView']> {
-      if (!isIOS) return super.createNativeView();
-      factory ??= UIView.extend(
-        {
-          get canBecomeFirstResponder() {
-            return true;
-          },
-          get keyCommands() {
-            return NSArray.arrayWithArray([
-              UIKeyCommand.keyCommandWithInputModifierFlagsAction('\u001b', 0, 'dsyClosePopover'),
-            ]);
-          },
-          dsyClosePopover(this: object) {
-            owners.get(this)?.();
-          },
-          accessibilityPerformEscape(this: object) {
-            owners.get(this)?.();
-            return true;
-          },
-        },
-        {
-          name: 'DsyPopoverResponder',
-          exposedMethods: { dsyClosePopover: { returns: interop.types.void, params: [] } },
-        },
-      );
-      const view = factory.new();
-      owners.set(view, () => this.notify({ eventName: 'dismissRequest', object: this }));
-      return view;
+      return isIOS ? createPopoverResponder(this.dismiss) : super.createNativeView();
     }
     override initNativeView(): void {
       super.initNativeView();
-      if (!isIOS) {
-        this.nativeViewProtected.setFocusableInTouchMode(true);
-        this.nativeViewProtected.setOnKeyListener(
-          new android.view.View.OnKeyListener({
-            onKey: (_view, code, event) => {
-              if (code !== 111) return false;
-              if (event.getAction() === 1)
-                this.notify({ eventName: 'dismissRequest', object: this });
-              return true;
-            },
-          }),
-        );
-      }
+      if (!isIOS) bindAndroidEscape(this.nativeViewProtected, this.dismiss);
     }
     override disposeNativeView(): void {
       if (isIOS) owners.delete(this.nativeViewProtected);

@@ -159,6 +159,7 @@ export class DsySelect implements FormValueControl<string> {
           checked: option.value === this.value(),
         })),
         {
+          presentation: 'native',
           label: this.accessibleLabel(),
           width: 'anchor',
           panelClass: this.panelClass(),
