@@ -95,6 +95,8 @@ Both production builds passed an offline Chrome check. After the service worker 
 
 The next stylesheet pass cleared both component warnings. The shared documentation styles now load with the documentation layout. The common demo rules appear in one output chunk instead of 69, and the complete build prefetches 90.78 kB less before compression. Theme Builder's emitted component stylesheet fell from 6.74 kB to 3.77 kB. The initial showcase bundle measured 598.37 kB.
 
-Chrome matched the prior Theme Builder layout across all 35 presets at 320px and 1440px and checked both sides of four responsive breakpoints. Preset selection, color editing, preview modes, CSS export, and saved theme application passed. At 320px, the existing export dialog is wider than the viewport. Copying via keyboard focus and dismissing with Escape passed. The offline navigation check also passed with the consolidated documentation styles.
+Chrome matched the prior Theme Builder layout across all 35 presets at 320px and 1440px and checked both sides of four responsive breakpoints. Preset selection, color editing, preview modes, CSS export, and saved theme application passed. The offline navigation check also passed with the consolidated documentation styles.
+
+The Theme Builder export dialog uses the shared modal's responsive width. It measures about 293px in a 320px viewport and 512px at desktop width. Chrome verified pointer Copy and Close at eight widths from 280px to 1440px, including every preset at 320px, 360px, and 1440px. Long SCSS lines scroll within the code viewer, and closing the dialog returns focus to the CSS button.
 
 See [Web follow-ups](web-todo.md) for the remaining coverage.
