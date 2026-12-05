@@ -19,6 +19,9 @@ DsyPopoverPanel {
 DsyPopoverMaterialPanel {
   background-color: transparent;
 }
+.dsy-native-platform-popover {
+  color: var(--color-base-content);
+}
 .dsy-native-popover-content {
   padding: 8;
 }

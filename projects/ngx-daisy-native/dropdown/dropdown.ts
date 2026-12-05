@@ -6,6 +6,7 @@ import {
   Directive,
   ElementRef,
   NO_ERRORS_SCHEMA,
+  Renderer2,
   TemplateRef,
   ViewEncapsulation,
   booleanAttribute,
@@ -75,6 +76,7 @@ export class DsyDropdown {
   private present(content: DsyDropdownContent, trigger: DsyDropdownTrigger): void {
     try {
       this.ref = this.popovers.open(trigger.element.nativeElement, content.template, {
+        presentation: 'native',
         label: this.label(),
         panelClass: this.panelClass(),
         width: this.panelWidth(),
@@ -107,7 +109,6 @@ export class DsyDropdown {
   selector: 'Button[dsyDropdownTrigger]',
   standalone: true,
   host: {
-    '(tap)': 'activate()',
     '[attr.isEnabled]': '!dropdown.disabled() && !button?.isDisabled()',
     '[attr.accessibilityHint]': 'dropdown.opened() ? "Actions open" : "Opens actions"',
   },
@@ -117,11 +118,25 @@ export class DsyDropdownTrigger {
   readonly button = inject(DsyButton, { optional: true });
   readonly element = inject<ElementRef<Button>>(ElementRef);
   constructor() {
-    const remove = this.button?.registerDisabledSource(() => this.dropdown.disabled());
-    if (remove) inject(DestroyRef).onDestroy(remove);
+    const destroyRef = inject(DestroyRef);
+    if (this.button) {
+      const removeDisabledSource = this.button.registerDisabledSource(() =>
+        this.dropdown.disabled(),
+      );
+      const pressed = this.button.pressed.subscribe(() => this.activate());
+      destroyRef.onDestroy(() => {
+        pressed.unsubscribe();
+        removeDisabledSource();
+      });
+    } else {
+      const renderer = inject(Renderer2);
+      destroyRef.onDestroy(
+        renderer.listen(this.element.nativeElement, 'tap', () => this.activate()),
+      );
+    }
   }
   activate(): void {
-    if (!this.button?.isDisabled()) this.dropdown.toggle();
+    if (!this.button?.isDisabled()) this.dropdown.open();
   }
 }
 @Directive({

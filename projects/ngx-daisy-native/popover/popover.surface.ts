@@ -1,18 +1,20 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   InjectionToken,
   NO_ERRORS_SCHEMA,
   TemplateRef,
   ViewEncapsulation,
   computed,
+  effect,
   inject,
+  output,
   signal,
   viewChild,
-  ElementRef,
 } from '@angular/core';
 import { NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
-import type { View } from '@nativescript/core';
+import { Utils, type View } from '@nativescript/core';
 import { DsyButton } from '@ngx-daisy/native/button';
 import { DsyButtonIcon } from '@ngx-daisy/native/control-icon';
 import { X } from 'lucide';
@@ -20,97 +22,180 @@ import { DsyTheme, DSY_LIGHT_THEME, resolveNativeTheme } from '@ngx-daisy/native
 import type { DsyPopoverConfig, DsyPopoverContent } from './popover.types';
 import { ensurePopoverLayer } from './popover.layer';
 import { positionPopover, type PopoverPosition } from './position';
+
 export interface DsyPopoverData {
   content: DsyPopoverContent;
   config: DsyPopoverConfig;
+  updateLayout?(): void;
   close(): void;
 }
 export const DSY_POPOVER_DATA = new InjectionToken<DsyPopoverData>('DsyPopoverData');
+
+function popoverTheme({ theme }: DsyPopoverConfig) {
+  return computed(() => (typeof theme === 'function' ? theme() : (theme ?? DSY_LIGHT_THEME)));
+}
+
+@Component({
+  selector: 'dsy-native-popover-body',
+  standalone: true,
+  imports: [NgTemplateOutlet, NgComponentOutlet, DsyButton, DsyButtonIcon],
+  schemas: [NO_ERRORS_SCHEMA],
+  template: `
+    <ScrollView>
+      <StackLayout
+        #content
+        class="dsy-native-popover-content"
+        (layoutChanged)="measureContent($event)"
+      >
+        <GridLayout columns="*, auto" class="dsy-native-popover-heading">
+          <Label
+            [text]="data.config.label ?? 'Actions'"
+            textWrap="true"
+            accessibilityRole="header"
+            verticalAlignment="middle"
+            class="dsy-native-popover-title"
+          ></Label>
+          <Button
+            col="1"
+            dsyButton
+            text=""
+            [dsyControlIcon]="closeIcon"
+            size="xs"
+            variant="ghost"
+            shape="square"
+            accessibilityLabel="Close popover"
+            (pressed)="data.close()"
+          ></Button>
+        </GridLayout>
+        @if (template) {
+          <ng-container [ngTemplateOutlet]="template" />
+        } @else {
+          <ng-container
+            [ngComponentOutlet]="component"
+            [ngComponentOutletInjector]="data.config.injector"
+          />
+        }
+      </StackLayout>
+    </ScrollView>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+class DsyNativePopoverBody {
+  readonly data = inject(DSY_POPOVER_DATA);
+  readonly closeIcon = X;
+  readonly template = this.data.content instanceof TemplateRef ? this.data.content : null;
+  readonly component = this.template
+    ? null
+    : (this.data.content as Exclude<DsyPopoverContent, TemplateRef<unknown>>);
+  readonly contentHeightChange = output<number>();
+  readonly content = viewChild<ElementRef<View>>('content');
+  private contentHeight?: number;
+
+  measureContent(event: unknown): void {
+    const height = (event as { object: View }).object.getActualSize()?.height;
+    if (height && height !== this.contentHeight) {
+      this.contentHeight = height;
+      this.contentHeightChange.emit(height);
+    }
+  }
+}
+
+@Component({
+  selector: 'dsy-native-platform-popover',
+  standalone: true,
+  imports: [DsyTheme, DsyNativePopoverBody],
+  schemas: [NO_ERRORS_SCHEMA],
+  template: `
+    <DsyPlatformPopoverHost
+      [dsyTheme]="theme()"
+      class="dsy-native-popover-panel dsy-native-platform-popover"
+      [class]="data.config.panelClass ?? ''"
+      (dismissRequest)="data.close()"
+    >
+      <dsy-native-popover-body (contentHeightChange)="data.updateLayout?.()" />
+    </DsyPlatformPopoverHost>
+  `,
+  styleUrl: './popover.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+export class DsyNativePlatformPopover {
+  readonly data = inject(DSY_POPOVER_DATA);
+  readonly theme = popoverTheme(this.data.config);
+  private readonly body = viewChild(DsyNativePopoverBody);
+
+  constructor() {
+    ensurePopoverLayer();
+    effect(() => {
+      this.theme();
+      this.data.updateLayout?.();
+    });
+  }
+
+  measureContentHeight(width: number): number | undefined {
+    const content = this.body()?.content()?.nativeElement;
+    if (!content?.isLoaded) return undefined;
+    const { layout } = Utils;
+    content.measure(
+      layout.makeMeasureSpec(Math.round(layout.toDevicePixels(width)), layout.EXACTLY),
+      layout.makeMeasureSpec(0, layout.UNSPECIFIED),
+    );
+    return Math.ceil(layout.toDeviceIndependentPixels(content.getMeasuredHeight()));
+  }
+}
+
 @Component({
   selector: 'dsy-native-popover-surface',
   standalone: true,
-  imports: [NgTemplateOutlet, NgComponentOutlet, DsyTheme, DsyButton, DsyButtonIcon],
+  imports: [DsyTheme, DsyNativePopoverBody],
   schemas: [NO_ERRORS_SCHEMA],
-  template: `<DsyPopoverLayer
-    #overlay
-    [dsyTheme]="theme()"
-    width="100%"
-    height="100%"
-    [iosOverflowSafeArea]="false"
-    (layoutChanged)="reposition()"
-    (dismissRequest)="data.close()"
-  >
-    <Button
-      text=""
-      class="dsy-native-popover-backdrop"
-      androidElevation="0"
-      androidDynamicElevationOffset="0"
-      [class]="data.config.backdropClass ?? ''"
+  template: `
+    <DsyPopoverLayer
+      #overlay
+      [dsyTheme]="theme()"
       width="100%"
       height="100%"
-      accessibilityLabel="Close popover"
-      [accessible]="false"
-      (tap)="data.close()"
-    ></Button>
-    <DsyPopoverPanel
-      #panel
-      [materialScheme]="theme().colorScheme"
-      [materialColor]="nativeTheme().tokens['--color-base-100']"
-      class="dsy-native-popover-panel"
-      [class]="data.config.panelClass ?? ''"
-      [left]="position().left"
-      [top]="position().top"
-      [width]="position().width"
-      [maxHeight]="position().maxHeight"
-      opacity="0"
+      [iosOverflowSafeArea]="false"
+      (layoutChanged)="reposition()"
+      (dismissRequest)="data.close()"
     >
-      <ScrollView
-        ><StackLayout class="dsy-native-popover-content" (layoutChanged)="measureContent($event)">
-          <GridLayout columns="*, auto" class="dsy-native-popover-heading">
-            <Label
-              [text]="data.config.label ?? 'Actions'"
-              textWrap="true"
-              accessibilityRole="header"
-              verticalAlignment="middle"
-              class="dsy-native-popover-title"
-            ></Label>
-            <Button
-              col="1"
-              dsyButton
-              text=""
-              [dsyControlIcon]="closeIcon"
-              size="xs"
-              variant="ghost"
-              shape="square"
-              accessibilityLabel="Close popover"
-              (pressed)="data.close()"
-            ></Button>
-          </GridLayout>
-          @if (template) {
-            <ng-container [ngTemplateOutlet]="template" />
-          } @else {
-            <ng-container
-              [ngComponentOutlet]="component"
-              [ngComponentOutletInjector]="data.config.injector"
-            />
-          }</StackLayout
-      ></ScrollView>
-    </DsyPopoverPanel>
-  </DsyPopoverLayer>`,
+      <Button
+        text=""
+        class="dsy-native-popover-backdrop"
+        androidElevation="0"
+        androidDynamicElevationOffset="0"
+        [class]="data.config.backdropClass ?? ''"
+        width="100%"
+        height="100%"
+        accessibilityLabel="Close popover"
+        [accessible]="false"
+        (tap)="data.close()"
+      ></Button>
+      <DsyPopoverPanel
+        #panel
+        [materialScheme]="theme().colorScheme"
+        [materialColor]="nativeTheme().tokens['--color-base-100']"
+        class="dsy-native-popover-panel"
+        [class]="data.config.panelClass ?? ''"
+        [left]="position().left"
+        [top]="position().top"
+        [width]="position().width"
+        [maxHeight]="position().maxHeight"
+        opacity="0"
+      >
+        <dsy-native-popover-body (contentHeightChange)="measureContent($event)" />
+      </DsyPopoverPanel>
+    </DsyPopoverLayer>
+  `,
   styleUrl: './popover.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 export class DsyNativePopoverSurface {
-  readonly closeIcon = X;
-  constructor() {
-    ensurePopoverLayer();
-  }
   readonly data = inject(DSY_POPOVER_DATA);
-  readonly template = this.data.content instanceof TemplateRef ? this.data.content : null;
-  readonly component = this.template
-    ? null
-    : (this.data.content as Exclude<DsyPopoverContent, TemplateRef<unknown>>);
+  readonly theme = popoverTheme(this.data.config);
+  readonly nativeTheme = computed(() => resolveNativeTheme(this.theme()));
   readonly overlay = viewChild<unknown, ElementRef<View>>('overlay', { read: ElementRef });
   readonly panel = viewChild<unknown, ElementRef<View>>('panel', { read: ElementRef });
   readonly position = signal<PopoverPosition>({
@@ -122,19 +207,16 @@ export class DsyNativePopoverSurface {
   });
   private contentHeight?: number;
   anchor?: View;
-  readonly theme = computed(() =>
-    typeof this.data.config.theme === 'function'
-      ? this.data.config.theme()
-      : (this.data.config.theme ?? DSY_LIGHT_THEME),
-  );
-  readonly nativeTheme = computed(() => resolveNativeTheme(this.theme()));
-  measureContent(event: unknown): void {
-    const height = (event as { object: View }).object.getActualSize()?.height;
-    if (height && height !== this.contentHeight) {
-      this.contentHeight = height;
-      this.reposition();
-    }
+
+  constructor() {
+    ensurePopoverLayer();
   }
+
+  measureContent(height: number): void {
+    this.contentHeight = height;
+    this.reposition();
+  }
+
   reposition(): void {
     const overlay = this.overlay()?.nativeElement;
     const anchor = this.anchor;

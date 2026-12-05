@@ -1,19 +1,44 @@
-import { DSY_MOTION_CONFIG, DsyMotionController } from '@ngx-daisy/native/motion';
-import { ComponentRef, ErrorHandler, Injectable, Injector, inject } from '@angular/core';
-import { Application, getRootLayout, type View } from '@nativescript/core';
+import {
+  DSY_MOTION_CONFIG,
+  DsyMotionController,
+  nativeMotionEnabled,
+} from '@ngx-daisy/native/motion';
+import {
+  ComponentRef,
+  ErrorHandler,
+  Injectable,
+  InjectionToken,
+  Injector,
+  inject,
+} from '@angular/core';
+import { Application, getRootLayout, isAndroid, isIOS, type View } from '@nativescript/core';
 import { generateNativeScriptView } from '@nativescript/angular';
 import { ReplaySubject } from 'rxjs';
-import { DSY_POPOVER_DATA, DsyNativePopoverSurface } from './popover.surface';
+import {
+  DSY_POPOVER_DATA,
+  DsyNativePlatformPopover,
+  DsyNativePopoverSurface,
+} from './popover.surface';
+import { createAndroidPopover } from './platform-android';
+import { createIOSPopover } from './platform-ios';
+import type { PlatformPopover } from './platform-popover';
 import type {
   DsyPopoverCloseReason,
   DsyPopoverConfig,
   DsyPopoverContent,
   DsyPopoverRef,
 } from './popover.types';
-/** App-root view layers, never NativeDialog or an OS menu. */
+
+export const DSY_PLATFORM_POPOVER = new InjectionToken('Dsy platform popover', {
+  providedIn: 'root',
+  factory: () => (isIOS ? createIOSPopover : isAndroid ? createAndroidPopover : undefined),
+});
+
+/** Hosts live Angular content in a platform popover or a RootLayout layer. */
 @Injectable({ providedIn: 'root' })
 export class DsyPopoverService {
   private readonly injector = inject(Injector);
+  private readonly createPlatformPopover = inject(DSY_PLATFORM_POPOVER);
   private readonly errors = inject(ErrorHandler);
   private readonly motion = inject(DSY_MOTION_CONFIG);
   private active?: { ref: DsyPopoverRef; finished: Promise<void> };
@@ -24,9 +49,13 @@ export class DsyPopoverService {
     return true;
   }
   open(anchor: View, content: DsyPopoverContent, config: DsyPopoverConfig = {}): DsyPopoverRef {
-    const root = getRootLayout();
-    if (!root || !anchor.isLoaded)
-      throw new Error('A popover requires a loaded anchor inside a NativeScript RootLayout.');
+    const presenter =
+      config.presentation === 'native' && !config.backdropClass
+        ? this.createPlatformPopover
+        : undefined;
+    const root = presenter ? undefined : getRootLayout();
+    if (!anchor.isLoaded) throw new Error('A popover requires a loaded anchor.');
+    if (!presenter && !root) throw new Error('A popover layer requires a NativeScript RootLayout.');
     const previous = this.active;
     previous?.ref.close('superseded');
     const closed = new ReplaySubject<DsyPopoverCloseReason>(1);
@@ -37,9 +66,11 @@ export class DsyPopoverService {
     let mounted = false;
     let opening = false;
     let disposing = false;
-    let surface: ComponentRef<DsyNativePopoverSurface> | undefined;
+    let surface: ComponentRef<unknown> | undefined;
     let layer: View | undefined;
+    let native: PlatformPopover | undefined;
     let panelMotion: DsyMotionController | undefined;
+    let layoutQueued = false;
     const cleanups: (() => void)[] = [];
     const background: { view: View; hidden: boolean }[] = [];
     const finish = () => {
@@ -65,7 +96,14 @@ export class DsyPopoverService {
     const dispose = () => {
       if (disposing || complete || opening) return;
       disposing = true;
-      if (mounted && layer?.parent === root) {
+      if (native) {
+        void native
+          .close(reason !== 'owner' && reason !== 'error' && nativeMotionEnabled(this.motion))
+          .then(finish, (error) => {
+            finish();
+            this.errors.handleError(error);
+          });
+      } else if (root && mounted && layer?.parent === root) {
         const leaving =
           panelMotion && reason !== 'owner' && reason !== 'error'
             ? panelMotion.to({ opacity: 0, scale: { x: 0.96, y: 0.96 } }, 120)
@@ -92,33 +130,89 @@ export class DsyPopoverService {
       view.on(event, callback);
       cleanups.push(() => view.off(event, callback));
     };
+    const hideBackground = (view: View) => {
+      background.push({ view, hidden: view.accessibilityHidden });
+      view.accessibilityHidden = true;
+    };
+    const updateLayout = () => {
+      if (layoutQueued || reason || complete) return;
+      layoutQueued = true;
+      void Promise.resolve().then(() => {
+        layoutQueued = false;
+        if (!reason && !complete) native?.reposition();
+      });
+    };
     const opened = (async () => {
       await previous?.finished;
       if (complete) return;
+      if (!anchor.isLoaded) {
+        close('owner');
+        return;
+      }
       opening = true;
       try {
         const injector = Injector.create({
           parent: config.injector ?? this.injector,
-          providers: [{ provide: DSY_POPOVER_DATA, useValue: { content, config, close } }],
+          providers: [
+            {
+              provide: DSY_POPOVER_DATA,
+              useValue: {
+                content,
+                config,
+                close,
+                updateLayout: presenter ? updateLayout : undefined,
+              },
+            },
+          ],
         });
-        const generated = generateNativeScriptView(DsyNativePopoverSurface, { injector });
-        surface = generated.ref as ComponentRef<DsyNativePopoverSurface>;
-        surface.instance.anchor = anchor;
+        const generated = generateNativeScriptView<
+          DsyNativePlatformPopover | DsyNativePopoverSurface
+        >(presenter ? DsyNativePlatformPopover : DsyNativePopoverSurface, { injector });
+        surface = generated.ref as ComponentRef<unknown>;
+        const layered = presenter ? undefined : (surface.instance as DsyNativePopoverSurface);
+        if (layered) layered.anchor = anchor;
         layer = generated.firstNativeLikeView;
-        root.eachChild((child) => {
-          const view = child as View;
-          background.push({ view, hidden: view.accessibilityHidden });
-          view.accessibilityHidden = true;
-          return true;
-        });
+        if (!layer) throw new Error('The popover did not render a NativeScript view.');
         listen(anchor, 'unloaded', () => close('owner'));
-        listen(anchor, 'layoutChanged', () => surface?.instance.reposition());
+        listen(anchor, 'layoutChanged', () => {
+          if (presenter) updateLayout();
+          else layered?.reposition();
+        });
         for (let parent = anchor.parent; parent; parent = parent.parent)
           listen(parent, 'scroll', () => close('owner'));
         if (anchor.page) listen(anchor.page, 'navigatingFrom', () => close('owner'));
         const suspend = () => close('owner');
         Application.on('suspend', suspend);
         cleanups.push(() => Application.off('suspend', suspend));
+        if (presenter) {
+          const platformSurface = surface.instance as DsyNativePlatformPopover;
+          surface.changeDetectorRef.detectChanges();
+          const owner = anchor.page;
+          if (owner) hideBackground(owner);
+          native = presenter({
+            anchor,
+            view: layer,
+            config,
+            animated: nativeMotionEnabled(this.motion),
+            dismiss: () => close(),
+            measureContentHeight: (width) => platformSurface.measureContentHeight(width),
+          });
+          await native.show();
+          opening = false;
+          if (reason) {
+            dispose();
+            return;
+          }
+          layer.focus();
+          config.initialFocus?.()?.focus();
+          return;
+        }
+        if (!root || !layered)
+          throw new Error('A popover layer requires a NativeScript RootLayout.');
+        root.eachChild((child) => {
+          hideBackground(child as View);
+          return true;
+        });
         if (Application.android) {
           const back = (args: { cancel?: boolean }) => {
             args.cancel = true;
@@ -134,11 +228,11 @@ export class DsyPopoverService {
           dispose();
           return;
         }
-        surface.instance.reposition();
+        layered.reposition();
         surface.changeDetectorRef.detectChanges();
         if (layer.ios)
           (layer.ios as { accessibilityViewIsModal: boolean }).accessibilityViewIsModal = true;
-        const panel = surface.instance.panel()?.nativeElement;
+        const panel = layered.panel()?.nativeElement;
         if (panel) {
           panelMotion = new DsyMotionController(panel, this.motion);
           panel.opacity = 0;
@@ -150,9 +244,9 @@ export class DsyPopoverService {
         config.initialFocus?.()?.focus();
       } catch (error) {
         opening = false;
-        this.errors.handleError(error);
-        if (!reason) reason = 'error';
+        reason ??= 'error';
         dispose();
+        this.errors.handleError(error);
       }
     })();
     const ref: DsyPopoverRef = { close, closed: closed.asObservable(), opened };

@@ -2,9 +2,10 @@ import { Component, ErrorHandler } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { View } from '@nativescript/core';
 import { lastValueFrom } from 'rxjs';
-import { DsyPopoverService } from './popover/popover.service';
+import { DSY_PLATFORM_POPOVER, DsyPopoverService } from './popover/popover.service';
 import { positionPopover } from './popover/position';
 import { DSY_POPOVER_DATA, DsyNativePopoverSurface } from './popover/popover.surface';
+import type { PlatformPopover, PlatformPopoverOptions } from './popover/platform-popover';
 const runtime = vi.hoisted(() => ({
   root: undefined as unknown,
   generated: undefined as unknown,
@@ -16,6 +17,7 @@ vi.mock('@nativescript/core', () => ({
   CSSType: () => () => {},
   AbsoluteLayout: class AbsoluteLayout {},
   isIOS: false,
+  isAndroid: false,
   getRootLayout: () => runtime.root,
   Application: { on: runtime.on, off: runtime.off, android: { on: runtime.on, off: runtime.off } },
 }));
@@ -23,7 +25,7 @@ vi.mock('@nativescript/angular', () => ({
   registerElement: vi.fn(),
   generateNativeScriptView: () => runtime.generated,
 }));
-function setup() {
+function setup(presenter?: (options: PlatformPopoverOptions) => PlatformPopover) {
   const listeners = new Map<string, () => void>();
   const background = { accessibilityHidden: false };
   const root = {
@@ -59,7 +61,10 @@ function setup() {
     focus: vi.fn(),
   };
   TestBed.configureTestingModule({
-    providers: [{ provide: ErrorHandler, useValue: { handleError: vi.fn() } }],
+    providers: [
+      { provide: ErrorHandler, useValue: { handleError: vi.fn() } },
+      { provide: DSY_PLATFORM_POPOVER, useValue: presenter },
+    ],
   });
   return {
     root,
@@ -140,6 +145,41 @@ it('waits for an opening layer before removing it when cancellation arrives duri
   await ref.opened;
   expect(await lastValueFrom(ref.closed)).toBe('owner');
   expect(fixture.root.close).toHaveBeenCalledTimes(1);
+  expect(fixture.destroy).toHaveBeenCalledTimes(1);
+});
+
+it('hosts a native popover without a RootLayout and restores focus after native removal', async () => {
+  let removed!: () => void;
+  const show = vi.fn(async () => {});
+  const close = vi.fn(() => new Promise<void>((resolve) => (removed = resolve)));
+  const reposition = vi.fn();
+  const presenter = vi.fn((_options: PlatformPopoverOptions) => ({ show, close, reposition }));
+  const fixture = setup(presenter);
+  runtime.root = undefined;
+  const page = { accessibilityHidden: false, on: vi.fn(), off: vi.fn() };
+  Object.assign(fixture.anchor, { page });
+
+  const ref = fixture.service.open(fixture.anchor, class Content {}, { presentation: 'native' });
+  await ref.opened;
+  expect(show).toHaveBeenCalledTimes(1);
+  expect(page.accessibilityHidden).toBe(true);
+  expect(fixture.root.open).not.toHaveBeenCalled();
+  const [options] = presenter.mock.calls[0];
+  expect(options.view).toBe(fixture.layer);
+  fixture.listeners.get('layoutChanged')!();
+  fixture.listeners.get('layoutChanged')!();
+  await Promise.resolve();
+  expect(reposition).toHaveBeenCalledTimes(1);
+
+  options.dismiss();
+  ref.close();
+  expect(close).toHaveBeenCalledTimes(1);
+  expect(fixture.focus).not.toHaveBeenCalled();
+  expect(fixture.destroy).not.toHaveBeenCalled();
+  removed();
+  expect(await lastValueFrom(ref.closed)).toBe('dismiss');
+  expect(page.accessibilityHidden).toBe(false);
+  expect(fixture.focus).toHaveBeenCalledTimes(1);
   expect(fixture.destroy).toHaveBeenCalledTimes(1);
 });
 

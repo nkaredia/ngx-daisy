@@ -4,6 +4,7 @@ import type { Observable } from 'rxjs';
 import type { DsyThemeDefinition } from '@ngx-daisy/core/theme';
 export type DsyPopoverCloseReason = 'dismiss' | 'selection' | 'owner' | 'superseded' | 'error';
 export interface DsyPopoverConfig {
+  readonly presentation?: 'native' | 'layer';
   readonly label?: string;
   readonly width?: number | 'anchor';
   readonly maxHeight?: number;
