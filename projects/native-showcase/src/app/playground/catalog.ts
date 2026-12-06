@@ -36,6 +36,11 @@ import { playground as indicators } from '../indicators-demo/playground';
 import { playground as joins } from '../joins-demo/playground';
 import { playground as stacks } from '../stacks-demo/playground';
 import { playground as links } from '../links-demo/playground';
+import { playground as accordions } from '../accordions-demo/playground';
+import { playground as collapses } from '../collapses-demo/playground';
+import { playground as lists } from '../lists-demo/playground';
+import { playground as stats } from '../stats-demo/playground';
+import { playground as statuses } from '../statuses-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -77,4 +82,9 @@ export const nativePlaygrounds = {
   joins,
   stacks,
   links,
+  accordions,
+  collapses,
+  lists,
+  stats,
+  statuses,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;

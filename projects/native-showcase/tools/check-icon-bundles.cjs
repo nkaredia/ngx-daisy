@@ -18,6 +18,7 @@ for (const output of outputs) {
     'chevron-down',
     'chevron-left',
     'chevron-right',
+    'chevron-up',
     'circle',
     'circle-check',
     'circle-x',
