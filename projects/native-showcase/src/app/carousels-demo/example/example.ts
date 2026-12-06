@@ -26,7 +26,7 @@ import type { PlaygroundValues } from '../../playground/types';
 })
 export class NativeCarouselPreview {
   readonly values = input<PlaygroundValues>([]);
-  protected readonly active = linkedSignal(() => this.setting(0, 'activeIndex', 0));
+  protected readonly active = linkedSignal(computed(() => this.setting(0, 'activeIndex', 0)));
   protected readonly fullSlide = computed(
     () => this.setting<DsyCarouselSlideSize>(0, 'slideSize', 'auto') === 'full',
   );

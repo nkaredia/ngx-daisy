@@ -53,17 +53,25 @@ export class DsyDiff {
   readonly sliderClass = input('');
   readonly valueText = input<((position: number) => string) | null>(null);
 
-  private readonly stage = signal({ width: 0, height: 0, rtl: false });
+  private readonly stage = signal({ width: 0, rtl: false });
   protected readonly safePosition = computed(() => displayPercent(this.position()));
   protected readonly presentationHeight = computed(() => {
     const height = this.stageHeight();
     return Number.isFinite(height) && height > 0 ? height : 200;
   });
-  protected readonly width = computed(() => this.stage().width);
-  protected readonly height = computed(() => this.stage().height || this.presentationHeight());
-  protected readonly clip = computed(() => (this.width() * this.safePosition()) / 100);
-  protected readonly beforeX = computed(() => (this.stage().rtl ? this.clip() - this.width() : 0));
-  protected readonly dividerX = computed(() => (this.stage().rtl ? -this.clip() : this.clip()));
+  protected readonly dividerAlignment = computed(() => (this.stage().rtl ? 'right' : 'left'));
+  protected readonly dividerX = computed(() => {
+    const { width, rtl } = this.stage();
+    return (width * this.safePosition() * (rtl ? -1 : 1)) / 100;
+  });
+  protected readonly clipPath = computed(() => {
+    const position = this.safePosition();
+    if (position === 100) return null;
+    const rtl = this.stage().rtl;
+    const first = rtl ? 100 - position : 0;
+    const last = rtl ? 100 : position;
+    return `polygon(${first}% 0%, ${last}% 0%, ${last}% 100%, ${first}% 100%)`;
+  });
   protected readonly beforeName = computed(() =>
     [this.beforeLabel(), this.beforeDescription()].filter(Boolean).join(', '),
   );
@@ -77,15 +85,11 @@ export class DsyDiff {
   protected measure(raw: unknown): void {
     const view = (raw as EventData).object as View;
     const measured = view.getActualSize();
-    if (!measured?.width || !measured.height) return;
+    if (!measured?.width) return;
     const current = this.stage();
     const rtl = view.direction === 'rtl';
-    if (
-      current.width !== measured.width ||
-      current.height !== measured.height ||
-      current.rtl !== rtl
-    )
-      this.stage.set({ ...measured, rtl });
+    if (current.width !== measured.width || current.rtl !== rtl)
+      this.stage.set({ width: measured.width, rtl });
   }
 
   protected update(event: unknown): void {

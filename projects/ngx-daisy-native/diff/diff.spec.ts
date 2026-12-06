@@ -39,18 +39,15 @@ function setup() {
     });
     fixture.detectChanges();
   };
-  const clip = diff.query(By.css('.dsy-native-diff-clip')).nativeElement;
   const before = diff.query(By.css('.dsy-native-diff-before')).nativeElement;
   const slider = diff.query(By.directive(DsyRange));
-  return { fixture, diff, stage, clip, before, slider, measure };
+  return { fixture, diff, stage, before, slider, measure };
 }
 
 it('keeps both layers at the original scale while clipping from the current layout start', () => {
-  const { diff, stage, clip, before, measure, fixture } = setup();
+  const { diff, stage, before, measure, fixture } = setup();
   measure('ltr');
-  expect(clip.width).toBe(80);
-  expect(before.width).toBe(320);
-  expect(before.left).toBe(0);
+  expect(before.style.clipPath).toBe('polygon(0% 0%, 25% 0%, 25% 100%, 0% 100%)');
   expect(stage.nativeElement.accessibilityHidden).toBe(true);
   expect(stage.nativeElement.isUserInteractionEnabled).toBe(false);
   expect(before.querySelector('label').getAttribute('text')).toBe('Original artwork');
@@ -59,11 +56,10 @@ it('keeps both layers at the original scale while clipping from the current layo
   );
 
   measure('rtl');
-  expect(before.left).toBe(-240);
+  expect(before.style.clipPath).toBe('polygon(75% 0%, 100% 0%, 100% 100%, 75% 100%)');
   fixture.componentInstance.position.set(130);
   fixture.detectChanges();
-  expect(clip.width).toBe(320);
-  expect(before.left).toBe(0);
+  expect(before.style.clipPath).toBe('');
   expect(fixture.componentInstance.position()).toBe(130);
 });
 

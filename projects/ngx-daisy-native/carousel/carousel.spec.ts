@@ -22,7 +22,7 @@ class Host {
   readonly size = signal<'auto' | 'full'>('auto');
 }
 
-function setup() {
+async function setup() {
   const fixture = TestBed.createComponent(Host);
   fixture.detectChanges();
   const carousel = fixture.debugElement.query(By.directive(DsyCarousel));
@@ -44,12 +44,12 @@ function setup() {
     }),
   );
   viewport.triggerEventHandler('layoutChanged', {});
-  fixture.detectChanges();
+  await fixture.whenStable();
   return { fixture, carousel, slides, viewport, native, scroll };
 }
 
-it('tracks native user scrolling without snapping back and keeps only the active slide accessible', () => {
-  const { fixture, slides, viewport, native, scroll } = setup();
+it('tracks native user scrolling without snapping back and keeps only the active slide accessible', async () => {
+  const { fixture, slides, viewport, native, scroll } = await setup();
   expect(slides.map((slide) => slide.nativeElement.getAttribute('accessibilityHidden'))).toEqual([
     'false',
     'true',
@@ -65,8 +65,8 @@ it('tracks native user scrolling without snapping back and keeps only the active
   ).toEqual(['false', 'true', 'false']);
 });
 
-it('aligns programmatic navigation once, ignores the native echo and uses the measured full size', () => {
-  const { fixture, carousel, native, scroll, viewport, slides } = setup();
+it('aligns programmatic navigation once, ignores the native echo and uses the measured full size', async () => {
+  const { fixture, carousel, native, scroll, viewport, slides } = await setup();
   const component = carousel.componentInstance as DsyCarousel;
   const host = fixture.componentInstance;
   host.size.set('full');
@@ -90,4 +90,19 @@ it('aligns programmatic navigation once, ignores the native echo and uses the me
   fixture.detectChanges();
   expect(host.index()).toBe(0);
   expect(scroll).toHaveBeenLastCalledWith(0, false);
+});
+
+it('follows a UIKit drag that interrupts a programmatic scroll before its final callback', async () => {
+  const { fixture, carousel, native, scroll, viewport } = await setup();
+  scroll.mockImplementation(() => 0);
+  const component = carousel.componentInstance as DsyCarousel;
+  component.go(1);
+  fixture.detectChanges();
+
+  native.ios = { dragging: true };
+  native.horizontalOffset = 240;
+  viewport.triggerEventHandler('scroll', { scrollX: 240, scrollY: 0 });
+  fixture.detectChanges();
+  expect(fixture.componentInstance.index()).toBe(2);
+  expect(scroll).toHaveBeenCalledExactlyOnceWith(120, false);
 });

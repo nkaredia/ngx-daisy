@@ -29,6 +29,7 @@ import type { PropertyChangeData, Slider } from '@nativescript/core';
   host: {
     '[accessibilityStep]': 'increment()',
     '[isEnabled]': '!disabled() && !readonly() && !hidden()',
+    '[accessibilityState]': 'disabled() || readonly() ? "disabled" : null',
     '[visibility]': 'hidden() ? "collapsed" : "visible"',
     '[class]': 'classes()',
     '[accessibilityLabel]': 'accessibleLabel()',

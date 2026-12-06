@@ -3,6 +3,7 @@ import {
   Component,
   NO_ERRORS_SCHEMA,
   ViewEncapsulation,
+  computed,
   input,
   linkedSignal,
 } from '@angular/core';
@@ -21,7 +22,7 @@ import type { PlaygroundValues } from '../../playground/types';
 })
 export class NativeDiffPreview {
   readonly values = input<PlaygroundValues>([]);
-  protected readonly position = linkedSignal(() => this.setting('position', 50));
+  protected readonly position = linkedSignal(computed(() => this.setting('position', 50)));
 
   protected setting<T>(property: string, fallback: T): T {
     return (this.values()[0]?.[property] ?? fallback) as T;

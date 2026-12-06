@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Directive,
   ElementRef,
   NO_ERRORS_SCHEMA,
@@ -131,13 +132,15 @@ export class DsyCarousel {
     read: ElementRef,
   });
   private readonly motion = inject(DSY_MOTION_CONFIG);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly viewportSize = signal<Size>({ width: 0, height: 0 }, { equal: sameSize });
   private readonly layout = signal<CarouselLayout | null>(null, {
     equal: sameLayout,
   });
   private selectionFromScroll?: { index: number; layout: CarouselLayout };
-  private pendingOffset?: number;
+  private pendingOffset?: { start: number; target: number };
   private previousLayout?: CarouselLayout;
+  private measureQueued = false;
 
   readonly fullExtent = computed(() => {
     if (this.slideSize() !== 'full') return null;
@@ -174,7 +177,7 @@ export class DsyCarousel {
         this.pendingOffset = undefined;
         return;
       }
-      this.pendingOffset = target;
+      this.pendingOffset = { start: current, target };
       untracked(() => {
         if (layout.vertical) viewport.scrollToVerticalOffset(target, animate);
         else viewport.scrollToHorizontalOffset(target, animate);
@@ -202,6 +205,16 @@ export class DsyCarousel {
   }
 
   protected measure(): void {
+    // The viewport can emit layoutChanged before UIKit has placed its scroll content.
+    if (this.measureQueued) return;
+    this.measureQueued = true;
+    void Promise.resolve().then(() => {
+      this.measureQueued = false;
+      if (!this.destroyRef.destroyed) this.measureLayout();
+    });
+  }
+
+  private measureLayout(): void {
     const viewport = this.viewport()?.nativeElement;
     const track = this.track()?.nativeElement;
     if (!viewport || !track || !viewport.isLoaded) return;
@@ -238,13 +251,25 @@ export class DsyCarousel {
 
   protected scrolled(raw: unknown): void {
     const event = raw as ScrollEventData;
+    if (!this.layout()?.maxOffset) this.measureLayout();
     const layout = this.layout();
     if (!layout?.maxOffset || !layout.slides.length) return;
     const offset = layout.vertical ? event.scrollY : event.scrollX;
     if (!Number.isFinite(offset)) return;
-    if (this.pendingOffset !== undefined) {
-      if (Math.abs(offset - this.pendingOffset) <= 1) this.pendingOffset = undefined;
-      return;
+    const native = this.viewport()?.nativeElement.ios as
+      { tracking?: boolean; dragging?: boolean; decelerating?: boolean } | undefined;
+    if (native?.tracking || native?.dragging || native?.decelerating) {
+      this.pendingOffset = undefined;
+    }
+    if (this.pendingOffset) {
+      const { start, target } = this.pendingOffset;
+      if (Math.abs(offset - target) <= 1) {
+        this.pendingOffset = undefined;
+        return;
+      }
+      // A newer scroll can skip the terminal callback of an animated command.
+      if (target > start ? offset < target : offset > target) return;
+      this.pendingOffset = undefined;
     }
 
     const reverse = layout.rtl && !layout.vertical;
