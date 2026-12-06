@@ -1,0 +1,25 @@
+.dsy-native-list {
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  border-radius: var(--radius-box);
+}
+
+.dsy-native-list-row {
+  padding: 12 16;
+  background-color: var(--color-base-100);
+}
+
+.dsy-native-list-divider {
+  border-bottom-color: var(--color-base-300);
+  border-bottom-width: 1;
+}
+
+.dsy-native-list-main {
+  margin-left: 8;
+  vertical-align: middle;
+}
+
+.dsy-native-list-trailing {
+  margin-left: 8;
+  vertical-align: middle;
+}

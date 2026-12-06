@@ -36,6 +36,18 @@ All content remains app-owned native markup: images, labels, layout and actions 
 
 Dividers are decorative and excluded from accessibility traversal. Put meaningful section titles in native heading labels outside the divider. No animation, timer or focus behavior is introduced by these display-only families.
 
+## Lists
+
+Import `DsyList` and `DsyListRow` from `@ngx-daisy/native/list`. Use `StackLayout[dsyList]` around one or more `GridLayout[dsyListRow]` views. Put supporting content in the main slot and mark optional side content with `dsyListLeading` and `dsyListTrailing`. A projected native Button keeps its own activation and accessibility behavior. Set `[divider]="false"` to leave out the row's bottom line.
+
+## Stats
+
+Import `DsyStats` and `DsyStat` from `@ngx-daisy/native/stat`. `FlexboxLayout[dsyStats]` groups metric tiles horizontally with wrapping, or vertically when `orientation="vertical"`. Use `GridLayout[dsyStat]` for an individual tile and its native Label directives `DsyStatTitle`, `DsyStatValue` and `DsyStatDesc`. Mark optional visual content with `dsyStatFigure` and optional actions with `dsyStatActions`.
+
+## Status indicators
+
+Import `DsyStatus` from `@ngx-daisy/native/status` and apply `dsyStatus` to a GridLayout. Set `dsyColor` and `size` for a semantic theme color and a dot size. Pair the dot with visible status text. If the dot carries the only status description, set `label` to expose it as native static text. An empty label keeps the mark decorative.
+
 ## Validation boundaries
 
 Unit checks cover projected action continuity, status changes, heading semantics and divider reflow. Native CSS checks compile all three families through the NativeScript Tailwind adapter and verify theme-token use. Platform bundles and simulator presentation are separate checks; passing a bundle does not establish screen-reader or device rendering correctness.

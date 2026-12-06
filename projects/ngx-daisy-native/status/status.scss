@@ -1,0 +1,17 @@
+.dsy-native-status {
+  background-color: var(--color-base-content);
+  border-radius: 999;
+}
+
+@each $size, $diameter in (xs, 5), (sm, 7), (md, 9), (lg, 12), (xl, 16) {
+  .dsy-native-status-#{$size} {
+    width: #{$diameter};
+    height: #{$diameter};
+  }
+}
+
+@each $color in neutral, primary, secondary, accent, info, success, warning, error {
+  .dsy-native-status-#{$color} {
+    background-color: var(--color-#{$color});
+  }
+}

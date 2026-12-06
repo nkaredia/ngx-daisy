@@ -1,0 +1,19 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Storefront this week"
+    accessibilityRole="header"
+    class="text-xl font-bold mb-4"
+  ></Label>
+  <FlexboxLayout dsyStats [orientation]="orientation()">
+    <GridLayout dsyStat>
+      <Label dsyStatTitle text="Orders shipped"></Label>
+      <Label dsyStatValue text="124"></Label>
+      <Label dsyStatDesc text="18 more than last week"></Label>
+    </GridLayout>
+    <GridLayout dsyStat>
+      <Label dsyStatTitle text="Revenue"></Label>
+      <Label dsyStatValue text="$8,240"></Label>
+      <Label dsyStatDesc text="Across two storefronts"></Label>
+    </GridLayout>
+  </FlexboxLayout>
+</StackLayout>
