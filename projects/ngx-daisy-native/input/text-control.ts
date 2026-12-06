@@ -15,10 +15,9 @@ import type { FormValueControl } from '@angular/forms/signals';
 import type { DsyButtonColor, DsyButtonSize } from '@ngx-daisy/core/button';
 import type { PropertyChangeData, TextField } from '@nativescript/core';
 
-/** Shared native text editing contract. Validation remains owned by Angular schemas. */
+/** Shared presentation and focus behavior for native text fields. */
 @Directive()
-export abstract class DsyTextControl implements FormValueControl<string> {
-  readonly value = model('');
+export abstract class DsyTextControlState {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly hidden = input(false, { transform: booleanAttribute });
@@ -36,7 +35,7 @@ export abstract class DsyTextControl implements FormValueControl<string> {
   readonly size = input<DsyButtonSize>('md');
   readonly variant = input<'bordered' | 'ghost'>('bordered');
   readonly touch = output<void>();
-  private readonly element = inject<ElementRef<TextField>>(ElementRef);
+  protected readonly element = inject<ElementRef<TextField>>(ElementRef);
   private stopKeyboardReveal?: () => void;
   protected readonly classes = computed(() =>
     [
@@ -75,6 +74,15 @@ export abstract class DsyTextControl implements FormValueControl<string> {
     this.releaseKeyboardReveal();
     this.touch.emit();
   }
+}
+
+/** Shared native string editing contract. Validation remains owned by Angular schemas. */
+@Directive()
+export abstract class DsyTextControl
+  extends DsyTextControlState
+  implements FormValueControl<string>
+{
+  readonly value = model('');
 
   protected onTextChange(raw: unknown): void {
     const event = raw as PropertyChangeData;
