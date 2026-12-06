@@ -113,3 +113,16 @@ it('corrects each committed keystroke before the next edit and ignores a model e
   expect(native.text).toBe('AB-12');
   expect(publish.mock.calls).toEqual([['AB-1'], ['AB-12']]);
 });
+
+it('formats a UIKit paste that replaces a selected value and places the caret after the result', () => {
+  const { native, field, publish, propose } = mount();
+  native.selectedTextRange = { start: { offset: 0 }, end: { offset: 2 } };
+  expect(propose(0, 2, 'CD56')).toBe(true);
+  native.text = 'CD56';
+  native.selectedTextRange = { start: { offset: 4 }, end: { offset: 4 } };
+  observer.add.mock.calls[0][1]({ object: native });
+
+  expect(native.text).toBe('CD-56');
+  expect(field.setSelection).toHaveBeenCalledExactlyOnceWith(5, 5);
+  expect(publish).toHaveBeenCalledExactlyOnceWith('CD-56');
+});
