@@ -6,7 +6,7 @@ Check off a family when its native entry point, showcase page and authored examp
 
 ## Loader, Rating and OTP
 
-The iPhone 17 simulator verified Loader pause, resume, determinate ring and section overlay, Rating selection and clearing, and OTP text entry with a leading zero and automatic keyboard dismissal. SMS autofill remains a device check.
+The iPhone 17 simulator verified Loader pause, resume and section overlay, with screenshots of the themed determinate ring and infinity artwork. Rating selection and clearing passed. OTP retained a leading zero, kept all six digits through automatic keyboard dismissal and submitted the verification example. SMS autofill remains a device check.
 
 - [x] Loader (`/loaders`)
 - [x] Rating (`/ratings`)

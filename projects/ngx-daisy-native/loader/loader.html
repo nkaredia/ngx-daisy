@@ -25,14 +25,8 @@
           accessible="false"
           accessibilityHidden="true"
         />
-      } @else if (art(); as shape) {
-        <ContentView
-          [dsyLoaderArtwork]="shape"
-          [progress]="progress()"
-          [class]="motionClasses()"
-          accessible="false"
-          accessibilityHidden="true"
-        />
+      } @else if (art(); as artwork) {
+        <Image [dsyControlIcon]="artwork" [iconSize]="artworkSize()" [class]="motionClasses()" />
       } @else if (variant() === 'bar') {
         @if (progress() !== null) {
           <GridLayout dsyProgress [value]="progress()" [dsyColor]="progressColor()" />
