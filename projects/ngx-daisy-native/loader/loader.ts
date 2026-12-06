@@ -13,9 +13,10 @@ import {
   signal,
 } from '@angular/core';
 import { Application, type View } from '@nativescript/core';
+import { DsyControlIcon } from '@ngx-daisy/native/control-icon';
 import { DSY_MOTION_CONFIG, nativeMotionEnabled } from '@ngx-daisy/native/motion';
 import { DsyProgress } from '@ngx-daisy/native/progress';
-import { DsyLoaderArtwork } from './loader.artwork';
+import { loaderArtwork } from './loader.artwork';
 
 export type DsyLoaderVariant = 'spinner' | 'ring' | 'bar' | 'dots' | 'bars' | 'ball' | 'infinity';
 export type DsyLoaderPlacement = 'inline' | 'overlay' | 'page';
@@ -47,7 +48,7 @@ const autoAnimation = {
 @Component({
   selector: 'GridLayout[dsyLoader]',
   standalone: true,
-  imports: [DsyLoaderArtwork, DsyProgress],
+  imports: [DsyControlIcon, DsyProgress],
   schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './loader.html',
   styleUrl: './loader.scss',
@@ -120,8 +121,13 @@ export class DsyLoader {
   });
   protected readonly art = computed(() => {
     const variant = this.variant();
-    return variant === 'spinner' || variant === 'ring' || variant === 'infinity' ? variant : null;
+    return variant === 'spinner' || variant === 'ring' || variant === 'infinity'
+      ? loaderArtwork(variant, this.progress())
+      : null;
   });
+  protected readonly artworkSize = computed(
+    () => ({ xs: 16, sm: 22, md: 28, lg: 38, xl: 48 })[this.size()],
+  );
   protected readonly hostClasses = computed(
     () => `dsy-native-loader-${this.placement()} dsy-native-loader-color-${this.color()}`,
   );
