@@ -1,6 +1,6 @@
 import { Component, ErrorHandler } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { View } from '@nativescript/core';
+import type { AbsoluteLayout, View } from '@nativescript/core';
 import { lastValueFrom } from 'rxjs';
 import { DSY_PLATFORM_POPOVER, DsyPopoverService } from './popover/popover.service';
 import { positionPopover } from './popover/position';
@@ -214,4 +214,76 @@ it('keeps the panel hidden before entrance and lets animation own opacity across
   fixture.componentInstance.reposition();
   fixture.detectChanges();
   expect(panel.opacity).toBe(0.4);
+});
+
+it('leaves page accessibility and editor focus intact in a nonmodal layer', async () => {
+  const presenter = vi.fn();
+  const fixture = setup(presenter);
+  const initialFocus = vi.fn();
+  const ref = fixture.service.open(fixture.anchor, PreviewContent, {
+    presentation: 'native',
+    interaction: 'nonmodal',
+    initialFocus,
+  });
+  await ref.opened;
+
+  expect(presenter).not.toHaveBeenCalled();
+  expect(fixture.root.open).toHaveBeenCalledOnce();
+  expect(fixture.background.accessibilityHidden).toBe(false);
+  expect(fixture.layer.focus).not.toHaveBeenCalled();
+  expect(initialFocus).not.toHaveBeenCalled();
+
+  ref.close();
+  expect(await lastValueFrom(ref.closed)).toBe('dismiss');
+  expect(fixture.focus).not.toHaveBeenCalled();
+  expect(fixture.destroy).toHaveBeenCalledOnce();
+});
+
+it('passes taps outside a nonmodal suggestions panel back to the page', () => {
+  TestBed.configureTestingModule({
+    providers: [
+      {
+        provide: DSY_POPOVER_DATA,
+        useValue: { content: PreviewContent, config: { interaction: 'nonmodal' }, close: vi.fn() },
+      },
+    ],
+  });
+  const fixture = TestBed.createComponent(DsyNativePopoverSurface);
+  fixture.detectChanges();
+  const overlay = fixture.componentInstance.overlay()!.nativeElement as AbsoluteLayout;
+  expect(overlay.isPassThroughParentEnabled).toBe(true);
+  expect(fixture.nativeElement.querySelector('.dsy-native-popover-backdrop')).toBeNull();
+});
+
+it('positions suggestions above the keyboard even if it covers the focused editor', () => {
+  TestBed.configureTestingModule({
+    providers: [
+      {
+        provide: DSY_POPOVER_DATA,
+        useValue: { content: PreviewContent, config: { interaction: 'nonmodal' }, close: vi.fn() },
+      },
+    ],
+  });
+  const fixture = TestBed.createComponent(DsyNativePopoverSurface);
+  fixture.detectChanges();
+  const surface = fixture.componentInstance;
+  const overlay = surface.overlay()!.nativeElement;
+  overlay.getActualSize = () => ({ width: 402, height: 874 });
+  Object.defineProperty(overlay, 'ios', {
+    value: {
+      keyboardLayoutGuide: {
+        layoutFrame: { origin: { x: 0, y: 583 }, size: { width: 402, height: 291 } },
+      },
+    },
+  });
+  surface.anchor = {
+    getLocationRelativeTo: () => ({ x: 53, y: 651 }),
+    getActualSize: () => ({ width: 295, height: 48 }),
+  } as unknown as View;
+  surface.measureContent(180);
+  fixture.detectChanges();
+
+  expect(surface.anchorVisible()).toBe(true);
+  expect(surface.position()).toMatchObject({ side: 'top', top: 391 });
+  expect(surface.panel()!.nativeElement.visibility).toBe('visible');
 });

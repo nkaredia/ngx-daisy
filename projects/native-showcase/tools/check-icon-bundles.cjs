@@ -12,9 +12,12 @@ for (const output of outputs) {
   ].map((match) => match[1]);
   assert.deepEqual([...new Set(lucideModules)].sort(), [
     'archive',
+    'calendar-days',
     'chart-no-axes-column',
     'check',
     'chevron-down',
+    'chevron-left',
+    'chevron-right',
     'circle',
     'circle-check',
     'circle-x',

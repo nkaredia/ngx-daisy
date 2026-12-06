@@ -1,0 +1,12 @@
+<ng-content />
+<ng-template #menuOption let-item>
+  @if (optionFor(item.id); as option) {
+    <ng-container
+      [ngTemplateOutlet]="optionTemplate()?.template ?? null"
+      [ngTemplateOutletContext]="{
+        $implicit: option,
+        active: activeOption()?.value === option.value,
+      }"
+    />
+  }
+</ng-template>

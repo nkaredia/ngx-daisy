@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 28 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 45 routes, the separate Input Masking guide, and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 31 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 42 routes, the separate Input Masking guide, and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -14,15 +14,15 @@ The iPhone 17 simulator verified Loader pause, resume and section overlay, with 
 
 ## Form composition and pickers
 
-The iPhone 17 simulator verified tapping a Label to focus and edit its field, showing and clearing a Validator error after editing, and narrowing and restoring a list with Filter. Build Datepicker on Calendar, and share the anchored selection and text editing behavior across the search controls. See [native field patterns](native-form-composition.md).
+The iPhone 17 simulator verified Label focus, Validator error recovery, and Filter selection and clearing. Calendar displayed localized dates, enforced availability and accepted a day. Datepicker accepted a typed date, opened its calendar from an active editor and committed a different day. Autocomplete kept the keyboard open through filtering, then committed a custom row and dismissed. See [native field patterns](native-form-composition.md), [Calendar and Datepicker](native-calendar.md) and [Autocomplete](native-data-inputs.md#autocomplete).
 
 - [x] Label (`/labels`)
 - [x] Validator (`/validators`)
 - [x] Filter (`/filters`)
-- [ ] Calendar (`/calendars`)
-- [ ] Datepicker (`/datepickers`)
+- [x] Calendar (`/calendars`)
+- [x] Datepicker (`/datepickers`)
 - [ ] Searchable Select (`/searchable-selects`)
-- [ ] Autocomplete (`/autocompletes`)
+- [x] Autocomplete (`/autocompletes`)
 - [ ] File Input (`/file-inputs`)
 
 ### Input Masking guide

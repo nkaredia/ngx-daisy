@@ -1,0 +1,39 @@
+.dsy-native-calendar {
+  border-radius: var(--radius-box);
+  background-color: var(--color-base-100);
+}
+
+.dsy-native-calendar-header {
+  margin-bottom: 8;
+}
+
+.dsy-native-calendar-title,
+.dsy-native-calendar-weekday {
+  text-align: center;
+  color: var(--color-base-content);
+}
+
+.dsy-native-calendar-title {
+  vertical-align: middle;
+  font-size: 16;
+  font-weight: 600;
+}
+
+.dsy-native-calendar-invalid {
+  color: var(--color-error);
+}
+
+.dsy-native-calendar-weekday {
+  margin-bottom: 4;
+  font-size: 12;
+  font-weight: 600;
+}
+
+.dsy-native-calendar-day.dsy-button {
+  min-width: 0;
+  padding: 0;
+}
+
+.dsy-native-calendar-outside {
+  opacity: 0.65;
+}

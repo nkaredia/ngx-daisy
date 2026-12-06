@@ -10,20 +10,32 @@ export class DsyNativeMenuService {
   private readonly injector = inject(Injector);
   open(
     anchor: View,
-    items: readonly DsyNativeMenuItem[],
+    items: readonly DsyNativeMenuItem[] | (() => readonly DsyNativeMenuItem[]),
     options: DsyNativeMenuOptions,
   ): DsyNativeMenuRef {
     let ref: DsyPopoverRef;
     let active = true;
+    const currentItems = typeof items === 'function' ? items : () => items;
     const choose = (id: string) => {
-      if (!active || !items.some((item) => item.id === id && !item.disabled)) return;
+      if (!active || !currentItems().some((item) => item.id === id && !item.disabled)) return;
       active = false;
       options.selected(id);
       ref.close('selection');
     };
     const injector = Injector.create({
       parent: options.injector ?? this.injector,
-      providers: [{ provide: DSY_MENU_DATA, useValue: { items, options, choose } }],
+      providers: [
+        {
+          provide: DSY_MENU_DATA,
+          useValue: {
+            get items() {
+              return currentItems();
+            },
+            options,
+            choose,
+          },
+        },
+      ],
     });
     ref = this.popovers.open(anchor, DsyNativeMenuSurface, { ...options, injector });
     ref.closed.subscribe(() => (active = false));

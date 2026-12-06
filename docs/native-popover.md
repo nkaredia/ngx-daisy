@@ -30,6 +30,7 @@ The service defaults to `presentation: 'layer'`. Pass `presentation: 'native'` t
 | Property        | Behavior                                                                                                 |
 | --------------- | -------------------------------------------------------------------------------------------------------- |
 | `presentation`  | `'layer'` by default or `'native'` for the iOS or Android popover                                        |
+| `interaction`   | `'modal'` by default. `'nonmodal'` uses the layer and lets the anchor retain focus.                      |
 | `label`         | Visible panel heading alongside an accessible close control                                              |
 | `width`         | A DIP number or `'anchor'` (the default), bounded to the available width                                 |
 | `maxHeight`     | Maximum panel height, 360 DIP by default. Long content scrolls.                                          |
@@ -60,6 +61,8 @@ if (popovers.closeActive()) {
 ```
 
 During presentation, the service hides the underlying page from accessibility for a platform popover or hides the RootLayout's background views for a layered popover. It restores their previous state during cleanup. iOS exposes modal accessibility scope and the accessibility escape action. On ordinary dismissal, focus returns to the loaded trigger unless disabled by configuration. Owner disposal and replacement skip focus restoration. Give custom interactive controls meaningful native labels and keep decorative views out of accessibility traversal.
+
+Autocomplete uses the nonmodal layer so people can keep editing while suggestions update. The page remains accessible, taps outside the panel reach the page, and the focused editor retains the keyboard. The panel follows its anchor during scrolling and fits around the iOS keyboard. The owning control handles dismissal when editing ends. [Native Autocomplete](native-data-inputs.md#autocomplete)
 
 ## Panel appearance
 

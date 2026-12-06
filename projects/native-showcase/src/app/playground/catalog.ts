@@ -26,6 +26,9 @@ import { playground as otp } from '../otp-demo/playground';
 import { playground as filters } from '../filters-demo/playground';
 import { playground as labels } from '../labels-demo/playground';
 import { playground as validators } from '../validators-demo/playground';
+import { playground as autocompletes } from '../autocompletes-demo/playground';
+import { playground as calendars } from '../calendars-demo/playground';
+import { playground as datepickers } from '../datepickers-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -57,4 +60,7 @@ export const nativePlaygrounds = {
   filters,
   labels,
   validators,
+  autocompletes,
+  calendars,
+  datepickers,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;

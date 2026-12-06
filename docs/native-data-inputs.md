@@ -1,6 +1,6 @@
 # Native Data Input
 
-Input, Textarea, Toggle, Checkbox, Radio, Range, Rating, OTP and Filter each have a native secondary entry point and a dedicated showcase page. See [native form composition](native-form-composition.md) for Select, Form Field and Fieldset.
+Input, Textarea, Toggle, Checkbox, Radio, Range, Rating, OTP, Filter and Autocomplete each have a native secondary entry point and a dedicated showcase page. See [native form composition](native-form-composition.md) for Select, Form Field and Fieldset.
 
 | Family   | Import                       | Native host             | Signal Forms contract      |
 | -------- | ---------------------------- | ----------------------- | -------------------------- |
@@ -158,3 +158,24 @@ readonly statuses: readonly DsyFilterOption[] = [
 Use `null` for no filter. Choosing a chip keeps the selected chip and a clear button visible. Clearing only updates that field. The app uses the selected value to filter results. An app-provided value without a matching option remains in the model, with the available chips and the clear button visible. Direct `[(value)]` binding also works.
 
 A selection or clear emits `touch` when it changes the value. Signal Forms controls validation, disabled, read-only and hidden state. Labels and descriptions can inherit from `DsyFormField` or be provided explicitly. Set `resetLabel` to localize the clear button's accessible name. Use `dsyColor` and `size` for theme styling, or `optionClass` and `resetClass` for individual slots.
+
+## Autocomplete
+
+Import `DsyAutocomplete` from `@ngx-daisy/native/autocomplete`. Apply `dsyAutocomplete` to a native `TextField`, then bind `[(value)]` or an Angular Signal Forms string field. Typing updates the field immediately. Choosing a suggestion writes its original string value and emits `optionSelected`. Use the app's form schema when a value must come from the suggestions.
+
+```html
+<TextField dsyAutocomplete label="Destination" [options]="cities" [formField]="fields.destination">
+  <ng-template dsyAutocompleteOption let-city let-active="active">
+    <StackLayout>
+      <label [text]="city.label ?? city.value" [class.font-bold]="active"></label>
+      <label [text]="city.description ?? ''" textWrap="true"></label>
+    </StackLayout>
+  </ng-template>
+</TextField>
+```
+
+Import `DsyAutocompleteOptionTemplate` to project custom option visuals. Give each option a distinct `value`, an optional `label` or `description`, and optional `disabled` state. The built-in native row handles selection, accessible labels and disabled behavior. Templates can contain layouts, labels, badges and decorative icons. The template receives the original option and an `active` flag for the available suggestion accepted by the keyboard's Return action.
+
+Suggestions match the typed text case-insensitively against option values and labels. `minQueryLength` defaults to one. Set it to zero to show suggestions as soon as an empty field receives focus. The panel follows the field and fits around the iOS keyboard. An app's existing RootLayout supplies the layer. The editor keeps its focus while suggestions update. Choosing an option closes the suggestions and dismisses the keyboard. Call `close()` to dismiss the suggestions and leave the editor active. [UIKit keyboard layout](https://developer.apple.com/documentation/uikit/uiview/keyboardlayoutguide)
+
+Use `placeholder`, `label`, `description` and the input theme properties to configure the text field. `inputClass`, `panelClass` and `optionClass` style the respective slots. `maxHeight` bounds the scrolling results panel. A user selection or blur emits `touch` once per focus session.

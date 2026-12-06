@@ -21,6 +21,7 @@ import {
 } from './popover.surface';
 import { createAndroidPopover } from './platform-android';
 import { createIOSPopover } from './platform-ios';
+import { observeKeyboardFrame } from './keyboard-viewport';
 import type { PlatformPopover } from './platform-popover';
 import type {
   DsyPopoverCloseReason,
@@ -49,8 +50,9 @@ export class DsyPopoverService {
     return true;
   }
   open(anchor: View, content: DsyPopoverContent, config: DsyPopoverConfig = {}): DsyPopoverRef {
+    const modal = config.interaction !== 'nonmodal';
     const presenter =
-      config.presentation === 'native' && !config.backdropClass
+      modal && config.presentation === 'native' && !config.backdropClass
         ? this.createPlatformPopover
         : undefined;
     const root = presenter ? undefined : getRootLayout();
@@ -82,6 +84,7 @@ export class DsyPopoverService {
       surface?.destroy();
       if (this.active?.ref === ref) this.active = undefined;
       if (
+        modal &&
         config.restoreFocus !== false &&
         anchor.isLoaded &&
         reason !== 'owner' &&
@@ -179,7 +182,10 @@ export class DsyPopoverService {
           else layered?.reposition();
         });
         for (let parent = anchor.parent; parent; parent = parent.parent)
-          listen(parent, 'scroll', () => close('owner'));
+          listen(parent, 'scroll', () => {
+            if (modal) close('owner');
+            else if (!reason) layered?.reposition();
+          });
         if (anchor.page) listen(anchor.page, 'navigatingFrom', () => close('owner'));
         const suspend = () => close('owner');
         Application.on('suspend', suspend);
@@ -209,10 +215,19 @@ export class DsyPopoverService {
         }
         if (!root || !layered)
           throw new Error('A popover layer requires a NativeScript RootLayout.');
-        root.eachChild((child) => {
-          hideBackground(child as View);
-          return true;
-        });
+        if (modal) {
+          root.eachChild((child) => {
+            hideBackground(child as View);
+            return true;
+          });
+        } else {
+          cleanups.push(
+            observeKeyboardFrame(anchor, (frame) => {
+              layered.keyboardFrame = frame;
+              if (!reason && !complete) layered.reposition();
+            }),
+          );
+        }
         if (Application.android) {
           const back = (args: { cancel?: boolean }) => {
             args.cancel = true;
@@ -230,7 +245,7 @@ export class DsyPopoverService {
         }
         layered.reposition();
         surface.changeDetectorRef.detectChanges();
-        if (layer.ios)
+        if (modal && layer.ios)
           (layer.ios as { accessibilityViewIsModal: boolean }).accessibilityViewIsModal = true;
         const panel = layered.panel()?.nativeElement;
         if (panel) {
@@ -240,8 +255,10 @@ export class DsyPopoverService {
           await panelMotion.to({ opacity: 1, scale: { x: 1, y: 1 } }, 180);
           if (reason) return;
         }
-        layer.focus();
-        config.initialFocus?.()?.focus();
+        if (modal) {
+          layer.focus();
+          config.initialFocus?.()?.focus();
+        }
       } catch (error) {
         opening = false;
         reason ??= 'error';

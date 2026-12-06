@@ -21,6 +21,7 @@ import { X } from 'lucide';
 import { DsyTheme, DSY_LIGHT_THEME, resolveNativeTheme } from '@ngx-daisy/native/theme';
 import type { DsyPopoverConfig, DsyPopoverContent } from './popover.types';
 import { ensurePopoverLayer } from './popover.layer';
+import { keyboardViewport, revealKeyboardAnchor, type KeyboardFrame } from './keyboard-viewport';
 import { positionPopover, type PopoverPosition } from './position';
 
 export interface DsyPopoverData {
@@ -47,26 +48,28 @@ function popoverTheme({ theme }: DsyPopoverConfig) {
         class="dsy-native-popover-content"
         (layoutChanged)="measureContent($event)"
       >
-        <GridLayout columns="*, auto" class="dsy-native-popover-heading">
-          <Label
-            [text]="data.config.label ?? 'Actions'"
-            textWrap="true"
-            accessibilityRole="header"
-            verticalAlignment="middle"
-            class="dsy-native-popover-title"
-          ></Label>
-          <Button
-            col="1"
-            dsyButton
-            text=""
-            [dsyControlIcon]="closeIcon"
-            size="xs"
-            variant="ghost"
-            shape="square"
-            accessibilityLabel="Close popover"
-            (pressed)="data.close()"
-          ></Button>
-        </GridLayout>
+        @if (data.config.interaction !== 'nonmodal') {
+          <GridLayout columns="*, auto" class="dsy-native-popover-heading">
+            <Label
+              [text]="data.config.label ?? 'Actions'"
+              textWrap="true"
+              accessibilityRole="header"
+              verticalAlignment="middle"
+              class="dsy-native-popover-title"
+            ></Label>
+            <Button
+              col="1"
+              dsyButton
+              text=""
+              [dsyControlIcon]="closeIcon"
+              size="xs"
+              variant="ghost"
+              shape="square"
+              accessibilityLabel="Close popover"
+              (pressed)="data.close()"
+            ></Button>
+          </GridLayout>
+        }
         @if (template) {
           <ng-container [ngTemplateOutlet]="template" />
         } @else {
@@ -157,21 +160,24 @@ export class DsyNativePlatformPopover {
       width="100%"
       height="100%"
       [iosOverflowSafeArea]="false"
+      [isPassThroughParentEnabled]="!modal"
       (layoutChanged)="reposition()"
       (dismissRequest)="data.close()"
     >
-      <Button
-        text=""
-        class="dsy-native-popover-backdrop"
-        androidElevation="0"
-        androidDynamicElevationOffset="0"
-        [class]="data.config.backdropClass ?? ''"
-        width="100%"
-        height="100%"
-        accessibilityLabel="Close popover"
-        [accessible]="false"
-        (tap)="data.close()"
-      ></Button>
+      @if (modal) {
+        <Button
+          text=""
+          class="dsy-native-popover-backdrop"
+          androidElevation="0"
+          androidDynamicElevationOffset="0"
+          [class]="data.config.backdropClass ?? ''"
+          width="100%"
+          height="100%"
+          accessibilityLabel="Close popover"
+          [accessible]="false"
+          (tap)="data.close()"
+        ></Button>
+      }
       <DsyPopoverPanel
         #panel
         [materialScheme]="theme().colorScheme"
@@ -182,6 +188,7 @@ export class DsyNativePlatformPopover {
         [top]="position().top"
         [width]="position().width"
         [maxHeight]="position().maxHeight"
+        [visibility]="anchorVisible() ? 'visible' : 'collapse'"
         opacity="0"
       >
         <dsy-native-popover-body (contentHeightChange)="measureContent($event)" />
@@ -196,8 +203,10 @@ export class DsyNativePopoverSurface {
   readonly data = inject(DSY_POPOVER_DATA);
   readonly theme = popoverTheme(this.data.config);
   readonly nativeTheme = computed(() => resolveNativeTheme(this.theme()));
+  readonly modal = this.data.config.interaction !== 'nonmodal';
   readonly overlay = viewChild<unknown, ElementRef<View>>('overlay', { read: ElementRef });
   readonly panel = viewChild<unknown, ElementRef<View>>('panel', { read: ElementRef });
+  readonly anchorVisible = signal(true);
   readonly position = signal<PopoverPosition>({
     left: 12,
     top: 12,
@@ -206,7 +215,9 @@ export class DsyNativePopoverSurface {
     side: 'bottom',
   });
   private contentHeight?: number;
+  private revealedAnchor = false;
   anchor?: View;
+  keyboardFrame?: KeyboardFrame;
 
   constructor() {
     ensurePopoverLayer();
@@ -221,10 +232,24 @@ export class DsyNativePopoverSurface {
     const overlay = this.overlay()?.nativeElement;
     const anchor = this.anchor;
     const viewport = overlay?.getActualSize();
-    const point = overlay && anchor?.getLocationRelativeTo(overlay);
+    let point = overlay && anchor?.getLocationRelativeTo(overlay);
     const size = anchor?.getActualSize();
-    if (!point || !size || !viewport?.width || !viewport.height) return;
-    const next = positionPopover({ ...point, ...size }, viewport, {
+    if (!overlay || !anchor || !point || !size || !viewport?.width || !viewport.height) return;
+    const available = this.modal
+      ? viewport
+      : keyboardViewport(overlay, viewport, this.keyboardFrame);
+    if (!this.modal) {
+      const bottom = point.y + size.height;
+      this.anchorVisible.set(bottom > 0 && point.y < viewport.height);
+      const overlap = bottom + 12 - available.height;
+      if (!this.revealedAnchor && available.height < viewport.height && overlap > 0) {
+        this.revealedAnchor = true;
+        if (revealKeyboardAnchor(anchor, overlap)) {
+          point = anchor.getLocationRelativeTo(overlay) ?? point;
+        }
+      }
+    }
+    const next = positionPopover({ ...point, ...size }, available, {
       ...this.data.config,
       contentHeight: this.contentHeight,
     });

@@ -1,0 +1,43 @@
+<StackLayout class="rounded-box bg-base-200 p-3">
+  <Label
+    text="Choose a studio visit"
+    class="mb-1 text-base font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <Label
+    text="The studio is open on weekdays in December and January."
+    class="mb-3 opacity-75"
+    textWrap="true"
+  ></Label>
+  <GridLayout
+    dsyCalendar
+    [value]="visit()"
+    (valueChange)="visit.set($event)"
+    [label]="setting('label', 'Studio visit')"
+    [description]="setting('description', '')"
+    [startAt]="setting('startAt', '2026-12-01')"
+    [minDate]="setting('minDate', '2026-12-01')"
+    [maxDate]="setting('maxDate', '2027-01-31')"
+    [dateFilter]="isOpen"
+    [dateClass]="closedDayClass"
+    [locale]="setting('locale', 'en-US')"
+    [firstDayOfWeek]="setting('firstDayOfWeek', 1)"
+    [previousMonthLabel]="setting('previousMonthLabel', 'Previous month')"
+    [nextMonthLabel]="setting('nextMonthLabel', 'Next month')"
+    [panelClass]="setting('panelClass', '')"
+    [navigationClass]="setting('navigationClass', '')"
+    [weekdayClass]="setting('weekdayClass', '')"
+    [disabled]="setting('disabled', false)"
+    [readonly]="setting('readonly', false)"
+    [hidden]="setting('hidden', false)"
+    [invalid]="setting('invalid', false)"
+    [touched]="setting('touched', false)"
+  >
+    <Label
+      dsyCalendarFooter
+      [text]="visitSummary()"
+      class="dsy-studio-date-summary"
+      textWrap="true"
+    ></Label>
+  </GridLayout>
+</StackLayout>

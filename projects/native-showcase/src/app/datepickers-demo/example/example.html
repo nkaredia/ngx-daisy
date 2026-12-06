@@ -1,0 +1,43 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Schedule your delivery"
+    class="text-xl font-bold mb-2"
+    accessibilityRole="header"
+  ></Label>
+  <Label
+    text="Type a delivery date or choose one from the calendar."
+    class="mb-4"
+    textWrap="true"
+  ></Label>
+  <Label text="Delivery date" class="font-semibold mb-2"></Label>
+  <GridLayout
+    dsyDatepicker
+    [value]="date()"
+    (valueChange)="date.set($event)"
+    [minDate]="setting('minDate', '2026-12-07')"
+    [maxDate]="setting('maxDate', '2027-01-15')"
+    [startAt]="setting('startAt', '2026-12-10')"
+    [locale]="setting('locale', 'en-US')"
+    [firstDayOfWeek]="setting('firstDayOfWeek', 0)"
+    [disabled]="setting('disabled', false)"
+    [readonly]="setting('readonly', false)"
+    [hidden]="setting('hidden', false)"
+    [invalid]="setting('invalid', false)"
+    [touched]="setting('touched', false)"
+    [label]="setting('label', 'Delivery date')"
+    [description]="setting('description', '')"
+    [triggerLabel]="setting('triggerLabel', 'Choose delivery date')"
+    [parseMessage]="setting('parseMessage', 'Enter a date in YYYY-MM-DD format.')"
+    [size]="size()"
+    [dsyColor]="color()"
+    [inputClass]="setting('inputClass', '')"
+    [triggerClass]="setting('triggerClass', '')"
+    [panelClass]="setting('panelClass', '')"
+  />
+  <Label
+    [text]="date() ? 'Delivery scheduled for ' + date() : 'Choose a delivery date.'"
+    class="text-sm mt-3"
+    textWrap="true"
+    accessibilityLiveRegion="polite"
+  ></Label>
+</StackLayout>
