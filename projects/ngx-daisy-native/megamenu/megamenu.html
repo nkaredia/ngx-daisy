@@ -1,0 +1,17 @@
+<FlexboxLayout [flexDirection]="vertical() ? 'column' : 'row'" flexWrap="wrap">
+  @for (item of items(); track item; let index = $index) {
+    <Button
+      dsyButton
+      dsyMegamenuTrigger
+      class="dsy-native-megamenu-trigger"
+      [class]="buttonClass()"
+      variant="ghost"
+      [size]="size()"
+      [text]="item.label()"
+      [dsyControlIcon]="chevron"
+      [disabled]="item.disabled()"
+      [active]="activeIndex() === index"
+      (pressed)="toggle(index)"
+    ></Button>
+  }
+</FlexboxLayout>

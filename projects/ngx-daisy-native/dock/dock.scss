@@ -1,0 +1,17 @@
+.dsy-native-dock {
+  background-color: var(--color-base-100);
+  border-top-color: var(--color-base-300);
+  border-top-width: 1;
+  padding: 4 8;
+}
+
+@each $size, $padding in (xs: 2, sm: 4, md: 6, lg: 8, xl: 10) {
+  .dsy-native-dock-#{$size} {
+    padding-top: $padding;
+    padding-bottom: $padding;
+  }
+}
+
+.dsy-native-dock-item {
+  horizontal-align: stretch;
+}
