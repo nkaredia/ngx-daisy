@@ -1,0 +1,20 @@
+.dsy-native-file-input-surface {
+  border-width: var(--border);
+  border-color: var(--color-base-300);
+  border-radius: var(--radius-field);
+  background-color: var(--color-base-100);
+}
+
+.dsy-native-file-input-ghost {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.dsy-native-file-input-error {
+  border-color: var(--color-error);
+}
+
+.dsy-native-file-input-status {
+  padding: 6 10;
+  vertical-align: middle;
+}

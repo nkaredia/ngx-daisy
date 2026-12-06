@@ -1,6 +1,6 @@
 # Native Data Input
 
-Input, Textarea, Toggle, Checkbox, Radio, Range, Rating, OTP, Filter and Autocomplete each have a native secondary entry point and a dedicated showcase page. See [native form composition](native-form-composition.md) for Select, Form Field and Fieldset.
+Input, Textarea, Toggle, Checkbox, Radio, Range, Rating, OTP, Filter, Autocomplete and File Input each have a native secondary entry point and a dedicated showcase page. See [native form composition](native-form-composition.md) for Select, Form Field and Fieldset.
 
 | Family   | Import                       | Native host             | Signal Forms contract      |
 | -------- | ---------------------------- | ----------------------- | -------------------------- |
@@ -179,3 +179,21 @@ Import `DsyAutocompleteOptionTemplate` to project custom option visuals. Give ea
 Suggestions match the typed text case-insensitively against option values and labels. `minQueryLength` defaults to one. Set it to zero to show suggestions as soon as an empty field receives focus. The panel follows the field and fits around the iOS keyboard. An app's existing RootLayout supplies the layer. The editor keeps its focus while suggestions update. Choosing an option closes the suggestions and dismisses the keyboard. Call `close()` to dismiss the suggestions and leave the editor active. [UIKit keyboard layout](https://developer.apple.com/documentation/uikit/uiview/keyboardlayoutguide)
 
 Use `placeholder`, `label`, `description` and the input theme properties to configure the text field. `inputClass`, `panelClass` and `optionClass` style the respective slots. `maxHeight` bounds the scrolling results panel. A user selection or blur emits `touch` once per focus session.
+
+## File Input
+
+Import `DsyFileInput` and `DsyNativeFile` from `@ngx-daisy/native/file-input`. Apply `dsyFileInput` to a `StackLayout` and bind a nullable `readonly DsyNativeFile[]` value through Signal Forms or `[(value)]`. Use `multiple` for more than one file and set `accept` to comma-separated MIME types or extensions. Apps can validate the returned files with their Angular form schema.
+
+```html
+<StackLayout
+  dsyFileInput
+  label="Receipts"
+  accept="application/pdf,image/*"
+  multiple
+  [formField]="expense.receipts"
+></StackLayout>
+```
+
+An attachment contains its `uri` and display `name`, with `type` and byte `size` when available. iOS returns a temporary sandbox copy and its local `path`. Android returns a content URI that the app can read through `ContentResolver`. The consuming app owns reading, upload and any longer-term storage. [UIKit document picker](https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller) · [Android document access](https://developer.android.com/guide/topics/providers/document-provider)
+
+Selecting files replaces the current value and emits `selectionChange`. Dismissing the system picker preserves the existing value. Use `clear()` to remove the selection. Use `browseLabel`, `clearLabel`, and `emptyText` to customize text and `inputClass`, `buttonClass`, and `statusClass` for styling. The control inherits its label and hint from `DsyFormField` unless explicit inputs supply them.
