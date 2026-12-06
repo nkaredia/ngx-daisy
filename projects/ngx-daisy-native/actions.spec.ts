@@ -1,16 +1,19 @@
 import { DsyButton } from '@ngx-daisy/native/button';
 import { FormField, form, disabled } from '@angular/forms/signals';
-import { Component, NO_ERRORS_SCHEMA, viewChild, signal } from '@angular/core';
+import { Component, ElementRef, NO_ERRORS_SCHEMA, viewChild, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Subject, ReplaySubject } from 'rxjs';
 import { DsyPopoverService } from '@ngx-daisy/native/popover';
+const platform = vi.hoisted(() => ({ ios: false }));
 vi.mock('@nativescript/core', () => ({
   GridLayout: class GridLayout {},
   RootLayout: class RootLayout {},
   CSSType: () => () => {},
   AbsoluteLayout: class AbsoluteLayout {},
-  isIOS: false,
+  get isIOS() {
+    return platform.ios;
+  },
   isAndroid: false,
   getRootLayout: vi.fn(),
   Application: {},
@@ -89,22 +92,38 @@ function nativeDialog() {
 
 describe('Native Actions', () => {
   it('keeps the current iOS button foreground when pressed, including theme changes', () => {
-    const fixture = TestBed.createComponent(FabHost);
-    fixture.detectChanges();
-    const button = fixture.debugElement.query(By.directive(DsyButton));
+    platform.ios = true;
+    const actionWithHandler = vi.fn((press: () => void) => press);
+    vi.stubGlobal('UIAction', { actionWithHandler });
+    vi.stubGlobal('UIAccessibilityIsReduceMotionEnabled', () => true);
     let foreground = { name: 'light foreground' };
     const setTitleColorForState = vi.fn();
-    button.nativeElement.ios = {
-      titleColorForState: vi.fn(() => foreground),
-      setTitleColorForState,
+    const button = {
+      isLoaded: true,
+      on: vi.fn(),
+      off: vi.fn(),
+      ios: {
+        addActionForControlEvents: vi.fn(),
+        removeActionForControlEvents: vi.fn(),
+        titleColorForState: vi.fn(() => foreground),
+        setTitleColorForState,
+      },
     };
-    button.triggerEventHandler('touch', { action: 'down' });
-    expect(setTitleColorForState).toHaveBeenLastCalledWith(foreground, 1);
-    foreground = { name: 'app foreground override' };
-    button.triggerEventHandler('touch', { action: 'down' });
-    expect(setTitleColorForState).toHaveBeenLastCalledWith(foreground, 1);
-    delete button.nativeElement.ios;
-    expect(() => button.triggerEventHandler('touch', { action: 'down' })).not.toThrow();
+    try {
+      TestBed.configureTestingModule({
+        providers: [{ provide: ElementRef, useValue: new ElementRef(button) }],
+      });
+      TestBed.runInInjectionContext(() => new DsyButton());
+      const press = actionWithHandler.mock.results[0].value;
+      press();
+      expect(setTitleColorForState).toHaveBeenLastCalledWith(foreground, 1);
+      foreground = { name: 'app foreground override' };
+      press();
+      expect(setTitleColorForState).toHaveBeenLastCalledWith(foreground, 1);
+    } finally {
+      platform.ios = false;
+      vi.unstubAllGlobals();
+    }
   });
 
   it('contains dialogs on narrow screens and protects implicit dismissal', () => {

@@ -52,13 +52,12 @@ export type DsyNativeButtonVariant = Exclude<DsyButtonVariant, 'dash'>;
     '[androidElevation]': '0',
     '[androidDynamicElevationOffset]': '0',
     '(tap)': 'onTap($event)',
-    '(touch)': 'preservePressedTextColor()',
   },
 })
 export class DsyButton {
   private readonly view = inject<ElementRef<Button>>(ElementRef).nativeElement;
 
-  protected preservePressedTextColor(): void {
+  private preservePressedTextColor(): void {
     // UIKit system buttons otherwise derive a dimmed highlighted title color.
     // Read the current normal color so themes and app foreground overrides win.
     const button = this.view.ios as
@@ -71,7 +70,11 @@ export class DsyButton {
   }
 
   constructor() {
-    bindNativeFeedback(undefined, () => !this.isDisabled());
+    bindNativeFeedback(
+      undefined,
+      () => !this.isDisabled(),
+      () => this.preservePressedTextColor(),
+    );
   }
   readonly text = input('');
   /** Semantic palette; native `color` remains available for a literal foreground override. */

@@ -94,7 +94,7 @@ Compose themed native surfaces and keep content projected and interactive where 
 On iPhone 17 with iOS 26.5, the UIKit Dropdown opened on one tap, kept custom switches interactive, ignored disabled items, and supported outside dismissal and repeated openings. Its placement stayed anchored during rotation, and the 33-preset theme menu scrolled to the last option. Dark appearance was checked. Select committed a custom Canada option, updated the trigger and dismissed. See [popover verification](native-popover.md#verification).
 
 - [ ] Check VoiceOver navigation, activation, selected and disabled announcements, background isolation, escape, and focus restoration for platform popovers and modal dialogs. Check field labels, validation messages, and status announcements in the wider catalog.
-- [ ] Verify that a single iPhone Button tap emits one `pressed` event. The simulator reproduced a double increment in the Button showcase activation counter.
+- [x] Verify one Button `pressed` event per tap on iPhone. The simulator passed single, rapid double and held presses after the native feedback fix and confirmed the disabled button stayed disabled.
 - [ ] Check hardware keyboard traversal and Escape in the current UIKit presenter, including an editable child inside a Dropdown. Verify software keyboard avoidance and text editing in pickers and forms.
 - [ ] Check accessibility text sizes for wrapping, control reachability, and dismissal in short and long menus. Verify these behaviours across the existing component pages.
 - [ ] Verify [Reduce Motion](native-motion.md) for new components and existing popover, modal, and drawer transitions. Check appearance under iOS Reduce Transparency and Increase Contrast.

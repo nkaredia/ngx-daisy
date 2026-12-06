@@ -27,7 +27,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 async function setup(config = {}) {
   vi.resetModules();
-  const { DsyMotionController, nativeMotionEnabled, bindNativePresence } =
+  const { DsyMotionController, nativeMotionEnabled, bindNativeFeedback, bindNativePresence } =
     await import('./motion/motion');
   const listeners = new Map<string, () => void>();
   const view = {
@@ -65,11 +65,52 @@ async function setup(config = {}) {
   return {
     view,
     listeners,
+    bindNativeFeedback,
     bindNativePresence,
     motion: new DsyMotionController(view as never, config),
     nativeMotionEnabled,
   };
 }
+it('uses iOS control press events for Button feedback and retains title styling under Reduce Motion', async () => {
+  const { view, listeners, bindNativeFeedback } = await setup();
+  const addAction = vi.fn();
+  const removeAction = vi.fn();
+  const actionWithHandler = vi.fn((run: () => void) => ({ run }));
+  vi.stubGlobal('UIAction', { actionWithHandler });
+  Object.assign(view, {
+    ios: { addActionForControlEvents: addAction, removeActionForControlEvents: removeAction },
+  });
+  TestBed.configureTestingModule({
+    providers: [{ provide: ElementRef, useValue: new ElementRef(view) }],
+  });
+  const prepareTitle = vi.fn();
+  TestBed.runInInjectionContext(() => bindNativeFeedback(undefined, () => true, prepareTitle));
+  listeners.get('loaded')?.();
+  const [press, release] = actionWithHandler.mock.results.map(({ value }) => value);
+  expect(addAction.mock.calls).toEqual([
+    [press, 17],
+    [release, 480],
+  ]);
+  expect(listeners.has('touch')).toBe(false);
+
+  runtime.reduced = true;
+  press.run();
+  expect(prepareTitle).toHaveBeenCalledOnce();
+  expect(view.createAnimation).not.toHaveBeenCalled();
+  runtime.reduced = false;
+  press.run();
+  expect(runtime.animations[0].definition).toMatchObject({ scale: { x: 0.96, y: 0.96 } });
+  release.run();
+  expect(runtime.animations[1].definition).toMatchObject({ scale: { x: 1, y: 1 } });
+
+  listeners.get('unloaded')?.();
+  expect(removeAction.mock.calls).toEqual(addAction.mock.calls);
+  listeners.get('loaded')?.();
+  expect(addAction).toHaveBeenCalledTimes(4);
+  TestBed.resetTestingModule();
+  expect(removeAction.mock.calls).toEqual(addAction.mock.calls);
+});
+
 it('honors live iOS Reduce Motion and application opt-out without delaying final state', async () => {
   const { view, motion, nativeMotionEnabled } = await setup();
   runtime.reduced = true;

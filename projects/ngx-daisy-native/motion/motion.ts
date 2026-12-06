@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { Utils, isIOS } from '@nativescript/core';
 import type { Animation, AnimationDefinition, EventData, View } from '@nativescript/core';
+import { bindIOSControlPress } from './ios-press';
 
 declare function UIAccessibilityIsReduceMotionEnabled(): boolean;
 declare const android: {
@@ -108,9 +109,11 @@ export class DsyMotionController {
 export function bindNativeFeedback(
   state?: () => unknown,
   enabled: () => boolean = () => true,
+  prepareIOSButtonPress?: () => void,
 ): void {
   const view = inject<ElementRef<View>>(ElementRef).nativeElement;
-  const motion = new DsyMotionController(view, inject(DSY_MOTION_CONFIG));
+  const config = inject(DSY_MOTION_CONFIG);
+  const motion = new DsyMotionController(view, config);
   if (typeof view.on !== 'function') return;
   const baseline = { x: view.scaleX ?? 1, y: view.scaleY ?? 1 };
   let pressed = false;
@@ -122,24 +125,48 @@ export function bindNativeFeedback(
     view.scaleY = baseline.y;
     pressed = false;
   };
+  const useIOSControl = isIOS && prepareIOSButtonPress !== undefined;
+  const press = () => {
+    if (!enabled()) return;
+    if (useIOSControl) prepareIOSButtonPress();
+    if (!nativeMotionEnabled(config)) return;
+    if (!pressed) {
+      motion.cancel();
+      view.scaleX = baseline.x;
+      view.scaleY = baseline.y;
+    }
+    pressed = true;
+    void motion.to({ scale: { x: baseline.x * 0.96, y: baseline.y * 0.96 } }, 80);
+  };
+  const release = () => {
+    if (!pressed) return;
+    pressed = false;
+    void motion.to({ scale: baseline }, 140);
+  };
   const touch = (raw: EventData) => {
-    const event = raw as EventData & { action?: string };
-    if (event.action === 'down' && enabled() && nativeMotionEnabled(injectConfig)) {
-      if (!pressed) {
-        motion.cancel();
-        view.scaleX = baseline.x;
-        view.scaleY = baseline.y;
-      }
-      pressed = true;
-      void motion.to({ scale: { x: baseline.x * 0.96, y: baseline.y * 0.96 } }, 80);
-    } else if (pressed && (event.action === 'up' || event.action === 'cancel')) {
-      pressed = false;
-      void motion.to({ scale: baseline }, 140);
+    const { action } = raw as EventData & { action?: string };
+    if (action === 'down') press();
+    else if (action === 'up' || action === 'cancel') release();
+  };
+  let disconnect: (() => void) | undefined;
+  const connect = () => {
+    if (disconnect) return;
+    if (useIOSControl) disconnect = bindIOSControlPress(view, press, release);
+    if (!disconnect) {
+      view.on('touch', touch);
+      disconnect = () => view.off('touch', touch);
     }
   };
-  const injectConfig = inject(DSY_MOTION_CONFIG);
-  view.on('touch', touch);
-  view.on('unloaded', reset);
+  const unloaded = () => {
+    reset();
+    if (useIOSControl) {
+      disconnect?.();
+      disconnect = undefined;
+    }
+  };
+  if (useIOSControl) view.on('loaded', connect);
+  if (!useIOSControl || view.isLoaded) connect();
+  view.on('unloaded', unloaded);
   effect(() => {
     const next = state?.();
     const available = enabled();
@@ -150,7 +177,7 @@ export function bindNativeFeedback(
       available &&
       view.isLoaded &&
       !pressed &&
-      nativeMotionEnabled(injectConfig)
+      nativeMotionEnabled(config)
     ) {
       motion.cancel();
       view.scaleX = baseline.x * 0.94;
@@ -163,8 +190,9 @@ export function bindNativeFeedback(
   });
   inject(DestroyRef).onDestroy(() => {
     reset();
-    view.off('touch', touch);
-    view.off('unloaded', reset);
+    disconnect?.();
+    if (useIOSControl) view.off('loaded', connect);
+    view.off('unloaded', unloaded);
   });
 }
 
