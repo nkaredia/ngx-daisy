@@ -13,6 +13,8 @@ The native product carries the existing design language and component concepts i
 
 Each component family and theme foundation has a secondary entry point. Root library entry points do not export components. The packages remain private/provisional.
 
+See the [iOS component backlog](ios-backlog.md) for the remaining families and device verification.
+
 Shared extraction moves the existing Button and Icon type contracts and theme definition/validation into core. Web entry points re-export them to preserve application imports. Web SCSS export stays in the web package. The playground extractor resolves shared contracts from authored source and watches them for changes; it must not fall back to stale built declarations during extraction.
 
 ## First delivery
@@ -31,11 +33,11 @@ Card, Badge and Divider now have native secondary entry points and separate show
 
 ## Native feedback
 
-Alert, Progress and Skeleton now provide contextual status, OS progress/busy indicators and reduced-motion-aware loading placeholders. Each has its own native showcase page. See [native feedback](native-feedback.md) for APIs, announcement ownership and platform differences.
+Alert, Loader, Progress and Skeleton provide contextual status, OS progress and busy indicators, and reduced-motion-aware loading placeholders. Each has its own native showcase page. See [native feedback](native-feedback.md) for APIs, announcement ownership and platform differences.
 
 ## Next component families
 
-Input, Textarea, Toggle, Checkbox, Radio, Range and Select now provide native Data Input controls with Signal Forms contracts and independent showcase pages. Form Field and Fieldset provide reusable composition; see [native Data Input](native-data-inputs.md) and [native form composition](native-form-composition.md). Continue with remaining form controls and Loader. Validate keyboard/focus behavior, accessibility and OS lifecycle on iOS and Android as the catalog expands. Navigation, drawers and overlays need native implementations and native back/dismissal behavior; browser CDK overlays and focus traps do not belong in the native package.
+Input, Textarea, Toggle, Checkbox, Radio, Range, Select, Rating and OTP provide native Data Input controls with Signal Forms contracts and independent showcase pages. Form Field and Fieldset provide reusable composition. Continue with the form composition and picker families in the [iOS component backlog](ios-backlog.md). Verify keyboard, focus, accessibility and OS lifecycle as the catalog expands. See [native Data Input](native-data-inputs.md) and [native form composition](native-form-composition.md).
 
 Do not import web components, DOM globals or browser CSS into core/native. Share portable behavior only when both implementations actually need it. Keep platform-specific rendering and interaction within the corresponding package.
 
