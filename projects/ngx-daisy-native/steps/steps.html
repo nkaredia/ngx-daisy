@@ -1,0 +1,44 @@
+<ScrollView [orientation]="orientation()" scrollBarIndicatorVisible="false">
+  <StackLayout class="dsy-native-steps-list" [class]="listClass()" [orientation]="orientation()">
+    @for (step of items(); track step; let index = $index) {
+      @if (mode() === 'workflow') {
+        <Button
+          #header
+          dsyButton
+          class="dsy-native-step-header"
+          [class]="headerClass()"
+          [text]="numberedLabel(step, index)"
+          [active]="this.index() === index"
+          [variant]="this.index() === index ? 'soft' : 'ghost'"
+          [dsyColor]="step.color() ?? (this.index() === index ? color() : undefined)"
+          [disabled]="!canActivate(index)"
+          [accessibilityLabel]="stepName(step, index, this.index() === index)"
+          [accessibilityHint]="label()"
+          (pressed)="select(index)"
+        ></Button>
+      } @else {
+        <GridLayout columns="auto,*" class="dsy-native-step-milestone">
+          <Image
+            col="0"
+            class="dsy-native-step-marker"
+            [class]="'dsy-native-step-marker-' + (step.color() ?? color() ?? 'default')"
+            [dsyControlIcon]="
+              step.current() ? currentIcon : step.isComplete() ? completeIcon : pendingIcon
+            "
+            [iconSize]="18"
+            verticalAlignment="middle"
+          ></Image>
+          <Label
+            col="1"
+            [text]="numberedLabel(step, index)"
+            [accessibilityLabel]="stepName(step, index, step.current())"
+            textWrap="true"
+          ></Label>
+        </GridLayout>
+      }
+    }
+  </StackLayout>
+</ScrollView>
+<GridLayout class="dsy-native-steps-panels" [class]="panelClass()">
+  <ng-content select="[dsyStep]" />
+</GridLayout>

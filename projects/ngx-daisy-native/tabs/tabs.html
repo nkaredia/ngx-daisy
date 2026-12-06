@@ -1,0 +1,18 @@
+<GridLayout [rows]="vertical() ? '*' : 'auto,auto'" [columns]="vertical() ? 'auto,*' : '*'">
+  <ScrollView
+    [row]="vertical() ? 0 : listPosition()"
+    [col]="vertical() ? listPosition() : 0"
+    [orientation]="orientation()"
+    scrollBarIndicatorVisible="false"
+  >
+    <StackLayout class="dsy-native-tab-list" [class]="listClasses()" [orientation]="orientation()">
+      <ng-content select="[dsyTab]" />
+    </StackLayout>
+  </ScrollView>
+  <GridLayout
+    [row]="vertical() ? 0 : 1 - listPosition()"
+    [col]="vertical() ? 1 - listPosition() : 0"
+  >
+    <ng-content select="[dsyTabPanel]" />
+  </GridLayout>
+</GridLayout>
