@@ -1,0 +1,12 @@
+.dsy-native-footer {
+  background-color: var(--color-base-200);
+  color: var(--color-base-content);
+  border-radius: var(--radius-box);
+  padding: 12;
+}
+.dsy-native-footer-title {
+  font-weight: 600;
+}
+.dsy-native-footer-centered .dsy-native-footer-title {
+  text-align: center;
+}
