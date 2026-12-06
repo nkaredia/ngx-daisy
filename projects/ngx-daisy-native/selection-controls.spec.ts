@@ -243,6 +243,8 @@ describe('Native selection controls', () => {
       expect(checkbox.nativeElement.isEnabled).toBe(false);
       expect(radios.every((radio) => !radio.nativeElement.isEnabled)).toBe(true);
       expect(range.nativeElement.isEnabled).toBe(false);
+      expect(range.nativeElement.getAttribute('accessibilityRole')).toBe('adjustable');
+      expect(range.nativeElement.accessible).toBe(state !== 'concealed');
       if (state !== 'concealed') expect(range.nativeElement.accessibilityState).toBe('disabled');
       if (state === 'concealed') expect(group.nativeElement.visibility).toBe('collapsed');
       checkbox.triggerEventHandler('tap', {});

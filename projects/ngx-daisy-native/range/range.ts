@@ -27,6 +27,9 @@ import type { PropertyChangeData, Slider } from '@nativescript/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
+    accessibilityRole: 'adjustable',
+    '[accessible]': '!hidden()',
+    '[accessibilityHidden]': 'hidden()',
     '[accessibilityStep]': 'increment()',
     '[isEnabled]': '!disabled() && !readonly() && !hidden()',
     '[accessibilityState]': 'disabled() || readonly() ? "disabled" : null',
