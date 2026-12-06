@@ -1,0 +1,47 @@
+<GridLayout
+  class="dsy-native-avatar-frame"
+  [class]="frameClass()"
+  [clipToBounds]="true"
+  [accessibilityHidden]="true"
+  [isUserInteractionEnabled]="false"
+  (loaded)="clipFrame($event)"
+>
+  <GridLayout
+    class="dsy-native-avatar-fallback"
+    [class]="fallbackClass()"
+    [visibility]="imageReady() ? 'collapse' : 'visible'"
+  >
+    <ng-content>
+      <Label [text]="initialsText()" class="dsy-native-avatar-initials"></Label>
+    </ng-content>
+  </GridLayout>
+  @for (source of imageRequests(); track source) {
+    <Image
+      [src]="source"
+      stretch="aspectFill"
+      loadMode="async"
+      class="dsy-native-avatar-image"
+      [class]="imageClass()"
+      [opacity]="imageReady() ? 1 : 0"
+      [accessible]="false"
+      (loaded)="readImage(source, $event)"
+      (imageSourceChange)="readImage(source, $event)"
+      (isLoadingChange)="readImage(source, $event)"
+    ></Image>
+  }
+</GridLayout>
+<GridLayout
+  class="dsy-native-avatar-status"
+  [class]="statusClass()"
+  [accessibilityHidden]="true"
+  [isUserInteractionEnabled]="false"
+>
+  <ng-content select="[dsyAvatarStatus]">
+    @if (status() !== 'none') {
+      <GridLayout
+        class="dsy-native-avatar-status-dot"
+        [class.dsy-native-avatar-online]="status() === 'online'"
+      />
+    }
+  </ng-content>
+</GridLayout>

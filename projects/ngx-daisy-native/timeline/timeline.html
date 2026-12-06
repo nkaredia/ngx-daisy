@@ -1,0 +1,60 @@
+<GridLayout [rows]="vertical() ? '*' : 'auto,auto'" [columns]="vertical() ? '28,*' : '*'">
+  <GridLayout
+    row="0"
+    col="0"
+    [rows]="vertical() ? '22,*' : '22'"
+    [columns]="vertical() ? '*' : '*,22,*'"
+    accessibilityHidden="true"
+    isUserInteractionEnabled="false"
+  >
+    @if (!vertical() && hasPrevious()) {
+      <ContentView
+        row="0"
+        col="0"
+        class="dsy-native-timeline-line dsy-native-timeline-line-horizontal"
+      ></ContentView>
+    }
+    @if (hasNext()) {
+      <ContentView
+        [row]="vertical() ? 1 : 0"
+        [col]="vertical() ? 0 : 2"
+        class="dsy-native-timeline-line"
+        [class.dsy-native-timeline-line-horizontal]="!vertical()"
+        [class.dsy-native-timeline-line-vertical]="vertical()"
+      ></ContentView>
+    }
+    <Image
+      row="0"
+      [col]="vertical() ? 0 : 1"
+      class="dsy-native-timeline-marker"
+      [class]="markerClasses()"
+      [dsyControlIcon]="icon()"
+      [iconSize]="22"
+    ></Image>
+  </GridLayout>
+  <StackLayout
+    [row]="vertical() ? 0 : 1"
+    [col]="vertical() ? 1 : 0"
+    class="dsy-native-timeline-body"
+    [class]="bodyClass()"
+  >
+    @if (title() || time()) {
+      <Label
+        [text]="title() || time()"
+        [accessibilityLabel]="name()"
+        textWrap="true"
+        accessibilityRole="header"
+        class="dsy-native-timeline-title"
+      ></Label>
+      @if (title() && time()) {
+        <Label
+          [text]="time()"
+          textWrap="true"
+          accessibilityHidden="true"
+          class="dsy-native-timeline-time"
+        ></Label>
+      }
+    }
+    <ng-content />
+  </StackLayout>
+</GridLayout>

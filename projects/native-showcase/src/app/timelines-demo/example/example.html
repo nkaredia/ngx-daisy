@@ -1,0 +1,47 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Shipment timeline"
+    class="mb-3 text-lg font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <ng-template #milestones>
+    <StackLayout dsyTimeline [orientation]="orientation()">
+      <GridLayout dsyTimelineItem title="Order confirmed" time="Dec 12 at 9:30 AM" state="complete">
+        <Label text="Payment has cleared." textWrap="true" class="mt-1"></Label>
+      </GridLayout>
+      <GridLayout
+        dsyTimelineItem
+        [title]="setting('title', 'Preparing shipment')"
+        [time]="setting('time', 'Dec 12 at 11:00 AM')"
+        [state]="shipmentState()"
+        [label]="setting('label', '')"
+        [stateLabel]="setting('stateLabel', '')"
+        [dsyColor]="color()"
+        [markerClass]="setting('markerClass', '')"
+        [bodyClass]="setting('bodyClass', '')"
+      >
+        <Label text="The warehouse is preparing your package." textWrap="true" class="mt-1"></Label>
+      </GridLayout>
+      <GridLayout
+        dsyTimelineItem
+        title="Out for delivery"
+        [state]="shipmentState() === 'complete' ? 'current' : 'upcoming'"
+      ></GridLayout>
+    </StackLayout>
+  </ng-template>
+  @if (orientation() === 'horizontal') {
+    <ScrollView orientation="horizontal" scrollBarIndicatorVisible="false">
+      <ng-container [ngTemplateOutlet]="milestones"></ng-container>
+    </ScrollView>
+  } @else {
+    <ng-container [ngTemplateOutlet]="milestones"></ng-container>
+  }
+  <Button
+    dsyButton
+    text="Advance shipment"
+    class="mt-3"
+    variant="outline"
+    [disabled]="shipmentState() === 'complete'"
+    (pressed)="shipmentState.set('complete')"
+  ></Button>
+</StackLayout>

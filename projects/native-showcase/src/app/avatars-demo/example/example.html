@@ -1,0 +1,28 @@
+<GridLayout columns="auto, *" class="dsy-native-avatar-preview bg-base-200 rounded-box p-4">
+  <GridLayout
+    dsyAvatar
+    [src]="teamImage"
+    [label]="setting('label', 'ngx-daisy design team')"
+    [initials]="setting('initials', 'DS')"
+    [status]="setting('status', 'online')"
+    [statusLabel]="setting('statusLabel', '')"
+    [placeholder]="setting('placeholder', false)"
+    [shape]="setting('shape', 'rounded')"
+    [size]="setting('size', 'lg')"
+    [dimension]="setting('dimension')"
+    [decorative]="setting('decorative', false)"
+    [dsyColor]="setting('color', 'primary')"
+    [frameClass]="setting('frameClass', '')"
+    [imageClass]="setting('imageClass', '')"
+    [fallbackClass]="setting('fallbackClass', '')"
+    [statusClass]="setting('statusClass', '')"
+  />
+  <StackLayout col="1" class="ml-3" verticalAlignment="middle">
+    <Label text="Design team" class="text-[20px] font-bold" accessibilityRole="header"></Label>
+    <Label
+      text="Component reviews and design handoffs"
+      class="mt-1 opacity-75"
+      textWrap="true"
+    ></Label>
+  </StackLayout>
+</GridLayout>

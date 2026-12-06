@@ -24,6 +24,14 @@ export const nativePages = [
     description: 'Show how much work is complete, or when work is still underway.',
   },
   {
+    id: 'radial-progress',
+    entryPoint: 'radial-progress',
+    inlineExamples: 'configured',
+    label: 'Radial Progress',
+    category: 'feedback',
+    description: 'Show completed work with a circular progress meter and accessible percentage.',
+  },
+  {
     id: 'skeletons',
     entryPoint: 'skeleton',
     label: 'Skeletons',
@@ -37,6 +45,14 @@ export const nativePages = [
     label: 'Accordions',
     category: 'data-display',
     description: 'Organize related sections into collapsible panels with coordinated expansion.',
+  },
+  {
+    id: 'avatars',
+    entryPoint: 'avatar',
+    inlineExamples: 'configured',
+    label: 'Avatars',
+    category: 'data-display',
+    description: 'Display a person or team with an image, fallback initials, and optional status.',
   },
   {
     id: 'cards',
@@ -53,12 +69,28 @@ export const nativePages = [
     description: 'Make status, categories and small details easy to scan.',
   },
   {
+    id: 'chat',
+    entryPoint: 'chat',
+    inlineExamples: 'configured',
+    label: 'Chat Bubbles',
+    category: 'data-display',
+    description: 'Present incoming and outgoing messages with native metadata and actions.',
+  },
+  {
     id: 'collapses',
     entryPoint: 'collapse',
     inlineExamples: 'configured',
     label: 'Collapse',
     category: 'data-display',
     description: 'Expand a section to reveal additional details and keep its content state.',
+  },
+  {
+    id: 'countdowns',
+    entryPoint: 'countdown',
+    inlineExamples: 'configured',
+    label: 'Countdown',
+    category: 'data-display',
+    description: 'Display a changing time value while your app owns the timer.',
   },
   {
     id: 'dividers',
@@ -310,6 +342,14 @@ export const nativePages = [
     category: 'data-display',
   },
   {
+    id: 'keyboard',
+    entryPoint: 'kbd',
+    inlineExamples: 'configured',
+    label: 'Keyboard Shortcuts',
+    category: 'data-display',
+    description: 'Show individual keys and label keyboard shortcuts as a group.',
+  },
+  {
     id: 'lists',
     entryPoint: 'list',
     inlineExamples: 'configured',
@@ -332,6 +372,14 @@ export const nativePages = [
     label: 'Status Indicators',
     category: 'data-display',
     description: 'Show the condition of a service or item with a compact themed status mark.',
+  },
+  {
+    id: 'timelines',
+    entryPoint: 'timeline',
+    inlineExamples: 'configured',
+    label: 'Timelines',
+    category: 'data-display',
+    description: 'Arrange milestones in native horizontal or vertical timelines.',
   },
 ] as const;
 export type NativePageId = (typeof nativePages)[number]['id'] | 'themes';

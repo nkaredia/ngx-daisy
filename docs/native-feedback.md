@@ -60,6 +60,12 @@ Import `DsyProgress` from `@ngx-daisy/native/progress`. The GridLayout wrapper c
 
 The platform controls indicator geometry and indeterminate animation, like native switches and sliders. This is a busy spinner for unknown work, rather than daisyUI's browser-specific sweeping bar. Apps supply visible descriptive text, cancellation actions and busy-region interaction policy. The component neither polls nor advances progress itself.
 
+## Radial Progress
+
+Import `DsyRadialProgress` from `@ngx-daisy/native/radial-progress` and attach it to a `GridLayout`. Set `value` and `max` to report completed units. The component bounds the displayed ratio to 0–100% and uses the native Loader ring. It leaves the app's value unchanged.
+
+Set `label` to identify the task to assistive technology. The visible percentage is decorative because the ring already announces its value. Set `showValue` to hide the percentage, `dsyColor` and `size` to control appearance, and `ringClass` and `labelClass` to style the internal display slots. The app supplies progress updates.
+
 ## Skeleton
 
 Import `DsySkeleton` from `@ngx-daisy/native/skeleton`. `StackLayout[dsySkeleton]` provides an empty decorative shape:

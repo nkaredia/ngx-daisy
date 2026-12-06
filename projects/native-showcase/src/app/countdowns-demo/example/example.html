@@ -1,0 +1,26 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Session starts in"
+    class="mb-2 text-lg font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <StackLayout class="rounded-box bg-base-100 p-4">
+    <Label
+      dsyCountdown
+      [value]="seconds()"
+      [digits]="setting('digits', 2)"
+      [size]="size()"
+      [label]="setting('label', '') || status()"
+      [announcement]="announcement()"
+    ></Label>
+    <Label text="seconds" class="text-center opacity-75" accessibilityHidden="true"></Label>
+  </StackLayout>
+  <Button
+    dsyButton
+    text="Advance one second"
+    class="mt-3"
+    variant="outline"
+    [disabled]="seconds() === 0"
+    (pressed)="advance()"
+  ></Button>
+</StackLayout>

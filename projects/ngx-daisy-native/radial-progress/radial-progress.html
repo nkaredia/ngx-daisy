@@ -1,0 +1,23 @@
+<GridLayout
+  dsyLoader
+  variant="ring"
+  [value]="percent()"
+  [label]="label()"
+  [dsyColor]="color()"
+  [size]="size()"
+  [indicatorClass]="ringClass()"
+  horizontalAlignment="center"
+></GridLayout>
+@if (showValue()) {
+  <Label
+    [row]="small() ? 1 : 0"
+    [text]="valueText()"
+    horizontalAlignment="center"
+    verticalAlignment="middle"
+    accessible="false"
+    accessibilityHidden="true"
+    class="dsy-native-radial-progress-value"
+    [class.dsy-native-radial-progress-value-below]="small()"
+    [class]="labelClass()"
+  ></Label>
+}

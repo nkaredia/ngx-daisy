@@ -1,0 +1,40 @@
+.dsy-native-timeline-line {
+  background-color: var(--color-base-300);
+}
+
+.dsy-native-timeline-line-horizontal {
+  height: 2;
+  vertical-align: middle;
+}
+
+.dsy-native-timeline-line-vertical {
+  width: 2;
+  horizontal-align: center;
+}
+
+.dsy-native-timeline-marker {
+  color: var(--color-base-content);
+  horizontal-align: center;
+}
+
+@each $color in neutral, primary, secondary, accent, info, success, warning, error {
+  .dsy-native-timeline-marker-#{$color} {
+    color: var(--color-#{$color});
+  }
+}
+
+.dsy-native-timeline-body {
+  padding: 8;
+}
+
+.dsy-native-timeline-title {
+  color: var(--color-base-content);
+  font-size: 16;
+  font-weight: 600;
+}
+
+.dsy-native-timeline-time {
+  color: var(--color-base-content);
+  font-size: 13;
+  opacity: 0.75;
+}

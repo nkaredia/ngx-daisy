@@ -1,0 +1,43 @@
+<GridLayout
+  row="1"
+  [col]="onLeft() ? 0 : 2"
+  verticalAlignment="bottom"
+  class="dsy-native-chat-image"
+  [class]="imageClass()"
+  [visibility]="image() ? 'visible' : 'collapse'"
+>
+  <ng-content select="[dsyChatImage]" />
+</GridLayout>
+<StackLayout
+  row="0"
+  col="1"
+  [horizontalAlignment]="alignment()"
+  class="dsy-native-chat-header"
+  [class]="headerClass()"
+  [visibility]="header() ? 'visible' : 'collapse'"
+>
+  <ng-content select="[dsyChatHeader]" />
+</StackLayout>
+<StackLayout row="1" col="1" [horizontalAlignment]="alignment()" class="dsy-native-chat-message">
+  <ng-content />
+</StackLayout>
+<StackLayout
+  row="2"
+  col="1"
+  [horizontalAlignment]="alignment()"
+  class="dsy-native-chat-footer"
+  [class]="footerClass()"
+  [visibility]="footer() ? 'visible' : 'collapse'"
+>
+  <ng-content select="[dsyChatFooter]" />
+</StackLayout>
+<StackLayout
+  row="3"
+  col="1"
+  [horizontalAlignment]="alignment()"
+  class="dsy-native-chat-actions"
+  [class]="actionsClass()"
+  [visibility]="actions() ? 'visible' : 'collapse'"
+>
+  <ng-content select="[dsyChatActions]" />
+</StackLayout>

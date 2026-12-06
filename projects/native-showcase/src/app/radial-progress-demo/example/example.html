@@ -1,0 +1,27 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label text="Monthly exports" accessibilityRole="header" class="text-xl font-bold mb-3"></Label>
+  <GridLayout columns="auto, *">
+    <GridLayout
+      dsyRadialProgress
+      [value]="value()"
+      [max]="setting('max', 100)"
+      [dsyColor]="setting('color', 'primary')"
+      [size]="setting('size', 'xl')"
+      [label]="setting('label', 'Shipping report export')"
+      [showValue]="setting('showValue', true)"
+      [ringClass]="setting('ringClass', '')"
+      [labelClass]="setting('labelClass', '')"
+    ></GridLayout>
+    <StackLayout col="1" class="ml-3" verticalAlignment="middle">
+      <Label text="Shipping report" class="font-semibold" textWrap="true"></Label>
+      <Label text="Preparing the monthly CSV export" textWrap="true"></Label>
+    </StackLayout>
+  </GridLayout>
+  <Button
+    dsyButton
+    text="Complete export"
+    variant="outline"
+    class="mt-4"
+    (pressed)="value.set(setting('max', 100))"
+  ></Button>
+</StackLayout>

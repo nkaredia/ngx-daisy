@@ -1,0 +1,41 @@
+<StackLayout class="dsy-native-chat-preview bg-base-100 border border-base-300 rounded-box p-4">
+  <Label
+    text="Design handoff"
+    accessibilityRole="header"
+    class="text-[20px] font-bold mb-4"
+  ></Label>
+  <GridLayout
+    dsyChat
+    [position]="setting(0, 'position', 'start')"
+    [imageClass]="setting(0, 'imageClass', '')"
+    [headerClass]="setting(0, 'headerClass', '')"
+    [footerClass]="setting(0, 'footerClass', '')"
+    [actionsClass]="setting(0, 'actionsClass', '')"
+  >
+    <GridLayout dsyAvatar dsyChatImage initials="AM" size="sm" dsyColor="secondary" decorative />
+    <Label dsyChatHeader text="Alex · 9:15 am"></Label>
+    <StackLayout dsyChatBubble [dsyColor]="setting(1, 'color')">
+      <Label text="The release notes are ready for a final review." textWrap="true"></Label>
+    </StackLayout>
+    <Label dsyChatFooter [text]="reviewed() ? 'Reviewed by you' : 'Waiting for review'"></Label>
+    <Button
+      dsyChatActions
+      dsyButton
+      text="Mark reviewed"
+      variant="outline"
+      size="sm"
+      [disabled]="reviewed()"
+      (pressed)="reviewed.set(true)"
+    ></Button>
+  </GridLayout>
+  <GridLayout dsyChat position="end" class="mt-4">
+    <Label dsyChatHeader text="You · 9:17 am"></Label>
+    <StackLayout dsyChatBubble dsyColor="primary">
+      <Label
+        text="Thanks, I’ll read them before we publish this afternoon."
+        textWrap="true"
+      ></Label>
+    </StackLayout>
+    <Label dsyChatFooter text="Sent"></Label>
+  </GridLayout>
+</StackLayout>
