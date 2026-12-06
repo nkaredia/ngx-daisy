@@ -1,4 +1,4 @@
-<GridLayout minHeight="272">
+<GridLayout rows="auto, 196">
   <StackLayout verticalAlignment="top" class="p-4">
     <Label text="Workspace exports" class="text-lg font-semibold mb-1"></Label>
     <Label [text]="description()" textWrap="true" class="mb-4"></Label>
@@ -12,6 +12,7 @@
   </StackLayout>
   <StackLayout
     dsyToast
+    row="1"
     [horizontal]="value('horizontal', 'end')"
     [vertical]="value('vertical', 'bottom')"
     [maxHeight]="value('maxHeight', 180)"
