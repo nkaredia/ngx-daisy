@@ -1,0 +1,41 @@
+<StackLayout class="border border-base-300 rounded-box p-4">
+  <Label text="Plan a trip" class="text-xl font-bold mb-2" accessibilityRole="header"></Label>
+  <Label
+    text="Find a destination or enter a place of your own."
+    textWrap="true"
+    class="mb-3"
+  ></Label>
+  <TextField
+    dsyAutocomplete
+    [value]="destination()"
+    (valueChange)="destination.set($event)"
+    [options]="destinations"
+    [placeholder]="setting('placeholder', 'Type a city name')"
+    [minQueryLength]="setting('minQueryLength', 1)"
+    [maxHeight]="setting('maxHeight', 248)"
+    [inputClass]="setting('inputClass', '')"
+    [panelClass]="setting('panelClass', '')"
+    [optionClass]="setting('optionClass', '')"
+    [label]="setting('label', 'Destination')"
+    [description]="setting('description', 'Type part of a city name to see suggestions.')"
+    [dsyColor]="setting('color', undefined)"
+    [size]="setting('size', 'md')"
+    [variant]="setting('variant', 'bordered')"
+    [disabled]="setting('disabled', false)"
+    [readonly]="setting('readonly', false)"
+    [hidden]="setting('hidden', false)"
+    [invalid]="setting('invalid', false)"
+    [touched]="setting('touched', false)"
+    returnKeyType="done"
+  >
+    <ng-template dsyAutocompleteOption let-city let-active="active">
+      <StackLayout>
+        <Label [text]="city.value" [class.font-bold]="active" textWrap="true"></Label>
+        <Label [text]="city.description ?? ''" textWrap="true" class="text-sm"></Label>
+      </StackLayout>
+    </ng-template>
+  </TextField>
+  @if (location(); as place) {
+    <Label [text]="place" textWrap="true" class="autocomplete-example-location"></Label>
+  }
+</StackLayout>

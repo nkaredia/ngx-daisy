@@ -5,6 +5,8 @@ import type { DsyThemeDefinition } from '@ngx-daisy/core/theme';
 export type DsyPopoverCloseReason = 'dismiss' | 'selection' | 'owner' | 'superseded' | 'error';
 export interface DsyPopoverConfig {
   readonly presentation?: 'native' | 'layer';
+  /** Keeps the anchor and page interactive while the layer is open. */
+  readonly interaction?: 'modal' | 'nonmodal';
   readonly label?: string;
   readonly width?: number | 'anchor';
   readonly maxHeight?: number;
