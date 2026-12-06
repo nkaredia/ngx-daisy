@@ -1,0 +1,32 @@
+@for (option of visibleOptions(); track option.value) {
+  <Button
+    #chip
+    dsyButton
+    class="dsy-native-filter-chip"
+    [class]="optionClass()"
+    [text]="option.label"
+    [active]="value() === option.value"
+    [disabled]="!editable() || !!option.disabled"
+    [dsyColor]="optionColor()"
+    [size]="size()"
+    [textWrap]="true"
+    [accessibilityLabel]="accessibleLabel() + ', ' + option.label"
+    [accessibilityHint]="accessibleDescription()"
+    (pressed)="select(option)"
+  ></Button>
+}
+@if (value() !== null) {
+  <Button
+    #chip
+    dsyButton
+    class="dsy-native-filter-chip"
+    [class]="resetClass()"
+    [dsyControlIcon]="resetIcon"
+    shape="square"
+    variant="ghost"
+    [size]="size()"
+    [disabled]="!editable()"
+    [accessibilityLabel]="resetLabel()"
+    (pressed)="clear()"
+  ></Button>
+}
