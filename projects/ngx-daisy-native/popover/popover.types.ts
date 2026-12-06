@@ -17,6 +17,8 @@ export interface DsyPopoverConfig {
   readonly backdropClass?: string;
   readonly theme?: DsyThemeDefinition | (() => DsyThemeDefinition);
   readonly injector?: Injector;
+  /** Optional Angular content pinned above the scrolling body with its heading. */
+  readonly pinnedHeader?: TemplateRef<unknown>;
   readonly initialFocus?: () => View | undefined;
   readonly restoreFocus?: boolean;
 }

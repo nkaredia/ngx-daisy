@@ -37,70 +37,117 @@ function popoverTheme({ theme }: DsyPopoverConfig) {
 }
 
 @Component({
-  selector: 'dsy-native-popover-body',
+  selector: 'dsy-native-popover-heading',
   standalone: true,
-  imports: [NgTemplateOutlet, NgComponentOutlet, DsyButton, DsyButtonIcon],
+  imports: [DsyButton, DsyButtonIcon],
   schemas: [NO_ERRORS_SCHEMA],
   template: `
-    <ScrollView>
-      <StackLayout
-        #content
-        class="dsy-native-popover-content"
-        (layoutChanged)="measureContent($event)"
-      >
-        @if (data.config.interaction !== 'nonmodal') {
-          <GridLayout columns="*, auto" class="dsy-native-popover-heading">
-            <Label
-              [text]="data.config.label ?? 'Actions'"
-              textWrap="true"
-              accessibilityRole="header"
-              verticalAlignment="middle"
-              class="dsy-native-popover-title"
-            ></Label>
-            <Button
-              col="1"
-              dsyButton
-              text=""
-              [dsyControlIcon]="closeIcon"
-              size="xs"
-              variant="ghost"
-              shape="square"
-              accessibilityLabel="Close popover"
-              (pressed)="data.close()"
-            ></Button>
-          </GridLayout>
-        }
-        @if (template) {
-          <ng-container [ngTemplateOutlet]="template" />
-        } @else {
-          <ng-container
-            [ngComponentOutlet]="component"
-            [ngComponentOutletInjector]="data.config.injector"
-          />
-        }
-      </StackLayout>
-    </ScrollView>
+    <GridLayout columns="*, auto" class="dsy-native-popover-heading">
+      <Label
+        [text]="data.config.label ?? 'Actions'"
+        textWrap="true"
+        accessibilityRole="header"
+        verticalAlignment="middle"
+        class="dsy-native-popover-title"
+      ></Label>
+      <Button
+        col="1"
+        dsyButton
+        text=""
+        [dsyControlIcon]="closeIcon"
+        size="xs"
+        variant="ghost"
+        shape="square"
+        accessibilityLabel="Close popover"
+        (pressed)="data.close()"
+      ></Button>
+    </GridLayout>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+class DsyNativePopoverHeading {
+  readonly data = inject(DSY_POPOVER_DATA);
+  readonly closeIcon = X;
+}
+
+@Component({
+  selector: 'dsy-native-popover-body',
+  standalone: true,
+  imports: [NgTemplateOutlet, NgComponentOutlet, DsyNativePopoverHeading],
+  schemas: [NO_ERRORS_SCHEMA],
+  template: `
+    <GridLayout rows="auto, *">
+      @if (data.config.pinnedHeader; as pinned) {
+        <StackLayout
+          #header
+          class="dsy-native-popover-content dsy-native-popover-pinned-header"
+          (layoutChanged)="measureContent()"
+        >
+          <dsy-native-popover-heading />
+          <ng-container [ngTemplateOutlet]="pinned" />
+        </StackLayout>
+      }
+      <ScrollView row="1">
+        <StackLayout
+          #content
+          class="dsy-native-popover-content"
+          [class.dsy-native-popover-under-pinned-header]="!!data.config.pinnedHeader"
+          (layoutChanged)="measureContent()"
+        >
+          @if (data.config.interaction !== 'nonmodal' && !data.config.pinnedHeader) {
+            <dsy-native-popover-heading />
+          }
+          @if (template) {
+            <ng-container [ngTemplateOutlet]="template" />
+          } @else {
+            <ng-container
+              [ngComponentOutlet]="component"
+              [ngComponentOutletInjector]="data.config.injector"
+            />
+          }
+        </StackLayout>
+      </ScrollView>
+    </GridLayout>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 class DsyNativePopoverBody {
   readonly data = inject(DSY_POPOVER_DATA);
-  readonly closeIcon = X;
   readonly template = this.data.content instanceof TemplateRef ? this.data.content : null;
   readonly component = this.template
     ? null
     : (this.data.content as Exclude<DsyPopoverContent, TemplateRef<unknown>>);
   readonly contentHeightChange = output<number>();
-  readonly content = viewChild<ElementRef<View>>('content');
+  private readonly content = viewChild<ElementRef<View>>('content');
+  private readonly header = viewChild<ElementRef<View>>('header');
   private contentHeight?: number;
 
-  measureContent(event: unknown): void {
-    const height = (event as { object: View }).object.getActualSize()?.height;
+  measureContent(): void {
+    const content = this.content()?.nativeElement.getActualSize()?.height ?? 0;
+    const header = this.header()?.nativeElement.getActualSize()?.height ?? 0;
+    const height = content + header;
     if (height && height !== this.contentHeight) {
       this.contentHeight = height;
       this.contentHeightChange.emit(height);
     }
+  }
+
+  measurePreferredHeight(width: number): number | undefined {
+    const content = this.content()?.nativeElement;
+    if (!content?.isLoaded) return undefined;
+    const header = this.header()?.nativeElement;
+    const { layout } = Utils;
+    const measure = (view: View) => {
+      view.measure(
+        layout.makeMeasureSpec(Math.round(layout.toDevicePixels(width)), layout.EXACTLY),
+        layout.makeMeasureSpec(0, layout.UNSPECIFIED),
+      );
+      return view.getMeasuredHeight();
+    };
+    const height = measure(content) + (header?.isLoaded ? measure(header) : 0);
+    return Math.ceil(layout.toDeviceIndependentPixels(height));
   }
 }
 
@@ -137,14 +184,7 @@ export class DsyNativePlatformPopover {
   }
 
   measureContentHeight(width: number): number | undefined {
-    const content = this.body()?.content()?.nativeElement;
-    if (!content?.isLoaded) return undefined;
-    const { layout } = Utils;
-    content.measure(
-      layout.makeMeasureSpec(Math.round(layout.toDevicePixels(width)), layout.EXACTLY),
-      layout.makeMeasureSpec(0, layout.UNSPECIFIED),
-    );
-    return Math.ceil(layout.toDeviceIndependentPixels(content.getMeasuredHeight()));
+    return this.body()?.measurePreferredHeight(width);
   }
 }
 

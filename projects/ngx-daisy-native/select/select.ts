@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
   NO_ERRORS_SCHEMA,
   ViewEncapsulation,
   booleanAttribute,
@@ -20,10 +19,6 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import type { FormValueControl } from '@angular/forms/signals';
-import type { Button } from '@nativescript/core';
-import { DsyButton } from '@ngx-daisy/native/button';
-import { DsyControlIcon } from '@ngx-daisy/native/control-icon';
-import { ChevronDown } from 'lucide';
 import {
   DsyNativeMenuService,
   type DsyNativeMenuItemContext,
@@ -33,6 +28,8 @@ import { DsyTheme } from '@ngx-daisy/native/theme';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DSY_NATIVE_FIELD } from '@ngx-daisy/native/form-field';
 import type { DsyButtonColor, DsyButtonSize } from '@ngx-daisy/core/button';
+import { DsyNativeSelectTrigger } from './select-trigger';
+import { ChevronDown } from 'lucide';
 export interface DsySelectOption {
   readonly value: string;
   readonly label: string;
@@ -57,10 +54,9 @@ export class DsySelectOptionTemplate {
 @Component({
   selector: 'GridLayout[dsySelect]',
   standalone: true,
-  imports: [DsyButton, NgTemplateOutlet, DsyControlIcon],
+  imports: [DsyNativeSelectTrigger, NgTemplateOutlet],
   schemas: [NO_ERRORS_SCHEMA],
   templateUrl: './select.html',
-  styleUrl: './select.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: {
@@ -115,9 +111,7 @@ export class DsySelect implements FormValueControl<string> {
       !this.options().some((option) => !option.disabled),
   );
   readonly opened = signal(false);
-  private readonly trigger = viewChild<unknown, ElementRef<Button>>('trigger', {
-    read: ElementRef,
-  });
+  private readonly trigger = viewChild(DsyNativeSelectTrigger);
   private readonly menus = inject(DsyNativeMenuService);
   private readonly theme = inject(DsyTheme, { optional: true });
   private readonly destroyRef = inject(DestroyRef);
@@ -144,7 +138,7 @@ export class DsySelect implements FormValueControl<string> {
   }
   open(): void {
     if (this.isDisabled() || this.opened()) return;
-    const anchor = this.trigger()?.nativeElement;
+    const anchor = this.trigger()?.anchor();
     if (!anchor) return;
     this.opened.set(true);
     this.presentedOptions = this.options();
@@ -196,6 +190,6 @@ export class DsySelect implements FormValueControl<string> {
     this.touch.emit();
   }
   focus(): void {
-    if (!this.isDisabled()) this.trigger()?.nativeElement.focus();
+    if (!this.isDisabled()) this.trigger()?.anchor()?.focus();
   }
 }
