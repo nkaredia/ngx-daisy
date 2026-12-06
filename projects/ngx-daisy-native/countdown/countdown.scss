@@ -1,0 +1,12 @@
+.dsy-native-countdown {
+  color: var(--color-base-content);
+  font-family: monospace;
+  font-weight: 600;
+  text-align: center;
+}
+
+@each $size, $font in (xs: 16, sm: 22, md: 30, lg: 42, xl: 56) {
+  .dsy-native-countdown-#{$size} {
+    font-size: $font;
+  }
+}

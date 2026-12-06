@@ -1,0 +1,61 @@
+@use 'sass:list';
+
+.dsy-native-kbd-group {
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.dsy-native-kbd-group .dsy-native-kbd {
+  margin-right: 4;
+  margin-bottom: 4;
+}
+
+.dsy-native-kbd {
+  color: var(--color-base-content);
+  background-color: var(--color-base-200);
+  border-radius: var(--radius-field);
+  border-color: var(--color-base-300);
+  border-width: var(--border);
+  font-family: monospace;
+  text-align: center;
+  vertical-align: middle;
+}
+
+@each $size,
+  $dimensions
+    in (
+      xs: (
+          10,
+          19,
+          5,
+        ),
+      sm: (
+          12,
+          22,
+          6,
+        ),
+      md: (
+          14,
+          25,
+          7,
+        ),
+      lg: (
+          16,
+          29,
+          8,
+        ),
+      xl: (
+          18,
+          33,
+          10,
+        )
+    )
+{
+  .dsy-native-kbd-#{$size} {
+    font-size: list.nth($dimensions, 1);
+    min-width: list.nth($dimensions, 2);
+    min-height: list.nth($dimensions, 2);
+    padding: 2 list.nth($dimensions, 3);
+  }
+}
