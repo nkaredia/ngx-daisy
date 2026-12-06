@@ -1,1 +1,1 @@
-export { uuidMask } from './uuid-mask';
+export { uuidMask } from '@ngx-daisy/core/input-mask/uuid';

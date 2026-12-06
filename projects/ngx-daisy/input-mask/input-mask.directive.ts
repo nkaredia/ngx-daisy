@@ -16,9 +16,10 @@ import {
   applyDsyInputMaskEdit,
   findDsyInputMaskLiteralDeletion,
   type DsyInputMaskState,
-} from './edit';
+  type DsyInputMaskEdit,
+  type DsyInputMaskFormatter,
+} from '@ngx-daisy/core/input-mask';
 import { DSY_INPUT_MASK_CONTROL } from './form-integration';
-import type { DsyInputMaskEdit, DsyInputMaskFormatter } from './formatter';
 
 const editableTypes = new Set(['text', 'textarea', 'search', 'tel', 'url', 'password']);
 

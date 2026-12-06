@@ -1,2 +1,2 @@
-export { dynamicMask } from './dynamic-mask';
-export type { DsyInputMaskSelector } from './dynamic-mask';
+export { dynamicMask } from '@ngx-daisy/core/input-mask/dynamic';
+export type { DsyInputMaskSelector } from '@ngx-daisy/core/input-mask/dynamic';

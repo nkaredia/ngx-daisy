@@ -1,2 +1,1 @@
-export { patternMask } from './pattern-mask';
-export type { DsyPatternMaskOptions } from './pattern-mask';
+export { patternMask, type DsyPatternMaskOptions } from '@ngx-daisy/core/input-mask/pattern';

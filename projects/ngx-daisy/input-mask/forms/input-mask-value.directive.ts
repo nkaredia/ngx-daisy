@@ -10,25 +10,19 @@ import {
   input,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
+import { ɵDSY_INPUT_MASK_CONTROL } from '@ngx-daisy/cdk/input-mask';
 import {
-  ɵDSY_INPUT_MASK_CONTROL,
-  formatDsyInputMask,
-  getDsyInputMaskEditableValue,
+  readMaskValue,
+  writeMaskValue,
   type DsyInputMaskFormatter,
-} from '@ngx-daisy/cdk/input-mask';
+  type DsyInputMaskValueMode,
+} from '@ngx-daisy/core/input-mask';
 
-export type DsyInputMaskValueMode = 'formatted' | 'raw' | 'typed';
+export type { DsyInputMaskValueMode } from '@ngx-daisy/core/input-mask';
 
 interface ValueConfiguration {
   readonly mask: DsyInputMaskFormatter | null;
   readonly mode: DsyInputMaskValueMode;
-}
-
-function typedCodec(mask: DsyInputMaskFormatter) {
-  if (!mask.typedValue) {
-    throw new TypeError('dsyInputMaskValue="typed" requires a formatter with a typedValue codec.');
-  }
-  return mask.typedValue;
 }
 
 @Directive({
@@ -81,13 +75,8 @@ export class DsyInputMaskValue implements ControlValueAccessor {
       const configuration = this.configuration();
       const { mask, mode } = configuration;
       if (this.latest?.configuration === configuration && this.latest.display === display) return;
-      let value: unknown = display;
-      if (mask && mode === 'raw') {
-        value = mask.rawValue?.parse(display) ?? getDsyInputMaskEditableValue(display, mask);
-      } else if (mode === 'typed') {
-        if (!mask) return;
-        value = typedCodec(mask).parse(display);
-      }
+      if (mode === 'typed' && !mask) return;
+      const value = mask ? readMaskValue(display, mask, mode) : display;
       this.latest = { value, display, configuration };
       change(value);
     });
@@ -107,17 +96,11 @@ export class DsyInputMaskValue implements ControlValueAccessor {
 
   private render(value: unknown, configuration: ValueConfiguration): void {
     const { mask, mode } = configuration;
-    let draft = '';
-    if (mode === 'typed') {
-      if (mask) {
-        const codec = typedCodec(mask);
-        if (value != null) draft = codec.format(value);
-      }
-    } else if (value != null) {
-      const text = String(value);
-      draft = mask?.rawValue && mode === 'raw' ? mask.rawValue.format(text) : text;
-    }
-    const display = mask ? formatDsyInputMask(draft, mask) : draft;
+    const display = mask
+      ? writeMaskValue(value, mask, mode)
+      : mode === 'typed' || value == null
+        ? ''
+        : String(value);
     if (display !== this.element.value) this.renderer.setProperty(this.element, 'value', display);
     this.latest = { value, display, configuration };
   }

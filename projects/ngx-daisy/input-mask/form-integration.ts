@@ -1,5 +1,5 @@
 import { InjectionToken, type Signal } from '@angular/core';
-import type { DsyInputMaskFormatter } from './formatter';
+import type { DsyInputMaskFormatter } from '@ngx-daisy/core/input-mask';
 
 interface DsyInputMaskControl {
   readonly resolvedMask: Signal<DsyInputMaskFormatter | null>;

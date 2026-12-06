@@ -1,1 +1,1 @@
-export { dateMask } from './date-mask';
+export { dateMask } from '@ngx-daisy/core/input-mask/date';
