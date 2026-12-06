@@ -1,0 +1,27 @@
+.dsy-native-chat {
+  horizontal-align: stretch;
+  color: var(--color-base-content);
+}
+
+.dsy-native-chat-left .dsy-native-chat-image {
+  margin-right: 8;
+}
+
+.dsy-native-chat-right .dsy-native-chat-image {
+  margin-left: 8;
+}
+
+.dsy-native-chat-header {
+  font-size: 13;
+  font-weight: 600;
+  margin-bottom: 4;
+}
+
+.dsy-native-chat-footer {
+  font-size: 12;
+  margin-top: 4;
+}
+
+.dsy-native-chat-actions {
+  margin-top: 4;
+}
