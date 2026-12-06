@@ -1,0 +1,46 @@
+.dsy-native-collapse {
+  color: var(--color-base-content);
+  background-color: var(--color-base-100);
+  border-color: var(--color-base-300);
+  border-width: var(--border);
+  border-radius: var(--radius-box);
+}
+
+.dsy-native-collapse-trigger,
+.dsy-native-collapse-title {
+  min-height: 44;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-base-content);
+}
+
+.dsy-native-collapse-trigger {
+  padding-left: 16;
+  border-color: transparent;
+}
+
+.dsy-native-collapse-trigger-indicator {
+  padding-right: 48;
+}
+
+.dsy-native-collapse-button-heading {
+  padding: 4 8 4 16;
+}
+
+.dsy-native-collapse-title {
+  vertical-align: middle;
+}
+
+.dsy-native-collapse-indicator {
+  horizontal-align: right;
+  vertical-align: middle;
+  margin-right: 16;
+}
+
+.dsy-native-collapse-indicator-disabled {
+  opacity: 0.5;
+}
+
+.dsy-native-collapse-content {
+  padding: 0 16 16;
+}

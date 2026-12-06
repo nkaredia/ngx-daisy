@@ -1,6 +1,6 @@
 import { ScrollView, type View } from '@nativescript/core';
-import { keyboardViewport, revealKeyboardAnchor } from './keyboard-viewport';
-import { positionPopover } from './position';
+import { keyboardViewport, observeKeyboardReveal, revealKeyboardAnchor } from './keyboard-viewport';
+import { positionPopover } from '../popover/position';
 
 vi.mock('@nativescript/core', () => ({
   Application: {},
@@ -66,4 +66,21 @@ it('reveals a focused editor under the keyboard without scrolling beyond the con
   expect(scroll.scrollToVerticalOffset).toHaveBeenLastCalledWith(180, false);
   expect(horizontal.scrollToVerticalOffset).not.toHaveBeenCalled();
   expect(detached.scrollToVerticalOffset).not.toHaveBeenCalled();
+});
+
+it('compares the editor and keyboard in the UIKit window even when the editor has no Page', () => {
+  const scroll = new ScrollView();
+  const window = {
+    keyboardLayoutGuide: {
+      layoutFrame: { origin: { x: 0, y: 583 }, size: { width: 402, height: 233 } },
+    },
+  };
+  const bounds = { origin: { x: 0, y: 0 }, size: { width: 262, height: 48 } };
+  const convertRectToView = vi.fn(() => ({ ...bounds, origin: { x: 70, y: 728 } }));
+  const editor = { parent: scroll, ios: { bounds, window, convertRectToView } } as unknown as View;
+
+  observeKeyboardReveal(editor)();
+
+  expect(convertRectToView).toHaveBeenCalledWith(bounds, window);
+  expect(scroll.scrollToVerticalOffset).toHaveBeenCalledExactlyOnceWith(180, false);
 });

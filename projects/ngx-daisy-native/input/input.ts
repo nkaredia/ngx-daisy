@@ -20,15 +20,13 @@ import { DsyTextControl } from './text-control';
     '[accessibilityHint]': 'accessibleDescription()',
     '[class]': 'classes()',
     '(textChange)': 'onTextChange($event)',
+    '(focus)': 'revealEditor()',
     '(blur)': 'onBlur()',
+    '(unloaded)': 'releaseKeyboardReveal()',
   },
   template: '',
   styleUrl: './input.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class DsyInput extends DsyTextControl {
-  protected onBlur(): void {
-    this.touch.emit();
-  }
-}
+export class DsyInput extends DsyTextControl {}

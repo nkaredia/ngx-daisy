@@ -1,0 +1,43 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label text="Invoices" accessibilityRole="header" class="text-xl font-bold mb-3"></Label>
+  <StackLayout dsyList>
+    <GridLayout dsyListRow [divider]="divider()">
+      <Label dsyListLeading text="01" class="text-sm font-semibold"></Label>
+      <StackLayout>
+        <Label text="Northwind Workshop" class="font-semibold" textWrap="true"></Label>
+        <Label text="December 2026 · $128.00" class="text-sm" textWrap="true"></Label>
+      </StackLayout>
+      <Button
+        dsyListTrailing
+        dsyButton
+        text="View"
+        variant="ghost"
+        accessibilityLabel="View Northwind invoice"
+        (pressed)="openInvoice.set('Invoice for Northwind Workshop opened')"
+      ></Button>
+    </GridLayout>
+    <GridLayout dsyListRow [divider]="false">
+      <Label dsyListLeading text="02" class="text-sm font-semibold"></Label>
+      <StackLayout>
+        <Label text="Harbor Studio" class="font-semibold" textWrap="true"></Label>
+        <Label text="November 2026 · $96.00" class="text-sm" textWrap="true"></Label>
+      </StackLayout>
+      <Button
+        dsyListTrailing
+        dsyButton
+        text="View"
+        variant="ghost"
+        accessibilityLabel="View Harbor invoice"
+        (pressed)="openInvoice.set('Invoice for Harbor Studio opened')"
+      ></Button>
+    </GridLayout>
+  </StackLayout>
+  @if (openInvoice()) {
+    <Label
+      [text]="openInvoice()"
+      accessibilityLiveRegion="polite"
+      class="mt-3"
+      textWrap="true"
+    ></Label>
+  }
+</StackLayout>

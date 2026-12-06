@@ -60,6 +60,8 @@ Text controls use theme colors, border width and field radius. `dsyColor` select
 
 Native properties remain available on the hosts, including Input's `secure`, `keyboardType`, `returnKeyType`, autocorrect and autocapitalization, and Textarea's text wrapping and keyboard options. The components own `text`/`checked`, `isEnabled`, `editable`, visibility and accessibility labels/hints; use their Angular models and state inputs for those properties. Explicit native style properties and app utilities can override visual defaults. No new icon pack or animation dependency is introduced.
 
+On iOS, Input and Textarea can reveal an obscured editor when the software keyboard opens. The control scrolls its nearest loaded vertical ScrollView once per focus session and releases the keyboard observer on blur, unload or destruction. Autocomplete coordinates its editor and suggestion panel through the same viewport calculations.
+
 The showcase demonstrates editable account details, schema validation, read-only/disabled fields, a live bio preview, and notification settings. These examples are local demonstrations and do not persist or transmit profile data.
 
 ## Validation boundaries

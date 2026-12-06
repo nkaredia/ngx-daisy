@@ -31,6 +31,8 @@ The native Button adapts compact sizing to a minimum 44-unit touch target. Loadi
 
 Card, Badge and Divider now have native secondary entry points and separate showcase pages. They compose app-owned native content with theme-derived surfaces, semantic status colors and horizontal/vertical separators. See [native content composition](native-data-display.md) for APIs and platform differences.
 
+Native List composes rows with app-owned actions. Stat and Status present metrics and service state. Collapse and Accordion retain their projected content while coordinating native heading actions and motion. See [native Data Display](native-data-display.md) and [native disclosures](native-disclosures.md).
+
 ## Native feedback
 
 Alert, Loader, Progress and Skeleton provide contextual status, OS progress and busy indicators, and reduced-motion-aware loading placeholders. Each has its own native showcase page. See [native feedback](native-feedback.md) for APIs, announcement ownership and platform differences.

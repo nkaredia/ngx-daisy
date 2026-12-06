@@ -6,13 +6,22 @@ export interface KeyboardFrame {
 }
 
 type Viewport = { width: number; height: number };
-interface KeyboardLayoutHost {
-  readonly window?: { readonly screen: { readonly coordinateSpace: object } };
+interface KeyboardCoordinateView {
   readonly keyboardLayoutGuide?: { readonly layoutFrame: KeyboardFrame };
   convertRectFromCoordinateSpace(frame: KeyboardFrame, space: object): KeyboardFrame;
 }
+interface KeyboardWindow extends KeyboardCoordinateView {
+  readonly screen: { readonly coordinateSpace: object };
+}
+interface KeyboardLayoutHost extends KeyboardCoordinateView {
+  readonly window?: KeyboardWindow;
+}
+interface NativeEditor extends KeyboardLayoutHost {
+  readonly bounds: KeyboardFrame;
+  convertRectToView(bounds: KeyboardFrame, view: KeyboardWindow): KeyboardFrame;
+}
 interface KeyboardNotification {
-  readonly object?: object;
+  readonly object?: { isEqual?(other: object): boolean };
   readonly userInfo?: {
     objectForKey(key: string): { readonly CGRectValue: KeyboardFrame } | undefined;
   };
@@ -69,17 +78,13 @@ export function observeKeyboardFrame(
 ): () => void {
   const ios = isIOS ? Application.ios : undefined;
   if (!ios || typeof UIKeyboardWillChangeFrameNotification === 'undefined') return () => {};
-  const willChange = ios.addNotificationObserver(
-    UIKeyboardWillChangeFrameNotification,
-    (notification: KeyboardNotification) => {
-      const screen = (anchor.ios as KeyboardLayoutHost | undefined)?.window?.screen;
-      if (notification.object && screen && notification.object !== screen) return;
-      changed(notification.userInfo?.objectForKey(UIKeyboardFrameEndUserInfoKey)?.CGRectValue);
-    },
-  );
-  const didChange = ios.addNotificationObserver(UIKeyboardDidChangeFrameNotification, () =>
-    changed(),
-  );
+  const notify = (notification: KeyboardNotification) => {
+    const screen = (anchor.ios as KeyboardLayoutHost | undefined)?.window?.screen;
+    if (screen && notification.object?.isEqual?.(screen) === false) return;
+    changed(notification.userInfo?.objectForKey(UIKeyboardFrameEndUserInfoKey)?.CGRectValue);
+  };
+  const willChange = ios.addNotificationObserver(UIKeyboardWillChangeFrameNotification, notify);
+  const didChange = ios.addNotificationObserver(UIKeyboardDidChangeFrameNotification, notify);
   return () => {
     ios.removeNotificationObserver(willChange, UIKeyboardWillChangeFrameNotification);
     ios.removeNotificationObserver(didChange, UIKeyboardDidChangeFrameNotification);
@@ -91,16 +96,26 @@ export function observeKeyboardReveal(anchor: View): () => void {
   if (!isIOS) return () => {};
   let revealed = false;
   const update = (frame?: KeyboardFrame) => {
-    const page = anchor.page;
-    if (revealed || !page?.isLoaded) return;
-    const viewport = page.getActualSize();
-    const point = anchor.getLocationRelativeTo(page);
-    if (!viewport?.width || !viewport.height || !point) return;
-    const available = keyboardViewport(page, viewport, frame);
-    if (available.height < viewport.height) {
-      const bottom = point.y + anchor.getActualSize().height + 12;
-      revealed = revealKeyboardAnchor(anchor, bottom - available.height);
+    const editor = anchor.ios as NativeEditor | undefined;
+    const window = editor?.window;
+    if (revealed || !editor || !window) return;
+    const keyboard = frame
+      ? window.convertRectFromCoordinateSpace(frame, window.screen.coordinateSpace)
+      : window.keyboardLayoutGuide?.layoutFrame;
+    if (!keyboard || keyboard.size.height <= 0) return;
+    const field = editor.convertRectToView(editor.bounds, window);
+    const right = field.origin.x + field.size.width;
+    const keyboardRight = keyboard.origin.x + keyboard.size.width;
+    const keyboardBottom = keyboard.origin.y + keyboard.size.height;
+    if (
+      right <= keyboard.origin.x ||
+      field.origin.x >= keyboardRight ||
+      field.origin.y >= keyboardBottom
+    ) {
+      return;
     }
+    const overlap = field.origin.y + field.size.height + 12 - keyboard.origin.y;
+    revealed = revealKeyboardAnchor(anchor, overlap);
   };
   const disconnect = observeKeyboardFrame(anchor, update);
   update();

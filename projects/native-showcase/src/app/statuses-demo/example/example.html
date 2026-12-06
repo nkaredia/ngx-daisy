@@ -1,0 +1,22 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label text="Service health" accessibilityRole="header" class="text-xl font-bold mb-3"></Label>
+  <GridLayout columns="auto, *" class="py-2">
+    <GridLayout
+      dsyStatus
+      [dsyColor]="setting('color', degraded() ? 'warning' : 'success')"
+      [size]="setting('size', 'md')"
+      [label]="setting('label', '')"
+    />
+    <StackLayout col="1" class="ml-3">
+      <Label text="API gateway" class="font-semibold"></Label>
+      <Label [text]="degraded() ? 'Elevated latency' : 'Operational'" textWrap="true"></Label>
+    </StackLayout>
+  </GridLayout>
+  <Button
+    dsyButton
+    [text]="degraded() ? 'Restore service' : 'Report degraded service'"
+    variant="outline"
+    class="mt-4"
+    (pressed)="degraded.set(!degraded())"
+  ></Button>
+</StackLayout>

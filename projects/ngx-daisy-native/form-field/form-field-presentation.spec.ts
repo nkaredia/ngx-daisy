@@ -7,6 +7,8 @@ import { DsyInput } from '@ngx-daisy/native/input';
 import { DsyLabel } from '@ngx-daisy/native/label';
 import { DsyValidatorHint } from '@ngx-daisy/native/validator';
 
+vi.mock('@nativescript/core', () => ({ isIOS: false, Application: {}, ScrollView: class {} }));
+
 @Component({
   imports: [DsyFormField, DsyInput, DsyLabel, DsyValidatorHint, FormField],
   schemas: [NO_ERRORS_SCHEMA],

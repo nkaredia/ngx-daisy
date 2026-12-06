@@ -166,6 +166,10 @@ export class DsyAutocomplete extends DsyInput {
     this.dismissedRevision.set(-1);
   }
 
+  protected override revealEditor(): void {
+    // The nonmodal suggestion layer coordinates the editor and result list together.
+  }
+
   protected override onBlur(): void {
     if (!this.focused()) return;
     this.focused.set(false);

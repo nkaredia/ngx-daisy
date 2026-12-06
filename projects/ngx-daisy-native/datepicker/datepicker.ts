@@ -28,11 +28,7 @@ import { DsyCalendar, parseDateOnly } from '@ngx-daisy/native/calendar';
 import { DsyButtonIcon } from '@ngx-daisy/native/control-icon';
 import { DSY_NATIVE_FIELD } from '@ngx-daisy/native/form-field';
 import { DsyInput } from '@ngx-daisy/native/input';
-import {
-  DsyPopoverService,
-  observeKeyboardReveal,
-  type DsyPopoverRef,
-} from '@ngx-daisy/native/popover';
+import { DsyPopoverService, type DsyPopoverRef } from '@ngx-daisy/native/popover';
 import { DsyTheme } from '@ngx-daisy/native/theme';
 
 /** Edit a date as YYYY-MM-DD or choose it from an anchored native Calendar. */
@@ -96,7 +92,6 @@ export class DsyDatepicker implements FormValueControl<string | null> {
   private readonly edited = signal(false);
   private ref?: DsyPopoverRef;
   private selectionCommitted = false;
-  private stopKeyboardReveal?: () => void;
   protected readonly canEdit = computed(
     () => !this.disabled() && !this.readonly() && !this.hidden(),
   );
@@ -130,10 +125,7 @@ export class DsyDatepicker implements FormValueControl<string | null> {
     effect(() => {
       if (!this.canEdit()) this.ref?.close('owner');
     });
-    this.destroyRef.onDestroy(() => {
-      this.stopKeyboardReveal?.();
-      this.ref?.close('owner');
-    });
+    this.destroyRef.onDestroy(() => this.ref?.close('owner'));
   }
 
   focus(): void {
@@ -177,11 +169,6 @@ export class DsyDatepicker implements FormValueControl<string | null> {
     if (this.canEdit()) this.draft.set(text);
   }
 
-  protected editorFocused(): void {
-    const editor = this.editor()?.nativeElement;
-    if (editor && this.canEdit()) this.stopKeyboardReveal ??= observeKeyboardReveal(editor);
-  }
-
   protected select(date: string): void {
     const ref = this.ref;
     if (!ref || this.selectionCommitted || !this.canEdit() || this.dateError(date)) return;
@@ -193,8 +180,6 @@ export class DsyDatepicker implements FormValueControl<string | null> {
   }
 
   protected finishEditing(): void {
-    this.stopKeyboardReveal?.();
-    this.stopKeyboardReveal = undefined;
     if (this.canEdit() && !this.opened()) this.markTouched();
   }
 

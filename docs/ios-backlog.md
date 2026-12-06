@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 38 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 35 routes, the separate Input Masking guide, and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 43 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 30 routes, the separate Input Masking guide, and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -53,15 +53,17 @@ Build navigation on these primitives. Keep menu rows and nested presentations on
 
 ## Data display
 
-Build Collapse before Accordion and preserve projected native semantics. Validate selection and scroll behavior in Carousel and Table. Where web examples use hover or pointer position, give relevant actions an equivalent path on touch and verify pointer behavior separately on supported iPads.
+The iPhone simulator verified that Collapse keeps an edited note across dismissal and reopening, and Accordion coordinates single-open and multiple-open modes. List retains native row actions. Stats preserves metrics across orientation changes, and Status follows visible service state. See [native disclosures](native-disclosures.md) and [native Data Display](native-data-display.md).
 
-- [ ] Collapse (`/collapses`)
-- [ ] Accordion (`/accordions`)
+Validate selection and scroll behavior in Carousel and Table. Where web examples use hover or pointer position, give relevant actions an equivalent path on touch and verify pointer behavior separately on supported iPads.
+
+- [x] Collapse (`/collapses`)
+- [x] Accordion (`/accordions`)
 - [ ] Avatar (`/avatars`)
 - [ ] Chat Bubbles (`/chat`)
-- [ ] List (`/lists`)
-- [ ] Stat (`/stats`)
-- [ ] Status (`/statuses`)
+- [x] List (`/lists`)
+- [x] Stat (`/stats`)
+- [x] Status (`/statuses`)
 - [ ] Timeline (`/timelines`)
 - [ ] Countdown (`/countdowns`)
 - [ ] Carousel (`/carousels`)

@@ -21,7 +21,11 @@ import { X } from 'lucide';
 import { DsyTheme, DSY_LIGHT_THEME, resolveNativeTheme } from '@ngx-daisy/native/theme';
 import type { DsyPopoverConfig, DsyPopoverContent } from './popover.types';
 import { ensurePopoverLayer } from './popover.layer';
-import { keyboardViewport, revealKeyboardAnchor, type KeyboardFrame } from './keyboard-viewport';
+import {
+  keyboardViewport,
+  revealKeyboardAnchor,
+  type KeyboardFrame,
+} from '@ngx-daisy/native/keyboard-viewport';
 import { positionPopover, type PopoverPosition } from './position';
 
 export interface DsyPopoverData {

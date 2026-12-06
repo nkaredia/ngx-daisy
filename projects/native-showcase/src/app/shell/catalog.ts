@@ -31,6 +31,14 @@ export const nativePages = [
     description: 'Reserve space for content with quiet, reusable loading placeholders.',
   },
   {
+    id: 'accordions',
+    entryPoint: 'accordion',
+    inlineExamples: 'configured',
+    label: 'Accordions',
+    category: 'data-display',
+    description: 'Organize related sections into collapsible panels with coordinated expansion.',
+  },
+  {
     id: 'cards',
     entryPoint: 'card',
     label: 'Cards',
@@ -43,6 +51,14 @@ export const nativePages = [
     label: 'Badges',
     category: 'data-display',
     description: 'Make status, categories and small details easy to scan.',
+  },
+  {
+    id: 'collapses',
+    entryPoint: 'collapse',
+    inlineExamples: 'configured',
+    label: 'Collapse',
+    category: 'data-display',
+    description: 'Expand a section to reveal additional details and keep its content state.',
   },
   {
     id: 'dividers',
@@ -292,6 +308,30 @@ export const nativePages = [
     description: 'Bring your own icon library and give it a consistent size, color and meaning.',
     label: 'Icons',
     category: 'data-display',
+  },
+  {
+    id: 'lists',
+    entryPoint: 'list',
+    inlineExamples: 'configured',
+    label: 'Lists',
+    category: 'data-display',
+    description: 'Arrange content into native rows with leading details and trailing actions.',
+  },
+  {
+    id: 'stats',
+    entryPoint: 'stat',
+    inlineExamples: 'configured',
+    label: 'Stats',
+    category: 'data-display',
+    description: 'Show related metrics with a title, value, and supporting detail.',
+  },
+  {
+    id: 'statuses',
+    entryPoint: 'status',
+    inlineExamples: 'configured',
+    label: 'Status Indicators',
+    category: 'data-display',
+    description: 'Show the condition of a service or item with a compact themed status mark.',
   },
 ] as const;
 export type NativePageId = (typeof nativePages)[number]['id'] | 'themes';
