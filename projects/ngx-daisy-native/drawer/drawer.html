@@ -1,0 +1,34 @@
+<GridLayout
+  [col]="left() ? 1 : 0"
+  [isUserInteractionEnabled]="!overlayOpen()"
+  [accessibilityHidden]="overlayOpen()"
+>
+  <ng-content />
+</GridLayout>
+<GridLayout
+  [dsyMotionVisible]="overlayOpen()"
+  [motionFromY]="0"
+  colSpan="2"
+  class="dsy-native-drawer-backdrop"
+  [class]="backdropClass()"
+  [accessible]="false"
+  (tap)="dismissBackdrop()"
+></GridLayout>
+<GridLayout
+  #panel
+  [dsyMotionVisible]="opened()"
+  [motionFromX]="over() ? (left() ? -width() : width()) : 0"
+  [motionFromY]="0"
+  [motionFade]="false"
+  [col]="over() || left() ? 0 : 1"
+  [colSpan]="over() ? 2 : 1"
+  [width]="width()"
+  [horizontalAlignment]="over() ? (left() ? 'left' : 'right') : 'stretch'"
+  [accessibilityLabel]="label()"
+  class="dsy-native-drawer-panel"
+  [class.dsy-native-drawer-overlay-panel]="over()"
+  [class]="panelClass()"
+  (loaded)="syncPanelAccessibility()"
+>
+  <ng-content select="[dsyDrawerPanel]" />
+</GridLayout>

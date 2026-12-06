@@ -1,0 +1,69 @@
+<GridLayout
+  dsyDrawer
+  #drawer="dsyDrawer"
+  [opened]="opened()"
+  (openedChange)="opened.set($event)"
+  [mode]="setting('mode', 'over')"
+  [position]="setting('position', 'start')"
+  [panelWidth]="setting('panelWidth', 200)"
+  [direction]="setting('direction', 'ltr')"
+  [disableClose]="setting('disableClose', false)"
+  [label]="setting('label', 'Project navigation')"
+  [panelClass]="setting('panelClass', '')"
+  [backdropClass]="setting('backdropClass', '')"
+  height="280"
+  class="rounded-box bg-base-200"
+>
+  <StackLayout class="p-4">
+    <Button
+      dsyButton
+      [dsyControlIcon]="menu"
+      variant="ghost"
+      shape="square"
+      horizontalAlignment="left"
+      accessibilityLabel="Open project navigation"
+      (pressed)="open(drawer, $event)"
+    ></Button>
+    <Label
+      text="Project overview"
+      class="text-xl font-bold mb-2"
+      accessibilityRole="header"
+    ></Label>
+    <Label text="Review milestones and check the current release status." textWrap="true"></Label>
+    <Label text="Release in review" class="font-semibold mt-5" textWrap="true"></Label>
+  </StackLayout>
+  <StackLayout dsyDrawerPanel class="p-4">
+    <GridLayout columns="*,auto" class="mb-3">
+      <Label
+        text="Projects"
+        class="font-semibold"
+        verticalAlignment="middle"
+        accessibilityRole="header"
+      ></Label>
+      <Button
+        col="1"
+        dsyButton
+        [dsyControlIcon]="close"
+        variant="ghost"
+        shape="square"
+        accessibilityLabel="Close project navigation"
+        (pressed)="drawer.close()"
+      ></Button>
+    </GridLayout>
+    <Button
+      dsyButton
+      text="Overview"
+      variant="ghost"
+      active
+      dsyLayout="block"
+      (pressed)="drawer.close()"
+    ></Button>
+    <Button
+      dsyButton
+      text="Milestones"
+      variant="ghost"
+      dsyLayout="block"
+      (pressed)="drawer.close()"
+    ></Button>
+  </StackLayout>
+</GridLayout>
