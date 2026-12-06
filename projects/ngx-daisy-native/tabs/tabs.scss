@@ -1,0 +1,56 @@
+.dsy-native-tab-list {
+  padding: 2;
+}
+
+.dsy-native-tab-list-box {
+  background-color: var(--color-base-200);
+  border-radius: var(--radius-box);
+  padding: 4;
+}
+
+.dsy-native-tab {
+  background-color: transparent;
+  color: var(--color-base-content);
+  border-width: 0;
+  border-radius: var(--radius-field);
+  min-width: 44;
+  margin: 0;
+  padding: 5 11;
+  font-weight: 600;
+  text-transform: none;
+}
+
+@each $size, $font in (xs: 12, sm: 13, md: 15, lg: 17, xl: 19) {
+  .dsy-native-tab-#{$size} {
+    font-size: $font;
+    min-height: var(--dsy-button-size-#{$size});
+  }
+}
+
+.dsy-native-tab-selected {
+  color: var(--color-primary);
+}
+
+.dsy-native-tab-variant-border.dsy-native-tab-selected {
+  border-radius: 0;
+  border-bottom-width: var(--border);
+  border-bottom-color: var(--color-primary);
+}
+
+.dsy-native-tab-variant-box.dsy-native-tab-selected,
+.dsy-native-tab-variant-lift.dsy-native-tab-selected {
+  background-color: var(--color-base-100);
+}
+
+.dsy-native-tab-variant-lift.dsy-native-tab-selected {
+  border-width: var(--border);
+  border-color: var(--color-base-300);
+}
+
+.dsy-native-tab-disabled {
+  opacity: 0.5;
+}
+
+.dsy-native-tab-panel {
+  min-width: 0;
+}

@@ -106,3 +106,7 @@ Alert, Loader, Progress, Radial Progress and Skeleton have their own entry point
 ## Native Data Display
 
 Import Avatar and Chat Bubbles from `/avatar` and `/chat`. Timeline, Countdown and Keyboard Shortcuts use `/timeline`, `/countdown` and `/kbd`. See [native visual content](../../docs/native-visual-content.md) and [progress and shortcuts](../../docs/native-progress-and-shortcuts.md) for composition and examples.
+
+## Native Navigation
+
+Use `/menu`, `/breadcrumbs`, `/tabs` and `/steps` for destinations, current location, retained panels and workflows. `/dock`, `/navbar`, `/pagination` and `/megamenu` provide native navigation surfaces. See [native navigation](../../docs/native-navigation.md) and [navigation surfaces](../../docs/native-navigation-surfaces.md).

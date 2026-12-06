@@ -1,0 +1,52 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    [text]="page()"
+    class="mb-3 text-lg font-semibold"
+    accessibilityRole="header"
+    textWrap="true"
+  ></Label>
+  <GridLayout
+    dsyMegamenu
+    #menu="dsyMegamenu"
+    [label]="value('label', 'Workspace menu')"
+    [size]="size()"
+    [panelWidth]="width()"
+    [vertical]="value('vertical', false)"
+    [buttonClass]="value('buttonClass', '')"
+    [panelClass]="value('panelClass', '')"
+    [(activeIndex)]="active"
+  >
+    <ng-template dsyMegamenuItem="Projects">
+      <StackLayout class="px-3 pb-3">
+        <Label text="Find your team's work" class="my-2 opacity-75" textWrap="true"></Label>
+        <Button
+          dsyButton
+          text="Open active projects"
+          dsyColor="primary"
+          (pressed)="page.set('Active projects'); menu.close()"
+        ></Button>
+        <Button
+          dsyButton
+          text="Open project archive"
+          variant="ghost"
+          (pressed)="page.set('Project archive'); menu.close()"
+        ></Button>
+      </StackLayout>
+    </ng-template>
+    <ng-template dsyMegamenuItem="Members">
+      <StackLayout class="px-3 pb-3">
+        <Label
+          text="Manage access to this workspace"
+          class="my-2 opacity-75"
+          textWrap="true"
+        ></Label>
+        <Button
+          dsyButton
+          text="Open team directory"
+          dsyColor="primary"
+          (pressed)="page.set('Team directory'); menu.close()"
+        ></Button>
+      </StackLayout>
+    </ng-template>
+  </GridLayout>
+</StackLayout>

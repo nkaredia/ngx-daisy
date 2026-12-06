@@ -1,0 +1,34 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Account workspace"
+    class="mb-3 text-lg font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <GridLayout
+    dsyTabs
+    [(selectedIndex)]="index"
+    [(selectedValue)]="selected"
+    [label]="setting('label', 'Account settings')"
+    [size]="size()"
+    [variant]="variant()"
+    [placement]="placement()"
+    [orientation]="orientation()"
+    [listClass]="setting('listClass', '')"
+  >
+    <Button dsyTab value="profile" text="Profile"></Button>
+    <Button dsyTab value="billing" text="Billing"></Button>
+    <Button dsyTab value="security" text="Security" disabled></Button>
+
+    <StackLayout dsyTabPanel value="profile" class="rounded-box bg-base-100 p-3">
+      <Label text="Profile settings" class="mb-2 font-semibold"></Label>
+      <TextField dsyInput label="Display name" hint="Full name" [(value)]="name"></TextField>
+    </StackLayout>
+    <StackLayout dsyTabPanel value="billing" class="rounded-box bg-base-100 p-3">
+      <Label text="Billing details" class="mb-2 font-semibold"></Label>
+      <Label text="Your next invoice is due on January 14." textWrap="true"></Label>
+    </StackLayout>
+    <StackLayout dsyTabPanel value="security">
+      <Label text="Security settings"></Label>
+    </StackLayout>
+  </GridLayout>
+</StackLayout>

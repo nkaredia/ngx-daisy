@@ -1,0 +1,18 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Workspace location"
+    class="mb-3 text-lg font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <ScrollView dsyBreadcrumbs [label]="label()" [listClass]="listClass()">
+    @for (place of visibleTrail(); track place) {
+      <GridLayout
+        dsyBreadcrumbItem
+        [text]="place"
+        [current]="destination() === place"
+        (pressed)="destination.set(place)"
+      ></GridLayout>
+    }
+  </ScrollView>
+  <Label [text]="'Showing ' + destination()" class="mt-3" accessibilityLiveRegion="polite"></Label>
+</StackLayout>

@@ -1,0 +1,32 @@
+<GridLayout rows="*, auto" class="rounded-box bg-base-200">
+  <StackLayout row="0" class="p-4">
+    <Label [text]="destination()" class="text-xl font-semibold" accessibilityRole="header"></Label>
+    <Label
+      [text]="'Showing ' + destination() + ' in your workspace'"
+      class="mt-2 opacity-75"
+      textWrap="true"
+    ></Label>
+  </StackLayout>
+  <GridLayout
+    row="1"
+    dsyDock
+    columns="*, *, *"
+    [size]="size()"
+    [label]="value('label', 'Workspace destinations')"
+  >
+    @for (item of items; track item.label; let index = $index) {
+      <Button
+        dsyButton
+        dsyDockItem
+        [col]="index"
+        [text]="item.label"
+        [dsyControlIcon]="item.icon"
+        [iconSize]="16"
+        size="sm"
+        variant="ghost"
+        [active]="destination() === item.label"
+        (pressed)="destination.set(item.label)"
+      ></Button>
+    }
+  </GridLayout>
+</GridLayout>

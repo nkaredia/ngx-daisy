@@ -1,0 +1,36 @@
+<StackLayout class="rounded-box bg-base-200">
+  <GridLayout dsyNavbar [label]="value('label', 'Project navigation')">
+    <Button
+      dsyButton
+      dsyNavbarStart
+      [dsyControlIcon]="menu"
+      shape="square"
+      variant="ghost"
+      size="sm"
+      accessibilityLabel="Project menu"
+      (pressed)="view.set('Project menu')"
+    ></Button>
+    <Label
+      dsyNavbarCenter
+      text="Studio"
+      class="text-lg font-semibold"
+      accessibilityRole="header"
+    ></Label>
+    <Button
+      dsyButton
+      dsyNavbarEnd
+      [dsyControlIcon]="bell"
+      shape="square"
+      variant="ghost"
+      size="sm"
+      accessibilityLabel="Project notifications"
+      (pressed)="view.set('Project notifications')"
+    ></Button>
+  </GridLayout>
+  <Label
+    [text]="view()"
+    class="p-4 opacity-75"
+    accessibilityLiveRegion="polite"
+    textWrap="true"
+  ></Label>
+</StackLayout>

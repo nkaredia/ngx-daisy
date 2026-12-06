@@ -1,0 +1,29 @@
+<Button
+  dsyButton
+  col="0"
+  shape="square"
+  variant="outline"
+  [size]="size()"
+  [dsyControlIcon]="previousIcon"
+  [accessibilityLabel]="previousLabel()"
+  [disabled]="disabled() || index() === 0"
+  (pressed)="go(index() - 1)"
+></Button>
+<Label
+  col="1"
+  class="dsy-native-pagination-position"
+  textWrap="true"
+  [text]="pageLabel() + ' ' + (index() + 1) + ' ' + ofLabel() + ' ' + pageCount()"
+  accessibilityLiveRegion="polite"
+></Label>
+<Button
+  dsyButton
+  col="2"
+  shape="square"
+  variant="outline"
+  [size]="size()"
+  [dsyControlIcon]="nextIcon"
+  [accessibilityLabel]="nextLabel()"
+  [disabled]="disabled() || index() === pageCount() - 1"
+  (pressed)="go(index() + 1)"
+></Button>

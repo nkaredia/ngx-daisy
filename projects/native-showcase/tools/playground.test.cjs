@@ -47,7 +47,7 @@ test('all native pages extract source-backed properties and complete authored fi
     root,
     { info() {} },
   );
-  assert.equal(modules.size, 50);
+  assert.equal(modules.size, 58);
   for (const [file, transformed] of modules) {
     const authored = fs.readFileSync(file, 'utf8');
     assert.doesNotMatch(authored, /props:|exampleSources:/);
@@ -84,7 +84,10 @@ test('all native pages extract source-backed properties and complete authored fi
       const props = readLiteral(metadata);
       const html = fs.readFileSync(example, 'utf8');
       for (const prop of props.filter((prop) => prop.action.kind !== 'unsupported'))
-        assert.ok(html.includes(`[${prop.name}]=`), `${file}: missing ${prop.name}`);
+        assert.ok(
+          html.includes(`[${prop.name}]=`) || html.includes(`[(${prop.name})]=`),
+          `${file}: missing ${prop.name}`,
+        );
     }
     assert.equal(fs.readFileSync(file, 'utf8'), authored);
   }

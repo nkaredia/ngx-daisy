@@ -48,6 +48,14 @@ import { playground as countdowns } from '../countdowns-demo/playground';
 import { playground as keyboard } from '../keyboard-demo/playground';
 import { playground as timelines } from '../timelines-demo/playground';
 import { playground as radialProgress } from '../radial-progress-demo/playground';
+import { playground as breadcrumbs } from '../breadcrumbs-demo/playground';
+import { playground as docks } from '../docks-demo/playground';
+import { playground as menus } from '../menus-demo/playground';
+import { playground as navbars } from '../navbars-demo/playground';
+import { playground as pagination } from '../pagination-demo/playground';
+import { playground as steps } from '../steps-demo/playground';
+import { playground as tabs } from '../tabs-demo/playground';
+import { playground as megamenus } from '../megamenus-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -101,4 +109,12 @@ export const nativePlaygrounds = {
   keyboard,
   timelines,
   'radial-progress': radialProgress,
+  breadcrumbs,
+  docks,
+  menus,
+  navbars,
+  pagination,
+  steps,
+  tabs,
+  megamenus,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;

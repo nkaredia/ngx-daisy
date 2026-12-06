@@ -1,0 +1,47 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Workspace setup"
+    class="mb-3 text-lg font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <StackLayout
+    dsySteps
+    #steps="dsySteps"
+    [(selectedIndex)]="current"
+    [linear]="setting('linear', true)"
+    [mode]="mode()"
+    [label]="setting('label', 'Workspace enrollment')"
+    [orientation]="orientation()"
+    [dsyColor]="color()"
+    [listClass]="setting('listClass', '')"
+    [headerClass]="setting('headerClass', '')"
+    [panelClass]="setting('panelClass', '')"
+  >
+    <StackLayout
+      dsyStep
+      label="Workspace details"
+      [stepControl]="fields.name"
+      [current]="current() === 0"
+    >
+      <StackLayout dsyFormField label="Workspace name">
+        <TextField dsyInput [formField]="fields.name" hint="e.g. Redwood Studio"></TextField>
+      </StackLayout>
+      <Button
+        dsyButton
+        dsyColor="primary"
+        text="Continue to review"
+        (pressed)="steps.next()"
+      ></Button>
+    </StackLayout>
+    <StackLayout dsyStep label="Review" [current]="current() === 1">
+      <Label text="Review workspace" class="mb-2 font-semibold" accessibilityRole="header"></Label>
+      <Label [text]="project().name || 'Unnamed workspace'" class="mb-3"></Label>
+      <Button
+        dsyButton
+        variant="outline"
+        text="Back to details"
+        (pressed)="steps.previous()"
+      ></Button>
+    </StackLayout>
+  </StackLayout>
+</StackLayout>

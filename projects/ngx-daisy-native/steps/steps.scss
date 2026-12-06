@@ -1,0 +1,28 @@
+.dsy-native-steps-list {
+  padding: 2;
+}
+
+.dsy-native-step-header {
+  horizontal-align: stretch;
+  margin: 2;
+  text-align: left;
+}
+
+.dsy-native-step-milestone {
+  padding: 5 8;
+}
+
+.dsy-native-step-marker {
+  color: var(--color-base-content);
+  margin-right: 6;
+}
+
+@each $color in neutral, primary, secondary, accent, info, success, warning, error {
+  .dsy-native-step-marker-#{$color} {
+    color: var(--color-#{$color});
+  }
+}
+
+.dsy-native-steps-panels {
+  margin-top: 8;
+}

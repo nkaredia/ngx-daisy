@@ -1,0 +1,21 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Workspace menu"
+    class="mb-3 text-lg font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <StackLayout dsyMenu class="bg-base-100" [orientation]="orientation()" [size]="size()">
+    @for (area of areas; track area.name) {
+      <Button
+        dsyLink
+        dsyMenuItem
+        [text]="area.name"
+        [active]="section() === area.name"
+        [disabled]="area.disabled"
+        [underline]="false"
+        (pressed)="section.set(area.name)"
+      ></Button>
+    }
+  </StackLayout>
+  <Label [text]="section() + ' selected'" class="mt-3" accessibilityLiveRegion="polite"></Label>
+</StackLayout>
