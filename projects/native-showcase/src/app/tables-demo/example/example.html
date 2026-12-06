@@ -1,0 +1,33 @@
+<StackLayout class="dsy-native-table-preview bg-base-100 rounded-box p-4">
+  <Label text="Shipping supplies" class="text-[20px] font-bold" accessibilityRole="header"></Label>
+  <Label text="Stock on hand for the next dispatch" class="mb-4 mt-1" textWrap="true"></Label>
+  <StackLayout
+    dsyTable
+    [(sort)]="order"
+    [dataSource]="rows"
+    [size]="setting('size', 'md')"
+    [zebra]="setting('zebra', true)"
+    [clientSort]="setting('clientSort', true)"
+    [sortDisabled]="setting('sortDisabled', false)"
+    [emptyText]="setting('emptyText', 'No supplies to display')"
+    [emptyValueLabel]="setting('emptyValueLabel', 'No value')"
+    [headerClass]="setting('headerClass', '')"
+    [rowClass]="setting('rowClass', '')"
+    [cellClass]="setting('cellClass', '')"
+    [emptyClass]="setting('emptyClass', '')"
+  >
+    <ng-container dsyColumnDef="item" label="Supply" sortable />
+    <ng-container dsyColumnDef="available" label="On hand" [width]="105" sortable />
+    <ng-container dsyColumnDef="status" label="Status" [value]="status">
+      <ng-template dsyCellDef let-value="value" let-name="accessibilityLabel">
+        <Label
+          class="dsy-native-table-preview-status rounded-selector"
+          [class]="statusClass(value)"
+          [text]="value"
+          [accessibilityLabel]="name"
+          textWrap="true"
+        ></Label>
+      </ng-template>
+    </ng-container>
+  </StackLayout>
+</StackLayout>

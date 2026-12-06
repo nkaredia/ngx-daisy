@@ -1,0 +1,15 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label text="Trail views" class="mb-3 text-lg font-semibold" accessibilityRole="header"></Label>
+  <StackLayout
+    dsyHoverGallery
+    [images]="images"
+    [(activeIndex)]="current"
+    [controls]="setting('controls', true)"
+    [label]="setting('label', 'Trail views')"
+    [previousLabel]="setting('previousLabel', 'Previous image')"
+    [nextLabel]="setting('nextLabel', 'Next image')"
+    [height]="setting('height', 180)"
+    [stageClass]="setting('stageClass', '')"
+    [controlsClass]="setting('controlsClass', '')"
+  ></StackLayout>
+</StackLayout>

@@ -1,0 +1,35 @@
+<GridLayout
+  dsyAura
+  [preset]="preset()"
+  [size]="size()"
+  [dual]="setting('dual', false)"
+  [glow]="setting('glow', true)"
+  [contentClass]="setting('contentClass', '')"
+>
+  <StackLayout class="p-4">
+    <Label
+      text="Launch checklist"
+      class="mb-2 text-center text-lg font-semibold"
+      accessibilityRole="header"
+    ></Label>
+    <Label
+      text="The release is ready for your approval."
+      class="mb-3 text-center"
+      textWrap="true"
+    ></Label>
+    <Button
+      dsyButton
+      text="Approve launch"
+      dsyColor="primary"
+      [disabled]="approved()"
+      (pressed)="approved.set(true)"
+    ></Button>
+    @if (approved()) {
+      <Label
+        text="Launch approved"
+        class="mt-3 text-center"
+        accessibilityLiveRegion="polite"
+      ></Label>
+    }
+  </StackLayout>
+</GridLayout>

@@ -1,0 +1,37 @@
+<StackLayout class="dsy-native-carousel-preview bg-base-200 rounded-box p-4">
+  <Label
+    text="Workspace templates"
+    class="text-[20px] font-bold mb-3"
+    accessibilityRole="header"
+  ></Label>
+  <StackLayout
+    dsyCarousel
+    [label]="setting(0, 'label', 'Workspace templates')"
+    [(activeIndex)]="active"
+    [vertical]="setting(0, 'vertical', false)"
+    [loop]="setting(0, 'loop', false)"
+    [controls]="setting(0, 'controls', true)"
+    [snap]="setting(0, 'snap', 'start')"
+    [slideSize]="setting(0, 'slideSize', 'auto')"
+    [viewportHeight]="setting(0, 'viewportHeight', 200)"
+    [viewportClass]="setting(0, 'viewportClass', '')"
+    [controlsClass]="setting(0, 'controlsClass', '')"
+    [buttonClass]="setting(0, 'buttonClass', '')"
+    [previousLabel]="setting(0, 'previousLabel', 'Previous slide')"
+    [nextLabel]="setting(0, 'nextLabel', 'Next slide')"
+  >
+    @for (card of cards; track card.name; let first = $first) {
+      <GridLayout dsyCarouselItem [label]="first ? setting(1, 'label', card.name) : card.name">
+        <StackLayout
+          class="dsy-native-carousel-preview-card rounded-box p-4"
+          [class]="card.palette"
+          [width]="fullSlide() ? 'auto' : 224"
+        >
+          <Label [text]="card.category" class="text-[13px]"></Label>
+          <Label [text]="card.name" class="text-[18px] font-bold mt-1" textWrap="true"></Label>
+          <Label [text]="card.detail" class="mt-2" textWrap="true"></Label>
+        </StackLayout>
+      </GridLayout>
+    }
+  </StackLayout>
+</StackLayout>
