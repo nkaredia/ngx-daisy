@@ -82,6 +82,7 @@ test('native navigation lists each supported component once under the web catego
       'calendars',
       'datepickers',
       'inputs',
+      'input-masking',
       'textareas',
       'checkboxes',
       'file-inputs',

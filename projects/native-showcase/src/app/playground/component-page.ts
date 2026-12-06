@@ -198,15 +198,26 @@ export class NativeComponentPage {
     const page = this.pageInfo();
     return page && 'inlineExamples' in page && page.inlineExamples === 'configured';
   });
-  private readonly inlineSources = computed(
-    () =>
-      new Map(
-        this.config().exampleSources?.map(
-          ({ component, files }) =>
-            [component, files.filter((file) => file.language === 'html')] as const,
-        ),
+  private readonly inlineSources = computed(() => {
+    const config = this.config();
+    const withTypescript = new Set(
+      config.inlinePreviews
+        ?.filter(({ showTypescript }) => showTypescript)
+        .map(({ component }) => component),
+    );
+    return new Map(
+      config.exampleSources?.map(
+        ({ component, files }) =>
+          [
+            component,
+            files.filter(
+              ({ language }) =>
+                language === 'html' || (language === 'typescript' && withTypescript.has(component)),
+            ),
+          ] as const,
       ),
-  );
+    );
+  });
   private readonly noFiles = [];
   inlineFiles(component: Type<unknown> | undefined) {
     return (component && this.inlineSources().get(component)) || this.noFiles;
