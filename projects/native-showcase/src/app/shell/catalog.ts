@@ -94,6 +94,34 @@ export const nativePages = [
     category: 'actions',
   },
   {
+    id: 'autocompletes',
+    entryPoint: 'autocomplete',
+    inlineExamples: 'configured',
+    label: 'Autocompletes',
+    category: 'data-input',
+    description: 'Type in a native field and choose from suggestions that update as you edit.',
+    angularUsage:
+      'Supply suggestions through options. Use a dsyAutocompleteOption template when each row needs its own native layout.',
+  },
+  {
+    id: 'calendars',
+    entryPoint: 'calendar',
+    inlineExamples: 'configured',
+    label: 'Calendars',
+    category: 'data-input',
+    description: 'Browse months and choose an available day in a themed native calendar.',
+  },
+  {
+    id: 'datepickers',
+    entryPoint: 'datepicker',
+    inlineExamples: 'configured',
+    label: 'Datepickers',
+    category: 'data-input',
+    description: 'Type a date or choose a day from a calendar anchored to the field.',
+    angularUsage:
+      'Bind a date-only string in YYYY-MM-DD format or null. Invalid edits leave the last committed date in the model and surface Angular Signal Forms errors.',
+  },
+  {
     id: 'inputs',
     entryPoint: 'input',
     description: 'Collect clear, meaningful information with validation along the way.',

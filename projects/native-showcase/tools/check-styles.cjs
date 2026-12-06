@@ -62,6 +62,7 @@ async function main() {
   for (const family of [
     'badge',
     'card',
+    'calendar',
     'divider',
     'alert',
     'progress',

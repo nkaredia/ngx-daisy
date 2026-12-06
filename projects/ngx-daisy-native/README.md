@@ -93,6 +93,8 @@ Use `/label` for a native caption that focuses its control and `/validator` to p
 
 Use `/rating` for whole and half-step ratings and `/otp` for a native one-time-code field. Both support Angular Signal Forms. See [Rating and one-time codes](../../docs/native-data-inputs.md#rating-and-one-time-codes).
 
+Use `/calendar` to choose a date from a month, `/datepicker` to type or choose a date from an anchored calendar, and `/autocomplete` for a native text field with custom suggestion rows. See [Calendar and Datepicker](../../docs/native-calendar.md) and [Autocomplete](../../docs/native-data-inputs.md#autocomplete).
+
 ## Native Feedback
 
 Alert, Loader, Progress and Skeleton have their own entry points. See [native feedback](../../docs/native-feedback.md) for visual variants and interaction guidance.
