@@ -1,0 +1,24 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label text="Release queue" class="mb-3 text-lg font-semibold" accessibilityRole="header"></Label>
+  <GridLayout dsyStack [position]="position()" [offset]="offset()">
+    <StackLayout dsyStackItem class="rounded-box bg-base-100 p-4">
+      <Label text="Project Atlas 2.5" class="mb-2 text-base font-semibold"></Label>
+      <Label text="Ready to share with the team" class="mb-3 opacity-75" textWrap="true"></Label>
+      <Button
+        dsyButton
+        dsyColor="primary"
+        text="Open current release"
+        (pressed)="opened.set(true)"
+      ></Button>
+    </StackLayout>
+    <StackLayout dsyStackItem class="rounded-box bg-primary">
+      <Label text="Project Atlas 2.4"></Label>
+    </StackLayout>
+    <StackLayout dsyStackItem class="rounded-box bg-secondary">
+      <Label text="Project Atlas 2.3"></Label>
+    </StackLayout>
+  </GridLayout>
+  @if (opened()) {
+    <Label text="Opened Project Atlas 2.5" class="mt-3" accessibilityLiveRegion="polite"></Label>
+  }
+</StackLayout>

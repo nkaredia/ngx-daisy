@@ -64,6 +64,8 @@ async function main() {
     'card',
     'calendar',
     'divider',
+    'drawer',
+    'link',
     'alert',
     'progress',
     'skeleton',
@@ -91,6 +93,7 @@ async function main() {
     if (family === 'otp') assert.match(compiled.css, /var\(--radius-field\)/);
     if (family === 'card') assert.match(compiled.css, /var\(--radius-box\)/);
     if (family === 'divider') assert.match(compiled.css, /dsy-native-divider-vertical/);
+    if (family === 'drawer') assert.match(compiled.css, /var\(--dsy-native-overlay-shadow\)/);
   }
   console.log(
     'Native Tailwind semantic colors, radii, spacing, typography and overlay shadows verified.',

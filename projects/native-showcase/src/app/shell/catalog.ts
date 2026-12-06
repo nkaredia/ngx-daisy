@@ -1,4 +1,4 @@
-import { Zap, ChartNoAxesColumn, Keyboard, PanelsTopLeft, MessageCircle } from 'lucide';
+import { Zap, ChartNoAxesColumn, Compass, Keyboard, PanelsTopLeft, MessageCircle } from 'lucide';
 import { lucideArtwork } from '../icons/svg-artwork';
 export const nativePages = [
   {
@@ -50,6 +50,46 @@ export const nativePages = [
     label: 'Dividers',
     category: 'layout',
     description: 'Separate related content with lines and optional labels.',
+  },
+  {
+    id: 'drawers',
+    entryPoint: 'drawer',
+    inlineExamples: 'configured',
+    label: 'Drawers',
+    category: 'layout',
+    description: 'Show navigation in an animated overlay or a persistent sidebar.',
+  },
+  {
+    id: 'indicators',
+    entryPoint: 'indicator',
+    inlineExamples: 'configured',
+    label: 'Indicators',
+    category: 'layout',
+    description: 'Position a status badge along an edge of another native view.',
+  },
+  {
+    id: 'joins',
+    entryPoint: 'join',
+    inlineExamples: 'configured',
+    label: 'Join Groups',
+    category: 'layout',
+    description: 'Group related controls into a continuous horizontal or vertical surface.',
+  },
+  {
+    id: 'stacks',
+    entryPoint: 'stack',
+    inlineExamples: 'configured',
+    label: 'Stacks',
+    category: 'layout',
+    description: 'Layer related items with the active content visible at the front.',
+  },
+  {
+    id: 'links',
+    entryPoint: 'link',
+    inlineExamples: 'configured',
+    label: 'Links',
+    category: 'navigation',
+    description: 'Navigate within an app or open a URL with a native link control.',
   },
   {
     id: 'buttons',
@@ -258,6 +298,7 @@ export type NativePageId = (typeof nativePages)[number]['id'] | 'themes';
 export const nativeGroups = [
   { id: 'actions', label: 'Actions', icon: lucideArtwork(Zap) },
   { id: 'data-display', label: 'Data Display', icon: lucideArtwork(ChartNoAxesColumn) },
+  { id: 'navigation', label: 'Navigation', icon: lucideArtwork(Compass) },
   { id: 'feedback', label: 'Feedback', icon: lucideArtwork(MessageCircle) },
   { id: 'data-input', label: 'Data Input', icon: lucideArtwork(Keyboard) },
   { id: 'layout', label: 'Layout', icon: lucideArtwork(PanelsTopLeft) },

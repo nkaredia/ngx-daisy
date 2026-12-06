@@ -1,18 +1,16 @@
-import { bindNativeFeedback } from '@ngx-daisy/native/motion';
+import { bindNativeButtonFeedback } from '@ngx-daisy/native/motion';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
-  ElementRef,
-  inject,
   input,
   output,
   signal,
   NO_ERRORS_SCHEMA,
   ViewEncapsulation,
 } from '@angular/core';
-import type { Button, EventData } from '@nativescript/core';
+import type { EventData } from '@nativescript/core';
 import type {
   DsyButtonColor,
   DsyButtonLayout,
@@ -55,26 +53,8 @@ export type DsyNativeButtonVariant = Exclude<DsyButtonVariant, 'dash'>;
   },
 })
 export class DsyButton {
-  private readonly view = inject<ElementRef<Button>>(ElementRef).nativeElement;
-
-  private preservePressedTextColor(): void {
-    // UIKit system buttons otherwise derive a dimmed highlighted title color.
-    // Read the current normal color so themes and app foreground overrides win.
-    const button = this.view.ios as
-      | {
-          titleColorForState(state: number): unknown;
-          setTitleColorForState(color: unknown, state: number): void;
-        }
-      | undefined;
-    if (button) button.setTitleColorForState(button.titleColorForState(0), 1);
-  }
-
   constructor() {
-    bindNativeFeedback(
-      undefined,
-      () => !this.isDisabled(),
-      () => this.preservePressedTextColor(),
-    );
+    bindNativeButtonFeedback(() => !this.isDisabled());
   }
   readonly text = input('');
   /** Semantic palette; native `color` remains available for a literal foreground override. */

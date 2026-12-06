@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 33 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 40 routes, the separate Input Masking guide, and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 38 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 35 routes, the separate Input Masking guide, and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -33,13 +33,15 @@ Searchable Select kept its search field above the keyboard while results scrolle
 
 ## Layout and navigation foundations
 
-Use the shared native overlay and motion behavior for Drawer. Build layout and selection primitives before the dependent navigation compositions. Keep menu rows and nested presentations on the shared [native popover foundations](native-popover.md). Steps covers progress lists and interactive workflows.
+Drawer uses separate backdrop and panel motion in over mode and shares space with its content in side mode. The simulator verified backdrop dismissal and both modes. Stack exposed the front card and kept the backing cards decorative. Join preserved control selection, Indicator followed its status, and Link exposed a native link and activated its action. See [Drawer](native-drawer.md) and [native layouts](native-layouts.md).
 
-- [ ] Drawer (`/drawers`)
-- [ ] Stack (`/stacks`)
-- [ ] Join (`/joins`)
-- [ ] Indicator (`/indicators`)
-- [ ] Link (`/links`)
+Build navigation on these primitives. Keep menu rows and nested presentations on the shared [native popover foundations](native-popover.md). Steps covers progress lists and interactive workflows.
+
+- [x] Drawer (`/drawers`)
+- [x] Stack (`/stacks`)
+- [x] Join (`/joins`)
+- [x] Indicator (`/indicators`)
+- [x] Link (`/links`)
 - [ ] Menu (`/menus`)
 - [ ] Tabs (`/tabs`)
 - [ ] Steps (`/steps`)

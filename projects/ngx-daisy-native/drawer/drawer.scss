@@ -1,0 +1,12 @@
+.dsy-native-drawer-panel {
+  background-color: var(--color-base-200);
+  color: var(--color-base-content);
+}
+
+.dsy-native-drawer-overlay-panel {
+  box-shadow: var(--dsy-native-overlay-shadow);
+}
+
+.dsy-native-drawer-backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+}

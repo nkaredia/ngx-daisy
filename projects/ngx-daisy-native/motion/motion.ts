@@ -105,6 +105,20 @@ export class DsyMotionController {
   }
 }
 
+/** Preserve UIKit activation and the current title color for button-backed controls. */
+export function bindNativeButtonFeedback(enabled: () => boolean): void {
+  const view = inject<ElementRef<View>>(ElementRef).nativeElement;
+  bindNativeFeedback(undefined, enabled, () => {
+    const button = view.ios as
+      | {
+          titleColorForState(state: number): unknown;
+          setTitleColorForState(color: unknown, state: number): void;
+        }
+      | undefined;
+    if (button) button.setTitleColorForState(button.titleColorForState(0), 1);
+  });
+}
+
 /** Internal shared feedback, preserving native control semantics and immediate model updates. */
 export function bindNativeFeedback(
   state?: () => unknown,

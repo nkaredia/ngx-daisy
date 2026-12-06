@@ -22,6 +22,7 @@ for (const output of outputs) {
     'circle-check',
     'circle-x',
     'code',
+    'compass',
     'copy',
     'dot',
     'heart',

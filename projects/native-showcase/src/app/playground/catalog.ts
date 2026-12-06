@@ -31,6 +31,11 @@ import { playground as calendars } from '../calendars-demo/playground';
 import { playground as datepickers } from '../datepickers-demo/playground';
 import { playground as fileInputs } from '../file-inputs-demo/playground';
 import { playground as searchableSelects } from '../searchable-selects-demo/playground';
+import { playground as drawers } from '../drawers-demo/playground';
+import { playground as indicators } from '../indicators-demo/playground';
+import { playground as joins } from '../joins-demo/playground';
+import { playground as stacks } from '../stacks-demo/playground';
+import { playground as links } from '../links-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -67,4 +72,9 @@ export const nativePlaygrounds = {
   datepickers,
   'file-inputs': fileInputs,
   'searchable-selects': searchableSelects,
+  drawers,
+  indicators,
+  joins,
+  stacks,
+  links,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;
