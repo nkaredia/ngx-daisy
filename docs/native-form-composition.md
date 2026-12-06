@@ -1,12 +1,14 @@
 # Native form composition
 
-Select, Form Field and Fieldset extend the native Data Input catalog. They use the existing native Button, anchored Menu and theme infrastructure, without an additional plugin or browser dependency.
+Select, Form Field, Fieldset, Label and Validator extend the native Data Input catalog. The controls use the existing native Button, anchored Menu and theme infrastructure with no additional plugin or browser dependency.
 
-| Family     | Entry point                    | Host                        | Responsibility                                                               |
-| ---------- | ------------------------------ | --------------------------- | ---------------------------------------------------------------------------- |
-| Select     | `@ngx-daisy/native/select`     | `GridLayout[dsySelect]`     | String-valued Signal Forms control with an custom anchored selection popover |
-| Form Field | `@ngx-daisy/native/form-field` | `StackLayout[dsyFormField]` | Label, required marker, helper/error text and native focus                   |
-| Fieldset   | `@ngx-daisy/native/fieldset`   | `StackLayout[dsyFieldset]`  | Themed visual grouping with a legend and description                         |
+| Family     | Entry point                    | Host                        | Responsibility                                                              |
+| ---------- | ------------------------------ | --------------------------- | --------------------------------------------------------------------------- |
+| Select     | `@ngx-daisy/native/select`     | `GridLayout[dsySelect]`     | String-valued Signal Forms control with a custom anchored selection popover |
+| Form Field | `@ngx-daisy/native/form-field` | `StackLayout[dsyFormField]` | Label, required marker, helper/error text and native focus                  |
+| Fieldset   | `@ngx-daisy/native/fieldset`   | `StackLayout[dsyFieldset]`  | Themed visual grouping with a legend and description                        |
+| Label      | `@ngx-daisy/native/label`      | `Label[dsyLabel]`           | Themed label with optional focus forwarding                                 |
+| Validator  | `@ngx-daisy/native/validator`  | `Label[dsyValidatorHint]`   | Schema-backed validation message in an authored layout                      |
 
 ## Select
 
@@ -53,19 +55,47 @@ Place one Angular `FormField` binding inside each wrapper. Form Field queries th
 
 Input, Textarea, Toggle, Checkbox, Radio Group, Range and Select inherit the wrapper's label and current help/error description when their explicit inputs are empty. Context flows through the exported `DSY_NATIVE_FIELD` token and `DsyNativeFieldContext` read-only signals, which custom native controls may also consume. Radio options keep their own accessible names and use the group context for supporting description. Standalone controls retain their own labels/fallbacks.
 
-Tapping the wrapper's label asks the Angular field to focus its bound control. This is native focus forwarding, not a browser `for`/ARIA relationship. Error context is passed through native accessibility hints, and the message Label uses a polite live region where supported by the OS. Screen-reader announcement behavior still needs device testing. Explicit control label/description inputs take precedence over inherited metadata.
+Tapping the wrapper’s label asks the Angular field to focus its bound native control. Error context is passed through native accessibility hints, and the message Label uses a polite live region where supported by the OS. Screen-reader announcement behavior still needs device testing. Explicit control label/description inputs take precedence over inherited metadata.
 
 For controls used without Angular `FormField`, the wrapper can display `label`, `hint` and an explicit `error`. It cannot infer required/hidden state or focus a bound field in that mode. `errorFallback` supplies a localizable fallback when a validator has no message. Wrapper, label and message classes are `.dsy-native-form-field`, `.dsy-native-field-label`, `.dsy-native-field-message` and `.dsy-native-field-error`.
+
+## Label
+
+Import `DsyLabel` from `@ngx-daisy/native/label` to style a native `Label`. A direct child of `DsyFormField` replaces its generated label. Keep `DsyFormField.label` populated so the field inherits an accessible name. When authoring the visible label, include any required indicator the design calls for. Set `decorative` when the label repeats the control’s accessible name. This keeps the label visible and tappable and removes it from the accessibility tree.
+
+<!-- prettier-ignore -->
+```html
+<StackLayout dsyFormField label="Recipient name" hint="Use the name on the mailbox.">
+  <Label dsyLabel decorative text="Recipient name"></Label>
+  <TextField dsyInput [formField]="fields.name" />
+</StackLayout>
+```
+
+A standalone label can use `[dsyLabelFor]` with a `DsyLabelTarget`, an object with a native `focus()` method. An explicit target takes precedence over the surrounding Form Field’s bound control. Supply an accessible name to the target control separately.
+
+## Validator
+
+Import `DsyValidatorHint` from `@ngx-daisy/native/validator` to place a validation message in the form layout. A direct child of `DsyFormField` replaces its generated message. Put the validators in the Angular Signal Forms schema and pass that field to the control. The message shows the first schema error after touch and clears when the value becomes valid. The wrapper’s explicit `error` and `errorFallback` work with both message placements.
+
+<!-- prettier-ignore -->
+```html
+<StackLayout dsyFormField label="Email address" hint="We use this address for your receipt.">
+  <TextField dsyInput [formField]="fields.email" keyboardType="email" />
+  <Label dsyValidatorHint showHint></Label>
+</StackLayout>
+```
+
+The label collapses until an error needs to be displayed. Set `showHint` to show the wrapper's guidance while there is no error. The native field still inherits the current accessibility hint when visual guidance is collapsed. The message requests a polite live region where the OS supports it. VoiceOver announcements need device verification.
 
 ## Fieldset
 
 Fieldset renders `legend`, optional `description`, and projected content inside a themed surface. It inherits base colors, border width and box radius. `legendClass` and `bodyClass` expose internal visual slots; the host accepts app utilities and native style overrides. `hidden` collapses the group. It does not disable or validate child controls: put group state in the Angular schema so controls and form state agree.
 
-The showcase has separate Select, Form Field and Fieldset pages. Examples demonstrate delivery destinations with a disabled option, immediate selection and outside dismissal, required selection errors, profile validation and label focus, and grouped address/contact preferences. All data stays in the local demo.
+The showcase has separate Select, Form Field, Fieldset, Label and Validator pages. Examples cover destination selection, grouped contact details, tapping an authored label to focus its field, and displaying schema feedback in an authored layout.
 
 ## Verification
 
-Native unit tests cover inherited labels/hints, touched validation and recovery, explicit label overrides, hidden fields, focus forwarding, immediate select updates and outside dismissal, unavailable options, external model preservation, disabled/read-only/hidden guards and early cancellation. Existing native input and switch-animation regression tests remain included.
+Native unit tests cover inherited labels/hints, touched validation and recovery, explicit label overrides, hidden fields, focus forwarding, immediate select updates and outside dismissal, unavailable options, external model preservation, disabled/read-only/hidden guards and early cancellation. The suite also covers explicit label targets, decorative labels, authored message placement and accessibility hint updates.
 
 Earlier system-menu verification (before the custom popover replacement): on iPhone 17 / iOS 26.5, verified the anchored native menu with the current selection checked, disabled destinations, option descriptions and immediate selection updating the bound region from United States to Canada. Existing form validation/focus coverage remains in the unit suite. These are simulator interactions and accessibility-tree inspection, not a screen-reader audit. Android rendering, native back behavior, large text and software-keyboard avoidance remain separate device checks.
 

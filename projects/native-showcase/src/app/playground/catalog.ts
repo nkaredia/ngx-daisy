@@ -23,6 +23,9 @@ import { playground as skeletons } from '../skeletons-demo/playground';
 import { playground as loaders } from '../loaders-demo/playground';
 import { playground as ratings } from '../ratings-demo/playground';
 import { playground as otp } from '../otp-demo/playground';
+import { playground as filters } from '../filters-demo/playground';
+import { playground as labels } from '../labels-demo/playground';
+import { playground as validators } from '../validators-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -51,4 +54,7 @@ export const nativePlaygrounds = {
   loaders,
   ratings,
   otp,
+  filters,
+  labels,
+  validators,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;

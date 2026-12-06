@@ -1,0 +1,18 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Email your receipt"
+    class="mb-4 text-base font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <StackLayout dsyFormField label="Email address" hint="We use this address for your receipt.">
+    <TextField
+      dsyInput
+      [formField]="fields.email"
+      hint="maya@example.com"
+      keyboardType="email"
+      autocapitalizationType="none"
+      [autocorrect]="false"
+    />
+    <Label dsyValidatorHint [showHint]="showHint()"></Label>
+  </StackLayout>
+</StackLayout>

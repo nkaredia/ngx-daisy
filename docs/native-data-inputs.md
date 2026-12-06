@@ -1,6 +1,6 @@
 # Native Data Input
 
-Input, Textarea, Toggle, Checkbox, Radio, Range, Rating and OTP each have a native secondary entry point and a dedicated showcase page. See [native form composition](native-form-composition.md) for Select, Form Field and Fieldset.
+Input, Textarea, Toggle, Checkbox, Radio, Range, Rating, OTP and Filter each have a native secondary entry point and a dedicated showcase page. See [native form composition](native-form-composition.md) for Select, Form Field and Fieldset.
 
 | Family   | Import                       | Native host             | Signal Forms contract      |
 | -------- | ---------------------------- | ----------------------- | -------------------------- |
@@ -127,3 +127,34 @@ Import `DsyOtp` from `@ngx-daisy/native/otp` for a string Signal Forms control. 
 ></StackLayout>
 <GridLayout dsyOtp label="Verification code" [formField]="fields.code"></GridLayout>
 ```
+
+## Filter chips
+
+Import `DsyFilter` and `DsyFilterOption` from `@ngx-daisy/native/filter`. `FlexboxLayout[dsyFilter]` uses native buttons for a single selection. Give each option a distinct string `value` and a display `label`. Set `disabled` on an option to keep it visible and prevent selection.
+
+```ts
+import { signal } from '@angular/core';
+import { FormField, form } from '@angular/forms/signals';
+import { DsyFilter, type DsyFilterOption } from '@ngx-daisy/native/filter';
+
+// Include DsyFilter and FormField in the consuming component's imports.
+readonly filters = signal<{ status: string | null }>({ status: null });
+readonly fields = form(this.filters);
+readonly statuses: readonly DsyFilterOption[] = [
+  { value: 'active', label: 'Active' },
+  { value: 'review', label: 'In review' },
+];
+```
+
+```html
+<FlexboxLayout
+  dsyFilter
+  label="Project status"
+  [options]="statuses"
+  [formField]="fields.status"
+></FlexboxLayout>
+```
+
+Use `null` for no filter. Choosing a chip keeps the selected chip and a clear button visible. Clearing only updates that field. The app uses the selected value to filter results. An app-provided value without a matching option remains in the model, with the available chips and the clear button visible. Direct `[(value)]` binding also works.
+
+A selection or clear emits `touch` when it changes the value. Signal Forms controls validation, disabled, read-only and hidden state. Labels and descriptions can inherit from `DsyFormField` or be provided explicitly. Set `resetLabel` to localize the clear button's accessible name. Use `dsyColor` and `size` for theme styling, or `optionClass` and `resetClass` for individual slots.

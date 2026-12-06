@@ -115,6 +115,24 @@ export const nativePages = [
     category: 'data-input',
   },
   {
+    id: 'filters',
+    entryPoint: 'filter',
+    inlineExamples: 'configured',
+    label: 'Filters',
+    category: 'data-input',
+    description: 'Choose a filter chip to narrow a list and clear it to see all results again.',
+  },
+  {
+    id: 'labels',
+    entryPoint: 'label',
+    inlineExamples: 'configured',
+    label: 'Labels',
+    category: 'data-input',
+    description: 'Place a visible caption beside a field and tap it to focus the control.',
+    angularUsage:
+      'Use dsyLabel inside a Form Field to forward taps to its bound control, or pass a native focus target. Set the control’s accessible label through its Form Field or explicit label input.',
+  },
+  {
     id: 'radios',
     entryPoint: 'radio',
     description: 'Make one choice from a related set of options.',
@@ -171,6 +189,16 @@ export const nativePages = [
     description: 'Turn settings on or off with immediate, visible feedback.',
     label: 'Toggle',
     category: 'data-input',
+  },
+  {
+    id: 'validators',
+    entryPoint: 'validator',
+    inlineExamples: 'configured',
+    label: 'Validators',
+    category: 'data-input',
+    description: 'Show field guidance and present Angular validation messages after interaction.',
+    angularUsage:
+      'Keep validation rules and their messages in the Signal Forms schema. Project dsyValidatorHint into a Form Field to choose where its guidance and error appear.',
   },
   {
     id: 'icons',
