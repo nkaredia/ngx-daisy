@@ -1,0 +1,12 @@
+.dsy-native-tooltip-text {
+  padding: 2 4;
+  font-size: 14;
+}
+
+@each $color in primary, secondary, accent, info, success, warning, error {
+  .dsy-native-tooltip-#{$color} {
+    background-color: var(--color-#{$color});
+    border-color: var(--color-#{$color});
+    color: var(--color-#{$color}-content);
+  }
+}
