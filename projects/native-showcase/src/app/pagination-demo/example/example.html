@@ -1,0 +1,17 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label text="Billing history" class="text-lg font-semibold" accessibilityRole="header"></Label>
+  <Label [text]="range()" class="my-3 opacity-75" textWrap="true"></Label>
+  <GridLayout
+    dsyPagination
+    [(pageIndex)]="page"
+    [pageSize]="pageSize()"
+    [length]="length()"
+    [size]="size()"
+    [label]="value('label', 'Billing pages')"
+    [disabled]="value('disabled', false)"
+    [previousLabel]="value('previousLabel', 'Previous page')"
+    [nextLabel]="value('nextLabel', 'Next page')"
+    [pageLabel]="value('pageLabel', 'Page')"
+    [ofLabel]="value('ofLabel', 'of')"
+  ></GridLayout>
+</StackLayout>
