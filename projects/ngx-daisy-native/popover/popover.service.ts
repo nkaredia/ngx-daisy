@@ -21,7 +21,7 @@ import {
 } from './popover.surface';
 import { createAndroidPopover } from './platform-android';
 import { createIOSPopover } from './platform-ios';
-import { observeKeyboardFrame } from './keyboard-viewport';
+import { observeKeyboardFrame } from '@ngx-daisy/native/keyboard-viewport';
 import type { PlatformPopover } from './platform-popover';
 import type {
   DsyPopoverCloseReason,

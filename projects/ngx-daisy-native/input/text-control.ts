@@ -1,5 +1,7 @@
 import { DSY_NATIVE_FIELD } from '@ngx-daisy/native/form-field';
+import { observeKeyboardReveal } from '@ngx-daisy/native/keyboard-viewport';
 import {
+  DestroyRef,
   Directive,
   ElementRef,
   booleanAttribute,
@@ -35,6 +37,7 @@ export abstract class DsyTextControl implements FormValueControl<string> {
   readonly variant = input<'bordered' | 'ghost'>('bordered');
   readonly touch = output<void>();
   private readonly element = inject<ElementRef<TextField>>(ElementRef);
+  private stopKeyboardReveal?: () => void;
   protected readonly classes = computed(() =>
     [
       'dsy-native-field',
@@ -48,9 +51,31 @@ export abstract class DsyTextControl implements FormValueControl<string> {
       .join(' '),
   );
 
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.releaseKeyboardReveal());
+  }
+
   focus(): void {
     if (!this.disabled() && !this.hidden()) this.element.nativeElement.focus();
   }
+
+  protected revealEditor(): void {
+    const editor = this.element.nativeElement;
+    if (typeof editor.on === 'function' && !this.disabled() && !this.readonly() && !this.hidden()) {
+      this.stopKeyboardReveal ??= observeKeyboardReveal(editor);
+    }
+  }
+
+  protected releaseKeyboardReveal(): void {
+    this.stopKeyboardReveal?.();
+    this.stopKeyboardReveal = undefined;
+  }
+
+  protected onBlur(): void {
+    this.releaseKeyboardReveal();
+    this.touch.emit();
+  }
+
   protected onTextChange(raw: unknown): void {
     const event = raw as PropertyChangeData;
     if (typeof event.value !== 'string' || event.value === this.value()) return;
