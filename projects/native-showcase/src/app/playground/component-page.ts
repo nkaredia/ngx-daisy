@@ -115,15 +115,7 @@ import type { NativePlaygroundConfig } from './types';
         textWrap="true"
         class="opacity-75 mb-3"
       ></Label>
-      <Label
-        [text]="
-          formControl()
-            ? 'Use Angular Signal Forms for schema constraints, validation and disabled state. Keep each form value in a signal; local changes survive unrelated playground property edits.'
-            : 'Use signal inputs for appearance and explicit outputs for actions. Keep application data, navigation and lifecycle decisions in your own component.'
-        "
-        textWrap="true"
-        class="opacity-75 mb-3"
-      ></Label>
+      <Label [text]="angularUsage()" textWrap="true" class="opacity-75 mb-3"></Label>
       <Label
         text="Dropdown and Select use a platform popover anchored to the trigger. Use a RootLayout to host layered overlays. Components inherit dsyTheme and expose styling hooks for native properties and utility classes."
         textWrap="true"
@@ -219,7 +211,13 @@ export class NativeComponentPage {
   inlineFiles(component: Type<unknown> | undefined) {
     return (component && this.inlineSources().get(component)) || this.noFiles;
   }
-  readonly formControl = computed(() => this.pageInfo()?.category === 'data-input');
+  readonly angularUsage = computed(() => {
+    const page = this.pageInfo();
+    if (page && 'angularUsage' in page) return page.angularUsage;
+    return page?.category === 'data-input'
+      ? 'Use Angular Signal Forms for schema constraints, validation and disabled state. Keep each form value in a signal; local changes survive unrelated playground property edits.'
+      : 'Use signal inputs for appearance and explicit outputs for actions. Keep application data, navigation and lifecycle decisions in your own component.';
+  });
   readonly sections = nativeDocumentationSections;
   private readonly trySection = viewChild<ElementRef<View>>('trySection');
   private readonly examplesSection = viewChild<ElementRef<View>>('examplesSection');

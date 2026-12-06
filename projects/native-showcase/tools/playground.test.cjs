@@ -47,7 +47,7 @@ test('all native pages extract source-backed properties and complete authored fi
     root,
     { info() {} },
   );
-  assert.equal(modules.size, 25);
+  assert.equal(modules.size, 28);
   for (const [file, transformed] of modules) {
     const authored = fs.readFileSync(file, 'utf8');
     assert.doesNotMatch(authored, /props:|exampleSources:/);

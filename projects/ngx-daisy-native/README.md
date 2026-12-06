@@ -89,6 +89,8 @@ Input, Textarea, Toggle, Checkbox, Radio and Range are available from `/input`, 
 
 Select, Form Field and Fieldset are available from `/select`, `/form-field` and `/fieldset`. Select uses an anchored platform popover. Form Field derives labels, errors and focus from one Angular binding. See [native form composition](../../docs/native-form-composition.md).
 
+Use `/label` for a native caption that focuses its control and `/validator` to place Angular guidance and errors inside an authored Form Field layout. Use `/filter` for a nullable single selection with a clear action. See [native form composition](../../docs/native-form-composition.md) and [native Data Input](../../docs/native-data-inputs.md).
+
 Use `/rating` for whole and half-step ratings and `/otp` for a native one-time-code field. Both support Angular Signal Forms. See [Rating and one-time codes](../../docs/native-data-inputs.md#rating-and-one-time-codes).
 
 ## Native Feedback

@@ -69,6 +69,8 @@ test('native navigation lists each supported component once under the web catego
       'inputs',
       'textareas',
       'checkboxes',
+      'filters',
+      'labels',
       'radios',
       'ranges',
       'ratings',
@@ -77,6 +79,7 @@ test('native navigation lists each supported component once under the web catego
       'form-fields',
       'fieldsets',
       'toggles',
+      'validators',
       'dividers',
     ],
   );

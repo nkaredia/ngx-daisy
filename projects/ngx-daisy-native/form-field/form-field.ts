@@ -4,6 +4,7 @@ import {
   NO_ERRORS_SCHEMA,
   ViewEncapsulation,
   computed,
+  contentChild,
   contentChildren,
   effect,
   forwardRef,
@@ -11,30 +12,23 @@ import {
 } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 import { DSY_NATIVE_FIELD, type DsyNativeFieldContext } from './field-context';
+import { DsyLabel } from './label';
+import { DsyValidatorHint } from './validator-hint';
+
 /** Labels, helper/error text and native focus for one projected Signal Forms binding. */
 @Component({
   selector: 'StackLayout[dsyFormField]',
   standalone: true,
+  imports: [DsyLabel, DsyValidatorHint],
   schemas: [NO_ERRORS_SCHEMA],
   providers: [{ provide: DSY_NATIVE_FIELD, useExisting: forwardRef(() => DsyFormField) }],
   template: `
-    @if (label()) {
-      <Label
-        [text]="label() + (state()?.required() ? ' *' : '')"
-        class="dsy-native-field-label"
-        textWrap="true"
-        (tap)="focus()"
-      ></Label>
+    @if (label() && !projectedLabel()) {
+      <Label dsyLabel [text]="label() + (state()?.required() ? ' *' : '')"></Label>
     }
     <ng-content />
-    @if (description()) {
-      <Label
-        [text]="description()"
-        class="dsy-native-field-message"
-        [class.dsy-native-field-error]="showError()"
-        textWrap="true"
-        accessibilityLiveRegion="polite"
-      ></Label>
+    @if (description() && !projectedHint()) {
+      <Label dsyValidatorHint showHint></Label>
     }
   `,
   styleUrl: './form-field.scss',
@@ -51,8 +45,10 @@ export class DsyFormField implements DsyNativeFieldContext {
   /** Optional explicit error for controls used without FormField. */
   readonly error = input('');
   readonly errorFallback = input('Check this field.');
+  protected readonly projectedLabel = contentChild(DsyLabel, { descendants: false });
+  protected readonly projectedHint = contentChild(DsyValidatorHint, { descendants: false });
   private readonly bindings = contentChildren(FormField, { descendants: true });
-  readonly state = computed(() => this.bindings()[0]?.state());
+  readonly state = computed(() => this.bindings().at(0)?.state());
   readonly showError = computed(
     () => !!this.error() || !!(this.state()?.invalid() && this.state()?.touched()),
   );

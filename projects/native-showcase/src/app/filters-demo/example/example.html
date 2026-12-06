@@ -1,0 +1,34 @@
+<StackLayout class="border border-base-300 rounded-box p-4">
+  <Label
+    text="Workspace projects"
+    class="text-xl font-bold mb-2"
+    accessibilityRole="header"
+  ></Label>
+  <Label text="Choose one status to narrow the project list." textWrap="true" class="mb-3"></Label>
+  <FlexboxLayout
+    dsyFilter
+    [value]="status()"
+    (valueChange)="status.set($event)"
+    [options]="options"
+    [dsyColor]="setting('color', undefined)"
+    [size]="setting('size', 'md')"
+    [label]="setting('label', 'Project status')"
+    [description]="setting('description', '')"
+    [resetLabel]="setting('resetLabel', 'Clear filter')"
+    [optionClass]="setting('optionClass', '')"
+    [resetClass]="setting('resetClass', '')"
+    [disabled]="setting('disabled', false)"
+    [readonly]="setting('readonly', false)"
+    [hidden]="setting('hidden', false)"
+    [invalid]="setting('invalid', false)"
+    [touched]="setting('touched', false)"
+  ></FlexboxLayout>
+  @for (project of visibleProjects(); track project.name) {
+    <GridLayout columns="*,auto" class="filters-example-project">
+      <Label [text]="project.name" textWrap="true" class="font-semibold mr-2"></Label>
+      <Label col="1" [text]="project.label" class="text-sm"></Label>
+    </GridLayout>
+  } @empty {
+    <Label text="No projects match this status." textWrap="true" class="mt-2"></Label>
+  }
+</StackLayout>

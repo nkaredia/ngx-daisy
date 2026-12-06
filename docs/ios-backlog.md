@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 25 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 48 routes, the separate Input Masking guide, and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 28 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 45 routes, the separate Input Masking guide, and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -14,11 +14,11 @@ The iPhone 17 simulator verified Loader pause, resume and section overlay, with 
 
 ## Form composition and pickers
 
-Extend the existing [native field patterns](native-form-composition.md) for labels, validation and filters. Build Datepicker on Calendar, and share the anchored selection and text editing behavior across the search controls.
+The iPhone 17 simulator verified tapping a Label to focus and edit its field, showing and clearing a Validator error after editing, and narrowing and restoring a list with Filter. Build Datepicker on Calendar, and share the anchored selection and text editing behavior across the search controls. See [native field patterns](native-form-composition.md).
 
-- [ ] Label (`/labels`)
-- [ ] Validator (`/validators`)
-- [ ] Filter (`/filters`)
+- [x] Label (`/labels`)
+- [x] Validator (`/validators`)
+- [x] Filter (`/filters`)
 - [ ] Calendar (`/calendars`)
 - [ ] Datepicker (`/datepickers`)
 - [ ] Searchable Select (`/searchable-selects`)
@@ -94,6 +94,7 @@ Compose themed native surfaces and keep content projected and interactive where 
 On iPhone 17 with iOS 26.5, the UIKit Dropdown opened on one tap, kept custom switches interactive, ignored disabled items, and supported outside dismissal and repeated openings. Its placement stayed anchored during rotation, and the 33-preset theme menu scrolled to the last option. Dark appearance was checked. Select committed a custom Canada option, updated the trigger and dismissed. See [popover verification](native-popover.md#verification).
 
 - [ ] Check VoiceOver navigation, activation, selected and disabled announcements, background isolation, escape, and focus restoration for platform popovers and modal dialogs. Check field labels, validation messages, and status announcements in the wider catalog.
+- [ ] Verify that a single iPhone Button tap emits one `pressed` event. The simulator reproduced a double increment in the Button showcase activation counter.
 - [ ] Check hardware keyboard traversal and Escape in the current UIKit presenter, including an editable child inside a Dropdown. Verify software keyboard avoidance and text editing in pickers and forms.
 - [ ] Check accessibility text sizes for wrapping, control reachability, and dismissal in short and long menus. Verify these behaviours across the existing component pages.
 - [ ] Verify [Reduce Motion](native-motion.md) for new components and existing popover, modal, and drawer transitions. Check appearance under iOS Reduce Transparency and Increase Contrast.

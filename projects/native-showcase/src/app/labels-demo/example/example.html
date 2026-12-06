@@ -1,0 +1,11 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label
+    text="Delivery contact"
+    class="mb-4 text-base font-semibold"
+    accessibilityRole="header"
+  ></Label>
+  <StackLayout dsyFormField label="Recipient name" hint="Use the name that appears on the mailbox.">
+    <Label dsyLabel [decorative]="decorative()" text="Recipient name"></Label>
+    <TextField dsyInput [formField]="fields.name" hint="Full name" autocapitalizationType="words" />
+  </StackLayout>
+</StackLayout>
