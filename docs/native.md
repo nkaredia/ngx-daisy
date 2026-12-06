@@ -35,6 +35,8 @@ Native List composes rows with app-owned actions. Stat and Status present metric
 
 Avatar provides image, initials and status slots. Chat keeps native message metadata and actions in projected rows. Timeline, Countdown and Keyboard Shortcuts display app-owned milestones, time values and key groups. See [native visual content](native-visual-content.md) and [progress and shortcuts](native-progress-and-shortcuts.md).
 
+Carousel uses native scrolling, Diff compares clipped native views, and Table shares stable sorting with the web package. Aura, Text Rotate, Hover 3D and Hover Gallery provide effects with touch controls where applicable. See [Carousel and Diff](native-carousel-diff.md), [native Table](native-table.md), and [visual effects](native-visual-effects.md).
+
 ## Native feedback
 
 Alert, Loader, Progress, Radial Progress and Skeleton provide contextual status, OS progress, a determinate circular meter, busy indicators and reduced-motion-aware placeholders. Each has its own native showcase page. See [native feedback](native-feedback.md) for APIs, announcement ownership and platform differences.

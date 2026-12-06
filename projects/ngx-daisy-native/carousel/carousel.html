@@ -1,0 +1,56 @@
+<ScrollView
+  #viewport
+  class="dsy-native-carousel-viewport"
+  [class]="viewportClass()"
+  [orientation]="vertical() ? 'vertical' : 'horizontal'"
+  [attr.height]="verticalHeight()"
+  [accessibilityLabel]="label()"
+  [scrollBarIndicatorVisible]="false"
+  (loaded)="measure()"
+  (layoutChanged)="measure()"
+  (unloaded)="unload()"
+  (scroll)="scrolled($event)"
+  (touch)="interrupt($event)"
+>
+  <StackLayout
+    #track
+    class="dsy-native-carousel-track"
+    [orientation]="vertical() ? 'vertical' : 'horizontal'"
+    (layoutChanged)="measure()"
+  >
+    <ng-content />
+  </StackLayout>
+</ScrollView>
+@if (controls()) {
+  <GridLayout
+    columns="auto, *, auto"
+    class="dsy-native-carousel-controls"
+    [class]="controlsClass()"
+  >
+    <Button
+      dsyButton
+      size="sm"
+      variant="outline"
+      [text]="previousLabel()"
+      [class]="buttonClass()"
+      [disabled]="!items().length || (!loop() && index() === 0)"
+      (pressed)="move(-1)"
+    ></Button>
+    <Label
+      col="1"
+      class="dsy-native-carousel-counter"
+      [text]="counter()"
+      [accessibilityLabel]="currentDescription()"
+    ></Label>
+    <Button
+      col="2"
+      dsyButton
+      size="sm"
+      variant="outline"
+      [text]="nextLabel()"
+      [class]="buttonClass()"
+      [disabled]="!items().length || (!loop() && index() === items().length - 1)"
+      (pressed)="move(1)"
+    ></Button>
+  </GridLayout>
+}

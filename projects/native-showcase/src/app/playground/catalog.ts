@@ -56,6 +56,13 @@ import { playground as pagination } from '../pagination-demo/playground';
 import { playground as steps } from '../steps-demo/playground';
 import { playground as tabs } from '../tabs-demo/playground';
 import { playground as megamenus } from '../megamenus-demo/playground';
+import { playground as auras } from '../auras-demo/playground';
+import { playground as carousels } from '../carousels-demo/playground';
+import { playground as diffs } from '../diffs-demo/playground';
+import { playground as hover_3d } from '../hover-3d-demo/playground';
+import { playground as hover_galleries } from '../hover-galleries-demo/playground';
+import { playground as tables } from '../tables-demo/playground';
+import { playground as text_rotate } from '../text-rotate-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -117,4 +124,11 @@ export const nativePlaygrounds = {
   steps,
   tabs,
   megamenus,
+  auras,
+  carousels,
+  diffs,
+  'hover-3d': hover_3d,
+  'hover-galleries': hover_galleries,
+  tables,
+  'text-rotate': text_rotate,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;

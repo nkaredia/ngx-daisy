@@ -1,0 +1,37 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <GridLayout
+    dsyHover3d
+    [tilted]="tilted()"
+    [disabled]="setting('disabled', false)"
+    [angle]="setting('angle', 10)"
+    [duration]="setting('duration', 180)"
+    [surfaceClass]="setting('surfaceClass', '')"
+  >
+    <StackLayout class="p-4">
+      <Label
+        text="Portfolio collection"
+        class="mb-2 text-lg font-semibold"
+        accessibilityRole="header"
+      ></Label>
+      <Label text="Summer objects and material studies" class="mb-3" textWrap="true"></Label>
+      <Button
+        dsyButton
+        text="Open collection"
+        dsyColor="primary"
+        (pressed)="opened.set(true)"
+      ></Button>
+    </StackLayout>
+  </GridLayout>
+  <Button
+    dsyButton
+    size="sm"
+    variant="outline"
+    [text]="tilted() ? 'Reset tilt' : 'Preview tilt'"
+    [disabled]="setting('disabled', false)"
+    class="mt-3"
+    (pressed)="toggle()"
+  ></Button>
+  @if (opened()) {
+    <Label text="Collection opened" class="mt-3" accessibilityLiveRegion="polite"></Label>
+  }
+</StackLayout>

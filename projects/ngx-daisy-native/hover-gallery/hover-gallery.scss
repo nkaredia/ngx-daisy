@@ -1,0 +1,16 @@
+.dsy-native-gallery-stage {
+  border-radius: var(--radius-box);
+  background-color: var(--color-base-200);
+}
+
+.dsy-native-gallery-navigation {
+  margin-top: 6;
+  background-color: var(--color-base-100);
+  border-radius: var(--radius-field);
+}
+
+.dsy-native-gallery-position {
+  color: var(--color-base-content);
+  horizontal-align: center;
+  vertical-align: middle;
+}

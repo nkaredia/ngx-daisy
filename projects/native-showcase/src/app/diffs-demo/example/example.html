@@ -1,0 +1,42 @@
+<StackLayout class="dsy-native-diff-preview bg-base-200 rounded-box p-4">
+  <Label
+    text="Shipping card redesign"
+    class="text-[20px] font-bold mb-4"
+    accessibilityRole="header"
+  ></Label>
+  <StackLayout
+    dsyDiff
+    [(position)]="position"
+    [label]="setting('label', 'Shipping card comparison')"
+    [description]="setting('description', '')"
+    [beforeLabel]="setting('beforeLabel', 'Original card')"
+    [beforeDescription]="
+      setting('beforeDescription', 'Tracking and arrival time use the same emphasis')
+    "
+    [afterLabel]="setting('afterLabel', 'Redesigned card')"
+    [afterDescription]="
+      setting('afterDescription', 'The arrival time is prominent and the tracking ID is secondary')
+    "
+    [disabled]="setting('disabled', false)"
+    [stageHeight]="setting('stageHeight', 176)"
+    [dsyColor]="setting('color', 'primary')"
+    [stageClass]="setting('stageClass', '')"
+    [dividerClass]="setting('dividerClass', '')"
+    [sliderClass]="setting('sliderClass', '')"
+  >
+    <StackLayout dsyDiffBefore class="bg-base-300 text-base-content p-4">
+      <Label text="Shipment #3817" class="font-bold" textWrap="true"></Label>
+      <Label text="Arrival · 10 am–2 pm" class="mt-3" textWrap="true"></Label>
+      <Label text="Tracking · NX 2009 3817" class="mt-1" textWrap="true"></Label>
+    </StackLayout>
+    <StackLayout dsyDiffAfter class="bg-primary text-primary-content p-4">
+      <Label text="Shipment #3817" class="font-bold" textWrap="true"></Label>
+      <Label
+        text="10 am–2 pm"
+        class="dsy-native-diff-preview-arrival font-bold mt-3"
+        textWrap="true"
+      ></Label>
+      <Label text="Tracking · NX 2009 3817" class="mt-2" textWrap="true"></Label>
+    </StackLayout>
+  </StackLayout>
+</StackLayout>

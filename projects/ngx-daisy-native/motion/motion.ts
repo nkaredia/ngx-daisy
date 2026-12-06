@@ -45,6 +45,8 @@ export function nativeMotionEnabled(config: DsyMotionConfig = {}): boolean {
   }
   return false; // Non-native test renderers have no animation engine.
 }
+type MotionTarget = Pick<AnimationDefinition, 'opacity' | 'scale' | 'translate' | 'rotate'>;
+
 /** One animation owner per visual; replacement and unload cancel pending work. */
 export class DsyMotionController {
   private active?: Animation;
@@ -59,22 +61,11 @@ export class DsyMotionController {
     this.active = undefined;
     if (active?.isPlaying) active.cancel();
   }
-  async to(
-    target: Pick<AnimationDefinition, 'opacity' | 'scale' | 'translate'>,
-    duration = 160,
-  ): Promise<boolean> {
+  async to(target: MotionTarget, duration = 160): Promise<boolean> {
     this.cancel();
     const generation = this.generation;
     if (!this.view.isLoaded || !nativeMotionEnabled(this.config)) {
-      if (target.opacity !== undefined) this.view.opacity = target.opacity;
-      if (target.scale) {
-        this.view.scaleX = target.scale.x;
-        this.view.scaleY = target.scale.y;
-      }
-      if (target.translate) {
-        this.view.translateX = target.translate.x;
-        this.view.translateY = target.translate.y;
-      }
+      this.apply(target);
       return true;
     }
     const scale = Math.max(0, Math.min(4, this.config.durationScale ?? 1));
@@ -89,19 +80,30 @@ export class DsyMotionController {
     } catch {
       if (generation !== this.generation) return false;
       // A rendering failure must not leave an invisible panel or shrunken control.
-      if (target.opacity !== undefined) this.view.opacity = target.opacity;
-      if (target.scale) {
-        this.view.scaleX = target.scale.x;
-        this.view.scaleY = target.scale.y;
-      }
-      if (target.translate) {
-        this.view.translateX = target.translate.x;
-        this.view.translateY = target.translate.y;
-      }
+      this.apply(target);
     }
     if (generation !== this.generation) return false;
     this.active = undefined;
     return true;
+  }
+
+  private apply(target: MotionTarget): void {
+    if (target.opacity !== undefined) this.view.opacity = target.opacity;
+    if (target.scale) {
+      this.view.scaleX = target.scale.x;
+      this.view.scaleY = target.scale.y;
+    }
+    if (target.translate) {
+      this.view.translateX = target.translate.x;
+      this.view.translateY = target.translate.y;
+    }
+    if (typeof target.rotate === 'number') {
+      this.view.rotate = target.rotate;
+    } else if (target.rotate) {
+      this.view.rotateX = target.rotate.x;
+      this.view.rotateY = target.rotate.y;
+      this.view.rotate = target.rotate.z;
+    }
   }
 }
 

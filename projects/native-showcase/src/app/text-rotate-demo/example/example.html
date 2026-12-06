@@ -1,0 +1,34 @@
+<StackLayout
+  class="rounded-box bg-base-200 p-4"
+  (loaded)="loaded.set(true)"
+  (unloaded)="loaded.set(false)"
+>
+  <Label text="Studio board" class="mb-2 text-lg font-semibold" accessibilityRole="header"></Label>
+  <StackLayout class="rounded-box bg-base-100 px-3 py-4">
+    <Label
+      dsyTextRotate
+      class="text-center text-xl"
+      [items]="phrases"
+      [activeIndex]="index()"
+      [label]="setting('label', '')"
+      [animated]="setting('animated', true)"
+      [duration]="setting('duration', 180)"
+    ></Label>
+    <Label
+      [text]="'Phrase ' + (index() + 1) + ' of ' + phrases.length"
+      class="mt-2 text-center"
+    ></Label>
+  </StackLayout>
+  <FlexboxLayout class="mt-3 flex-wrap">
+    <Button
+      dsyButton
+      size="sm"
+      variant="outline"
+      class="mr-2"
+      [text]="running() ? 'Pause rotation' : 'Start rotation'"
+      [disabled]="!running() && !canStart()"
+      (pressed)="toggleRunning()"
+    ></Button>
+    <Button dsyButton size="sm" variant="outline" text="Next phrase" (pressed)="advance()"></Button>
+  </FlexboxLayout>
+</StackLayout>
