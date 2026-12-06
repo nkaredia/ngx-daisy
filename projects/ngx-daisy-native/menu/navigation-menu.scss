@@ -1,0 +1,30 @@
+.dsy-native-navigation-menu {
+  border-radius: var(--radius-box);
+  padding: 4;
+}
+
+.dsy-native-navigation-menu-row {
+  horizontal-align: stretch;
+  text-align: left;
+  background-color: transparent;
+  padding: 6 10;
+}
+
+.dsy-native-navigation-menu-row.dsy-native-navigation-menu-row-active {
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+.dsy-native-navigation-menu-title {
+  color: var(--color-base-content);
+  font-size: 13;
+  font-weight: 600;
+  padding: 6 10;
+}
+
+@each $size, $font in (xs: 12, sm: 13, md: 15, lg: 17, xl: 19) {
+  .dsy-native-navigation-menu-#{$size} .dsy-native-navigation-menu-row {
+    font-size: $font;
+    min-height: var(--dsy-button-size-#{$size});
+  }
+}
