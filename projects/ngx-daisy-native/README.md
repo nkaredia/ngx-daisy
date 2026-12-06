@@ -99,4 +99,8 @@ Use `/calendar` to choose a date from a month, `/datepicker` to type or choose a
 
 ## Native Feedback
 
-Alert, Loader, Progress and Skeleton have their own entry points. See [native feedback](../../docs/native-feedback.md) for visual variants and interaction guidance.
+Alert, Loader, Progress, Radial Progress and Skeleton have their own entry points. See [native feedback](../../docs/native-feedback.md) for visual variants and interaction guidance.
+
+## Native Data Display
+
+Import Avatar and Chat Bubbles from `/avatar` and `/chat`. Timeline, Countdown and Keyboard Shortcuts use `/timeline`, `/countdown` and `/kbd`. See [native visual content](../../docs/native-visual-content.md) and [progress and shortcuts](../../docs/native-progress-and-shortcuts.md) for composition and examples.

@@ -21,6 +21,7 @@ for (const output of outputs) {
     'chevron-up',
     'circle',
     'circle-check',
+    'circle-dot',
     'circle-x',
     'code',
     'compass',

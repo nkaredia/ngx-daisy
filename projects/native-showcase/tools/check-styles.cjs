@@ -73,6 +73,7 @@ async function main() {
     'progress',
     'skeleton',
     'loader',
+    'radial-progress',
     'rating',
     'otp',
   ]) {

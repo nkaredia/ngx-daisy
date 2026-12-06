@@ -33,9 +33,11 @@ Card, Badge and Divider now have native secondary entry points and separate show
 
 Native List composes rows with app-owned actions. Stat and Status present metrics and service state. Collapse and Accordion retain their projected content while coordinating native heading actions and motion. See [native Data Display](native-data-display.md) and [native disclosures](native-disclosures.md).
 
+Avatar provides image, initials and status slots. Chat keeps native message metadata and actions in projected rows. Timeline, Countdown and Keyboard Shortcuts display app-owned milestones, time values and key groups. See [native visual content](native-visual-content.md) and [progress and shortcuts](native-progress-and-shortcuts.md).
+
 ## Native feedback
 
-Alert, Loader, Progress and Skeleton provide contextual status, OS progress and busy indicators, and reduced-motion-aware loading placeholders. Each has its own native showcase page. See [native feedback](native-feedback.md) for APIs, announcement ownership and platform differences.
+Alert, Loader, Progress, Radial Progress and Skeleton provide contextual status, OS progress, a determinate circular meter, busy indicators and reduced-motion-aware placeholders. Each has its own native showcase page. See [native feedback](native-feedback.md) for APIs, announcement ownership and platform differences.
 
 ## Native layout and navigation
 

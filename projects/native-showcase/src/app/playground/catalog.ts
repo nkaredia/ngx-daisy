@@ -41,6 +41,12 @@ import { playground as collapses } from '../collapses-demo/playground';
 import { playground as lists } from '../lists-demo/playground';
 import { playground as stats } from '../stats-demo/playground';
 import { playground as statuses } from '../statuses-demo/playground';
+import { playground as avatars } from '../avatars-demo/playground';
+import { playground as chat } from '../chat-demo/playground';
+import { playground as countdowns } from '../countdowns-demo/playground';
+import { playground as keyboard } from '../keyboard-demo/playground';
+import { playground as timelines } from '../timelines-demo/playground';
+import { playground as radialProgress } from '../radial-progress-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -87,4 +93,10 @@ export const nativePlaygrounds = {
   lists,
   stats,
   statuses,
+  avatars,
+  chat,
+  countdowns,
+  keyboard,
+  timelines,
+  'radial-progress': radialProgress,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;
