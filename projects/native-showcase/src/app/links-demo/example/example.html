@@ -1,0 +1,21 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label text="Billing help" class="mb-2 text-lg font-semibold" accessibilityRole="header"></Label>
+  <Label text="Get help with receipts and payment details." textWrap="true"></Label>
+  <Button
+    dsyLink
+    [text]="'' + (values()[0]?.['text'] ?? 'Open billing guide')"
+    [dsyColor]="color()"
+    [href]="'' + (values()[0]?.['href'] ?? '')"
+    [accessibilityLabel]="'' + (values()[0]?.['accessibilityLabel'] ?? '')"
+    [disabled]="values()[0]?.['disabled'] === true"
+    [active]="values()[0]?.['active'] === true"
+    [underline]="values()[0]?.['underline'] !== false"
+    (pressed)="status.set('opened')"
+    (openFailed)="status.set('failed')"
+  ></Button>
+  @if (status() === 'failed') {
+    <Label text="This device could not open the link." textWrap="true"></Label>
+  } @else if (status() === 'opened') {
+    <Label text="Billing guide opened" accessibilityLiveRegion="polite"></Label>
+  }
+</StackLayout>

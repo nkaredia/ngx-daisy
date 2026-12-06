@@ -1,0 +1,27 @@
+.dsy-native-link {
+  background-color: transparent;
+  border-width: 0;
+  color: var(--color-base-content);
+  font-size: 16;
+  horizontal-align: left;
+  min-height: var(--dsy-button-size-sm);
+  min-width: 44;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+@each $color in neutral, primary, secondary, accent, info, success, warning, error {
+  .dsy-native-link-#{$color} {
+    color: var(--color-#{$color});
+  }
+}
+
+.dsy-native-link-underlined {
+  text-decoration: underline;
+}
+
+.dsy-native-link-disabled {
+  opacity: 0.5;
+}

@@ -1,0 +1,28 @@
+<GridLayout dsyIndicator>
+  <StackLayout class="rounded-box bg-base-200 p-4">
+    <Label
+      text="Support inbox"
+      class="mb-6 text-lg font-semibold"
+      accessibilityRole="header"
+    ></Label>
+    <Button
+      dsyButton
+      text="Review inbox"
+      dsyColor="primary"
+      (pressed)="reviewed.set(true)"
+    ></Button>
+    @if (reviewed()) {
+      <Label text="Inbox reviewed" class="mt-3" accessibilityLiveRegion="polite"></Label>
+    }
+  </StackLayout>
+  @if (!reviewed()) {
+    <Label
+      dsyIndicatorItem
+      [horizontal]="horizontal()"
+      [vertical]="vertical()"
+      [decorative]="values()[1]?.['decorative'] === true"
+      text="3 unread"
+      class="m-1 rounded-full bg-accent px-2 py-1 text-accent-content"
+    ></Label>
+  }
+</GridLayout>

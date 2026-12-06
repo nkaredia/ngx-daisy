@@ -1,0 +1,25 @@
+.dsy-native-join {
+  horizontal-align: left;
+}
+
+.dsy-native-join-item.dsy-native-join-horizontal-leading-edge {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left-width: 0;
+}
+
+.dsy-native-join-item.dsy-native-join-horizontal-trailing-edge {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.dsy-native-join-item.dsy-native-join-vertical-leading-edge {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top-width: 0;
+}
+
+.dsy-native-join-item.dsy-native-join-vertical-trailing-edge {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
