@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 49 of the 73 component routes in the [web catalog](catalog.md), plus the separate Input Masking guide. The native package remains shared across platforms. This backlog tracks the remaining 24 component routes and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 57 of the 73 component routes in the [web catalog](catalog.md), plus the separate Input Masking guide. The native package remains shared across platforms. This backlog tracks the remaining 16 component routes and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -36,21 +36,21 @@ Searchable Select kept its search field above the keyboard while results scrolle
 
 Drawer uses separate backdrop and panel motion in over mode and shares space with its content in side mode. The simulator verified backdrop dismissal and both modes. Stack exposed the front card and kept the backing cards decorative. Join preserved control selection, Indicator followed its status, and Link exposed a native link and activated its action. See [Drawer](native-drawer.md) and [native layouts](native-layouts.md).
 
-Build navigation on these primitives. Keep menu rows and nested presentations on the shared [native popover foundations](native-popover.md). Steps covers progress lists and interactive workflows.
+The iPhone simulator verified navigation menu links and submenus, native tab panel retention, breadcrumb current-page state, Dock and Navbar actions, pagination boundaries, and live custom Megamenu panels. Steps verified required input, keyboard dismissal, and state across forward and back navigation. See [native navigation](native-navigation.md) and [navigation surfaces](native-navigation-surfaces.md).
 
 - [x] Drawer (`/drawers`)
 - [x] Stack (`/stacks`)
 - [x] Join (`/joins`)
 - [x] Indicator (`/indicators`)
 - [x] Link (`/links`)
-- [ ] Menu (`/menus`)
-- [ ] Tabs (`/tabs`)
-- [ ] Steps (`/steps`)
-- [ ] Breadcrumbs (`/breadcrumbs`)
-- [ ] Dock (`/docks`)
-- [ ] Navbar (`/navbars`)
-- [ ] Pagination (`/pagination`)
-- [ ] Megamenu (`/megamenus`)
+- [x] Menu (`/menus`)
+- [x] Tabs (`/tabs`)
+- [x] Steps (`/steps`)
+- [x] Breadcrumbs (`/breadcrumbs`)
+- [x] Dock (`/docks`)
+- [x] Navbar (`/navbars`)
+- [x] Pagination (`/pagination`)
+- [x] Megamenu (`/megamenus`)
 
 ## Data display
 

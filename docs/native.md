@@ -43,6 +43,8 @@ Alert, Loader, Progress, Radial Progress and Skeleton provide contextual status,
 
 Drawer provides a temporary overlay and a persistent sidebar. Stack layers projected views, Join groups native controls, Indicator positions projected status content, and Link opens app destinations or URLs. See [native Drawer](native-drawer.md) and [native layouts](native-layouts.md).
 
+Menu, Breadcrumbs, Dock and Navbar compose app-owned destinations from native views. Tabs preserves panel state, Steps supports progress and form workflows, Pagination changes the visible page, and Megamenu presents projected navigation panels. See [native navigation](native-navigation.md) and [navigation surfaces](native-navigation-surfaces.md).
+
 ## Next component families
 
 Native Data Input controls use Signal Forms and have independent showcase pages. The catalog includes editable Autocomplete, anchored Searchable Select, Calendar and Datepicker, and system-backed File Input. Form Field, Fieldset, Label and Validator provide reusable composition. See [native Data Input](native-data-inputs.md), [native form composition](native-form-composition.md), [Calendar and Datepicker](native-calendar.md), and the [iOS component backlog](ios-backlog.md).
