@@ -4,7 +4,7 @@ The native showcase follows the web showcase's shell: grouped navigation, ngx-da
 
 ## Navigation and layout
 
-`projects/native-showcase/src/app/shell/catalog.ts` drives labels, categories and page selection. The implemented native catalog has 22 pages: the six Actions families, Icon, Card, Badge, Alert, Progress, Skeleton, Input, Textarea, Checkbox, Radio, Range, Select, Form Field, Fieldset, Toggle and Divider. Categories follow the web order: Actions, Data Display, Feedback, Data Input and Layout. Unimplemented native families do not have dead navigation entries.
+The native catalog drives labels, categories and page selection for all 73 component pages and the Input Masking guide. Categories follow the web order from Actions and Data Display through Navigation, Feedback, Data Input, Layout and Mockups. The separate Theme Builder is available from the sidebar footer. [Native catalog](../projects/native-showcase/src/app/shell/catalog.ts)
 
 Below 1024 DIP, a titlebar shows the navigation button and brand/version. The drawer shows Components and a close button, avoiding duplicate branding. The drawer overlays its backdrop, disables and hides the underlying page from accessibility, and closes when selecting a page or tapping the backdrop/close control. On Android, Back closes the drawer first and returns other component pages to Buttons before the normal root behavior.
 

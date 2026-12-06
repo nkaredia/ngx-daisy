@@ -103,6 +103,8 @@ Use `/input-mask` for native text editing with formatted, raw or typed Signal Fo
 
 Alert, Loader, Progress, Radial Progress and Skeleton have their own entry points. See [native feedback](../../docs/native-feedback.md) for visual variants and interaction guidance.
 
+Use `/toast` for dismissible notices and `/tooltip` for anchored native help. See [native Toast and Tooltip](../../docs/native-toast-tooltip.md).
+
 ## Native Data Display
 
 Import Avatar and Chat Bubbles from `/avatar` and `/chat`. Timeline, Countdown and Keyboard Shortcuts use `/timeline`, `/countdown` and `/kbd`. See [native visual content](../../docs/native-visual-content.md) and [progress and shortcuts](../../docs/native-progress-and-shortcuts.md) for composition and examples.
@@ -112,3 +114,7 @@ Use `/carousel`, `/diff` and `/table` for slide navigation, view comparisons and
 ## Native Navigation
 
 Use `/menu`, `/breadcrumbs`, `/tabs` and `/steps` for destinations, current location, retained panels and workflows. `/dock`, `/navbar`, `/pagination` and `/megamenu` provide native navigation surfaces. See [native navigation](../../docs/native-navigation.md) and [navigation surfaces](../../docs/native-navigation-surfaces.md).
+
+## Layout and mockups
+
+Use `/footer`, `/hero` and `/mask` for native layout and visual treatments. Use `/mockup-browser`, `/mockup-code`, `/mockup-phone` and `/mockup-window` to frame projected views. See [native layout effects](../../docs/native-layout-effects.md) and [native mockups](../../docs/native-mockups.md).

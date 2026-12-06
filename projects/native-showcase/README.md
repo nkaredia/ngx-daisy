@@ -58,7 +58,7 @@ The initial app resources come from the official NativeScript Angular blank star
 
 ## Verification boundary
 
-Both platform JavaScript bundles and Angular templates can be checked without device tools. Final visual layout, touch behavior, font scaling, VoiceOver/TalkBack, theme propagation into native views and operating-system lifecycle behavior still require simulator/device verification. The showcase has now been built, installed and launched on iPhone 17 with iOS 26.5. Simulator checks verified live light/dark switching, theme persistence across reloads, native button activation updating Angular state, and the checkout disabled/loading/completion flow. Header contrast and button spacing were corrected during that pass. Native scroll metrics report content beyond the viewport, but automated swipe/scroll gestures did not move the view in this session; manual scrolling and lower-section visual inspection remain pending. VoiceOver/TalkBack, font scaling and Android execution also remain to be checked.
+Use the native build checks for Angular templates, styling and JavaScript bundles on both platforms. The iPhone 17 simulator pass covers native component rendering, touch interactions, scrolling, theme changes and form editing. See the [iOS verification log and remaining device checks](../../docs/ios-backlog.md).
 
 ## Tailwind and daisyUI tokens
 

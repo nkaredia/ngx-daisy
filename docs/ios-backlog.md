@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 64 of the 73 component routes in the [web catalog](catalog.md), plus the separate Input Masking guide. The native package remains shared across platforms. This backlog tracks the remaining nine component routes and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains all 73 component routes in the [web catalog](catalog.md), plus the separate Input Masking guide. The native package remains shared across platforms. This backlog records component coverage and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -78,25 +78,20 @@ The iPhone simulator verified Carousel button and swipe navigation, Diff clippin
 - [x] Hover 3D (`/hover-3d`)
 - [x] Hover Gallery (`/hover-galleries`)
 
-## Feedback and remaining layout
+## Feedback, layout and mockups
 
-Share progress normalization and semantic status with existing [native feedback](native-feedback.md). Apply the shared motion preferences and app-owned dismissal behavior to overlays.
+The iPhone simulator verified timed Toast dismissal, two independently dismissible persistent notifications, native Tooltip help and its dismissal, Footer links, Hero actions, the Mask outline and half-shape clipping. The mockup pages retained projected content and actions inside Browser, Code, Phone and Window frames. See [native feedback](native-feedback.md), [native layouts](native-layouts.md) and the [native mockups](native-mockups.md).
 
 - [x] Radial Progress (`/radial-progress`)
-- [ ] Toast (`/toasts`)
-- [ ] Tooltip (`/tooltips`)
-- [ ] Footer (`/footers`)
-- [ ] Hero (`/heroes`)
-- [ ] Mask (`/masks`)
-
-## Mockups
-
-Compose themed native surfaces and keep content projected and interactive where appropriate.
-
-- [ ] Browser Mockup (`/browser-mockups`)
-- [ ] Code Mockup (`/code-mockups`)
-- [ ] Phone Mockup (`/phone-mockups`)
-- [ ] Window Mockup (`/window-mockups`)
+- [x] Toast (`/toasts`)
+- [x] Tooltip (`/tooltips`)
+- [x] Footer (`/footers`)
+- [x] Hero (`/heroes`)
+- [x] Mask (`/masks`)
+- [x] Browser Mockup (`/browser-mockups`)
+- [x] Code Mockup (`/code-mockups`)
+- [x] Phone Mockup (`/phone-mockups`)
+- [x] Window Mockup (`/window-mockups`)
 
 ## iOS device and accessibility verification
 
