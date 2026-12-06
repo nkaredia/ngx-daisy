@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 31 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 42 routes, the separate Input Masking guide, and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 33 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 40 routes, the separate Input Masking guide, and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -21,9 +21,11 @@ The iPhone 17 simulator verified Label focus, Validator error recovery, and Filt
 - [x] Filter (`/filters`)
 - [x] Calendar (`/calendars`)
 - [x] Datepicker (`/datepickers`)
-- [ ] Searchable Select (`/searchable-selects`)
+- [x] Searchable Select (`/searchable-selects`)
 - [x] Autocomplete (`/autocompletes`)
-- [ ] File Input (`/file-inputs`)
+- [x] File Input (`/file-inputs`)
+
+Searchable Select kept its search field above the keyboard while results scrolled. Choosing a custom result committed the option, and dismissing an empty search preserved the previous value. File Input opened the iOS Files picker, preserved the value on cancel, attached a local receipt and cleared the field. See [Searchable Select](native-form-composition.md) and [File Input](native-data-inputs.md#file-input).
 
 ### Input Masking guide
 
