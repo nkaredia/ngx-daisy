@@ -1,0 +1,28 @@
+<StackLayout class="bg-base-200 rounded-box p-4">
+  <Label text="How was your workshop?" class="text-[20px] font-bold mb-2" textWrap="true"></Label>
+  <Label
+    text="Rate the experience to help us plan the next session."
+    class="opacity-70 mb-4"
+    textWrap="true"
+  ></Label>
+  <StackLayout
+    dsyRating
+    [value]="score()"
+    (valueChange)="score.set($event)"
+    [label]="property('label', 'Workshop rating')"
+    [description]="property('description', '')"
+    [max]="property('max', 5)"
+    [half]="property('half', false)"
+    [allowClear]="property('allowClear', true)"
+    [shape]="property('shape', 'star')"
+    [size]="property('size', 'md')"
+    [dsyColor]="property('color', 'primary')"
+    [itemClass]="property('itemClass', '')"
+    [sliderClass]="property('sliderClass', '')"
+    [disabled]="property('disabled', false)"
+    [readonly]="property('readonly', false)"
+    [hidden]="property('hidden', false)"
+    [invalid]="property('invalid', false)"
+    [touched]="property('touched', false)"
+  ></StackLayout>
+</StackLayout>

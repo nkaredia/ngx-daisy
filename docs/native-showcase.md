@@ -110,7 +110,7 @@ the previously reported Android blank startup remains a separate unresolved issu
 
 ## Shared component page UI
 
-All 22 supported component pages have the same structure as the web documentation pages: heading and package entry point, Try it out, a playground card, UI examples with always-visible HTML source, Angular usage, extracted API reference and accessibility guidance. Unimplemented library families remain absent from the native navigation.
+Each supported component page includes a heading and package entry point, a playground, UI examples with always-visible HTML source, Angular usage, an extracted API reference and accessibility guidance. The shared catalog drives navigation and package entry point labels.
 
 The shared native Playground renders an ordinary authored preview under each `*-demo/example` folder. Its toolbar contains individually imported Lucide code, placement and reset buttons. Code expands directly beneath the titlebar. Properties appear beside the preview when the available body width reaches 820 DIP; narrower layouts stack them below. Switching placement retains state, while Reset recreates only the preview and restores its fixture defaults. Page changes reset the controls. Models keep local edits through unrelated input changes.
 

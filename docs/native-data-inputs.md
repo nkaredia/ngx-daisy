@@ -1,6 +1,6 @@
 # Native Data Input
 
-The native Data Input catalog provides Input, Textarea, Toggle, Checkbox, Radio and Range. Each family has a secondary entry point and its own showcase page. These components use NativeScript views, not browser elements or CDK DOM behavior.
+Input, Textarea, Toggle, Checkbox, Radio, Range, Rating and OTP each have a native secondary entry point and a dedicated showcase page. See [native form composition](native-form-composition.md) for Select, Form Field and Fieldset.
 
 | Family   | Import                       | Native host             | Signal Forms contract      |
 | -------- | ---------------------------- | ----------------------- | -------------------------- |
@@ -110,3 +110,20 @@ On iPhone 17 / iOS 26.5, inspected the Checkbox, Radio and Range examples in the
 The simulator automation could not perform a slider drag (`noWindowsAvailable` from its coordinate-input service). Continuous drag feel, VoiceOver/TalkBack, Android rendering and large-text behavior remain device/manual checks. Bundle and unit validation do not establish those results.
 
 For Select and the shared Form Field/Fieldset wrappers, see [native form composition](native-form-composition.md).
+
+## Rating and one-time codes
+
+Import `DsyRating` from `@ngx-daisy/native/rating` for a numeric Signal Forms control. `StackLayout[dsyRating]` uses native buttons with Lucide star, heart or circle marks. A missing rating is `null`. `max` caps the visible marks at 20. Enabling `half` adds a native slider for precise half steps while preserving the full-size mark buttons. `allowClear` exposes an explicit clear action. Use `itemClass` and `sliderClass` to style the two slots.
+
+Import `DsyOtp` from `@ngx-daisy/native/otp` for a string Signal Forms control. `GridLayout[dsyOtp]` uses one native text field, which supports standard keyboard input, paste, and iOS one-time-code suggestions. The default accepts up to six ASCII digits and preserves leading zeros. `length` supports 1–8 slots. Turn off `numeric` for a text code. `(completed)` emits when an edit produces a full code. Call `blur()` from the completion handler to dismiss the keyboard if the workflow calls for it. The app owns validation and verification. Use `visualClass`, `inputClass` and `boxClass` to style the slot layout, editor and boxes.
+
+```html
+<StackLayout
+  dsyRating
+  label="Workshop rating"
+  [formField]="fields.rating"
+  half
+  allowClear
+></StackLayout>
+<GridLayout dsyOtp label="Verification code" [formField]="fields.code"></GridLayout>
+```

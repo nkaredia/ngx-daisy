@@ -1,6 +1,6 @@
 # @ngx-daisy/native
 
-NativeScript Angular implementation of the ngx-daisy design system. The native catalog includes all six Actions families, Icon and theme scopes. Other component categories remain future work.
+NativeScript Angular implementation of the ngx-daisy design system. The native catalog includes Actions, Data Input, Data Display, Feedback and Layout components, with theme scopes and native examples.
 
 The package uses standalone Angular components/directives, signals and SCSS. It does not depend on browser components, Angular CDK or daisyUI's browser stylesheet. An optional Tailwind bridge reuses daisyUI's public semantic color and radius configuration. Shared design contracts come from `@ngx-daisy/core`.
 
@@ -87,4 +87,10 @@ Lucide and Font Awesome examples use app-owned SVG rendering and individual icon
 
 Input, Textarea, Toggle, Checkbox, Radio and Range are available from `/input`, `/textarea`, `/toggle`, `/checkbox`, `/radio` and `/range`. They bind NativeScript text editors, switches, selection buttons and sliders to Angular Signal Forms, with native disabled/read-only/hidden behavior and inherited themes. See the [native Data Input guide](../../docs/native-data-inputs.md) for usage, styling, accessibility and platform differences.
 
-Select, Form Field and Fieldset are available from `/select`, `/form-field` and `/fieldset`. Select reuses native Modal and Radio, while Form Field derives labels, errors and focus from one Angular binding. See [native form composition](../../docs/native-form-composition.md).
+Select, Form Field and Fieldset are available from `/select`, `/form-field` and `/fieldset`. Select uses an anchored platform popover. Form Field derives labels, errors and focus from one Angular binding. See [native form composition](../../docs/native-form-composition.md).
+
+Use `/rating` for whole and half-step ratings and `/otp` for a native one-time-code field. Both support Angular Signal Forms. See [Rating and one-time codes](../../docs/native-data-inputs.md#rating-and-one-time-codes).
+
+## Native Feedback
+
+Alert, Loader, Progress and Skeleton have their own entry points. See [native feedback](../../docs/native-feedback.md) for visual variants and interaction guidance.
