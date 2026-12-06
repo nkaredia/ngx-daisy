@@ -1,0 +1,23 @@
+<StackLayout
+  dsyMockupPhone
+  [displayClass]="$any(values()[0]?.['displayClass']) ?? ''"
+  [cameraClass]="$any(values()[0]?.['cameraClass']) ?? ''"
+>
+  <StackLayout class="rounded-box bg-base-200 p-4">
+    <Label text="Delivery update" class="text-lg font-semibold" accessibilityRole="header"></Label>
+    <Label
+      [text]="tracking() ? 'Driver is on the way' : 'Arriving today'"
+      class="mt-2"
+      textWrap="true"
+      accessibilityLiveRegion="polite"
+    ></Label>
+    <Button
+      dsyButton
+      class="mt-3"
+      text="Track delivery"
+      dsyColor="primary"
+      [disabled]="tracking()"
+      (pressed)="tracking.set(true)"
+    ></Button>
+  </StackLayout>
+</StackLayout>

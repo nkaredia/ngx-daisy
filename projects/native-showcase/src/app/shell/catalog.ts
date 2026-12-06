@@ -1,4 +1,12 @@
-import { Zap, ChartNoAxesColumn, Compass, Keyboard, PanelsTopLeft, MessageCircle } from 'lucide';
+import {
+  Zap,
+  ChartNoAxesColumn,
+  Compass,
+  Keyboard,
+  PanelsTopLeft,
+  MessageCircle,
+  Monitor,
+} from 'lucide';
 import { lucideArtwork } from '../icons/svg-artwork';
 export const nativePages = [
   {
@@ -124,6 +132,22 @@ export const nativePages = [
     description: 'Show navigation in an animated overlay or a persistent sidebar.',
   },
   {
+    id: 'footers',
+    entryPoint: 'footer',
+    inlineExamples: 'configured',
+    label: 'Footers',
+    category: 'layout',
+    description: 'Group supporting links and information by purpose.',
+  },
+  {
+    id: 'heroes',
+    entryPoint: 'hero',
+    inlineExamples: 'configured',
+    label: 'Heroes',
+    category: 'layout',
+    description: 'Present a title and primary action over a themed native surface.',
+  },
+  {
     id: 'indicators',
     entryPoint: 'indicator',
     inlineExamples: 'configured',
@@ -138,6 +162,14 @@ export const nativePages = [
     label: 'Join Groups',
     category: 'layout',
     description: 'Group related controls into a continuous horizontal or vertical surface.',
+  },
+  {
+    id: 'masks',
+    entryPoint: 'mask',
+    inlineExamples: 'configured',
+    label: 'Masks',
+    category: 'layout',
+    description: 'Clip native views and images to a named shape or show one side of it.',
   },
   {
     id: 'stacks',
@@ -263,6 +295,23 @@ export const nativePages = [
     description: 'Let people choose the appearance that works for them.',
     label: 'Theme Controllers',
     category: 'actions',
+  },
+  {
+    id: 'toasts',
+    entryPoint: 'toast',
+    inlineExamples: 'configured',
+    label: 'Toasts',
+    category: 'feedback',
+    description: 'Show native status messages with dismissal and optional timed expiry.',
+  },
+  {
+    id: 'tooltips',
+    entryPoint: 'tooltip',
+    inlineExamples: 'configured',
+    label: 'Tooltips',
+    category: 'feedback',
+    description:
+      'Offer contextual help from a native control without blocking surrounding actions.',
   },
   {
     id: 'autocompletes',
@@ -515,6 +564,38 @@ export const nativePages = [
     category: 'data-display',
     description: 'Arrange milestones in native horizontal or vertical timelines.',
   },
+  {
+    id: 'browser-mockups',
+    entryPoint: 'mockup-browser',
+    inlineExamples: 'configured',
+    label: 'Browser Mockups',
+    category: 'mockup',
+    description: 'Frame a live native preview with an optional browser toolbar.',
+  },
+  {
+    id: 'code-mockups',
+    entryPoint: 'mockup-code',
+    inlineExamples: 'configured',
+    label: 'Code Mockups',
+    category: 'mockup',
+    description: 'Frame labeled native command and output lines in a themed panel.',
+  },
+  {
+    id: 'phone-mockups',
+    entryPoint: 'mockup-phone',
+    inlineExamples: 'configured',
+    label: 'Phone Mockups',
+    category: 'mockup',
+    description: 'Place an interactive native preview inside a phone frame.',
+  },
+  {
+    id: 'window-mockups',
+    entryPoint: 'mockup-window',
+    inlineExamples: 'configured',
+    label: 'Window Mockups',
+    category: 'mockup',
+    description: 'Preview live content in a themed window with optional title and actions.',
+  },
 ] as const;
 export type NativePageId = (typeof nativePages)[number]['id'] | 'themes';
 export const nativeGroups = [
@@ -524,4 +605,5 @@ export const nativeGroups = [
   { id: 'feedback', label: 'Feedback', icon: lucideArtwork(MessageCircle) },
   { id: 'data-input', label: 'Data Input', icon: lucideArtwork(Keyboard) },
   { id: 'layout', label: 'Layout', icon: lucideArtwork(PanelsTopLeft) },
+  { id: 'mockup', label: 'Mockups', icon: lucideArtwork(Monitor) },
 ].map((group) => ({ ...group, pages: nativePages.filter((page) => page.category === group.id) }));

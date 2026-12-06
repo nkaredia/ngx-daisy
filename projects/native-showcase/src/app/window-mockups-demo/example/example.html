@@ -1,0 +1,20 @@
+<StackLayout dsyMockupWindow [title]="$any(values()[0]?.['title']) ?? 'Shared files'">
+  <Button
+    dsyButton
+    dsyWindowToolbar
+    variant="ghost"
+    size="sm"
+    text="Sync files"
+    [disabled]="synced()"
+    (pressed)="synced.set(true)"
+  ></Button>
+  <StackLayout class="p-4">
+    <Label text="Project assets" class="text-lg font-semibold" accessibilityRole="header"></Label>
+    <Label
+      [text]="synced() ? 'Project assets are synced' : '3 files ready to sync'"
+      class="mt-2"
+      textWrap="true"
+      accessibilityLiveRegion="polite"
+    ></Label>
+  </StackLayout>
+</StackLayout>

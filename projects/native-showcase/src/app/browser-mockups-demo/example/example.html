@@ -1,0 +1,25 @@
+<StackLayout dsyMockupBrowser>
+  <StackLayout dsyBrowserToolbar>
+    <Label
+      text="studio.example/release"
+      class="rounded-field bg-base-100 px-3 py-2 text-sm"
+      textWrap="true"
+    ></Label>
+  </StackLayout>
+  <StackLayout class="p-4">
+    <Label text="Release notes" class="text-xl font-semibold" accessibilityRole="header"></Label>
+    <Label
+      text="Open the new workspace and take a look at what shipped."
+      class="mt-2 opacity-75"
+      textWrap="true"
+    ></Label>
+    <Button
+      dsyButton
+      class="mt-4"
+      dsyColor="primary"
+      [text]="bookmarked() ? 'Release saved' : 'Save release'"
+      [active]="bookmarked()"
+      (pressed)="bookmarked.update((value) => !value)"
+    ></Button>
+  </StackLayout>
+</StackLayout>

@@ -1,0 +1,30 @@
+<GridLayout dsyHero>
+  <StackLayout dsyHeroBackdrop class="bg-primary"></StackLayout>
+  <StackLayout dsyHeroOverlay></StackLayout>
+  <StackLayout dsyHeroContent>
+    <Label
+      text="Build your team workspace"
+      class="text-2xl font-bold"
+      accessibilityRole="header"
+      textWrap="true"
+    ></Label>
+    <Label
+      [text]="
+        started()
+          ? 'Your workspace is ready to personalize.'
+          : 'Bring your projects and teammates together in one place.'
+      "
+      class="my-3"
+      textWrap="true"
+      accessibilityLiveRegion="polite"
+    ></Label>
+    <Button
+      dsyButton
+      text="Start workspace"
+      dsyColor="primary"
+      horizontalAlignment="left"
+      [disabled]="started()"
+      (pressed)="started.set(true)"
+    ></Button>
+  </StackLayout>
+</GridLayout>

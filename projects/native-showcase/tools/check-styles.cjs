@@ -51,6 +51,16 @@ async function main() {
     assert.match(defaults.toString(), /box-shadow:\s*var\(--dsy-native-overlay-shadow\)/);
     assert.match(defaults.toString(), /border-radius:\s*var\(--radius-box\)/);
   }
+  const toastCss = sass.compile(
+    path.resolve(__dirname, '../../ngx-daisy-native/toast/toast.scss'),
+  ).css;
+  assert.match(toastCss, /box-shadow:\s*var\(--dsy-native-overlay-shadow\)/);
+  assert.match(toastCss, /border-radius:\s*var\(--radius-box\)/);
+  const tooltipCss = sass.compile(
+    path.resolve(__dirname, '../../ngx-daisy-native/tooltip/tooltip.scss'),
+  ).css;
+  assert.match(tooltipCss, /background-color:\s*var\(--color-info\)/);
+  assert.match(tooltipCss, /color:\s*var\(--color-info-content\)/);
   const buttonCss = sass.compile(
     path.resolve(__dirname, '../../ngx-daisy-native/button/button.component.scss'),
   ).css;
@@ -69,6 +79,12 @@ async function main() {
     'navbar',
     'pagination',
     'megamenu',
+    'footer',
+    'hero',
+    'mockup-browser',
+    'mockup-code',
+    'mockup-phone',
+    'mockup-window',
     'link',
     'list',
     'stat',
