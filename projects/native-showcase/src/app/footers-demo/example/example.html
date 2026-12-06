@@ -1,0 +1,35 @@
+<StackLayout>
+  <FlexboxLayout
+    dsyFooter
+    [orientation]="orientation()"
+    [center]="values()[0]?.['center'] === true"
+  >
+    <StackLayout class="p-2">
+      <Label dsyFooterTitle text="Support"></Label>
+      <Button
+        dsyLink
+        text="Help center"
+        (pressed)="destination.set('Help center selected')"
+      ></Button>
+      <Button
+        dsyLink
+        text="Contact team"
+        (pressed)="destination.set('Contact team selected')"
+      ></Button>
+    </StackLayout>
+    <StackLayout class="p-2">
+      <Label dsyFooterTitle text="Product"></Label>
+      <Button
+        dsyLink
+        text="Release notes"
+        (pressed)="destination.set('Release notes selected')"
+      ></Button>
+    </StackLayout>
+  </FlexboxLayout>
+  <Label
+    [text]="destination()"
+    class="mt-3 opacity-75"
+    accessibilityLiveRegion="polite"
+    textWrap="true"
+  ></Label>
+</StackLayout>

@@ -1,0 +1,43 @@
+<StackLayout class="p-4">
+  <GridLayout columns="*, auto">
+    <Label
+      text="Email receipts"
+      class="text-lg font-semibold"
+      verticalAlignment="middle"
+      textWrap="true"
+    ></Label>
+    <Button
+      col="1"
+      dsyButton
+      text=""
+      variant="ghost"
+      shape="circle"
+      [dsyControlIcon]="helpIcon"
+      accessibilityLabel="Receipt email help"
+      accessibilityHint="Shows or hides help about receipt emails"
+      [dsyTooltip]="value('text', 'Receipts are sent to the billing email on file.')"
+      [tooltipDisabled]="value('disabled', false)"
+      [position]="value('position', 'top')"
+      [align]="value('align', 'end')"
+      [tooltipColor]="value('color', 'inherit')"
+      [panelWidth]="value('panelWidth', 240)"
+      [tooltipClass]="value('tooltipClass', '')"
+      [announce]="value('announce', true)"
+    ></Button>
+  </GridLayout>
+  <Label
+    text="A copy of each receipt goes to your billing contact."
+    textWrap="true"
+    class="mb-4"
+  ></Label>
+  <Button
+    dsyButton
+    text="Save preference"
+    dsyColor="primary"
+    horizontalAlignment="left"
+    (pressed)="saved.set(true)"
+  ></Button>
+  @if (saved()) {
+    <Label text="Receipt settings saved" class="mt-3"></Label>
+  }
+</StackLayout>

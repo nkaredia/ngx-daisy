@@ -48,7 +48,7 @@ test('native navigation lists each supported component once under the web catego
   const pages = nativeGroups.flatMap((group) => group.pages);
   assert.deepEqual(
     nativeGroups.map((group) => group.id),
-    ['actions', 'data-display', 'navigation', 'feedback', 'data-input', 'layout'],
+    ['actions', 'data-display', 'navigation', 'feedback', 'data-input', 'layout', 'mockup'],
   );
   assert.deepEqual(
     pages.map((page) => page.id),
@@ -93,6 +93,8 @@ test('native navigation lists each supported component once under the web catego
       'progress',
       'radial-progress',
       'skeletons',
+      'toasts',
+      'tooltips',
       'autocompletes',
       'calendars',
       'datepickers',
@@ -115,9 +117,16 @@ test('native navigation lists each supported component once under the web catego
       'validators',
       'dividers',
       'drawers',
+      'footers',
+      'heroes',
       'indicators',
       'joins',
+      'masks',
       'stacks',
+      'browser-mockups',
+      'code-mockups',
+      'phone-mockups',
+      'window-mockups',
     ],
   );
   assert.equal(new Set(pages.map((page) => page.id)).size, nativePages.length);

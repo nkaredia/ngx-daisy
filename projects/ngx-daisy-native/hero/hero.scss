@@ -1,0 +1,17 @@
+.dsy-native-hero {
+  background-color: var(--color-base-200);
+  color: var(--color-base-content);
+  border-radius: var(--radius-box);
+}
+.dsy-native-hero-content {
+  vertical-align: center;
+  padding: 20;
+}
+.dsy-native-hero-backdrop,
+.dsy-native-hero-overlay {
+  border-radius: var(--radius-box);
+}
+.dsy-native-hero-overlay {
+  background-color: var(--color-base-100);
+  opacity: 0.6;
+}

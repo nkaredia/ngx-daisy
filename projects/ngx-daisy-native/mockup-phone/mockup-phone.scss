@@ -1,0 +1,25 @@
+.dsy-native-mockup-phone {
+  horizontal-align: center;
+  width: 244;
+  max-width: 100%;
+  background-color: var(--color-neutral);
+  border-color: var(--color-base-300);
+  border-width: var(--border);
+  border-radius: 28;
+  padding: 6;
+}
+.dsy-native-phone-display {
+  min-height: 300;
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  border-radius: 22;
+  padding: 8;
+}
+.dsy-native-phone-camera {
+  width: 62;
+  height: 12;
+  horizontal-align: center;
+  margin-bottom: 10;
+  border-radius: 6;
+  background-color: var(--color-neutral);
+}

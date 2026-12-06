@@ -1,0 +1,18 @@
+<StackLayout dsyMockupCode>
+  <GridLayout dsyCodeLine=">"><Label text="yarn check:native" textWrap="true"></Label></GridLayout>
+  <GridLayout dsyCodeLine=""
+    ><Label
+      [text]="verified() ? 'Build complete' : 'Ready to verify'"
+      textWrap="true"
+      accessibilityLiveRegion="polite"
+    ></Label
+  ></GridLayout>
+  <Button
+    dsyButton
+    class="mt-3"
+    dsyColor="primary"
+    text="Run verification"
+    [disabled]="verified()"
+    (pressed)="verified.set(true)"
+  ></Button>
+</StackLayout>

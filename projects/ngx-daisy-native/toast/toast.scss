@@ -1,0 +1,20 @@
+.dsy-native-toast {
+  margin: 8;
+  max-width: 360;
+}
+
+.dsy-native-toast-stack {
+  padding: 4;
+}
+
+.dsy-native-toast-row {
+  margin: 4 0;
+  border-radius: var(--radius-box);
+  box-shadow: var(--dsy-native-overlay-shadow);
+}
+
+.dsy-native-toast-dismiss {
+  min-width: 44;
+  min-height: 44;
+  margin-left: 8;
+}

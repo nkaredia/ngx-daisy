@@ -41,13 +41,17 @@ Carousel uses native scrolling, Diff compares clipped native views, and Table sh
 
 Alert, Loader, Progress, Radial Progress and Skeleton provide contextual status, OS progress, a determinate circular meter, busy indicators and reduced-motion-aware placeholders. Each has its own native showcase page. See [native feedback](native-feedback.md) for APIs, announcement ownership and platform differences.
 
+Toast presents dismissible native messages, with explicit opt-in expiry. Tooltip presents contextual help while nearby actions remain usable. See [native Toast and Tooltip](native-toast-tooltip.md).
+
 ## Native layout and navigation
 
 Drawer provides a temporary overlay and a persistent sidebar. Stack layers projected views, Join groups native controls, Indicator positions projected status content, and Link opens app destinations or URLs. See [native Drawer](native-drawer.md) and [native layouts](native-layouts.md).
 
 Menu, Breadcrumbs, Dock and Navbar compose app-owned destinations from native views. Tabs preserves panel state, Steps supports progress and form workflows, Pagination changes the visible page, and Megamenu presents projected navigation panels. See [native navigation](native-navigation.md) and [navigation surfaces](native-navigation-surfaces.md).
 
-## Next component families
+Footer groups links and details, Hero layers artwork below live native actions, and Mask clips decorative views to named shapes. Browser, Code, Phone and Window Mockups frame projected native views. See [native layout effects](native-layout-effects.md) and [native mockups](native-mockups.md).
+
+## Native Data Input
 
 Native Data Input controls use Signal Forms and have independent showcase pages. The catalog includes editable Autocomplete, anchored Searchable Select, Calendar and Datepicker, and system-backed File Input. Form Field, Fieldset, Label and Validator provide reusable composition. See [native Data Input](native-data-inputs.md), [native form composition](native-form-composition.md), [Calendar and Datepicker](native-calendar.md), and the [iOS component backlog](ios-backlog.md).
 

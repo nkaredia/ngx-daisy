@@ -1,0 +1,19 @@
+.dsy-native-mockup-code {
+  background-color: var(--color-neutral);
+  color: var(--color-neutral-content);
+  border-color: var(--color-base-300);
+  border-width: var(--border);
+  border-radius: var(--radius-box);
+  padding: 12;
+}
+.dsy-native-code-line {
+  padding-top: 2;
+  padding-bottom: 2;
+}
+.dsy-native-code-line Label {
+  font-family: monospace;
+}
+.dsy-native-code-prefix {
+  padding-right: 8;
+  opacity: 0.7;
+}

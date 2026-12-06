@@ -1,0 +1,32 @@
+.dsy-native-mockup-window {
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  border-color: var(--color-base-300);
+  border-width: var(--border);
+  border-radius: var(--radius-box);
+}
+.dsy-native-window-bar {
+  background-color: var(--color-base-200);
+  min-height: 32;
+  padding: 6 10;
+}
+.dsy-native-window-title {
+  text-align: center;
+  vertical-align: center;
+}
+.dsy-native-window-dot {
+  width: 8;
+  height: 8;
+  border-radius: 4;
+  margin-right: 4;
+  vertical-align: center;
+}
+.dsy-native-window-dot-close {
+  background-color: var(--color-error);
+}
+.dsy-native-window-dot-minimize {
+  background-color: var(--color-warning);
+}
+.dsy-native-window-dot-expand {
+  background-color: var(--color-success);
+}

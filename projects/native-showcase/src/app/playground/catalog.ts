@@ -63,6 +63,15 @@ import { playground as hover_3d } from '../hover-3d-demo/playground';
 import { playground as hover_galleries } from '../hover-galleries-demo/playground';
 import { playground as tables } from '../tables-demo/playground';
 import { playground as text_rotate } from '../text-rotate-demo/playground';
+import { playground as toasts } from '../toasts-demo/playground';
+import { playground as tooltips } from '../tooltips-demo/playground';
+import { playground as footers } from '../footers-demo/playground';
+import { playground as heroes } from '../heroes-demo/playground';
+import { playground as masks } from '../masks-demo/playground';
+import { playground as browser_mockups } from '../browser-mockups-demo/playground';
+import { playground as code_mockups } from '../code-mockups-demo/playground';
+import { playground as phone_mockups } from '../phone-mockups-demo/playground';
+import { playground as window_mockups } from '../window-mockups-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -131,4 +140,13 @@ export const nativePlaygrounds = {
   'hover-galleries': hover_galleries,
   tables,
   'text-rotate': text_rotate,
+  toasts,
+  tooltips,
+  footers,
+  heroes,
+  masks,
+  'browser-mockups': browser_mockups,
+  'code-mockups': code_mockups,
+  'phone-mockups': phone_mockups,
+  'window-mockups': window_mockups,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;

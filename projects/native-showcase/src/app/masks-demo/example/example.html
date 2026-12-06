@@ -1,0 +1,21 @@
+<StackLayout class="rounded-box bg-base-200 p-4">
+  <Label text="Workspace emblem" class="text-lg font-semibold" accessibilityRole="header"></Label>
+  <GridLayout
+    dsyMask
+    class="mt-4 h-28 w-28 bg-primary"
+    [shape]="shape"
+    [half]="half"
+    accessibilityHidden="true"
+    horizontalAlignment="center"
+  >
+    <Label
+      text="RS"
+      class="text-center text-2xl font-bold text-primary-content"
+      verticalAlignment="center"
+    ></Label>
+  </GridLayout>
+  <Label
+    [text]="shape + (half === 'none' ? '' : ' · ' + half + ' half')"
+    class="mt-4 text-center opacity-75"
+  ></Label>
+</StackLayout>
