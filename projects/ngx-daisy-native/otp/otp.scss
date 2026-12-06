@@ -1,0 +1,68 @@
+.dsy-native-otp {
+  max-width: 384;
+}
+
+.dsy-native-otp-disabled {
+  opacity: 0.5;
+}
+
+.dsy-native-otp-box {
+  margin: 0 3;
+  padding: 4;
+  min-height: var(--dsy-field-size-md);
+  border-width: var(--border);
+  border-color: var(--color-base-300);
+  border-radius: var(--radius-field);
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  font-size: 18;
+  font-weight: 600;
+  text-align: center;
+  vertical-align: middle;
+}
+
+@each $size in xs, sm, md, lg, xl {
+  .dsy-native-otp-#{$size} .dsy-native-otp-box {
+    min-height: var(--dsy-field-size-#{$size});
+  }
+}
+
+@each $color in neutral, primary, secondary, accent, info, success, warning, error {
+  .dsy-native-otp-#{$color} .dsy-native-otp-box {
+    border-color: var(--color-#{$color});
+  }
+}
+
+.dsy-native-otp-joined .dsy-native-otp-box {
+  margin: 0;
+  border-left-width: 0;
+  border-radius: 0;
+}
+
+.dsy-native-otp-joined .dsy-native-otp-box-first {
+  border-left-width: var(--border);
+  border-top-left-radius: var(--radius-field);
+  border-bottom-left-radius: var(--radius-field);
+}
+
+.dsy-native-otp-joined .dsy-native-otp-box-last {
+  border-top-right-radius: var(--radius-field);
+  border-bottom-right-radius: var(--radius-field);
+}
+
+.dsy-native-otp-focused .dsy-native-otp-box {
+  border-color: var(--color-primary);
+}
+
+.dsy-native-otp-invalid .dsy-native-otp-box {
+  border-color: var(--color-error);
+}
+
+.dsy-native-otp-editor {
+  padding: 0;
+  margin: 0;
+  min-height: 44;
+  border-width: 0;
+  background-color: transparent;
+  color: transparent;
+}

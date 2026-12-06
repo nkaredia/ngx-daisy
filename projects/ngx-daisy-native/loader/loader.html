@@ -1,0 +1,81 @@
+@if (active()) {
+  <GridLayout
+    [columns]="showLabel() && inline() ? 'auto, *' : '*'"
+    [rows]="showLabel() && !inline() ? 'auto, auto' : 'auto'"
+    [horizontalAlignment]="inline() ? 'stretch' : 'center'"
+    verticalAlignment="middle"
+    class="dsy-native-loader-content"
+    accessible="false"
+    accessibilityHidden="true"
+  >
+    <GridLayout
+      class="dsy-native-loader-visual"
+      [class]="visualClasses()"
+      [horizontalAlignment]="inline() ? 'left' : 'center'"
+      verticalAlignment="middle"
+    >
+      @if (nativeSpinner()) {
+        <ActivityIndicator
+          busy="true"
+          [iosIndicatorViewStyle]="spinnerStyle()"
+          [scaleX]="spinnerScale()"
+          [scaleY]="spinnerScale()"
+          horizontalAlignment="center"
+          verticalAlignment="middle"
+          accessible="false"
+          accessibilityHidden="true"
+        />
+      } @else if (art(); as shape) {
+        <ContentView
+          [dsyLoaderArtwork]="shape"
+          [progress]="progress()"
+          [class]="motionClasses()"
+          accessible="false"
+          accessibilityHidden="true"
+        />
+      } @else if (variant() === 'bar') {
+        @if (progress() !== null) {
+          <GridLayout dsyProgress [value]="progress()" [dsyColor]="progressColor()" />
+        } @else {
+          <GridLayout class="dsy-native-loader-track" verticalAlignment="middle">
+            <GridLayout
+              class="dsy-native-loader-fill"
+              [class]="motionClasses()"
+              width="42%"
+              horizontalAlignment="center"
+            />
+          </GridLayout>
+        }
+      } @else if (variant() === 'dots') {
+        <GridLayout columns="*, *, *" [class]="motionClasses()">
+          <GridLayout class="dsy-native-loader-dot" />
+          <GridLayout col="1" class="dsy-native-loader-dot" />
+          <GridLayout col="2" class="dsy-native-loader-dot" />
+        </GridLayout>
+      } @else if (variant() === 'bars') {
+        <GridLayout columns="*, *, *, *" [class]="motionClasses()">
+          <GridLayout class="dsy-native-loader-column" height="38%" />
+          <GridLayout col="1" class="dsy-native-loader-column" height="72%" />
+          <GridLayout col="2" class="dsy-native-loader-column" height="100%" />
+          <GridLayout col="3" class="dsy-native-loader-column" height="58%" />
+        </GridLayout>
+      } @else {
+        <GridLayout class="dsy-native-loader-ball" [class]="motionClasses()" />
+      }
+    </GridLayout>
+    @if (showLabel()) {
+      <Label
+        [row]="inline() ? 0 : 1"
+        [col]="inline() ? 1 : 0"
+        [text]="accessibleLabel()"
+        textWrap="true"
+        [textAlignment]="inline() ? 'left' : 'center'"
+        verticalAlignment="middle"
+        class="dsy-native-loader-label"
+        [class]="labelClass()"
+        accessible="false"
+        accessibilityHidden="true"
+      ></Label>
+    }
+  </GridLayout>
+}

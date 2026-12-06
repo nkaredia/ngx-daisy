@@ -1,0 +1,157 @@
+.dsy-native-loader {
+  --dsy-native-loader-foreground: var(--color-base-content);
+}
+
+@each $color in neutral, primary, secondary, accent, info, success, warning, error {
+  .dsy-native-loader-color-#{$color} {
+    --dsy-native-loader-foreground: var(--color-#{$color});
+  }
+}
+
+.dsy-native-loader-overlay,
+.dsy-native-loader-page {
+  horizontal-align: stretch;
+  vertical-align: stretch;
+  background-color: var(--color-base-100);
+}
+
+.dsy-native-loader-overlay .dsy-native-loader-content,
+.dsy-native-loader-page .dsy-native-loader-content {
+  padding: 16;
+}
+
+.dsy-native-loader-inline .dsy-native-loader-label {
+  margin-left: 8;
+}
+
+.dsy-native-loader-overlay .dsy-native-loader-label,
+.dsy-native-loader-page .dsy-native-loader-label {
+  margin-top: 10;
+}
+
+.dsy-native-loader-label {
+  color: var(--color-base-content);
+}
+
+@each $size, $diameter, $mark, $bar in (xs, 16, 4, 72), (sm, 22, 5, 96), (md, 28, 6, 120),
+  (lg, 38, 8, 144), (xl, 48, 10, 168)
+{
+  .dsy-native-loader-size-#{$size} {
+    --dsy-native-loader-diameter: #{$diameter};
+    --dsy-native-loader-mark: #{$mark};
+    --dsy-native-loader-bar-width: #{$bar};
+  }
+}
+
+.dsy-native-loader-visual {
+  width: var(--dsy-native-loader-diameter);
+  height: var(--dsy-native-loader-diameter);
+  color: var(--dsy-native-loader-foreground);
+}
+
+.dsy-native-loader-bar {
+  width: var(--dsy-native-loader-bar-width);
+}
+
+.dsy-native-loader-track,
+.dsy-native-loader-fill {
+  height: 6;
+  border-radius: var(--radius-box);
+}
+
+.dsy-native-loader-track {
+  background-color: var(--color-base-300);
+}
+
+.dsy-native-loader-fill,
+.dsy-native-loader-dot,
+.dsy-native-loader-column,
+.dsy-native-loader-ball {
+  background-color: var(--dsy-native-loader-foreground);
+}
+
+.dsy-native-loader-dot,
+.dsy-native-loader-column,
+.dsy-native-loader-ball {
+  horizontal-align: center;
+  vertical-align: middle;
+}
+
+.dsy-native-loader-dot {
+  width: var(--dsy-native-loader-mark);
+  height: var(--dsy-native-loader-mark);
+  border-radius: 9999;
+}
+
+.dsy-native-loader-column {
+  width: var(--dsy-native-loader-mark);
+  border-radius: var(--radius-selector);
+}
+
+.dsy-native-loader-ball {
+  width: 58%;
+  height: 58%;
+  border-radius: 9999;
+}
+
+.dsy-native-loader-motion-spin,
+.dsy-native-loader-motion-pulse,
+.dsy-native-loader-motion-bounce {
+  animation-iteration-count: infinite;
+}
+
+.dsy-native-loader-motion-spin {
+  animation-name: dsy-native-loader-spin;
+  animation-timing-function: linear;
+}
+
+.dsy-native-loader-motion-pulse {
+  animation-name: dsy-native-loader-pulse;
+  animation-timing-function: ease-in-out;
+}
+
+.dsy-native-loader-motion-bounce {
+  animation-name: dsy-native-loader-bounce;
+  animation-timing-function: ease-in-out;
+}
+
+.dsy-native-loader-speed-slow {
+  animation-duration: 1.6s;
+}
+
+.dsy-native-loader-speed-normal {
+  animation-duration: 1.1s;
+}
+
+.dsy-native-loader-speed-fast {
+  animation-duration: 0.65s;
+}
+
+@keyframes dsy-native-loader-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dsy-native-loader-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes dsy-native-loader-bounce {
+  0%,
+  100% {
+    transform: translateY(3);
+  }
+  50% {
+    transform: translateY(-3);
+  }
+}
