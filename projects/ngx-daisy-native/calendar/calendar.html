@@ -1,0 +1,75 @@
+<StackLayout class="dsy-native-calendar" [class]="panelClass()">
+  <GridLayout columns="auto,*,auto" class="dsy-native-calendar-header" [class]="navigationClass()">
+    <Button
+      #previousButton
+      dsyButton
+      col="0"
+      size="sm"
+      shape="square"
+      variant="ghost"
+      [dsyControlIcon]="previousIcon"
+      [accessibilityLabel]="previousMonthLabel()"
+      [disabled]="!previousMonth()"
+      (pressed)="navigate(previousMonth())"
+    ></Button>
+    <Label
+      col="1"
+      class="dsy-native-calendar-title"
+      [class.dsy-native-calendar-invalid]="invalid() && touched()"
+      [text]="title()"
+      [accessibilityLabel]="accessibleLabel() + ', ' + title()"
+      accessibilityRole="header"
+      textWrap="true"
+    ></Label>
+    <Button
+      #nextButton
+      dsyButton
+      col="2"
+      size="sm"
+      shape="square"
+      variant="ghost"
+      [dsyControlIcon]="nextIcon"
+      [accessibilityLabel]="nextMonthLabel()"
+      [disabled]="!nextMonth()"
+      (pressed)="navigate(nextMonth())"
+    ></Button>
+  </GridLayout>
+
+  <GridLayout columns="*,*,*,*,*,*,*" rows="auto,auto,auto,auto,auto,auto,auto">
+    @for (weekday of weekdays(); track $index) {
+      <Label
+        class="dsy-native-calendar-weekday"
+        [class]="weekdayClass()"
+        row="0"
+        [col]="$index"
+        [text]="weekday"
+        accessible="false"
+        accessibilityHidden="true"
+      ></Label>
+    }
+    @for (day of days(); track $index) {
+      @if (day.date; as date) {
+        <Button
+          #dayButton
+          dsyButton
+          class="dsy-native-calendar-day"
+          [class]="day.className"
+          [class.dsy-native-calendar-outside]="day.outside"
+          [row]="day.row"
+          [col]="day.column"
+          [text]="day.text"
+          [accessibilityLabel]="day.title"
+          [accessibilityHint]="accessibleDescription()"
+          dsyLayout="block"
+          size="sm"
+          [variant]="day.selected ? 'soft' : day.current ? 'outline' : 'ghost'"
+          [dsyColor]="day.selected ? 'primary' : undefined"
+          [active]="day.selected"
+          [disabled]="day.disabled"
+          (pressed)="select(date)"
+        ></Button>
+      }
+    }
+  </GridLayout>
+  <ng-content select="[dsyCalendarFooter]" />
+</StackLayout>

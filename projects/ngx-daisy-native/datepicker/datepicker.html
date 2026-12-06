@@ -1,0 +1,60 @@
+<TextField
+  #editor
+  dsyInput
+  [value]="draft()"
+  (valueChange)="edit($event)"
+  (focus)="editorFocused()"
+  (touch)="finishEditing()"
+  [size]="size()"
+  [dsyColor]="color()"
+  [disabled]="disabled()"
+  [readonly]="readonly()"
+  [invalid]="invalid() || showError()"
+  [touched]="touched() || showError()"
+  [label]="accessibleLabel()"
+  [description]="accessibleDescription()"
+  [class]="inputClass()"
+  hint="YYYY-MM-DD"
+  autocapitalizationType="none"
+  [autocorrect]="false"
+  returnKeyType="done"
+/>
+<Button
+  #trigger
+  col="1"
+  dsyButton
+  [dsyControlIcon]="calendarIcon"
+  class="dsy-native-datepicker-trigger"
+  [class]="triggerClass()"
+  [dsyColor]="color()"
+  [size]="size()"
+  variant="outline"
+  shape="square"
+  [disabled]="!canEdit()"
+  [accessibilityLabel]="triggerLabel()"
+  [accessibilityHint]="accessibleLabel()"
+  (pressed)="open()"
+></Button>
+@if (showInlineError()) {
+  <Label
+    row="1"
+    colSpan="2"
+    [text]="parseError()"
+    textWrap="true"
+    accessibilityLiveRegion="polite"
+    class="dsy-native-datepicker-error"
+  ></Label>
+}
+<ng-template #calendarPanel>
+  <GridLayout
+    dsyCalendar
+    [value]="value()"
+    [minDate]="minDate()"
+    [maxDate]="maxDate()"
+    [startAt]="startAt()"
+    [dateFilter]="dateFilter()"
+    [locale]="locale()"
+    [firstDayOfWeek]="firstDayOfWeek()"
+    (dateSelected)="select($event)"
+  />
+</ng-template>
