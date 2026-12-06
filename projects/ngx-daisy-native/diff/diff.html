@@ -1,0 +1,65 @@
+<GridLayout columns="*, *" class="dsy-native-diff-labels">
+  <Label
+    class="dsy-native-diff-label"
+    [text]="beforeLabel()"
+    [accessibilityLabel]="beforeName()"
+    textWrap="true"
+  ></Label>
+  <Label
+    col="1"
+    class="dsy-native-diff-label"
+    [text]="afterLabel()"
+    [accessibilityLabel]="afterName()"
+    horizontalAlignment="end"
+    textWrap="true"
+  ></Label>
+</GridLayout>
+<GridLayout
+  class="dsy-native-diff-stage"
+  [class]="stageClass()"
+  [height]="presentationHeight()"
+  [clipToBounds]="true"
+  [accessibilityHidden]="true"
+  [isUserInteractionEnabled]="false"
+  (loaded)="measure($event)"
+  (layoutChanged)="measure($event)"
+>
+  <GridLayout class="dsy-native-diff-after">
+    <ng-content select="[dsyDiffAfter]" />
+  </GridLayout>
+  <AbsoluteLayout
+    class="dsy-native-diff-clip"
+    [width]="clip()"
+    [height]="height()"
+    [visibility]="clip() > 0 ? 'visible' : 'collapse'"
+    horizontalAlignment="start"
+    [clipToBounds]="true"
+  >
+    <GridLayout
+      class="dsy-native-diff-before"
+      [left]="beforeX()"
+      [width]="width()"
+      [height]="height()"
+    >
+      <ng-content select="[dsyDiffBefore]" />
+    </GridLayout>
+  </AbsoluteLayout>
+  <GridLayout
+    class="dsy-native-diff-divider"
+    [class]="dividerClass()"
+    [translateX]="dividerX()"
+    [visibility]="safePosition() && safePosition() < 100 ? 'visible' : 'collapse'"
+  />
+</GridLayout>
+<Slider
+  dsyRange
+  class="dsy-native-diff-slider"
+  [class]="sliderClass()"
+  [label]="label()"
+  [description]="description()"
+  [accessibilityValue]="sliderValue()"
+  [value]="safePosition()"
+  [dsyColor]="color()"
+  [disabled]="disabled()"
+  (valueChange)="update($event)"
+></Slider>

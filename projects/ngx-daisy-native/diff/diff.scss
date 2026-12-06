@@ -1,0 +1,25 @@
+.dsy-native-diff-labels {
+  margin-bottom: 6;
+}
+
+.dsy-native-diff-label {
+  color: var(--color-base-content);
+  font-size: 13;
+  font-weight: 600;
+}
+
+.dsy-native-diff-stage {
+  background-color: var(--color-base-200);
+  border-radius: var(--radius-box);
+  horizontal-align: stretch;
+}
+
+.dsy-native-diff-divider {
+  horizontal-align: start;
+  width: 2;
+  background-color: var(--color-primary);
+}
+
+.dsy-native-diff-slider {
+  margin-top: 8;
+}

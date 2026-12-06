@@ -1,0 +1,67 @@
+.dsy-native-table {
+  horizontal-align: stretch;
+  color: var(--color-base-content);
+  --dsy-native-table-padding-y: 8;
+  --dsy-native-table-padding-x: 9;
+}
+
+.dsy-native-table-header {
+  background-color: var(--color-base-200);
+  border-radius: var(--radius-field);
+}
+
+.dsy-native-table-caption {
+  vertical-align: middle;
+  padding: var(--dsy-native-table-padding-y) var(--dsy-native-table-padding-x);
+  font-weight: 600;
+}
+
+.dsy-native-table-row {
+  border-bottom-width: 1;
+  border-bottom-color: var(--color-base-300);
+}
+
+.dsy-native-table-zebra .dsy-native-table-odd {
+  background-color: var(--color-base-200);
+}
+
+.dsy-native-table-cell,
+.dsy-native-table-empty {
+  padding: var(--dsy-native-table-padding-y) var(--dsy-native-table-padding-x);
+}
+
+.dsy-native-table-cell {
+  vertical-align: middle;
+}
+
+.dsy-native-table-sort {
+  text-align: start;
+  padding-right: 24;
+}
+
+.dsy-native-table-sort-icon {
+  horizontal-align: end;
+  vertical-align: middle;
+  margin-right: 6;
+  color: var(--color-base-content);
+}
+
+.dsy-native-table-xs {
+  --dsy-native-table-padding-y: 4;
+  --dsy-native-table-padding-x: 5;
+}
+
+.dsy-native-table-sm {
+  --dsy-native-table-padding-y: 6;
+  --dsy-native-table-padding-x: 7;
+}
+
+.dsy-native-table-lg {
+  --dsy-native-table-padding-y: 10;
+  --dsy-native-table-padding-x: 11;
+}
+
+.dsy-native-table-xl {
+  --dsy-native-table-padding-y: 12;
+  --dsy-native-table-padding-x: 14;
+}

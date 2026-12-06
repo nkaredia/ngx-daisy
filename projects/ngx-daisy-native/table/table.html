@@ -1,0 +1,66 @@
+<ng-content select="[dsyColumnDef]" />
+@if (columns().length) {
+  <GridLayout [columns]="gridColumns()" class="dsy-native-table-header" [class]="headerClass()">
+    @for (column of columns(); track column.key(); let col = $index) {
+      @if (column.sortable()) {
+        <GridLayout [col]="col" class="dsy-native-table-heading">
+          <Button
+            dsyButton
+            variant="ghost"
+            [size]="size()"
+            dsyLayout="block"
+            class="dsy-native-table-sort"
+            [text]="column.label()"
+            [accessibilityHint]="'Sort by ' + column.label()"
+            [accessibilityValue]="directionLabel(column.key())"
+            [disabled]="sortDisabled()"
+            (pressed)="activate(column)"
+          ></Button>
+          <Image
+            [dsyControlIcon]="arrow(column.key())"
+            [iconSize]="14"
+            class="dsy-native-table-sort-icon"
+          ></Image>
+        </GridLayout>
+      } @else {
+        <Label
+          [col]="col"
+          [text]="column.label()"
+          class="dsy-native-table-heading dsy-native-table-caption"
+          textWrap="true"
+          accessibilityRole="header"
+        ></Label>
+      }
+    }
+  </GridLayout>
+  @for (data of rows(); track data.identity; let index = $index; let odd = $odd) {
+    <GridLayout
+      [columns]="gridColumns()"
+      class="dsy-native-table-row"
+      [class]="rowClass()"
+      [class.dsy-native-table-odd]="odd"
+    >
+      @for (column of columns(); track column.key(); let col = $index) {
+        <GridLayout [col]="col" class="dsy-native-table-cell" [class]="cellClass()">
+          @let cell = context(column, data.row, index);
+          @if (column.cell(); as custom) {
+            <ng-container [ngTemplateOutlet]="custom.template" [ngTemplateOutletContext]="cell" />
+          } @else {
+            <Label
+              [text]="cell.value == null ? '—' : cell.value.toString()"
+              [accessibilityLabel]="cell.accessibilityLabel"
+              textWrap="true"
+            ></Label>
+          }
+        </GridLayout>
+      }
+    </GridLayout>
+  } @empty {
+    <Label
+      class="dsy-native-table-empty"
+      [class]="emptyClass()"
+      [text]="emptyText()"
+      textWrap="true"
+    ></Label>
+  }
+}
