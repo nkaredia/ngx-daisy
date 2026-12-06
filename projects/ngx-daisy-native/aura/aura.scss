@@ -1,0 +1,39 @@
+.dsy-native-aura,
+.dsy-native-aura-content {
+  border-radius: var(--radius-box);
+}
+
+.dsy-native-aura-content {
+  background-color: var(--color-base-100);
+}
+
+.dsy-native-aura-gold {
+  background: linear-gradient(110deg, #9c631c, #ffe7a6, #bb7b24);
+}
+
+.dsy-native-aura-silver {
+  background: linear-gradient(110deg, #6e7789, #eff3fa, #8390a4);
+}
+
+.dsy-native-aura-rainbow {
+  background: linear-gradient(110deg, #e55f73, #f9bd68, #68bfb0, #9a72d7);
+}
+
+.dsy-native-aura-holo {
+  background: linear-gradient(110deg, #8ca8ff, #f4bee7, #afe8eb);
+}
+
+@each $size, $width in (xs: 1, sm: 2, md: 3, lg: 4, xl: 6) {
+  .dsy-native-aura-#{$size} {
+    padding: $width;
+  }
+}
+
+.dsy-native-aura-dual .dsy-native-aura-content {
+  border-width: var(--border);
+  border-color: var(--color-base-300);
+}
+
+.dsy-native-aura-glow {
+  box-shadow: var(--dsy-native-overlay-shadow);
+}

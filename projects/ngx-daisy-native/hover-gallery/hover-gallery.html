@@ -1,0 +1,64 @@
+@if (image(); as current) {
+  <GridLayout class="dsy-native-gallery-stage" [class]="stageClass()" [clipToBounds]="true">
+    <Image
+      [src]="current.src"
+      [height]="stageHeight()"
+      [accessibilityLabel]="current.alt || label()"
+      accessibilityRole="image"
+      accessible="true"
+      stretch="aspectFill"
+      (swipe)="swipe($event)"
+    ></Image>
+  </GridLayout>
+}
+@if (displayed().length > 1) {
+  <GridLayout columns="auto,*,auto" class="dsy-native-gallery-navigation" [class]="controlsClass()">
+    <Button
+      dsyButton
+      col="0"
+      size="sm"
+      variant="ghost"
+      shape="square"
+      [dsyControlIcon]="previousIcon"
+      [accessibilityLabel]="previousLabel()"
+      [accessibilityHint]="label()"
+      (pressed)="previous()"
+    ></Button>
+    @if (controls()) {
+      <ScrollView col="1" orientation="horizontal" scrollBarIndicatorVisible="false">
+        <StackLayout orientation="horizontal" horizontalAlignment="center">
+          @for (item of displayed(); track $index) {
+            <Button
+              dsyButton
+              size="sm"
+              shape="square"
+              [text]="'' + ($index + 1)"
+              [variant]="$index === index() ? 'soft' : 'ghost'"
+              [active]="$index === index()"
+              [accessibilityLabel]="item.alt ? 'Show ' + item.alt : 'Show image ' + ($index + 1)"
+              (pressed)="select($index)"
+            ></Button>
+          }
+        </StackLayout>
+      </ScrollView>
+    } @else {
+      <Label
+        col="1"
+        class="dsy-native-gallery-position"
+        [text]="index() + 1 + ' / ' + displayed().length"
+        accessibilityHidden="true"
+      ></Label>
+    }
+    <Button
+      dsyButton
+      col="2"
+      size="sm"
+      variant="ghost"
+      shape="square"
+      [dsyControlIcon]="nextIcon"
+      [accessibilityLabel]="nextLabel()"
+      [accessibilityHint]="label()"
+      (pressed)="next()"
+    ></Button>
+  </GridLayout>
+}
