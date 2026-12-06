@@ -62,7 +62,9 @@ export class DsyFilter implements FormValueControl<string | null> {
   readonly touch = output<void>();
 
   private readonly context = inject(DSY_NATIVE_FIELD, { optional: true });
-  private readonly buttons = viewChildren<ElementRef<Button>>('chip');
+  private readonly buttons = viewChildren<unknown, ElementRef<Button>>('chip', {
+    read: ElementRef,
+  });
   private readonly selectedOption = computed(() =>
     this.options().find((option) => option.value === this.value()),
   );

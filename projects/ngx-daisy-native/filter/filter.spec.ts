@@ -68,6 +68,20 @@ function create() {
 }
 
 describe('Native Filter', () => {
+  it('forwards focus to the first enabled chip and then to the retained selection', () => {
+    const { fixture, control, buttons } = create();
+    const [active, review] = buttons();
+    const focusActive = vi.spyOn(active.nativeElement, 'focus');
+    const focusReview = vi.spyOn(review.nativeElement, 'focus');
+    control.focus();
+    expect(focusActive).toHaveBeenCalledOnce();
+
+    review.triggerEventHandler('tap', {});
+    fixture.detectChanges();
+    control.focus();
+    expect(focusReview).toHaveBeenCalledOnce();
+  });
+
   it('commits selection and clear once when duplicate or stale native taps arrive', () => {
     const { fixture, host, touched, valueChange, buttons, labels } = create();
     expect(labels()).toEqual([
