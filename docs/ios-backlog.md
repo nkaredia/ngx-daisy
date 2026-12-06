@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 57 of the 73 component routes in the [web catalog](catalog.md), plus the separate Input Masking guide. The native package remains shared across platforms. This backlog tracks the remaining 16 component routes and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 64 of the 73 component routes in the [web catalog](catalog.md), plus the separate Input Masking guide. The native package remains shared across platforms. This backlog tracks the remaining nine component routes and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -58,7 +58,7 @@ The iPhone simulator verified that Collapse keeps an edited note across dismissa
 
 The iPhone simulator also verified Avatar image restoration and fallback, Chat review state across alignment changes, Timeline progress, app-owned Countdown updates, a single accessible label for a Keyboard Shortcuts group, and Radial Progress completion. See [native visual content](native-visual-content.md), [progress and shortcuts](native-progress-and-shortcuts.md), and [native feedback](native-feedback.md).
 
-Validate selection and scroll behavior in Carousel and Table. Where web examples use hover or pointer position, give relevant actions an equivalent path on touch and verify pointer behavior separately on supported iPads.
+The iPhone simulator verified Carousel button and swipe navigation, Diff clipping and disabled-state retention, and Table's three-state sort cycle and custom cells. Aura kept its projected action available, Text Rotate paused its app-owned timer, Hover 3D retained its projected action, and Hover Gallery worked through buttons and a swipe. See [Carousel and Diff](native-carousel-diff.md), [native Table](native-table.md), and [visual effects](native-visual-effects.md).
 
 - [x] Collapse (`/collapses`)
 - [x] Accordion (`/accordions`)
@@ -69,14 +69,14 @@ Validate selection and scroll behavior in Carousel and Table. Where web examples
 - [x] Status (`/statuses`)
 - [x] Timeline (`/timelines`)
 - [x] Countdown (`/countdowns`)
-- [ ] Carousel (`/carousels`)
-- [ ] Diff (`/diffs`)
-- [ ] Table (`/tables`)
-- [ ] Aura (`/auras`)
+- [x] Carousel (`/carousels`)
+- [x] Diff (`/diffs`)
+- [x] Table (`/tables`)
+- [x] Aura (`/auras`)
 - [x] Keyboard Shortcuts (`/keyboard`)
-- [ ] Text Rotate (`/text-rotate`)
-- [ ] Hover 3D (`/hover-3d`)
-- [ ] Hover Gallery (`/hover-galleries`)
+- [x] Text Rotate (`/text-rotate`)
+- [x] Hover 3D (`/hover-3d`)
+- [x] Hover Gallery (`/hover-galleries`)
 
 ## Feedback and remaining layout
 
