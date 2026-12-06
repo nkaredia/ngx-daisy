@@ -6,6 +6,7 @@ import { playground as swaps } from '../swaps-demo/playground';
 import { playground as theme_controllers } from '../theme-controllers-demo/playground';
 import { playground as icons } from '../icons-demo/playground';
 import { playground as inputs } from '../inputs-demo/playground';
+import { playground as inputMasking } from '../input-masking-demo/playground';
 import { playground as textareas } from '../textareas-demo/playground';
 import { playground as toggles } from '../toggles-demo/playground';
 import { playground as checkboxes } from '../checkboxes-demo/playground';
@@ -58,6 +59,7 @@ export const nativePlaygrounds = {
   'theme-controllers': theme_controllers,
   icons: icons,
   inputs: inputs,
+  'input-masking': inputMasking,
   textareas: textareas,
   toggles: toggles,
   checkboxes: checkboxes,

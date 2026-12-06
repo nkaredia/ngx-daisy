@@ -4,7 +4,7 @@ import {
   ɵDsyInputMaskBase,
   type DsyInputMaskFormatter,
 } from '@ngx-daisy/cdk/input-mask';
-import { applyInputMask, type DsyInputMaskConfig } from './input-mask';
+import { presetMask, type DsyInputMaskConfig } from '@ngx-daisy/core/input-mask/presets';
 
 @Directive({
   selector: 'input[dsyInputMask], textarea[dsyInputMask]',
@@ -14,8 +14,6 @@ export class DsyInputMask extends ɵDsyInputMaskBase<DsyInputMaskConfig | DsyInp
   protected override formatter(
     mask: DsyInputMaskConfig | DsyInputMaskFormatter,
   ): DsyInputMaskFormatter {
-    return typeof mask === 'object' && 'format' in mask
-      ? mask
-      : { format: (value) => applyInputMask(value, mask) };
+    return typeof mask === 'object' && 'format' in mask ? mask : presetMask(mask);
   }
 }

@@ -1,6 +1,6 @@
 # iOS component backlog
 
-The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 49 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 24 routes, the separate Input Masking guide, and iOS simulator and device verification.
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 49 of the 73 component routes in the [web catalog](catalog.md), plus the separate Input Masking guide. The native package remains shared across platforms. This backlog tracks the remaining 24 component routes and iOS simulator and device verification.
 
 Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
 
@@ -29,7 +29,8 @@ Searchable Select kept its search field above the keyboard while results scrolle
 
 ### Input Masking guide
 
-- [ ] Apply the portable masking contracts to native text editing and add an Input Masking guide (`/input-masking`). Verify selection, paste, deletion, and composition with the iOS keyboard.
+- [x] Native Input Masking guide (`/input-masking`) with opt-in formatters and all 15 legacy presets. The iPhone simulator verified rapid date entry, deletion, paste over a selection, raw and typed form values, IPv4 input, Indian digit grouping, German currency and percentage points. [Native Input Masking](native-data-inputs.md#input-masking)
+- [ ] Verify native Undo and marked-text composition with an iOS input method.
 
 ## Layout and navigation foundations
 

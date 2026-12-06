@@ -187,6 +187,7 @@ try {
     { name: 'predicate', factory: 'predicateMask', args: '/[A-Z]{0,4}/' },
   ];
   const cdk = JSON.parse(await readFile(join(modules, '@ngx-daisy/cdk/package.json'), 'utf8'));
+  const core = JSON.parse(await readFile(join(modules, '@ngx-daisy/core/package.json'), 'utf8'));
   const patternConsumer = {
     name: 'pattern',
     factory: 'patternMask',
@@ -195,6 +196,7 @@ try {
   const maskConsumers = [
     ...maskFormatters,
     patternConsumer,
+    { name: 'presets', factory: 'formatDsyInputMask', args: "'2025550123', 'phone-us'" },
     ...[
       patternConsumer,
       ...maskFormatters.filter(({ name }) => name === 'number' || name === 'date'),
@@ -203,7 +205,7 @@ try {
   const maskEngines = [
     { name: 'numeric', usedBy: ['number', 'currency', 'percentage'] },
     { name: 'pattern', usedBy: ['uuid', 'mac-address', 'hex-color', 'pattern', 'date'] },
-    { name: 'presets', usedBy: [] },
+    { name: 'presets', usedBy: ['presets'] },
   ];
   const formValuesEntry = cdk.exports['./input-mask/forms'].default.slice(1);
   for (const { name, factory, options, args, formValues } of maskConsumers) {
@@ -236,20 +238,21 @@ try {
       Boolean(formValues),
       `${name} consumer should only include the form value adapter when imported`,
     );
+    const includesFormatter = (formatter) =>
+      [core, cdk].some((manifest) => {
+        const entry = manifest.exports[`./input-mask/${formatter}`]?.default?.slice(1);
+        return entry && contributed.some(([path]) => path.endsWith(`/${manifest.name}${entry}`));
+      });
     for (const formatter of maskFormatters) {
-      const entry = cdk.exports[`./input-mask/${formatter.name}`].default.slice(1);
-      const included = contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${entry}`));
       assert.equal(
-        included,
+        includesFormatter(formatter.name),
         name === formatter.name || (name === 'postal-code' && formatter.name === 'uk-postcode'),
         `${name} consumer includes ${formatter.name}`,
       );
     }
     for (const engine of maskEngines) {
-      const entry = cdk.exports[`./input-mask/${engine.name}`].default.slice(1);
-      const included = contributed.some(([path]) => path.endsWith(`/@ngx-daisy/cdk${entry}`));
       assert.equal(
-        included,
+        includesFormatter(engine.name),
         engine.usedBy.includes(name),
         `${name} consumer includes ${engine.name}`,
       );

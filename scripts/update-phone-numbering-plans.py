@@ -12,7 +12,7 @@ from urllib.request import urlopen
 
 RELEASE = "v9.0.44"
 ROOT = Path(__file__).resolve().parent.parent
-DESTINATION = ROOT / "projects/ngx-daisy/input-mask/phone/phone-numbering-plans.ts"
+DESTINATION = ROOT / "projects/ngx-daisy-core/input-mask/phone/phone-numbering-plans.ts"
 
 
 def literal(value):

@@ -2,14 +2,13 @@ export { DsyInputMask, DsyInputMaskBase as ɵDsyInputMaskBase } from './input-ma
 export { DSY_INPUT_MASK_CONTROL as ɵDSY_INPUT_MASK_CONTROL } from './form-integration';
 export {
   applyDsyInputMaskEdit,
+  formatDsyInputMask,
+  getDsyInputMaskEditableValue,
   type DsyInputMaskAppliedEdit,
+  type DsyInputMaskEdit,
+  type DsyInputMaskFormatter,
+  type DsyInputMaskPosition,
+  type DsyInputMaskResult,
   type DsyInputMaskState,
-} from './edit';
-export { formatDsyInputMask, getDsyInputMaskEditableValue } from './formatter';
-export type {
-  DsyInputMaskEdit,
-  DsyInputMaskFormatter,
-  DsyInputMaskPosition,
-  DsyInputMaskResult,
-  DsyInputMaskValueCodec,
-} from './formatter';
+  type DsyInputMaskValueCodec,
+} from '@ngx-daisy/core/input-mask';

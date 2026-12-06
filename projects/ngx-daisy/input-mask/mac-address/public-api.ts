@@ -1,2 +1,2 @@
-export { macAddressMask } from './mac-address-mask';
-export type { DsyMacAddressMaskOptions } from './mac-address-mask';
+export { macAddressMask } from '@ngx-daisy/core/input-mask/mac-address';
+export type { DsyMacAddressMaskOptions } from '@ngx-daisy/core/input-mask/mac-address';

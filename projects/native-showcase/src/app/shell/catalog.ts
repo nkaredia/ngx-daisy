@@ -217,6 +217,16 @@ export const nativePages = [
     category: 'data-input',
   },
   {
+    id: 'input-masking',
+    entryPoint: 'input-mask',
+    inlineExamples: 'configured',
+    label: 'Input Masking',
+    category: 'data-input',
+    description: 'Format dates, contact information, identifiers and payments as people type.',
+    angularUsage:
+      'Import DsyMaskedInput and the formatter you need. Bind the formatted text, raw data or a typed value with Angular Signal Forms.',
+  },
+  {
     id: 'textareas',
     entryPoint: 'textarea',
     description: 'Give longer thoughts room to grow, with helpful guidance and feedback.',

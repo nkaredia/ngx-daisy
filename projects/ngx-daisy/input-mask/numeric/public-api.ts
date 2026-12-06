@@ -1,2 +1,5 @@
-export { ɵcreateNumericInputMask } from './numeric-mask';
-export type { DsyNumericInputMaskFormatter, DsyNumericMaskOptions } from './numeric-mask';
+export {
+  ɵcreateNumericInputMask,
+  type DsyNumericInputMaskFormatter,
+  type DsyNumericMaskOptions,
+} from '@ngx-daisy/core/input-mask/numeric';

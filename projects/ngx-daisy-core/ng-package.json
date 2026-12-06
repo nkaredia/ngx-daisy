@@ -4,5 +4,5 @@
   "lib": {
     "entryFile": "src/public-api.ts"
   },
-  "assets": ["THIRD_PARTY_NOTICES.md"]
+  "assets": ["THIRD_PARTY_NOTICES.md", "LICENSE.phone-numbering-data.txt"]
 }

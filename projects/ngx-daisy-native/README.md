@@ -97,6 +97,8 @@ Use `/rating` for whole and half-step ratings and `/otp` for a native one-time-c
 
 Use `/calendar` to choose a date from a month, `/datepicker` to type or choose a date from an anchored calendar, and `/autocomplete` for a native text field with custom suggestion rows. See [Calendar and Datepicker](../../docs/native-calendar.md) and [Autocomplete](../../docs/native-data-inputs.md#autocomplete).
 
+Use `/input-mask` for native text editing with formatted, raw or typed Signal Forms values. Import standalone formatters from their own entries to keep unused formats out of the app. See [Input Masking](../../docs/native-data-inputs.md#input-masking) for the available formats and iOS locale behavior.
+
 ## Native Feedback
 
 Alert, Loader, Progress, Radial Progress and Skeleton have their own entry points. See [native feedback](../../docs/native-feedback.md) for visual variants and interaction guidance.

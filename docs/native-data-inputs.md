@@ -199,3 +199,49 @@ Import `DsyFileInput` and `DsyNativeFile` from `@ngx-daisy/native/file-input`. A
 An attachment contains its `uri` and display `name`, with `type` and byte `size` when available. iOS returns a temporary sandbox copy and its local `path`. Android returns a content URI that the app can read through `ContentResolver`. The consuming app owns reading, upload and any longer-term storage. [UIKit document picker](https://developer.apple.com/documentation/uikit/uidocumentpickerviewcontroller) · [Android document access](https://developer.android.com/guide/topics/providers/document-provider)
 
 Selecting files replaces the current value and emits `selectionChange`. Dismissing the system picker preserves the existing value. Use `clear()` to remove the selection. Use `browseLabel`, `clearLabel`, and `emptyText` to customize text and `inputClass`, `buttonClass`, and `statusClass` for styling. The control inherits its label and hint from `DsyFormField` unless explicit inputs supply them.
+
+## Input Masking
+
+Import `DsyMaskedInput` from `@ngx-daisy/native/input-mask` and import the formatter used by the field from its own entry point. The control uses a native `TextField` and shares the Input's themes, labels and form state.
+
+```ts
+import { signal } from '@angular/core';
+import { FormField, form } from '@angular/forms/signals';
+import { dateMask } from '@ngx-daisy/core/input-mask/date';
+import { DsyMaskedInput } from '@ngx-daisy/native/input-mask';
+
+// Include FormField and DsyMaskedInput in the component's imports.
+readonly isoDay = dateMask();
+readonly fields = form(signal<{ scheduled: Date | null }>({ scheduled: null }));
+```
+
+```html
+<TextField
+  dsyMaskedInput
+  [mask]="isoDay"
+  mode="typed"
+  [formField]="fields.scheduled"
+  label="Scheduled date"
+  hint="YYYY-MM-DD"
+  keyboardType="integer"
+></TextField>
+```
+
+With `mode="typed"`, the date field stores a valid calendar day as a `Date` at UTC midnight. While the person enters an incomplete date, the draft remains visible and the field stores `null`. The default `formatted` mode stores the displayed string. `raw` mode stores the editable text or uses the formatter's raw codec where available. Typed mode requires a typed codec.
+
+The mask formats edits. Angular schema rules decide which completed values the application accepts.
+
+| Use case                          | Formatter entry points under `@ngx-daisy/core/input-mask/` |
+| --------------------------------- | ---------------------------------------------------------- |
+| Custom identifiers and rules      | `pattern`, `dynamic`, `predicate`                          |
+| Dates and network addresses       | `date`, `ipv4`                                             |
+| Device and appearance identifiers | `uuid`, `mac-address`, `hex-color`                         |
+| Phone and postal codes            | `phone`, `postal-code`, `uk-postcode`                      |
+| Payment references                | `card-number`, `iban`                                      |
+| Existing preset names             | `presets`                                                  |
+
+Use `presetMask('phone-us')` from the separately imported `presets` entry to use the legacy names. The table covers 15 familiar phone, postal, date, time and payment formats. As with standalone masks, validation stays in the consuming app. Import one standalone formatter for a form that uses a single format.
+
+Import `numberMask`, `currencyMask` and `percentageMask` from `@ngx-daisy/native/input-mask/number`, `@ngx-daisy/native/input-mask/currency` and `@ngx-daisy/native/input-mask/percentage` respectively. Each uses `Intl.NumberFormat` when available, with Foundation number formatting on iOS runtimes without Intl. Foundation uses its standard currency symbol for `currencyDisplay: 'narrowSymbol'`; the exact symbols and presentation follow the platform's locale data.
+
+The raw codecs preserve ASCII digits and a decimal point. Typed currency values use major units, so `1.234,50 €` stores `1234.5`. Typed percentages use percentage points, so `12.5%` stores `12.5`. A native decimal keyboard follows the device keyboard locale. For a field with a fixed locale that may use a different decimal key, choose the standard keyboard so that users can enter the field's separator.
