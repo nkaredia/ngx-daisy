@@ -1,14 +1,15 @@
 # Native form composition
 
-Select, Form Field, Fieldset, Label and Validator extend the native Data Input catalog. The controls use the existing native Button, anchored Menu and theme infrastructure with no additional plugin or browser dependency.
+Select, Searchable Select, Form Field, Fieldset, Label and Validator extend the native Data Input catalog. The controls use the existing native Button, anchored Menu and theme infrastructure with no additional plugin or browser dependency.
 
-| Family     | Entry point                    | Host                        | Responsibility                                                              |
-| ---------- | ------------------------------ | --------------------------- | --------------------------------------------------------------------------- |
-| Select     | `@ngx-daisy/native/select`     | `GridLayout[dsySelect]`     | String-valued Signal Forms control with a custom anchored selection popover |
-| Form Field | `@ngx-daisy/native/form-field` | `StackLayout[dsyFormField]` | Label, required marker, helper/error text and native focus                  |
-| Fieldset   | `@ngx-daisy/native/fieldset`   | `StackLayout[dsyFieldset]`  | Themed visual grouping with a legend and description                        |
-| Label      | `@ngx-daisy/native/label`      | `Label[dsyLabel]`           | Themed label with optional focus forwarding                                 |
-| Validator  | `@ngx-daisy/native/validator`  | `Label[dsyValidatorHint]`   | Schema-backed validation message in an authored layout                      |
+| Family            | Entry point                           | Host                              | Responsibility                                                              |
+| ----------------- | ------------------------------------- | --------------------------------- | --------------------------------------------------------------------------- |
+| Select            | `@ngx-daisy/native/select`            | `GridLayout[dsySelect]`           | String-valued Signal Forms control with a custom anchored selection popover |
+| Searchable Select | `@ngx-daisy/native/searchable-select` | `GridLayout[dsySearchableSelect]` | Nullable single selection with a filter inside the anchored popover         |
+| Form Field        | `@ngx-daisy/native/form-field`        | `StackLayout[dsyFormField]`       | Label, required marker, helper/error text and native focus                  |
+| Fieldset          | `@ngx-daisy/native/fieldset`          | `StackLayout[dsyFieldset]`        | Themed visual grouping with a legend and description                        |
+| Label             | `@ngx-daisy/native/label`             | `Label[dsyLabel]`                 | Themed label with optional focus forwarding                                 |
+| Validator         | `@ngx-daisy/native/validator`         | `Label[dsyValidatorHint]`         | Schema-backed validation message in an authored layout                      |
 
 ## Select
 
@@ -49,11 +50,39 @@ The trigger opens a custom NativeScript popover anchored to its native Button. T
 
 Select no longer uses a draft/confirmation sheet: `confirmText` and `cancelText` remain removed. Use Modal for workflows requiring explicit confirmation. The custom popover restores panel/option styling and permits provider-owned icons, badges and supporting text.
 
+## Searchable Select
+
+Import `DsySearchableSelect` and `DsySelectOptionTemplate` from `@ngx-daisy/native/searchable-select`. Bind a Signal Forms field with a `string | null` value, or use `[(value)]` for standalone state. Each option has a unique string `value` and a `label`, with optional `description` and `disabled` fields.
+
+```html
+<StackLayout dsyFormField label="Destination workspace">
+  <GridLayout
+    dsySearchableSelect
+    [formField]="fields.workspace"
+    [options]="workspaces"
+    placeholder="Choose a workspace"
+    searchLabel="Search workspaces"
+    searchPlaceholder="Find a workspace"
+  >
+    <ng-template dsySelectOption let-workspace let-selected="selected">
+      <StackLayout>
+        <label [text]="workspace.label" [class.font-bold]="selected"></label>
+        <label [text]="workspace.description" textWrap="true"></label>
+      </StackLayout>
+    </ng-template>
+  </GridLayout>
+</StackLayout>
+```
+
+The trigger displays the current choice. Opening it focuses the search field inside the native popover. The heading and search field stay above the scrolling results. Search filters labels case-insensitively while the form retains the selected ID. Choosing an enabled result commits its ID and emits `optionSelected`. The keyboard’s Search action commits when exactly one enabled result matches. Dismissal discards the query. Write `null` to clear the selection.
+
+Use `emptyText` to customize the no-results message and `inputClass` to style the search field. The trigger, indicator, option and panel styling hooks mirror Select. `dsySelectOption` receives the original option and a `selected` flag. Put visual content in the template and supply meaningful `label` and `description` values for the native option Button’s accessibility name and hint. `focus()` moves native focus to the trigger.
+
 ## Form Field
 
 Place one Angular `FormField` binding inside each wrapper. Form Field queries that binding's reactive `FieldState`, shows a required marker, replaces its hint with the first validation error after touch, and collapses when the field is hidden. It does not own the model, validators or a second value accessor. Multiple bindings in one wrapper are rejected; use separate wrappers inside a Fieldset.
 
-Input, Textarea, Toggle, Checkbox, Radio Group, Range and Select inherit the wrapper's label and current help/error description when their explicit inputs are empty. Context flows through the exported `DSY_NATIVE_FIELD` token and `DsyNativeFieldContext` read-only signals, which custom native controls may also consume. Radio options keep their own accessible names and use the group context for supporting description. Standalone controls retain their own labels/fallbacks.
+Input, Textarea, Toggle, Checkbox, Radio Group, Range, Select and Searchable Select inherit the wrapper's label and current help/error description when their explicit inputs are empty. Context flows through the exported `DSY_NATIVE_FIELD` token and `DsyNativeFieldContext` read-only signals, which custom native controls may also consume. Radio options keep their own accessible names and use the group context for supporting description. Standalone controls retain their own labels/fallbacks.
 
 Tapping the wrapper’s label asks the Angular field to focus its bound native control. Error context is passed through native accessibility hints, and the message Label uses a polite live region where supported by the OS. Screen-reader announcement behavior still needs device testing. Explicit control label/description inputs take precedence over inherited metadata.
 

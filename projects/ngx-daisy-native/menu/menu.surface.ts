@@ -87,6 +87,15 @@ export const DSY_MENU_DATA = new InjectionToken<{
           </StackLayout>
         </GridLayout>
       </GridLayout>
+    } @empty {
+      @if (data.options.emptyText; as message) {
+        <Label
+          [text]="message"
+          textWrap="true"
+          accessibilityLiveRegion="polite"
+          class="dsy-native-menu-empty"
+        ></Label>
+      }
     }
   </StackLayout>`,
   styleUrl: './menu.scss',

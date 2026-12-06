@@ -14,6 +14,7 @@ export interface DsyNativeMenuItemContext {
   readonly checked: boolean;
 }
 export interface DsyNativeMenuOptions extends DsyPopoverConfig {
+  readonly emptyText?: string;
   readonly itemClass?: string;
   readonly itemTemplate?: TemplateRef<DsyNativeMenuItemContext>;
   readonly selected: (id: string) => void;

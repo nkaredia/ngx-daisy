@@ -1,0 +1,42 @@
+<StackLayout class="border border-base-300 rounded-box p-4">
+  <Label text="Submit expenses" class="text-xl font-bold mb-2" accessibilityRole="header"></Label>
+  <Label text="Attach the receipts for your reimbursement." textWrap="true" class="mb-3"></Label>
+  <StackLayout
+    dsyFileInput
+    [value]="receipts()"
+    (valueChange)="update($event)"
+    (selectionError)="error.set('Files could not be opened. Try again.')"
+    [accept]="setting('accept', 'application/pdf,image/*')"
+    [multiple]="setting('multiple', true)"
+    [label]="setting('label', 'Receipts')"
+    [description]="setting('description', 'Choose receipt PDFs or images from Files.')"
+    [browseLabel]="setting('browseLabel', 'Browse files')"
+    [clearLabel]="setting('clearLabel', 'Clear files')"
+    [emptyText]="setting('emptyText', 'No files selected')"
+    [dsyColor]="setting('color', undefined)"
+    [size]="setting('size', 'md')"
+    [variant]="setting('variant', 'bordered')"
+    [disabled]="setting('disabled', false)"
+    [readonly]="setting('readonly', false)"
+    [hidden]="setting('hidden', false)"
+    [invalid]="setting('invalid', false)"
+    [touched]="setting('touched', false)"
+    [inputClass]="setting('inputClass', '')"
+    [buttonClass]="setting('buttonClass', '')"
+    [statusClass]="setting('statusClass', '')"
+  ></StackLayout>
+  @for (receipt of receipts() ?? []; track receipt.uri) {
+    <GridLayout columns="*,auto" class="file-input-example-attachment">
+      <Label [text]="receipt.name" textWrap="true" class="font-semibold mr-2"></Label>
+      <Label col="1" [text]="formatSize(receipt.size)" class="text-sm"></Label>
+    </GridLayout>
+  }
+  @if (error()) {
+    <Label
+      [text]="error()"
+      textWrap="true"
+      class="text-error mt-3"
+      accessibilityLiveRegion="polite"
+    ></Label>
+  }
+</StackLayout>

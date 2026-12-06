@@ -1,0 +1,40 @@
+<GridLayout
+  columns="auto,*,auto"
+  class="dsy-native-file-input-surface"
+  [class]="inputClass()"
+  [class.dsy-native-file-input-ghost]="variant() === 'ghost'"
+  [class.dsy-native-file-input-error]="invalid() && touched()"
+>
+  <Button
+    #trigger
+    dsyButton
+    [class]="buttonClass()"
+    [text]="browseLabel()"
+    [accessibilityLabel]="accessibleLabel()"
+    [accessibilityHint]="accessibleDescription()"
+    [disabled]="!editable() || choosing()"
+    [dsyColor]="color()"
+    [size]="size()"
+    (pressed)="open()"
+  ></Button>
+  <Label
+    col="1"
+    class="dsy-native-file-input-status"
+    [class]="statusClass()"
+    [text]="status()"
+    textWrap="true"
+  ></Label>
+  @if (value()?.length) {
+    <Button
+      col="2"
+      dsyButton
+      [dsyControlIcon]="clearIcon"
+      [accessibilityLabel]="clearLabel()"
+      [disabled]="!editable()"
+      [size]="size()"
+      shape="square"
+      variant="ghost"
+      (pressed)="clear()"
+    ></Button>
+  }
+</GridLayout>

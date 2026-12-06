@@ -143,6 +143,16 @@ export const nativePages = [
     category: 'data-input',
   },
   {
+    id: 'file-inputs',
+    entryPoint: 'file-input',
+    inlineExamples: 'configured',
+    label: 'File Inputs',
+    category: 'data-input',
+    description: 'Choose local documents with the system picker and show the attached files.',
+    angularUsage:
+      'Bind the selected file metadata through Angular Signal Forms. Read or upload the selected documents from your app when needed.',
+  },
+  {
     id: 'filters',
     entryPoint: 'filter',
     inlineExamples: 'configured',
@@ -196,6 +206,14 @@ export const nativePages = [
     description: 'Choose from a set of options in an anchored menu.',
     label: 'Select',
     category: 'data-input',
+  },
+  {
+    id: 'searchable-selects',
+    entryPoint: 'searchable-select',
+    inlineExamples: 'configured',
+    label: 'Searchable Selects',
+    category: 'data-input',
+    description: 'Filter a long list in an anchored picker, then commit one selected option.',
   },
   {
     id: 'form-fields',

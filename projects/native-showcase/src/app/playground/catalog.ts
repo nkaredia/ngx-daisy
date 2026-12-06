@@ -29,6 +29,8 @@ import { playground as validators } from '../validators-demo/playground';
 import { playground as autocompletes } from '../autocompletes-demo/playground';
 import { playground as calendars } from '../calendars-demo/playground';
 import { playground as datepickers } from '../datepickers-demo/playground';
+import { playground as fileInputs } from '../file-inputs-demo/playground';
+import { playground as searchableSelects } from '../searchable-selects-demo/playground';
 import type { NativePageId } from '../shell/catalog';
 import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
@@ -63,4 +65,6 @@ export const nativePlaygrounds = {
   autocompletes,
   calendars,
   datepickers,
+  'file-inputs': fileInputs,
+  'searchable-selects': searchableSelects,
 } satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;

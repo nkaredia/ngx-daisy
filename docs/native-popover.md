@@ -64,6 +64,8 @@ During presentation, the service hides the underlying page from accessibility fo
 
 Autocomplete uses the nonmodal layer so people can keep editing while suggestions update. The page remains accessible, taps outside the panel reach the page, and the focused editor retains the keyboard. The panel follows its anchor during scrolling and fits around the iOS keyboard. The owning control handles dismissal when editing ends. [Native Autocomplete](native-data-inputs.md#autocomplete)
 
+Searchable Select places its filter in the anchored platform popover. The `pinnedHeader` slot keeps the filter and popover heading visible while the options scroll. The panel assigns initial native focus to the filter and restores focus to the trigger on ordinary dismissal. [Native Searchable Select](native-form-composition.md#searchable-select)
+
 ## Panel appearance
 
 With native presentation, UIKit controls the popover's material, corners, arrow and shadow. Its light or dark appearance follows the declaring theme. Android uses a themed popup background and native elevation. `panelClass` applies to the inner NativeScript content host, so apps can style the content without taking over the system shell.
