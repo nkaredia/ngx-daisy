@@ -1,0 +1,48 @@
+<StackLayout class="border border-base-300 rounded-box p-4">
+  <Label
+    text="Verify your sign-in"
+    class="text-xl font-bold mb-2"
+    accessibilityRole="header"
+  ></Label>
+  <Label
+    text="Enter the one-time code from your authenticator app."
+    textWrap="true"
+    class="mb-4"
+  ></Label>
+  <GridLayout
+    dsyOtp
+    #otp="dsyOtp"
+    [value]="code()"
+    [length]="value('length', 6)"
+    [numeric]="value('numeric', true)"
+    [joined]="value('joined', false)"
+    [disabled]="value('disabled', false)"
+    [readonly]="value('readonly', false)"
+    [hidden]="value('hidden', false)"
+    [invalid]="value('invalid', false)"
+    [touched]="value('touched', false)"
+    [label]="value('label', 'Verification code')"
+    [description]="value('description', '')"
+    [dsyColor]="value('color', undefined)"
+    [size]="value('size', 'md')"
+    [visualClass]="value('visualClass', '')"
+    [inputClass]="value('inputClass', '')"
+    [boxClass]="value('boxClass', '')"
+    (valueChange)="edit($event)"
+    (completed)="otp.blur()"
+    class="mb-4"
+  />
+  <Button
+    dsyButton
+    text="Verify code"
+    dsyColor="primary"
+    [disabled]="!ready()"
+    (pressed)="verify()"
+  ></Button>
+  <Label
+    [text]="notice()"
+    textWrap="true"
+    class="otp-example-notice text-success text-sm mt-3"
+    accessibilityLiveRegion="polite"
+  ></Label>
+</StackLayout>

@@ -1,0 +1,102 @@
+# iOS component backlog
+
+The [native catalog](../projects/native-showcase/src/app/shell/catalog.ts) contains 25 of the 73 component routes in the [web catalog](catalog.md). The native package remains shared across platforms. This backlog tracks the remaining 48 routes, the separate Input Masking guide, and iOS simulator and device verification.
+
+Check off a family when its native entry point, showcase page and authored examples are available and its applicable interactions have been verified on iOS. Run `yarn check:native` before `yarn test:native`. Both platform bundles remain part of the package checks. Android emulator and device testing is outside this pass. See [native architecture](native.md) and [showcase conventions](native-showcase.md).
+
+## Loader, Rating and OTP
+
+The iPhone 17 simulator verified Loader pause, resume, determinate ring and section overlay, Rating selection and clearing, and OTP text entry with a leading zero and automatic keyboard dismissal. SMS autofill remains a device check.
+
+- [x] Loader (`/loaders`)
+- [x] Rating (`/ratings`)
+- [x] OTP (`/otp`)
+
+## Form composition and pickers
+
+Extend the existing [native field patterns](native-form-composition.md) for labels, validation and filters. Build Datepicker on Calendar, and share the anchored selection and text editing behavior across the search controls.
+
+- [ ] Label (`/labels`)
+- [ ] Validator (`/validators`)
+- [ ] Filter (`/filters`)
+- [ ] Calendar (`/calendars`)
+- [ ] Datepicker (`/datepickers`)
+- [ ] Searchable Select (`/searchable-selects`)
+- [ ] Autocomplete (`/autocompletes`)
+- [ ] File Input (`/file-inputs`)
+
+### Input Masking guide
+
+- [ ] Apply the portable masking contracts to native text editing and add an Input Masking guide (`/input-masking`). Verify selection, paste, deletion, and composition with the iOS keyboard.
+
+## Layout and navigation foundations
+
+Use the shared native overlay and motion behavior for Drawer. Build layout and selection primitives before the dependent navigation compositions. Keep menu rows and nested presentations on the shared [native popover foundations](native-popover.md). Steps covers progress lists and interactive workflows.
+
+- [ ] Drawer (`/drawers`)
+- [ ] Stack (`/stacks`)
+- [ ] Join (`/joins`)
+- [ ] Indicator (`/indicators`)
+- [ ] Link (`/links`)
+- [ ] Menu (`/menus`)
+- [ ] Tabs (`/tabs`)
+- [ ] Steps (`/steps`)
+- [ ] Breadcrumbs (`/breadcrumbs`)
+- [ ] Dock (`/docks`)
+- [ ] Navbar (`/navbars`)
+- [ ] Pagination (`/pagination`)
+- [ ] Megamenu (`/megamenus`)
+
+## Data display
+
+Build Collapse before Accordion and preserve projected native semantics. Validate selection and scroll behavior in Carousel and Table. Where web examples use hover or pointer position, give relevant actions an equivalent path on touch and verify pointer behavior separately on supported iPads.
+
+- [ ] Collapse (`/collapses`)
+- [ ] Accordion (`/accordions`)
+- [ ] Avatar (`/avatars`)
+- [ ] Chat Bubbles (`/chat`)
+- [ ] List (`/lists`)
+- [ ] Stat (`/stats`)
+- [ ] Status (`/statuses`)
+- [ ] Timeline (`/timelines`)
+- [ ] Countdown (`/countdowns`)
+- [ ] Carousel (`/carousels`)
+- [ ] Diff (`/diffs`)
+- [ ] Table (`/tables`)
+- [ ] Aura (`/auras`)
+- [ ] Keyboard Shortcuts (`/keyboard`)
+- [ ] Text Rotate (`/text-rotate`)
+- [ ] Hover 3D (`/hover-3d`)
+- [ ] Hover Gallery (`/hover-galleries`)
+
+## Feedback and remaining layout
+
+Share progress normalization and semantic status with existing [native feedback](native-feedback.md). Apply the shared motion preferences and app-owned dismissal behavior to overlays.
+
+- [ ] Radial Progress (`/radial-progress`)
+- [ ] Toast (`/toasts`)
+- [ ] Tooltip (`/tooltips`)
+- [ ] Footer (`/footers`)
+- [ ] Hero (`/heroes`)
+- [ ] Mask (`/masks`)
+
+## Mockups
+
+Compose themed native surfaces and keep content projected and interactive where appropriate.
+
+- [ ] Browser Mockup (`/browser-mockups`)
+- [ ] Code Mockup (`/code-mockups`)
+- [ ] Phone Mockup (`/phone-mockups`)
+- [ ] Window Mockup (`/window-mockups`)
+
+## iOS device and accessibility verification
+
+On iPhone 17 with iOS 26.5, the UIKit Dropdown opened on one tap, kept custom switches interactive, ignored disabled items, and supported outside dismissal and repeated openings. Its placement stayed anchored during rotation, and the 33-preset theme menu scrolled to the last option. Dark appearance was checked. Select committed a custom Canada option, updated the trigger and dismissed. See [popover verification](native-popover.md#verification).
+
+- [ ] Check VoiceOver navigation, activation, selected and disabled announcements, background isolation, escape, and focus restoration for platform popovers and modal dialogs. Check field labels, validation messages, and status announcements in the wider catalog.
+- [ ] Check hardware keyboard traversal and Escape in the current UIKit presenter, including an editable child inside a Dropdown. Verify software keyboard avoidance and text editing in pickers and forms.
+- [ ] Check accessibility text sizes for wrapping, control reachability, and dismissal in short and long menus. Verify these behaviours across the existing component pages.
+- [ ] Verify [Reduce Motion](native-motion.md) for new components and existing popover, modal, and drawer transitions. Check appearance under iOS Reduce Transparency and Increase Contrast.
+- [ ] Verify popovers inside a modal, dismissal during app backgrounding and route changes, and reopening during an outgoing transition. Check that dismissal leaves no stale view or callback.
+- [ ] Verify iPad portrait and landscape, narrow multitasking widths, and the wide showcase sidebar and playground layouts.
+- [ ] Verify direct editing, exact-source clipboard copying and Theme Builder JSON import on iOS. Exercise device-dependent behaviours such as OTP autofill and document selection with a physical iPhone where the simulator cannot reproduce them.

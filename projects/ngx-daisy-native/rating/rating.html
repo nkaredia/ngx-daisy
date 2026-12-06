@@ -1,0 +1,61 @@
+<Label
+  class="dsy-native-rating-value"
+  [class.dsy-native-rating-invalid]="invalid() && touched()"
+  [text]="selectionText()"
+  [accessibilityLabel]="accessibleLabel() + ', ' + selectionText()"
+  textWrap="true"
+></Label>
+
+<ScrollView orientation="horizontal" scrollBarIndicatorVisible="false">
+  <StackLayout orientation="horizontal">
+    @for (mark of values(); track mark) {
+      <Button
+        #choice
+        dsyButton
+        text=""
+        shape="square"
+        [size]="size()"
+        class="dsy-native-rating-item"
+        [class]="itemClass()"
+        [variant]="mark <= displayed() ? 'soft' : 'ghost'"
+        [dsyColor]="mark <= lastColoredMark() ? color() : undefined"
+        [dsyControlIcon]="artwork(mark)"
+        [iconSize]="iconSize()"
+        [active]="mark === displayed()"
+        [disabled]="blocked()"
+        [accessibilityLabel]="choiceText(mark)"
+        [accessibilityHint]="accessibleDescription()"
+        [accessibilityRole]="half() ? 'button' : 'radioButton'"
+        (pressed)="select(mark)"
+      ></Button>
+    }
+  </StackLayout>
+</ScrollView>
+
+@if (half()) {
+  <Slider
+    dsyRange
+    [class]="sliderClass()"
+    [value]="displayed()"
+    [min]="sliderMin()"
+    [max]="count()"
+    [step]="0.5"
+    [dsyColor]="color()"
+    [disabled]="blocked()"
+    [label]="accessibleLabel()"
+    [description]="accessibleDescription()"
+    (valueChange)="select($event)"
+  ></Slider>
+}
+
+@if (allowClear() && displayed() > 0) {
+  <Button
+    dsyButton
+    text="Clear rating"
+    size="sm"
+    variant="ghost"
+    horizontalAlignment="left"
+    [disabled]="blocked()"
+    (pressed)="select(null)"
+  ></Button>
+}

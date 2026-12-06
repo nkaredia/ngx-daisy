@@ -20,6 +20,11 @@ import { playground as dividers } from '../dividers-demo/playground';
 import { playground as alerts } from '../alerts-demo/playground';
 import { playground as progress } from '../progress-demo/playground';
 import { playground as skeletons } from '../skeletons-demo/playground';
+import { playground as loaders } from '../loaders-demo/playground';
+import { playground as ratings } from '../ratings-demo/playground';
+import { playground as otp } from '../otp-demo/playground';
+import type { NativePageId } from '../shell/catalog';
+import type { NativePlaygroundConfig } from './types';
 export const nativePlaygrounds = {
   buttons: buttons,
   dropdowns: dropdowns,
@@ -43,4 +48,7 @@ export const nativePlaygrounds = {
   alerts: alerts,
   progress: progress,
   skeletons: skeletons,
-};
+  loaders,
+  ratings,
+  otp,
+} satisfies Record<Exclude<NativePageId, 'themes'>, NativePlaygroundConfig>;

@@ -1,0 +1,84 @@
+<StackLayout>
+  <Label
+    text="Offline workspace"
+    class="text-[20px] font-bold mb-3"
+    accessibilityRole="header"
+  ></Label>
+  <GridLayout rows="*, auto, auto" minHeight="188" class="bg-base-200 rounded-box">
+    <StackLayout class="p-4">
+      <Label text="Summer collection" class="font-bold mb-1"></Label>
+      <Label
+        text="Keep recent plans and shared notes available when you’re offline."
+        textWrap="true"
+        class="opacity-75"
+      ></Label>
+    </StackLayout>
+    <Label
+      row="2"
+      text="Your saved files stay available during sync."
+      textWrap="true"
+      class="opacity-75 px-4 pb-4"
+    ></Label>
+    <GridLayout
+      dsyLoader
+      [row]="placement() === 'inline' ? 1 : 0"
+      [rowSpan]="placement() === 'page' ? 3 : 1"
+      [variant]="variant()"
+      [placement]="placement()"
+      [size]="size()"
+      [dsyColor]="color()"
+      [animation]="animation()"
+      [speed]="speed()"
+      [label]="label()"
+      [showLabel]="showLabel()"
+      [active]="active()"
+      [value]="progress()"
+      [indicatorClass]="indicatorClass()"
+      [labelClass]="labelClass()"
+      [class.px-4]="placement() === 'inline'"
+      [class.pb-4]="placement() === 'inline'"
+    />
+  </GridLayout>
+  <FlexboxLayout flexWrap="wrap" class="mt-3">
+    @if (active()) {
+      <Button
+        dsyButton
+        text="Pause indicator"
+        variant="outline"
+        size="sm"
+        class="mr-2 mb-2"
+        (pressed)="active.set(false)"
+      ></Button>
+    } @else {
+      <Button
+        dsyButton
+        text="Resume indicator"
+        variant="outline"
+        size="sm"
+        class="mr-2 mb-2"
+        (pressed)="active.set(true)"
+      ></Button>
+    }
+    @if (canMeasure()) {
+      @if (progress() === 60) {
+        <Button
+          dsyButton
+          text="Reset progress"
+          variant="ghost"
+          size="sm"
+          class="mb-2"
+          (pressed)="progress.set(0)"
+        ></Button>
+      } @else {
+        <Button
+          dsyButton
+          text="Mark 60% synced"
+          variant="ghost"
+          size="sm"
+          class="mb-2"
+          (pressed)="progress.set(60)"
+        ></Button>
+      }
+    }
+  </FlexboxLayout>
+</StackLayout>

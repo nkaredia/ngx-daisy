@@ -1,6 +1,25 @@
 # Native feedback
 
-Alert, Progress and Skeleton have separate secondary entry points under `@ngx-daisy/native` and dedicated native showcase pages. All use inherited theme tokens and NativeScript rendering; no browser CSS or DOM interactions are imported.
+Alert, Loader, Progress and Skeleton have separate secondary entry points under `@ngx-daisy/native` and dedicated native showcase pages. Each uses inherited theme tokens and NativeScript rendering.
+
+## Loader
+
+Import `DsyLoader` from `@ngx-daisy/native/loader` and add it to a `GridLayout`.
+
+```html
+<GridLayout
+  dsyLoader
+  variant="ring"
+  [value]="uploadPercent()"
+  dsyColor="primary"
+  label="Uploading documents"
+  showLabel
+></GridLayout>
+```
+
+Use `spinner`, `ring`, `bar`, `dots`, `bars`, `ball` or `infinity` for the indicator. Ring and bar show finite percentages clamped to 0–100. Other values use the indeterminate presentation. A standard spinner uses the OS activity indicator. Loader respects reduced motion and accepts explicit `animation` and `speed` settings. `active` controls visibility and accessibility. Use `indicatorClass` and `labelClass` for the visual slots.
+
+`placement="inline"` puts the indicator in the normal layout. For `overlay` or `page`, put the Loader in the same GridLayout cell as the area it covers. The app owns interaction and the lifecycle of the work. Display a clear task label and keep cancellation available when applicable.
 
 ## Alert
 

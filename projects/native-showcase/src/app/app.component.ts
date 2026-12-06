@@ -106,6 +106,7 @@ function storedTheme(): DsyThemeDefinition {
   encapsulation: ViewEncapsulation.None,
 })
 export class NativeShowcase {
+  readonly actionsExample = NativeActionsExample;
   readonly playground = computed(() =>
     this.page() === 'themes'
       ? undefined

@@ -1,9 +1,12 @@
 import { NativeSectionNavigation, nativeDocumentationSections } from './section-navigation';
+import { nativePages } from '../shell/catalog';
+import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
   NO_ERRORS_SCHEMA,
+  Type,
   ViewEncapsulation,
   computed,
   input,
@@ -18,7 +21,13 @@ import type { NativePlaygroundConfig } from './types';
 @Component({
   selector: 'app-native-component-page',
   standalone: true,
-  imports: [NativePlayground, NativeExampleCode, NativeSectionNavigation, DsyButton],
+  imports: [
+    NativePlayground,
+    NativeExampleCode,
+    NativeSectionNavigation,
+    DsyButton,
+    NgComponentOutlet,
+  ],
   schemas: [NO_ERRORS_SCHEMA],
   template: `<GridLayout [columns]="wide() ? '*, 160' : '*'">
     <StackLayout>
@@ -71,11 +80,26 @@ import type { NativePlaygroundConfig } from './types';
         class="opacity-65 mb-5"
         textWrap="true"
       ></Label>
-      <StackLayout class="native-inline-preview mb-5">
-        <Label text="Common variations" class="font-semibold p-4"></Label>
-        <StackLayout class="p-4"><ng-content /></StackLayout>
-        <app-native-example-code [files]="inlineFiles()" [dark]="dark()" />
-      </StackLayout>
+      @if (configuredExamples()) {
+        @for (preview of config().inlinePreviews ?? []; track preview.component) {
+          <StackLayout class="native-inline-preview mb-5">
+            <Label [text]="preview.title" class="font-semibold p-4" textWrap="true"></Label>
+            <StackLayout class="p-4">
+              <ng-container [ngComponentOutlet]="preview.component" />
+            </StackLayout>
+            <app-native-example-code [files]="inlineFiles(preview.component)" [dark]="dark()" />
+          </StackLayout>
+        }
+      } @else {
+        <StackLayout class="native-inline-preview mb-5">
+          <Label text="Common variations" class="font-semibold p-4"></Label>
+          <StackLayout class="p-4"><ng-content /></StackLayout>
+          <app-native-example-code
+            [files]="inlineFiles(config().inlinePreviews?.[0]?.component)"
+            [dark]="dark()"
+          />
+        </StackLayout>
+      }
       <Label
         #usageSection
         text="Angular usage"
@@ -176,54 +200,26 @@ export class NativeComponentPage {
   readonly sectionChange = output<string>();
   readonly wide = computed(() => !this.externalNavigation() && this.width() >= 1000);
   readonly bodyWidth = computed(() => this.width() - (this.wide() ? 180 : 0));
-  readonly entrypoint = computed(
+  private readonly pageInfo = computed(() => nativePages.find(({ id }) => id === this.page()));
+  readonly entrypoint = computed(() => this.pageInfo()?.entryPoint);
+  readonly configuredExamples = computed(() => {
+    const page = this.pageInfo();
+    return page && 'inlineExamples' in page && page.inlineExamples === 'configured';
+  });
+  private readonly inlineSources = computed(
     () =>
-      ({
-        buttons: 'button',
-        dropdowns: 'dropdown',
-        fabs: 'fab',
-        modals: 'modal',
-        swaps: 'swap',
-        'theme-controllers': 'theme-controller',
-        icons: 'icon',
-        inputs: 'input',
-        textareas: 'textarea',
-        checkboxes: 'checkbox',
-        radios: 'radio',
-        ranges: 'range',
-        selects: 'select',
-        'form-fields': 'form-field',
-        fieldsets: 'fieldset',
-        toggles: 'toggle',
-        cards: 'card',
-        badges: 'badge',
-        dividers: 'divider',
-        alerts: 'alert',
-        progress: 'progress',
-        skeletons: 'skeleton',
-      })[this.page() as 'buttons'],
+      new Map(
+        this.config().exampleSources?.map(
+          ({ component, files }) =>
+            [component, files.filter((file) => file.language === 'html')] as const,
+        ),
+      ),
   );
-  readonly inlineFiles = computed(
-    () =>
-      this.config()
-        .exampleSources?.find(
-          (source) => source.component === this.config().inlinePreviews?.[0]?.component,
-        )
-        ?.files.filter((file) => file.language === 'html') ?? [],
-  );
-  readonly formControl = computed(() =>
-    [
-      'inputs',
-      'textareas',
-      'checkboxes',
-      'radios',
-      'ranges',
-      'selects',
-      'toggles',
-      'form-fields',
-      'fieldsets',
-    ].includes(this.page()),
-  );
+  private readonly noFiles = [];
+  inlineFiles(component: Type<unknown> | undefined) {
+    return (component && this.inlineSources().get(component)) || this.noFiles;
+  }
+  readonly formControl = computed(() => this.pageInfo()?.category === 'data-input');
   readonly sections = nativeDocumentationSections;
   private readonly trySection = viewChild<ElementRef<View>>('trySection');
   private readonly examplesSection = viewChild<ElementRef<View>>('examplesSection');

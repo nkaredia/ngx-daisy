@@ -1,0 +1,37 @@
+<GridLayout
+  [columns]="columns()"
+  [class]="classes()"
+  [isUserInteractionEnabled]="false"
+  [accessible]="false"
+  [accessibilityHidden]="true"
+>
+  @for (character of cells(); track $index) {
+    <Label
+      [col]="$index"
+      [text]="character"
+      class="dsy-native-otp-box"
+      [class]="boxClass()"
+      [class.dsy-native-otp-box-first]="$first"
+      [class.dsy-native-otp-box-last]="$last"
+    ></Label>
+  }
+</GridLayout>
+<TextField
+  #editor
+  class="dsy-native-otp-editor"
+  [class]="inputClass()"
+  [text]="code()"
+  [keyboardType]="numeric() ? 'integer' : 'default'"
+  autofillType="oneTimeCode"
+  autocorrect="false"
+  autocapitalizationType="none"
+  returnKeyType="done"
+  [isEnabled]="!disabled() && !hidden()"
+  [editable]="editable()"
+  [accessible]="true"
+  [accessibilityLabel]="accessibleLabel()"
+  [accessibilityHint]="accessibleDescription()"
+  (textChange)="onTextChange($event)"
+  (focus)="focused.set(true)"
+  (blur)="onBlur()"
+></TextField>

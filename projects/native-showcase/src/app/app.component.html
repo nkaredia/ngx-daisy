@@ -125,7 +125,9 @@
                     <dsy-native-data-input-example family="toggles" />
                   }
                   @default {
-                    <dsy-native-actions-example [family]="$any(page())" />
+                    @if (config.inlinePreviews?.[0]?.component === actionsExample) {
+                      <dsy-native-actions-example [family]="$any(page())" />
+                    }
                   }
                 }
               </app-native-component-page>

@@ -59,7 +59,17 @@ async function main() {
   assert.match(buttonCss, /background-color:\s*var\(--dsy-color-primary-pressed\)/);
   assert.doesNotMatch(buttonCss, /--dsy-button-pressed-background/);
   // New visual families must keep theme tokens and native (unitless) geometry.
-  for (const family of ['badge', 'card', 'divider', 'alert', 'progress', 'skeleton']) {
+  for (const family of [
+    'badge',
+    'card',
+    'divider',
+    'alert',
+    'progress',
+    'skeleton',
+    'loader',
+    'rating',
+    'otp',
+  ]) {
     const surface = sass.compile(
       path.resolve(__dirname, `../../ngx-daisy-native/${family}/${family}.scss`),
     ).css;
@@ -76,6 +86,8 @@ async function main() {
       assert.match(compiled.css, /@keyframes dsy-native-skeleton-pulse/);
       assert.match(compiled.css, /animation-iteration-count: infinite/);
     }
+    if (family === 'loader') assert.match(compiled.css, /@keyframes dsy-native-loader-spin/);
+    if (family === 'otp') assert.match(compiled.css, /var\(--radius-field\)/);
     if (family === 'card') assert.match(compiled.css, /var\(--radius-box\)/);
     if (family === 'divider') assert.match(compiled.css, /dsy-native-divider-vertical/);
   }
