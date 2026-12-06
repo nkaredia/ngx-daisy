@@ -5,6 +5,7 @@
   "main": "src/main.ts",
   "scripts": {
     "android": "node tools/run-android.cjs",
+    "build:android": "node tools/run-android.cjs build",
     "ios": "node tools/run-ios.cjs",
     "bundle:android": "webpack --env android --env aot --env nativescriptLibPath --env buildPath=../../dist/native-check",
     "bundle:ios": "webpack --env ios --env aot --env nativescriptLibPath --env buildPath=../../dist/native-check",
