@@ -1,0 +1,42 @@
+<StackLayout class="dsy-native-collapse-preview bg-base-200 rounded-box p-4">
+  <Label
+    text="Delivery preferences"
+    class="text-[20px] font-bold mb-2"
+    accessibilityRole="header"
+  ></Label>
+  <Label
+    text="Add a note for the courier if your address needs extra detail."
+    textWrap="true"
+    class="mb-4 opacity-75"
+  ></Label>
+  <StackLayout
+    dsyCollapse
+    [title]="setting('title', 'Delivery instructions')"
+    [opened]="expanded()"
+    (openedChange)="expanded.set($event)"
+    [disabled]="setting('disabled', false)"
+    [indicator]="setting('indicator', 'arrow')"
+    [trigger]="setting('trigger', 'title')"
+    [openLabel]="setting('openLabel', 'Show details')"
+    [closeLabel]="setting('closeLabel', 'Hide details')"
+    [expandedLabel]="setting('expandedLabel', 'Expanded')"
+    [collapsedLabel]="setting('collapsedLabel', 'Collapsed')"
+    [titleClass]="setting('titleClass', '')"
+    [contentClass]="setting('contentClass', '')"
+  >
+    <Label text="Courier note" accessibilityHidden="true" class="font-semibold mb-2"></Label>
+    <TextField
+      dsyInput
+      label="Courier note"
+      hint="Leave by the side door"
+      [value]="note()"
+      (valueChange)="note.set($event)"
+    ></TextField>
+    <Label
+      text="The note is shared with the courier for this delivery only."
+      textWrap="true"
+      class="mt-3 opacity-75"
+    ></Label>
+  </StackLayout>
+  <Label text="Delivery window: 10 am–2 pm" class="mt-4" textWrap="true"></Label>
+</StackLayout>

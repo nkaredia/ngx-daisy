@@ -1,0 +1,30 @@
+<StackLayout class="dsy-native-accordion-preview bg-base-200 rounded-box p-4">
+  <Label text="Order help" class="text-[20px] font-bold mb-2" accessibilityRole="header"></Label>
+  <Label
+    text="Find delivery, returns, and order updates in one place."
+    textWrap="true"
+    class="mb-4 opacity-75"
+  ></Label>
+  <StackLayout dsyAccordion #help="dsyAccordion" [multi]="multi()">
+    <StackLayout dsyCollapse title="Shipping information" indicator="arrow" class="mb-2">
+      <Label text="Orders ship in two business days." textWrap="true"></Label>
+    </StackLayout>
+    <StackLayout dsyCollapse title="Returns and exchanges" indicator="arrow" class="mb-2">
+      <Label text="You have 30 days to request a return." textWrap="true"></Label>
+    </StackLayout>
+    <StackLayout dsyCollapse title="Order changes" indicator="arrow">
+      <Label text="You can update the address before dispatch." textWrap="true"></Label>
+    </StackLayout>
+  </StackLayout>
+  <FlexboxLayout flexWrap="wrap" class="mt-4">
+    <Button
+      dsyButton
+      text="Open all"
+      variant="outline"
+      [disabled]="!multi()"
+      class="mr-2"
+      (pressed)="help.openAll()"
+    ></Button>
+    <Button dsyButton text="Close all" variant="ghost" (pressed)="help.closeAll()"></Button>
+  </FlexboxLayout>
+</StackLayout>

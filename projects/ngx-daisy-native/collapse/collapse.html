@@ -1,0 +1,53 @@
+<GridLayout
+  class="dsy-native-collapse-heading"
+  [class]="buttonOnly() ? titleClass() : ''"
+  [class.dsy-native-collapse-button-heading]="buttonOnly()"
+  [columns]="buttonOnly() ? '*, auto' : '*'"
+>
+  @if (buttonOnly()) {
+    <Label
+      [text]="title()"
+      textWrap="true"
+      accessibilityRole="header"
+      class="dsy-native-collapse-title"
+    ></Label>
+  }
+  <GridLayout [col]="buttonOnly() ? 1 : 0">
+    <Button
+      #heading
+      dsyButton
+      variant="ghost"
+      [dsyLayout]="buttonOnly() ? 'auto' : 'block'"
+      [text]="buttonText()"
+      [disabled]="disabled()"
+      [accessibilityLabel]="accessibleTitle()"
+      [accessibilityValue]="opened() ? expandedLabel() : collapsedLabel()"
+      class="dsy-native-collapse-trigger"
+      [class]="buttonOnly() ? '' : titleClass()"
+      [class.dsy-native-collapse-trigger-indicator]="!!indicatorIcon()"
+      (pressed)="toggle()"
+    ></Button>
+    @if (indicatorIcon(); as icon) {
+      <Image
+        [dsyControlIcon]="icon"
+        class="dsy-native-collapse-indicator"
+        [class.dsy-native-collapse-indicator-disabled]="disabled()"
+      ></Image>
+    }
+  </GridLayout>
+</GridLayout>
+<GridLayout
+  #clip
+  class="dsy-native-collapse-panel"
+  [clipToBounds]="true"
+  [visibility]="retained() ? 'visible' : 'collapse'"
+  [accessibilityHidden]="!opened()"
+  [isUserInteractionEnabled]="opened()"
+>
+  <StackLayout #body class="dsy-native-collapse-content" [class]="contentClass()">
+    <ng-content />
+  </StackLayout>
+  @if (android && retained() && !opened()) {
+    <GridLayout accessible="false" [isUserInteractionEnabled]="true" />
+  }
+</GridLayout>
