@@ -194,14 +194,20 @@ export class NativeShowcase {
     const view = (event as EventData).object as View;
     const nativeView = view.ios as UIView | undefined;
     if (!nativeView?.window) return;
-    const region = UIViewLayoutRegion.marginsLayoutRegionWithCornerAdaptation(
-      horizontalCornerAdaptation,
-    );
-    const { left, right } = nativeView.edgeInsetsForLayoutRegion(region);
-    const safeArea = nativeView.safeAreaInsets;
-    // NativeScript already applies the regular safe area when arranging GridLayout children.
-    view.style.paddingLeft = Math.max(gutter, left - safeArea.left);
-    view.style.paddingRight = Math.max(gutter, right - safeArea.right);
+    // LayoutChanged can run after the grid measured its columns for the current pass.
+    queueMicrotask(() => {
+      if (!view.isLoaded || view.ios !== nativeView || !nativeView.window) return;
+      const region = UIViewLayoutRegion.marginsLayoutRegionWithCornerAdaptation(
+        horizontalCornerAdaptation,
+      );
+      const { left, right } = nativeView.edgeInsetsForLayoutRegion(region);
+      const safeArea = nativeView.safeAreaInsets;
+      // NativeScript already applies the regular safe area when arranging GridLayout children.
+      const paddingLeft = Math.max(gutter, left - safeArea.left);
+      const paddingRight = Math.max(gutter, right - safeArea.right);
+      if (view.style.paddingLeft !== paddingLeft) view.style.paddingLeft = paddingLeft;
+      if (view.style.paddingRight !== paddingRight) view.style.paddingRight = paddingRight;
+    });
   }
   selectPage(page: NativePageId): void {
     this.page.set(page);
