@@ -1,7 +1,8 @@
-import { Component, ErrorHandler } from '@angular/core';
+import { Component, ErrorHandler, type Injector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { AbsoluteLayout, View } from '@nativescript/core';
+import { RootLayout, type AbsoluteLayout, type View } from '@nativescript/core';
 import { lastValueFrom } from 'rxjs';
+import { DSY_DARK_THEME, DSY_LIGHT_THEME } from '@ngx-daisy/native/theme';
 import { DSY_PLATFORM_POPOVER, DsyPopoverService } from './popover/popover.service';
 import { positionPopover } from './popover/position';
 import { DSY_POPOVER_DATA, DsyNativePopoverSurface } from './popover/popover.surface';
@@ -9,11 +10,13 @@ import type { PlatformPopover, PlatformPopoverOptions } from './popover/platform
 const runtime = vi.hoisted(() => ({
   root: undefined as unknown,
   generated: undefined as unknown,
+  injector: undefined as Injector | undefined,
   on: vi.fn(),
   off: vi.fn(),
 }));
 vi.mock('@nativescript/core', () => ({
   GridLayout: class GridLayout {},
+  RootLayout: class RootLayout {},
   CSSType: () => () => {},
   AbsoluteLayout: class AbsoluteLayout {},
   isIOS: false,
@@ -23,7 +26,10 @@ vi.mock('@nativescript/core', () => ({
 }));
 vi.mock('@nativescript/angular', () => ({
   registerElement: vi.fn(),
-  generateNativeScriptView: () => runtime.generated,
+  generateNativeScriptView: (_component: unknown, { injector }: { injector: Injector }) => {
+    runtime.injector = injector;
+    return runtime.generated;
+  },
 }));
 function setup(presenter?: (options: PlatformPopoverOptions) => PlatformPopover) {
   const listeners = new Map<string, () => void>();
@@ -77,6 +83,28 @@ function setup(presenter?: (options: PlatformPopoverOptions) => PlatformPopover)
     service: TestBed.inject(DsyPopoverService),
   };
 }
+function attachModalRoot(fixture: ReturnType<typeof setup>) {
+  const visible = { accessibilityHidden: false };
+  const hidden = { accessibilityHidden: true };
+  const root = Object.assign(new RootLayout(), {
+    isLoaded: true,
+    on: vi.fn(),
+    off: vi.fn(),
+    eachChild: vi.fn((visit: (view: unknown) => void) => {
+      visit(visible);
+      visit(hidden);
+    }),
+    open: vi.fn(async () => {
+      fixture.layer.parent = root;
+    }),
+    close: vi.fn(async () => {
+      fixture.layer.parent = undefined;
+    }),
+  });
+  Object.assign(fixture.anchor, { parent: root });
+  return { root, visible, hidden };
+}
+
 it('flips above an anchor near the bottom and clamps a wide panel to the viewport', () => {
   const result = positionPopover(
     { x: 260, y: 580, width: 80, height: 44 },
@@ -110,6 +138,59 @@ it('restores background accessibility and anchor focus, destroying the content o
   expect(fixture.focus).toHaveBeenCalledTimes(1);
   expect(fixture.anchor.off).toHaveBeenCalledWith('unloaded', expect.any(Function));
 });
+it('mounts in the closest loaded RootLayout and restores only that modal background and anchor', async () => {
+  const fixture = setup();
+  const dialog = attachModalRoot(fixture);
+  const unloaded = Object.assign(new RootLayout(), {
+    isLoaded: false,
+    parent: dialog.root,
+    on: vi.fn(),
+    off: vi.fn(),
+  });
+  Object.assign(fixture.anchor, { parent: unloaded });
+  const modalTheme = () => DSY_DARK_THEME;
+  const ref = fixture.service.open(fixture.anchor, class Content {}, { theme: modalTheme });
+  await ref.opened;
+  expect(fixture.root.open).not.toHaveBeenCalled();
+  expect(fixture.background.accessibilityHidden).toBe(false);
+  expect(dialog.root.open).toHaveBeenCalledOnce();
+  expect(dialog.visible.accessibilityHidden).toBe(true);
+  expect(dialog.hidden.accessibilityHidden).toBe(true);
+  expect(runtime.injector?.get(DSY_POPOVER_DATA).config.theme).toBe(modalTheme);
+
+  ref.close();
+  expect(await lastValueFrom(ref.closed)).toBe('dismiss');
+  expect(dialog.root.close).toHaveBeenCalledOnce();
+  expect(dialog.visible.accessibilityHidden).toBe(false);
+  expect(dialog.hidden.accessibilityHidden).toBe(true);
+  expect(fixture.root.close).not.toHaveBeenCalled();
+  expect(fixture.focus).toHaveBeenCalledOnce();
+  expect(fixture.destroy).toHaveBeenCalledOnce();
+});
+
+it('keeps a nested nonmodal layer and its theme with the dialog without taking editor focus', async () => {
+  const fixture = setup();
+  const dialog = attachModalRoot(fixture);
+  const ref = fixture.service.open(fixture.anchor, class Content {}, {
+    interaction: 'nonmodal',
+    theme: DSY_LIGHT_THEME,
+  });
+  await ref.opened;
+  expect(dialog.root.open).toHaveBeenCalledOnce();
+  expect(fixture.root.open).not.toHaveBeenCalled();
+  expect(dialog.visible.accessibilityHidden).toBe(false);
+  expect(dialog.hidden.accessibilityHidden).toBe(true);
+  expect(fixture.background.accessibilityHidden).toBe(false);
+  expect(runtime.injector?.get(DSY_POPOVER_DATA).config.theme).toBe(DSY_LIGHT_THEME);
+  expect(fixture.layer.focus).not.toHaveBeenCalled();
+
+  fixture.listeners.get('unloaded')!();
+  expect(await lastValueFrom(ref.closed)).toBe('owner');
+  expect(dialog.root.close).toHaveBeenCalledOnce();
+  expect(fixture.focus).not.toHaveBeenCalled();
+  expect(fixture.destroy).toHaveBeenCalledOnce();
+});
+
 it('cancels before presentation without mounting or leaking a native layer', async () => {
   const fixture = setup();
   const ref = fixture.service.open(fixture.anchor, class Content {});

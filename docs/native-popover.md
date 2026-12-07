@@ -62,7 +62,7 @@ if (popovers.closeActive()) {
 
 During presentation, the service hides the underlying page from accessibility for a platform popover or hides the RootLayout's background views for a layered popover. It restores their previous state during cleanup. iOS exposes modal accessibility scope and the accessibility escape action. On ordinary dismissal, focus returns to the loaded trigger unless disabled by configuration. Owner disposal and replacement skip focus restoration. Give custom interactive controls meaningful native labels and keep decorative views out of accessibility traversal.
 
-Autocomplete uses the nonmodal layer so people can keep editing while suggestions update. The page remains accessible, taps outside the panel reach the page, and the focused editor retains the keyboard. The panel follows its anchor during scrolling and fits around the iOS keyboard. The owning control handles dismissal when editing ends. [Native Autocomplete](native-data-inputs.md#autocomplete)
+Autocomplete uses the nonmodal layer so people can keep editing while suggestions update. The page remains accessible, taps outside the panel reach the page, and the focused editor retains the keyboard. The panel follows its anchor during scrolling and fits around the iOS keyboard. Layered popovers use the nearest loaded RootLayout above the anchor, including the RootLayout inside Modal. The owning control handles dismissal when editing ends. [Native Autocomplete](native-data-inputs.md#autocomplete)
 
 Searchable Select places its filter in the anchored platform popover. The `pinnedHeader` slot keeps the filter and popover heading visible while the options scroll. The panel assigns initial native focus to the filter and restores focus to the trigger on ordinary dismissal. [Native Searchable Select](native-form-composition.md#searchable-select)
 
@@ -123,6 +123,10 @@ Use `panelClass`, `optionClass`, `maxHeight`, `triggerClass` and `indicatorClass
 Run `yarn check:native` before `yarn test:native`. Positioning and lifecycle tests cover flipping, clamping, scrolling bounds, cancellation, owner unloading, cleanup, focus restoration and stale selections. Verify the platform presentations separately on iOS and Android, including rich content, outside dismissal, Escape and Android Back, focus restoration, rotation, large text and assistive technology.
 
 On iPhone 17 / iOS 26.5, simulator touch tests opened Dropdown with one tap, toggled notifications while the panel stayed open, dismissed it with an outside tap, and reopened it to pin the collection. Select displayed custom delivery rows and updated the trigger and delivery estimate when Canada was selected.
+
+The simulator also verified that Dropdown dismissed during app backgrounding and reopened on return. The Modal showcase filtered and chose a workspace from a UIKit Searchable Select, then chose a city from a layered Autocomplete with the software keyboard open and saved both values in the dialog.
+
+Hardware Escape with the UIKit Searchable Select's search field focused remains a known gap. The iPhone simulator reproduced it with hardware keyboard forwarding enabled.
 
 On the Android API 36 emulator, both showcase examples ran in a focused NativeScript test app. The notification switch changed while Dropdown stayed open. The disabled action stayed inactive, the enabled action closed the popup and updated the example, and Back and outside taps dismissed it. Select rendered the custom options and committed Canada on tap. The full Android showcase still has its existing startup issue. See [native showcase verification](native-showcase.md).
 

@@ -14,6 +14,7 @@
             class="native-titlebar bg-base-100 px-4 py-2"
             [isEnabled]="!overlayOpen()"
             [accessibilityHidden]="overlayOpen()"
+            (layoutChanged)="insetWindowControls($event, 16)"
           >
             <GridLayout
               col="0"
@@ -194,7 +195,12 @@
         }
         <ng-template #navigation>
           <GridLayout rows="auto, *, auto" class="bg-base-100 text-base-content">
-            <GridLayout row="0" columns="*, auto" class="native-navigation-header px-5 py-5">
+            <GridLayout
+              row="0"
+              columns="*, auto"
+              class="native-navigation-header px-5 py-5"
+              (layoutChanged)="insetWindowControls($event, 20)"
+            >
               @if (persistentNavigation()) {
                 <StackLayout orientation="horizontal" verticalAlignment="middle"
                   ><Label text="ngx-daisy" class="native-brand"></Label
