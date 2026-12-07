@@ -10,6 +10,8 @@ Below 1024 DIP, a titlebar shows the navigation button and brand/version. The dr
 
 At 1024 DIP and above, the sidebar occupies its own 288-DIP column and the titlebar is omitted. The Theme Builder hides permanent navigation and the titlebar at every width, providing a floating navigation trigger instead. Layout changes recalculate the mode. Only the category list scrolls inside the sidebar; its header and theme footer remain visible. Component page content scrolls independently and resets to the top after navigation.
 
+The iOS showcase supports resizable iPad windows and uses the current app window width for its layout. It opts in to Dynamic Type for native labels, buttons and editors through NativeScript's global style parser. The same text scaling reaches native popovers and dialogs presented in separate UIKit views. Apps can set `ios-a11y-adjusts-font-size` through NativeScript styling when they adopt system text sizes.
+
 Button examples now live in their own component. Each Actions family can be selected independently through the catalog, while shared example rendering stays outside the shell. The shell's reusable icon-button component keeps a real native Button for activation/accessibility and projects noninteractive artwork above it. The library's Icon remains provider-independent.
 
 ## Themes
@@ -24,13 +26,15 @@ The picker uses the anchored native Dropdown. Sidebar navigation is app-owned na
 
 `yarn check:native` builds the packages, checks strict templates, creates iOS/Android JavaScript bundles, checks Tailwind output and selected icon modules, and runs artwork/preset/catalog checks. `yarn test:native` covers native component state and renderer contracts. The shell checks ensure every built-in preset converts to native tokens and every supported component has exactly one category entry.
 
-Screen-reader interaction, Android native rendering/back behavior, tablet layout and larger font scales require device verification; compilation and unit tests do not establish those results.
+See the [iOS backlog](ios-backlog.md#ios-device-and-accessibility-verification) for simulator results and remaining device verification. Android native rendering and Back behavior need their own device checks.
 
 ### iPhone verification
 
 Verified on iPhone 17 / iOS 26.5: mobile branding/version; Lucide menu, close, category and footer icons; dimmed backdrop dismissal; background removal from the accessibility tree while navigation is open; component selection closing the drawer; preset swatches and Synthwave selection; independent light/dark switching; native custom color editing; custom theme persistence after restart; and the builder's floating navigation trigger. These are simulator interactions and accessibility-tree inspection, not a screen-reader audit.
 
-Strict templates, both platform bundles, selected-icon checks, all 35 preset conversions, the catalog checks, three artwork tests and 23 native unit tests passed. Tablet rendering and Android device behavior remain unverified.
+That shell revision passed strict templates, both platform bundles, selected-icon checks, all 35 preset conversions, the catalog checks, three artwork tests and 23 native unit tests.
+
+With iOS text set to Accessibility Medium, the compact Modal wrapped its help text and kept its close control and primary action reachable. The Select popover enlarged its heading, kept dismissal available and supported scrolling to and selecting Canada.
 
 The Data Input expansion adds account details with validation, a live bio editor and notification preferences. See [native Data Input](native-data-inputs.md) for APIs and verification.
 
