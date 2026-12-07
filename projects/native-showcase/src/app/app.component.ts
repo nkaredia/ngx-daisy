@@ -25,7 +25,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NativeScriptCommonModule } from '@nativescript/angular';
-import { Application, ApplicationSettings } from '@nativescript/core';
+import { Application, ApplicationSettings, Device, isIOS } from '@nativescript/core';
 import type {
   EventData,
   View,
@@ -50,6 +50,8 @@ import { nativeGroups, nativePages, type NativePageId } from './shell/catalog';
 import { nativeThemes } from './shell/themes';
 import { lucideArtwork } from './icons/svg-artwork';
 import libraryPackage from '../../../ngx-daisy-native/package.json';
+
+const horizontalCornerAdaptation: UIViewLayoutRegionAdaptivityAxis = 1;
 
 function storedCustom(): DsyThemeDefinition | undefined {
   try {
@@ -185,6 +187,21 @@ export class NativeShowcase {
       this.desktop.set(desktop);
       this.navigationOpened.set(false);
     }
+  }
+  insetWindowControls(event: unknown, gutter: number): void {
+    if (!isIOS || Device.deviceType !== 'Tablet' || typeof UIViewLayoutRegion === 'undefined')
+      return;
+    const view = (event as EventData).object as View;
+    const nativeView = view.ios as UIView | undefined;
+    if (!nativeView?.window) return;
+    const region = UIViewLayoutRegion.marginsLayoutRegionWithCornerAdaptation(
+      horizontalCornerAdaptation,
+    );
+    const { left, right } = nativeView.edgeInsetsForLayoutRegion(region);
+    const safeArea = nativeView.safeAreaInsets;
+    // NativeScript already applies the regular safe area when arranging GridLayout children.
+    view.style.paddingLeft = Math.max(gutter, left - safeArea.left);
+    view.style.paddingRight = Math.max(gutter, right - safeArea.right);
   }
   selectPage(page: NativePageId): void {
     this.page.set(page);
