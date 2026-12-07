@@ -278,6 +278,7 @@ export const nativePages = [
   {
     id: 'modals',
     entryPoint: 'modal',
+    inlineExamples: 'configured',
     description: 'Focus attention on a decision or task without losing your place.',
     label: 'Modals',
     category: 'actions',

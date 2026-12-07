@@ -11,7 +11,14 @@ import {
   Injector,
   inject,
 } from '@angular/core';
-import { Application, getRootLayout, isAndroid, isIOS, type View } from '@nativescript/core';
+import {
+  Application,
+  getRootLayout,
+  isAndroid,
+  isIOS,
+  RootLayout,
+  type View,
+} from '@nativescript/core';
 import { generateNativeScriptView } from '@nativescript/angular';
 import { ReplaySubject } from 'rxjs';
 import {
@@ -35,6 +42,14 @@ export const DSY_PLATFORM_POPOVER = new InjectionToken('Dsy platform popover', {
   factory: () => (isIOS ? createIOSPopover : isAndroid ? createAndroidPopover : undefined),
 });
 
+/** Detached modal surfaces own their own layered overlays. */
+function anchorRootLayout(anchor: View): RootLayout | undefined {
+  for (let parent = anchor.parent; parent; parent = parent.parent) {
+    if (parent instanceof RootLayout && parent.isLoaded) return parent;
+  }
+  return getRootLayout() ?? undefined;
+}
+
 /** Hosts live Angular content in a platform popover or a RootLayout layer. */
 @Injectable({ providedIn: 'root' })
 export class DsyPopoverService {
@@ -55,8 +70,8 @@ export class DsyPopoverService {
       modal && config.presentation === 'native' && !config.backdropClass
         ? this.createPlatformPopover
         : undefined;
-    const root = presenter ? undefined : getRootLayout();
     if (!anchor.isLoaded) throw new Error('A popover requires a loaded anchor.');
+    const root = presenter ? undefined : anchorRootLayout(anchor);
     if (!presenter && !root) throw new Error('A popover layer requires a NativeScript RootLayout.');
     const previous = this.active;
     previous?.ref.close('superseded');
