@@ -126,6 +126,8 @@ On iPhone 17 / iOS 26.5, simulator touch tests opened Dropdown with one tap, tog
 
 The simulator also verified that Dropdown dismissed during app backgrounding and reopened on return. The Modal showcase filtered and chose a workspace from a UIKit Searchable Select, then chose a city from a layered Autocomplete with the software keyboard open and saved both values in the dialog.
 
+Hardware Escape with the UIKit Searchable Select's search field focused remains a known gap. The iPhone simulator reproduced it with hardware keyboard forwarding enabled.
+
 On the Android API 36 emulator, both showcase examples ran in a focused NativeScript test app. The notification switch changed while Dropdown stayed open. The disabled action stayed inactive, the enabled action closed the popup and updated the example, and Back and outside taps dismissed it. Select rendered the custom options and committed Canada on tap. The full Android showcase still has its existing startup issue. See [native showcase verification](native-showcase.md).
 
 ### Previous RootLayout checks

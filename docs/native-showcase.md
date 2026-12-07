@@ -36,11 +36,17 @@ That shell revision passed strict templates, both platform bundles, selected-ico
 
 With iOS text set to Accessibility Medium, the compact Modal wrapped its help text and kept its close control and primary action reachable. The Select popover enlarged its heading, kept dismissal available and supported scrolling to and selecting Canada.
 
+The Buttons playground copied the exact authored HTML and TypeScript files in the iPhone simulator. Theme Builder accepted a valid JSON import and preserved the draft across navigation.
+
 The Data Input expansion adds account details with validation, a live bio editor and notification preferences. See [native Data Input](native-data-inputs.md) for APIs and verification.
 
 Select, Form Field and Fieldset add custom anchored selection popovers and schema-driven presentation. See [native form composition](native-form-composition.md) for usage and verification.
 
 Dropdown and Select use the shared custom [native popover](native-popover.md), with app-authored rich item/option templates. The showcase RootLayout surrounds its Frame, and its Android Back handler dismisses popovers before changing pages.
+
+### iPad verification
+
+The iPad Pro 11-inch simulator used the navigation drawer at 834 points in portrait and the persistent sidebar at 1210 points in landscape. Navigation worked in both layouts, and the active page survived rotation. Dragging the system corner in Windowed Apps resized the same landscape window from 1210 to 555 points and back. Select stayed open as navigation switched between the persistent sidebar and compact opener. At 542 points, UIKit's corner-adapted margins kept the drawer opener clear of the system window controls. Tapping the opener and close button worked in that window. [UIKit window layout guidance](https://developer.apple.com/videos/play/wwdc2025/282/)
 
 ### Initial Android device verification (October 28)
 

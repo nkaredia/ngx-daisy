@@ -30,7 +30,9 @@ Searchable Select kept its search field above the keyboard while results scrolle
 ### Input Masking guide
 
 - [x] Native Input Masking guide (`/input-masking`) with opt-in formatters and all 15 legacy presets. The iPhone simulator verified rapid date entry, deletion, paste over a selection, raw and typed form values, IPv4 input, Indian digit grouping, German currency and percentage points. [Native Input Masking](native-data-inputs.md#input-masking)
-- [ ] Verify native Undo and marked-text composition with an iOS input method.
+- [x] Verify UIKit marked-text composition. A focused iPhone text field retained provisional text without updating the form, committed the formatted value when the mark ended and preserved the caret for the following deletion and digit.
+- [x] Verify native Undo and Redo for an edit that leaves the entered text intact. UIKit and the Angular form returned to the same values after both operations.
+- [ ] Preserve Redo across a formatter rewrite. A direct UIKit test entered `A1`, displayed `A-1` and undid to empty. Redo restored only `A` in both UIKit and the Angular form, with no further Redo actions available.
 
 ## Layout and navigation foundations
 
@@ -99,9 +101,15 @@ On iPhone 17 with iOS 26.5, the UIKit Dropdown opened on one tap, kept custom sw
 
 - [ ] Check VoiceOver navigation, activation, selected and disabled announcements, background isolation, escape, and focus restoration for platform popovers and modal dialogs. Check field labels, validation messages, and status announcements in the wider catalog.
 - [x] Verify one Button `pressed` event per tap on iPhone. The simulator passed single, rapid double and held presses after the native feedback fix and confirmed the disabled button stayed disabled.
-- [ ] Check hardware keyboard traversal and Escape in the current UIKit presenter, including an editable child inside a Dropdown. Verify software keyboard avoidance and text editing in pickers and forms.
-- [ ] Check accessibility text sizes for wrapping, control reachability, and dismissal in short and long menus. Verify these behaviours across the existing component pages.
-- [ ] Verify [Reduce Motion](native-motion.md) for new components and existing popover, modal, and drawer transitions. Check appearance under iOS Reduce Transparency and Increase Contrast.
-- [ ] Verify popovers inside a modal, dismissal during app backgrounding and route changes, and reopening during an outgoing transition. Check that dismissal leaves no stale view or callback.
-- [ ] Verify iPad portrait and landscape, narrow multitasking widths, and the wide showcase sidebar and playground layouts.
-- [ ] Verify direct editing, exact-source clipboard copying and Theme Builder JSON import on iOS. Exercise device-dependent behaviours such as OTP autofill and document selection with a physical iPhone where the simulator cannot reproduce them.
+- [x] Verify software keyboard avoidance and text editing in pickers and forms. Searchable Select and Autocomplete both completed their selections inside a Modal with the keyboard open.
+- [ ] Check hardware keyboard traversal and fix Escape with an active editor. The UIKit Searchable Select stayed open after Escape while its search field was focused, including with Simulator hardware keyboard forwarding enabled.
+- [x] Check Accessibility Medium on iPhone. The compact Modal wrapped help text and kept its close and primary actions reachable. The Select popover scaled its heading, stayed dismissible and committed a custom option.
+- [ ] Check the largest accessibility text sizes across the remaining component examples.
+- [x] Verify overlay interactions with iOS accessibility preferences enabled. Drawer and the Modal with nested pickers remained usable under [Reduce Motion](native-motion.md). Dropdown remained readable and interactive with Reduce Transparency and Increase Contrast enabled.
+- [x] Verify popovers inside a modal and dismissal during app backgrounding. The iPhone simulator saved an edited Modal after both picker selections and reopened Dropdown after returning to the app.
+- [ ] Verify dismissal during route changes and reopening during an outgoing transition on the simulator. Unit tests cover owner unloading and superseded overlays.
+- [x] Verify iPad Pro 11-inch portrait and landscape. The 834-point portrait window used the navigation drawer. At 1210 points in landscape, the sidebar stayed visible and navigation worked. The selected page survived rotation in both directions.
+- [x] Verify live iPad window resizing. The same scene narrowed from 1210 to 555 points and widened to 1210 again while retaining Select. At 542 points, the compact drawer opener cleared the system window controls and opened and closed navigation.
+- [ ] Verify the widest showcase layout with its persistent documentation rail on a larger iPad.
+- [x] Verify exact-source clipboard copying and Theme Builder JSON import on iPhone. The copied HTML and TypeScript matched the authored files byte for byte. A valid imported theme stayed in the editor as a draft across navigation.
+- [ ] Exercise physical-device behavior for OTP autofill and Files providers. The simulator covered manual OTP submission and local document attach, cancellation and clearing.
