@@ -47,6 +47,7 @@ ref.afterClosed().subscribe((result) => {
 - Pass `origin` to restore focus to an explicit opener and inherit theme tokens from it. By default, the dialog uses the active element and the modal restores focus to its previous target.
 - Pass the opener's `ViewContainerRef` to inherit its Angular providers and dispose the dialog when that view is destroyed. A dialog opened without an owner is scoped to the application.
 - Configure appearance with `placement`, `width`, `panelClass`, and `backdropClass`. `disableClose` disables Escape and backdrop dismissal. Provide an explicit close action in the dialog content.
+- The default panel is capped at 32rem. An explicit `width` such as `56rem` replaces that cap and leaves a 1rem gutter on each side on narrow screens. Use `panelClass` to customize the maximum width.
 
 The demo is on `/modals`. See the [WAI modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) for guidance on naming and initial focus.
 

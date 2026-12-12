@@ -8,6 +8,7 @@ import {
   inject,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideDaisyUI } from '@ngx-daisy/cdk/config';
 import { DsyDialog, DsyModalClose, injectDsyDialogRef } from '@ngx-daisy/cdk/modal';
 import { firstValueFrom, type Observable } from 'rxjs';
 import { expectTypeOf } from 'vitest';
@@ -110,6 +111,32 @@ function pressEscape(): void {
 }
 
 describe('DsyDialog', () => {
+  it.each([
+    { prefix: '', tailwindPrefix: '', buttonClass: 'btn' },
+    { prefix: 'd-', tailwindPrefix: 'tw', buttonClass: 'tw:d-btn' },
+  ])(
+    'isolates the $buttonClass opener from buttons in the dialog',
+    async ({ prefix, tailwindPrefix, buttonClass }) => {
+      TestBed.configureTestingModule({ providers: [provideDaisyUI({ prefix, tailwindPrefix })] });
+      const { config, fixture, opener, owner, service } = await renderDialogOwner();
+      const color = `--${prefix}btn-color`;
+      const rest = `--${prefix}btn-rest-fg`;
+      owner.style.setProperty(rest, 'teal');
+      opener.classList.add(buttonClass);
+      opener.style.setProperty(color, 'blue');
+      opener.style.setProperty(rest, 'purple');
+      opener.style.setProperty('--color-primary', 'green');
+      const ref = service.open(EditProjectDialog, config);
+      await fixture.whenStable();
+      const scope = dialogPanel()!.closest<HTMLElement>('dsy-dialog-host')!;
+      expect(scope.style.getPropertyValue('--color-primary')).toBe('green');
+      expect(scope.style.getPropertyValue(color)).toBe('');
+      expect(scope.style.getPropertyValue(rest)).toBe('teal');
+      ref.close();
+      await fixture.whenStable();
+    },
+  );
+
   it('creates dialog content with typed data and delivers one result after disposal', async () => {
     const { config, fixture, opener, owner, service } = await renderDialogOwner();
     const onDestroy = vi.fn();
@@ -121,7 +148,7 @@ describe('DsyDialog', () => {
       ...config,
       data: { ...project, onDestroy },
       panelClass: 'project-dialog-panel',
-      width: '24rem',
+      width: '56rem',
     });
     expectTypeOf(ref.data).toEqualTypeOf<EditProjectData>();
     expectTypeOf(ref.afterClosed()).toEqualTypeOf<Observable<EditProjectResult | undefined>>();
@@ -137,7 +164,8 @@ describe('DsyDialog', () => {
     expect(panel.textContent).toContain('Edit Billing dashboard');
     expect(panel.getAttribute('aria-modal')).toBe('true');
     expect(panel.classList.contains('project-dialog-panel')).toBe(true);
-    expect(panel.style.width).toBe('24rem');
+    expect(panel.style.width).toBe('56rem');
+    expect(panel.classList.contains('dsy-modal-sized')).toBe(true);
     expect(owner.contains(panel)).toBe(false);
     expect(owner.closest('[inert]')).not.toBeNull();
     expect(getComputedStyle(panel).getPropertyValue('--color-base-100')).toBe('rebeccapurple');
@@ -173,6 +201,23 @@ describe('DsyDialog', () => {
     await fixture.whenStable();
 
     expect(await firstValueFrom(ref.afterClosed())).toBeUndefined();
+    expect(panel.isConnected).toBe(false);
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('keeps Escape and focus restoration working after the focused control is removed', async () => {
+    const { config, fixture, opener, service } = await renderDialogOwner();
+    service.open(EditProjectDialog, config);
+    await fixture.whenStable();
+    const panel = dialogPanel()!;
+    const cancel = panel.querySelector<HTMLButtonElement>('[data-cancel-project]')!;
+    expect(panel.classList.contains('dsy-modal-sized')).toBe(false);
+    cancel.focus();
+    cancel.remove();
+    await Promise.resolve();
+    expect(document.activeElement).toBe(panel);
+    pressEscape();
+    await fixture.whenStable();
     expect(panel.isConnected).toBe(false);
     expect(document.activeElement).toBe(opener);
   });
