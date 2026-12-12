@@ -11,6 +11,7 @@
 <div
   #panel
   class="dsy-modal-panel"
+  [class.dsy-modal-sized]="!!width()"
   [class]="daisyClasses('modal-box') + ' ' + panelClass()"
   [style.width]="width()"
   tabindex="-1"

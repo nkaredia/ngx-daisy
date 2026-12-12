@@ -7,7 +7,6 @@
 @layer components {
   .dsy-modal-panel {
     width: 91.6667%;
-    max-width: 32rem;
     max-height: 100dvh;
     overflow: auto;
     padding: 1.5rem;
@@ -35,6 +34,7 @@
 @layer utilities {
   :where(.dsy-modal) {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     position: fixed;
     inset: 0;
     margin: 0;
@@ -68,6 +68,7 @@
   }
   :where(.dsy-modal-panel) {
     grid-area: 1 / 1;
+    max-width: 32rem;
     position: relative;
     opacity: 0;
     scale: 0.95;
@@ -79,6 +80,11 @@
   }
   :where(.dsy-modal-panel:focus) {
     outline: none;
+  }
+  // Keep both limits in the same layer. Consumers can load components after utilities.
+  :where(.dsy-modal-panel.dsy-modal-sized) {
+    box-sizing: border-box;
+    max-width: calc(100% - 2rem);
   }
   :where(.dsy-modal[data-opened='true']) {
     visibility: visible;

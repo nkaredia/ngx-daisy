@@ -121,7 +121,7 @@ describe('DsyDialog', () => {
       ...config,
       data: { ...project, onDestroy },
       panelClass: 'project-dialog-panel',
-      width: '24rem',
+      width: '56rem',
     });
     expectTypeOf(ref.data).toEqualTypeOf<EditProjectData>();
     expectTypeOf(ref.afterClosed()).toEqualTypeOf<Observable<EditProjectResult | undefined>>();
@@ -137,7 +137,8 @@ describe('DsyDialog', () => {
     expect(panel.textContent).toContain('Edit Billing dashboard');
     expect(panel.getAttribute('aria-modal')).toBe('true');
     expect(panel.classList.contains('project-dialog-panel')).toBe(true);
-    expect(panel.style.width).toBe('24rem');
+    expect(panel.style.width).toBe('56rem');
+    expect(panel.classList.contains('dsy-modal-sized')).toBe(true);
     expect(owner.contains(panel)).toBe(false);
     expect(owner.closest('[inert]')).not.toBeNull();
     expect(getComputedStyle(panel).getPropertyValue('--color-base-100')).toBe('rebeccapurple');
@@ -183,6 +184,7 @@ describe('DsyDialog', () => {
     await fixture.whenStable();
     const panel = dialogPanel()!;
     const cancel = panel.querySelector<HTMLButtonElement>('[data-cancel-project]')!;
+    expect(panel.classList.contains('dsy-modal-sized')).toBe(false);
     cancel.focus();
     cancel.remove();
     await Promise.resolve();
