@@ -172,6 +172,22 @@ describe('DsyDrawer', () => {
     expect(element(root, 'dsy-drawer-content').hasAttribute('inert')).toBe(false);
   });
 
+  it('respects replacement focus when a drawer control disappears', async () => {
+    const { root, host, fixture } = await renderDrawer();
+    host.drawer().open();
+    await fixture.whenStable();
+    const close = element(root, '[data-close]');
+    const link = element(root, 'nav a');
+    close.focus();
+    close.remove();
+    link.focus();
+    await Promise.resolve();
+    expect(document.activeElement).toBe(link);
+    link.remove();
+    await Promise.resolve();
+    expect(document.activeElement).toBe(element(root, '.dsy-drawer-panel'));
+  });
+
   it('keeps an existing CDK overlay container available while making page content inert', async () => {
     const { fixture, host, root } = await renderDrawer();
     const overlayContainer = TestBed.inject(OverlayContainer).getContainerElement();

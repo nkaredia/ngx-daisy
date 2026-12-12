@@ -177,6 +177,22 @@ describe('DsyDialog', () => {
     expect(document.activeElement).toBe(opener);
   });
 
+  it('keeps Escape and focus restoration working after the focused control is removed', async () => {
+    const { config, fixture, opener, service } = await renderDialogOwner();
+    service.open(EditProjectDialog, config);
+    await fixture.whenStable();
+    const panel = dialogPanel()!;
+    const cancel = panel.querySelector<HTMLButtonElement>('[data-cancel-project]')!;
+    cancel.focus();
+    cancel.remove();
+    await Promise.resolve();
+    expect(document.activeElement).toBe(panel);
+    pressEscape();
+    await fixture.whenStable();
+    expect(panel.isConnected).toBe(false);
+    expect(document.activeElement).toBe(opener);
+  });
+
   it('honors disableClose for Escape and backdrop while allowing explicit close', async () => {
     const { config, fixture, service } = await renderDialogOwner();
     const ref = service.open(EditProjectDialog, { ...config, disableClose: true });

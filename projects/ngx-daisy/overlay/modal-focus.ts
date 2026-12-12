@@ -27,6 +27,7 @@ export function injectDsyModalFocus(): DsyModalFocus {
   const layers = inject(DsyModalLayer);
   let trap: ConfigurableFocusTrap | undefined;
   let panel: HTMLElement | undefined;
+  let stopFocusRecovery: (() => void) | undefined;
   let previousFocus: HTMLElement | null = null;
   let scope = host;
   const activeElement = () => {
@@ -43,6 +44,25 @@ export function injectDsyModalFocus(): DsyModalFocus {
       scope = options?.scope ?? host;
       layers.acquire(scope, options?.backdrop);
       trap = factory.create(element);
+      // Removing a focused row can leave focus on body, outside the trap and its Escape handler.
+      // Preserve any replacement focus chosen by the consumer or a nested overlay.
+      let focused: Element | null = null;
+      const rememberFocus = (event: FocusEvent) => {
+        if (event.target instanceof Element) focused = event.target;
+      };
+      element.addEventListener('focusin', rememberFocus, true);
+      const observer = new MutationObserver(() => {
+        if (!focused || element.contains(focused)) return;
+        focused = null;
+        if (element.isConnected && layers.isTop(scope) && activeElement() === document.body) {
+          element.focus({ preventScroll: true });
+        }
+      });
+      observer.observe(element, { childList: true, subtree: true });
+      stopFocusRecovery = () => {
+        observer.disconnect();
+        element.removeEventListener('focusin', rememberFocus, true);
+      };
       options?.initialFocus?.();
       if (
         (!options?.initialFocus || !element.contains(activeElement())) &&
@@ -54,6 +74,8 @@ export function injectDsyModalFocus(): DsyModalFocus {
       if (!trap) return;
       const active = activeElement();
       const focusWasInside = active === document.body || !!panel?.contains(active);
+      stopFocusRecovery?.();
+      stopFocusRecovery = undefined;
       trap.destroy();
       trap = undefined;
       panel = undefined;
