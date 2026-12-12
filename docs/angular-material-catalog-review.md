@@ -78,3 +78,14 @@ hexaVU currently displays server-paged transaction cards. `DsyPagination` can us
 3. Run the **hexaVU integration pilot** with the existing equivalents and the two new capabilities. Use local packages, test both renderer targets, and migrate one form and one programmatically opened dialog before working through the remaining screens.
 
 The web follow-up added editable and selectable chips to Badges, Tree navigation to Lists, calendar range and month/year views to Datepicker, and a time mode to Autocomplete. Each uses the existing family's showcase page. [Badge guide](../projects/ngx-daisy/badge/README.md) · [List guide](../projects/ngx-daisy/list/README.md) · [Datepicker guide](../projects/ngx-daisy/datepicker/README.md) · [Autocomplete guide](../projects/ngx-daisy/autocomplete/README.md)
+
+## hexaVU pilot
+
+On December 12, 2026, the [hexaVU pilot](https://github.com/nkaredia/hexaVU/tree/ff010481554e11c67ca04551c4ce34e96454ced8) used local Yarn archives of `@ngx-daisy/core` and `@ngx-daisy/cdk` built from `9d14006`. The rest of the application kept Angular Material.
+
+- **Transaction filters** use Datepicker, Form Field, Input and Button. Dates stay in local calendar time. The field accepts `YYYY-MM-DD` and the POS API still receives `MM-DD-YYYY`. Changing the date preserves the register and active tab and resets pagination. Invalid or cleared dates suppress transaction requests.
+- **Camera zone editing** uses `DsyDialog`. Cancel and Escape discard the draft and restore focus. Saving the dialog returns the edited zones, including an empty list. Only saving the parent screen persists the configuration.
+
+The production web and desktop builds, immutable Yarn install and 68 frontend tests passed. Chrome and the Electron development app exercised both flows with mocked services in two time zones. Live cameras, real transactions and the packaged desktop installer were outside this check.
+
+Compared with hexaVU `4ee8ea8`, the initial bundle grew from 604 kB to 681 kB. Both builds exceeded the 500 kB warning budget. Including shared files, estimated transfer for a first visit to Transactions rose from 203 kB to 211 kB.
