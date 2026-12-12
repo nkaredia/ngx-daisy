@@ -8,6 +8,7 @@ import {
   inject,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideDaisyUI } from '@ngx-daisy/cdk/config';
 import { DsyDialog, DsyModalClose, injectDsyDialogRef } from '@ngx-daisy/cdk/modal';
 import { firstValueFrom, type Observable } from 'rxjs';
 import { expectTypeOf } from 'vitest';
@@ -110,6 +111,32 @@ function pressEscape(): void {
 }
 
 describe('DsyDialog', () => {
+  it.each([
+    { prefix: '', tailwindPrefix: '', buttonClass: 'btn' },
+    { prefix: 'd-', tailwindPrefix: 'tw', buttonClass: 'tw:d-btn' },
+  ])(
+    'isolates the $buttonClass opener from buttons in the dialog',
+    async ({ prefix, tailwindPrefix, buttonClass }) => {
+      TestBed.configureTestingModule({ providers: [provideDaisyUI({ prefix, tailwindPrefix })] });
+      const { config, fixture, opener, owner, service } = await renderDialogOwner();
+      const color = `--${prefix}btn-color`;
+      const rest = `--${prefix}btn-rest-fg`;
+      owner.style.setProperty(rest, 'teal');
+      opener.classList.add(buttonClass);
+      opener.style.setProperty(color, 'blue');
+      opener.style.setProperty(rest, 'purple');
+      opener.style.setProperty('--color-primary', 'green');
+      const ref = service.open(EditProjectDialog, config);
+      await fixture.whenStable();
+      const scope = dialogPanel()!.closest<HTMLElement>('dsy-dialog-host')!;
+      expect(scope.style.getPropertyValue('--color-primary')).toBe('green');
+      expect(scope.style.getPropertyValue(color)).toBe('');
+      expect(scope.style.getPropertyValue(rest)).toBe('teal');
+      ref.close();
+      await fixture.whenStable();
+    },
+  );
+
   it('creates dialog content with typed data and delivers one result after disposal', async () => {
     const { config, fixture, opener, owner, service } = await renderDialogOwner();
     const onDestroy = vi.fn();
